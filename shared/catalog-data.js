@@ -1422,6 +1422,7 @@
     heroB: photo('hero-mediterranean-minimal.jpg'),
     atelierEditorialHero: photo('atelier-editorial-hero.jpg'),
     aboutDoorway: photo('about-story-doorway.jpg'),
+    aboutBirdEmbroidery: photo('about-bird-embroidery.jpg'),
     campaignSofa: photo('campaign-sofa-duo.jpg'),
     craftAtelier: photo('about-story-doorway.jpg'),
     diptychLeftSkuId: 'talia-embroidered-silk-chiffon-midi-dress',

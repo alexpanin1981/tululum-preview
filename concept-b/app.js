@@ -1849,7 +1849,7 @@
     setText('about-title', c.about.title);
     setText('about-story-lead', c.about.storyLead);
     setText('about-story-body', c.about.storyBody);
-    setImg('about-story-img', DATA.editorial.aboutDoorway || DATA.editorial.craftAtelier);
+    setImg('about-story-img', DATA.editorial.aboutBirdEmbroidery || DATA.editorial.aboutDoorway || DATA.editorial.craftAtelier);
 
     setText('about-craft-eyebrow', c.about.craftEyebrow);
     setText('about-craft-title', c.about.craftTitle);

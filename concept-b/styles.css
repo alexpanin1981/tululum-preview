@@ -2333,7 +2333,7 @@ body.announcement-dismissed .pdp-info-sticky {
 .about-story-photo {
   border: var(--border-structural);
   background-color: var(--tll-sand);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
