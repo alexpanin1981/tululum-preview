@@ -27,6 +27,7 @@
    */
   var BRAND_LOGOS = {
     'wordmark-dark': 'brand/logo-wordmark-dark.png',
+    'wordmark-clay': 'brand/logo-wordmark-clay.png',
     'wordmark-light': 'brand/logo-wordmark-light.png',
     'wordmark-cream': 'brand/logo-wordmark-cream.png',
     'bird-color': 'brand/logo-bird-color.png',
@@ -136,9 +137,9 @@
     {
       id: 'nysa-whipstitch-linen-tank',
       sku: 'TUL-27-ENT-01',
-      name: 'Nysa Whipstitch Linen Tank',
+      name: 'Nysa Whipstitch Linen Top',
       colorway: 'Warm Cream',
-      category: 'Shirts & Tops',
+      category: 'Tops',
       tier: 'Entry',
       badge: 'NEW IN',
       priceEur: 85,
@@ -146,6 +147,11 @@
       image: photo('look-cala-duo.jpg'),
       altImage: photo('flatlay-shirt-branch.jpg'),
       macroImage: photo('macro-linen-embroidery.jpg'),
+      gallery: [
+        { src: photo('look-cala-duo.jpg'), type: 'model', label: 'On Model' },
+        { src: photo('flatlay-shirt-branch.jpg'), type: 'product', label: 'Garment Only' },
+        { src: photo('macro-linen-embroidery.jpg'), type: 'fabric', label: 'Fabric Close-Up' }
+      ],
       subtitle: '100% European Washed Linen · 155 gsm',
       fabricComposition: '100% European Washed Linen (OEKO-TEX Standard 100)',
       fabricWeight: '155 gsm · Mid-light breathable weave',
@@ -186,28 +192,35 @@
     {
       id: 'sora-raw-seam-cotton-voile-top',
       sku: 'TUL-27-ENT-02',
-      name: 'Sora Raw-Seam Cotton Voile Top',
+      name: 'Sora Embroidered Ruffle Voile Top',
       colorway: 'Warm Cream',
-      category: 'Shirts & Tops',
+      category: 'Tops',
       tier: 'Entry',
       badge: 'NEW IN',
       priceEur: 95,
       prices: { EUR: 95, GBP: 82, USD: 104 },
-      image: photo('flatlay-shirt-branch.jpg'),
-      altImage: photo('look-alba-alt.jpg'),
-      macroImage: photo('macro-sand-drape.jpg'),
+      image: photo('card-ruffle-model-front.jpg'),
+      altImage: photo('card-ruffle-model-angle.jpg'),
+      macroImage: photo('card-ruffle-fabric.jpg'),
+      gallery: [
+        { src: photo('card-ruffle-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-ruffle-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+        { src: photo('card-ruffle-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-ruffle-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-ruffle-fabric.jpg'), type: 'fabric', label: 'Embroidered Voile Close-Up' }
+      ],
       subtitle: '100% Organic Cotton Voile · 110 gsm',
-      fabricComposition: '100% GOTS-Certified Organic Cotton Voile',
+      fabricComposition: '100% GOTS-Certified Organic Cotton Voile with Tonal Embroidery',
       fabricWeight: '110 gsm · Featherlight sunlit weave',
       craftDetails: [
-        'Dropped raglan sleeve with soft volume at wrist cuff',
-        'Hand-finished tonal raw seam embroidery down center back',
-        'Subtle side slits for untucked or French-tucked styling',
+        'Cascading ruffled bodice framed by delicate tonal botanical embroidery',
+        'Dropped flutter sleeves with hand-finished whipstitch edgework',
+        'Breathable open-weave panels for warm Mediterranean days',
         'Produced in small numbered batches in Istanbul'
       ],
       careInstructions: 'Hand wash or delicate cycle at 30°C inside laundry bag. Air dry on wooden hanger.',
       modelInfo: 'Model is 175 cm / 5\'9" and wears size S for an intentionally airy silhouette.',
-      pairWith: ['paloma-wide-leg-linen-viscose-trousers', 'solstice-hand-finished-silk-linen-kaftan-kimono'],
+      pairWith: ['paloma-wide-leg-linen-viscose-trousers', 'kira-wrap-waist-silk-viscose-skirt'],
       sizes: [
         { size: 'XS', status: 'in-stock' },
         { size: 'S', status: 'in-stock' },
@@ -237,24 +250,32 @@
     {
       id: 'alba-relaxed-poplin-atelier-shirt',
       sku: 'TUL-27-COR-03',
-      name: 'Alba Relaxed Poplin Atelier Shirt',
+      name: 'Alba Cinched Linen-Voile Shirt',
       colorway: 'Warm Cream',
-      category: 'Shirts & Tops',
+      category: 'Shirts',
       tier: 'Core',
       badge: 'CORE',
       priceEur: 135,
       prices: { EUR: 135, GBP: 116, USD: 148 },
-      image: photo('prod-alba-shirt.jpg'),
-      altImage: photo('look-alba-alt.jpg'),
-      macroImage: photo('macro-linen-embroidery.jpg'),
-      subtitle: '100% Organic Crisp Cotton Poplin · 130 gsm',
-      fabricComposition: '100% Long-Staple Organic Cotton Poplin',
-      fabricWeight: '130 gsm · Smooth matte high-twist weave',
+      image: photo('card-shirt-model-front.jpg'),
+      altImage: photo('card-shirt-product.jpg'),
+      macroImage: photo('card-shirt-fabric.jpg'),
+      gallery: [
+        { src: photo('card-shirt-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-shirt-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+        { src: photo('card-shirt-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-shirt-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-shirt-fabric.jpg'), type: 'fabric', label: 'Linen-Voile Close-Up' },
+        { src: photo('card-shirt-product.jpg'), type: 'product', label: 'Garment Only' }
+      ],
+      subtitle: '100% Organic Cotton-Linen Voile · 130 gsm',
+      fabricComposition: '70% Long-Staple Organic Cotton, 30% European Flax Linen',
+      fabricWeight: '130 gsm · Crisp breathable slub poplin',
       craftDetails: [
+        'Sculpted waist drawstring channel with hand-braided cotton tie cords',
         'Elongated architectural cuffs with sculpted corozo-nut buttons',
-        'Concealed inner yoke tonal bird-motif embroidery',
-        'Crisp yet soft collar designed to sit effortlessly open or buttoned',
-        'Tailored curved hem with reinforced side gussets'
+        'Clean French interior seams with tonal neck-yoke embroidery',
+        'Curved shirt-tail hem engineered for untucked or belted styling'
       ],
       careInstructions: 'Machine wash cold at 30°C with similar colors. Line dry and steam.',
       modelInfo: 'Model is 176 cm / 5\'9.5" and wears size S.',
@@ -288,24 +309,29 @@
     {
       id: 'kira-wrap-waist-silk-viscose-skirt',
       sku: 'TUL-27-COR-04',
-      name: 'Kira Wrap-Waist Silk-Viscose Skirt',
-      colorway: 'Warm Sand',
-      category: 'Trousers & Skirts',
+      name: 'Kira Terracotta Tiered Boho Skirt',
+      colorway: 'Terracotta',
+      category: 'Skirts',
       tier: 'Core',
       badge: 'CORE',
       priceEur: 145,
       prices: { EUR: 145, GBP: 125, USD: 158 },
-      image: photo('prod-marea-skirt.jpg'),
-      altImage: photo('macro-sand-drape.jpg'),
+      image: photo('card-skirt-model-front.jpg'),
+      altImage: photo('card-skirt-product.jpg'),
       macroImage: photo('macro-sand-drape.jpg'),
+      gallery: [
+        { src: photo('card-skirt-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-skirt-product.jpg'), type: 'product', label: 'Garment Only' },
+        { src: photo('macro-sand-drape.jpg'), type: 'fabric', label: 'Fabric Close-Up' }
+      ],
       subtitle: '65% Cupro Viscose, 35% Mulberry Silk Twill · 165 gsm',
       fabricComposition: '65% Cupro Viscose, 35% Mulberry Silk Twill',
-      fabricWeight: '165 gsm · Luminous matte sand-finish twill',
+      fabricWeight: '165 gsm · Luminous matte terracotta drape',
       craftDetails: [
-        'Fluid bias-cut midi silhouette with gentle movement along the calf',
-        'Adjustable tonal hand-braided waist cord with raw horn tips',
+        'Fluid tiered maxi silhouette capturing natural seaside stride',
+        'Adjustable tonal hand-braided waist cord with carved corozo tips',
         'Concealed internal French seams for zero skin friction',
-        'Pairs seamlessly with Alba Shirt or Nysa Tank'
+        'Pairs seamlessly with Alba Shirt or Nysa Linen Top'
       ],
       careInstructions: 'Gentle dry clean or cold hand wash only. Press inside-out on low silk setting.',
       modelInfo: 'Model is 178 cm / 5\'10" (Waist 63 cm, Hip 90 cm) and wears size S.',
@@ -318,16 +344,16 @@
         { size: 'XL', status: 'out-of-stock', note: 'Notify Me' }
       ],
       colors: [
+        { name: 'Terracotta', pantone: 'Brand Terracotta', hex: '#A14C3C' },
         { name: 'Warm Sand', pantone: 'Brand Sand', hex: '#DCC1A1' },
-        { name: 'Warm Espresso', pantone: 'Ink', hex: '#241C19' },
         { name: 'Deep Clay', pantone: 'Brand Clay', hex: '#783E37' }
       ],
       measurementsCm: {
-        XS: { bust: '—', waist: '64–70', length: '84' },
-        S:  { bust: '—', waist: '68–74', length: '85' },
-        M:  { bust: '—', waist: '72–78', length: '87' },
-        L:  { bust: '—', waist: '78–84', length: '88' },
-        XL: { bust: '—', waist: '84–90', length: '90' }
+        XS: { bust: '—', waist: '64–70', length: '88' },
+        S:  { bust: '—', waist: '68–74', length: '90' },
+        M:  { bust: '—', waist: '72–78', length: '92' },
+        L:  { bust: '—', waist: '78–84', length: '94' },
+        XL: { bust: '—', waist: '84–90', length: '96' }
       },
       meters: {
         fit: { label: 'Flowing', level: 4, scale: ['Fitted', 'Tailored', 'Relaxed', 'Flowing', 'Oversized'] },
@@ -339,31 +365,31 @@
     {
       id: 'paloma-wide-leg-linen-viscose-trousers',
       sku: 'TUL-27-COR-05',
-      name: 'Paloma Caramel Linen Suit & Bustier Set',
-      colorway: 'Caramel Linen',
-      category: 'Trousers & Skirts',
+      name: 'Paloma Caramel Linen Suit & Trousers',
+      colorway: 'Caramel Clay',
+      category: 'Trousers',
       tier: 'Core',
       badge: 'NEW IN',
       priceEur: 195,
       prices: { EUR: 195, GBP: 168, USD: 215 },
-      image: photo('card-suit-product.jpg'),
-      altImage: photo('card-suit-model-front.jpg'),
+      image: photo('card-suit-model-front.jpg'),
+      altImage: photo('card-suit-product.jpg'),
       macroImage: photo('card-suit-fabric.jpg'),
       gallery: [
-        { src: photo('card-suit-product.jpg'), type: 'product', label: 'Garment Only' },
         { src: photo('card-suit-model-front.jpg'), type: 'model', label: 'On Model · Front' },
         { src: photo('card-suit-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
         { src: photo('card-suit-model-side.jpg'), type: 'model', label: 'On Model · Side' },
         { src: photo('card-suit-model-back.jpg'), type: 'model', label: 'On Model · Back' },
-        { src: photo('card-suit-fabric.jpg'), type: 'fabric', label: 'Fabric Close-Up' }
+        { src: photo('card-suit-fabric.jpg'), type: 'fabric', label: 'Fabric Close-Up' },
+        { src: photo('card-suit-product.jpg'), type: 'product', label: 'Garment Only' }
       ],
       subtitle: '55% European Linen, 45% EcoVero Viscose · 210 gsm',
       fabricComposition: '55% European Flax Linen, 45% Lenzing EcoVero Viscose',
       fabricWeight: '210 gsm · Substantially weighted tailored twill',
       craftDetails: [
-        'High-waisted double-pleat front creating an elongated leg line',
+        'High-waisted wide-leg trouser line with companion structured waistcoat',
         'Signature tonal whipstitch trim along deep side slant pockets',
-        'Internal waist tab adjuster & hidden corozo-button fly',
+        'Internal waist tab adjuster & hidden corozo-button closure',
         'Engineered to drape cleanly without knee bagging'
       ],
       careInstructions: 'Dry clean recommended or cold wool/delicate wash. Hang by waistband.',
@@ -377,10 +403,9 @@
         { size: 'XL', status: 'in-stock' }
       ],
       colors: [
-        { name: 'Warm Sand', pantone: 'Brand Sand', hex: '#DCC1A1' },
         { name: 'Caramel Clay', pantone: 'Brand Clay', hex: '#C49B73' },
-        { name: 'Warm Cream', pantone: 'Brand Cream', hex: '#F1E8D9' },
-        { name: 'Warm Espresso', pantone: 'Ink', hex: '#241C19' }
+        { name: 'Warm Sand', pantone: 'Brand Sand', hex: '#DCC1A1' },
+        { name: 'Dusty Slate', pantone: '220° Slate', hex: '#A1AABC' }
       ],
       measurementsCm: {
         XS: { bust: '—', waist: '65', length: '105' },
@@ -399,23 +424,29 @@
     {
       id: 'lina-everyday-linen-midi-dress',
       sku: 'TUL-27-COR-06',
-      name: 'Lina Everyday Linen Midi Dress',
-      colorway: 'Warm Cream',
+      name: 'Lina Olive Botanical Halter Dress',
+      colorway: 'Dusty Olive',
       category: 'Dresses',
       tier: 'Core',
       badge: 'NEW IN',
       priceEur: 170,
       prices: { EUR: 170, GBP: 146, USD: 185 },
-      image: photo('look-studio-ecru.jpg'),
-      altImage: photo('prod-solis-dress.jpg'),
-      macroImage: photo('macro-linen-embroidery.jpg'),
+      image: photo('card-olive-model-front.jpg'),
+      altImage: photo('card-olive-product.jpg'),
+      macroImage: photo('card-olive-fabric.jpg'),
+      gallery: [
+        { src: photo('card-olive-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-olive-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-olive-fabric.jpg'), type: 'fabric', label: 'Botanical Linen Close-Up' },
+        { src: photo('card-olive-product.jpg'), type: 'product', label: 'Garment Only' }
+      ],
       subtitle: '100% Stonewashed Aegean Linen · 175 gsm',
-      fabricComposition: '100% Stonewashed Aegean Flax Linen',
+      fabricComposition: '100% Stonewashed Aegean Flax Linen in Botanical Olive',
       fabricWeight: '175 gsm · Softened matte slub handfeel',
       craftDetails: [
-        'Architectural A-line volume that moves freely without waist restriction',
-        'Hand-worked tonal ladder-stitch trim along dropped shoulder seam',
-        'Generous hidden side-seam pockets & corozo button cuffs',
+        'Halter-neck maxi silhouette with open sun-kissed back tie',
+        'Hand-worked tonal ladder-stitch trim along cascading hem tiers',
+        'Generous hidden side-seam pockets & carved corozo clasp',
         'Enzyme-washed in Istanbul for an effortless lived-in softness'
       ],
       careInstructions: 'Machine wash 30°C gentle. Tumble low 5 mins or line dry for crisp natural slub.',
@@ -429,16 +460,16 @@
         { size: 'XL', status: 'low-stock', note: '1 Left' }
       ],
       colors: [
-        { name: 'Warm Cream', pantone: 'Brand Cream', hex: '#F1E8D9' },
+        { name: 'Dusty Olive', pantone: 'Brand Olive', hex: '#6E6D55' },
         { name: 'Warm Sand', pantone: 'Brand Sand', hex: '#DCC1A1' },
         { name: 'Dusty Slate', pantone: '220° Slate', hex: '#A1AABC' }
       ],
       measurementsCm: {
-        XS: { bust: '94', waist: '102', length: '122' },
-        S:  { bust: '98', waist: '106', length: '124' },
-        M:  { bust: '102', waist: '110', length: '126' },
-        L:  { bust: '108', waist: '116', length: '128' },
-        XL: { bust: '114', waist: '122', length: '130' }
+        XS: { bust: '94', waist: '102', length: '126' },
+        S:  { bust: '98', waist: '106', length: '128' },
+        M:  { bust: '102', waist: '110', length: '130' },
+        L:  { bust: '108', waist: '116', length: '132' },
+        XL: { bust: '114', waist: '122', length: '134' }
       },
       meters: {
         fit: { label: 'Relaxed', level: 3, scale: ['Fitted', 'Tailored', 'Relaxed', 'Flowing', 'Oversized'] },
@@ -450,26 +481,52 @@
     {
       id: 'maris-draped-cupro-column-dress',
       sku: 'TUL-27-COR-07',
-      name: 'Maris Draped Cupro Column Dress',
+      name: 'Maris Deep Clay Crochet Fringe Dress',
       colorway: 'Deep Clay',
       category: 'Dresses',
       tier: 'Core',
       badge: 'CORE',
       priceEur: 180,
       prices: { EUR: 180, GBP: 155, USD: 195 },
-      image: photo('prod-lina-slip.jpg'),
-      altImage: photo('look-lina-movement.jpg'),
-      macroImage: photo('macro-sandwashed-silk.jpg'),
-      subtitle: '100% Sand-Washed Cupro Silk-Touch · 160 gsm',
-      fabricComposition: '100% Bemberg Cupro with Sandwashed Peach-Skin Finish',
-      fabricWeight: '160 gsm · Cool, velvety matte drape',
-      craftDetails: [
-        'Softly draped neckline & bias-cut column skirt for natural stride',
-        'Removable tonal belt allows either fluid loose or subtly cinched styling',
-        'Double-turned French hems with tonal topstitching',
-        'Effortless day-to-evening silhouette requiring zero heavy styling'
+      image: photo('card-clay-crochet-model-front.jpg'),
+      altImage: photo('card-clay-crochet-product.jpg'),
+      macroImage: photo('card-clay-crochet-fabric.jpg'),
+      gallery: [
+        { src: photo('card-clay-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-clay-crochet-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+        { src: photo('card-clay-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-clay-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-clay-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Fringe Detail' },
+        { src: photo('card-clay-crochet-product.jpg'), type: 'product', label: 'Garment Only' }
       ],
-      careInstructions: 'Cold hand wash inside-out or dry clean. Steam to release travel creases.',
+      colorGalleries: {
+        'Deep Clay': [
+          { src: photo('card-clay-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+          { src: photo('card-clay-crochet-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+          { src: photo('card-clay-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+          { src: photo('card-clay-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+          { src: photo('card-clay-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Fringe Detail' },
+          { src: photo('card-clay-crochet-product.jpg'), type: 'product', label: 'Garment Only' }
+        ],
+        'Terracotta': [
+          { src: photo('card-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+          { src: photo('card-crochet-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+          { src: photo('card-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+          { src: photo('card-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+          { src: photo('card-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Knit Detail' },
+          { src: photo('card-crochet-product.jpg'), type: 'product', label: 'Garment Only' }
+        ]
+      },
+      subtitle: '100% Merc. Cotton Open-Work Crochet · 195 gsm',
+      fabricComposition: '100% Mercerized Organic Cotton Hand-Knotted Crochet',
+      fabricWeight: '195 gsm · Architectural weight with fluid fringe movement',
+      craftDetails: [
+        'Artisanal diamond-grid crochet body in rich Deep Clay yarn',
+        'Long hand-knotted fringe hem capturing coastal stride',
+        'Removable sand-washed cupro slip lining for effortless coverage',
+        'Crafted in numbered batches at our Istanbul partner workshop'
+      ],
+      careInstructions: 'Cold hand wash flat; dry horizontally on towel to preserve fringe length.',
       modelInfo: 'Model is 179 cm / 5\'10.5" and wears size S.',
       pairWith: ['solstice-hand-finished-silk-linen-kaftan-kimono'],
       sizes: [
@@ -481,8 +538,8 @@
       ],
       colors: [
         { name: 'Deep Clay', pantone: 'Brand Clay', hex: '#783E37' },
-        { name: 'Warm Espresso', pantone: 'Ink', hex: '#241C19' },
-        { name: 'Caramel Clay', pantone: 'Brand Clay', hex: '#C49B73' }
+        { name: 'Terracotta', pantone: 'Brand Terracotta', hex: '#A14C3C' },
+        { name: 'Caramel Clay', pantone: 'Brand Sand-Clay', hex: '#C49B73' }
       ],
       measurementsCm: {
         XS: { bust: '88', waist: '82', length: '132' },
@@ -495,28 +552,36 @@
         fit: { label: 'Flowing', level: 4, scale: ['Fitted', 'Tailored', 'Relaxed', 'Flowing', 'Oversized'] },
         drape: { label: 'Liquid', level: 5, scale: ['Crisp', 'Structured', 'Balanced', 'Fluid', 'Liquid'] },
         opacity: { label: 'Opaque', level: 5, scale: ['Sheer', 'Semi-Sheer', 'Lined', 'Dense', 'Opaque'] },
-        weight: { label: 'Medium (160 gsm)', level: 3, scale: ['Featherlight', 'Light', 'Medium', 'Med-Heavy', 'Substantial'] }
+        weight: { label: 'Medium (195 gsm)', level: 3, scale: ['Featherlight', 'Light', 'Medium', 'Med-Heavy', 'Substantial'] }
       }
     },
     {
       id: 'talia-embroidered-silk-chiffon-midi-dress',
       sku: 'TUL-27-SIG-08',
-      name: 'Talia Embroidered Silk-Chiffon Midi Dress',
-      colorway: 'Warm Cream',
+      name: 'Talia Botanical Silk-Chiffon Dress',
+      colorway: 'Warm Sand',
       category: 'Dresses',
       tier: 'Signature',
       badge: 'SIGNATURE',
       priceEur: 245,
       prices: { EUR: 245, GBP: 210, USD: 268 },
-      image: photo('prod-soraia-dress.jpg'),
-      altImage: photo('look-olive-walk.jpg'),
-      macroImage: photo('macro-linen-embroidery.jpg'),
+      image: photo('card-chiffon-model-front.jpg'),
+      altImage: photo('card-chiffon-product.jpg'),
+      macroImage: photo('card-chiffon-fabric.jpg'),
+      gallery: [
+        { src: photo('card-chiffon-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-chiffon-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+        { src: photo('card-chiffon-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-chiffon-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-chiffon-fabric.jpg'), type: 'fabric', label: 'Silk-Chiffon Print Close-Up' },
+        { src: photo('card-chiffon-product.jpg'), type: 'product', label: 'Garment Only' }
+      ],
       subtitle: 'Silk Chiffon & Organic Voile · 95 gsm outer',
       fabricComposition: '100% Crinkled Mulberry Silk Chiffon; 100% Organic Cotton Voile Lining',
       fabricWeight: '95 gsm outer / 110 gsm lining',
       craftDetails: [
-        'Istanbul atelier tonal bird-line botanical embroidery along neckline and cuffs',
-        'Airy three-quarter raglan sleeves with subtle whipstitch edging',
+        'Botanical Warm Sand motif with tonal bird-line embroidery along neckline and cuffs',
+        'Airy butterfly-volume raglan sleeves with delicate whipstitch edging',
         'Fully lined torso in breathable organic voile for serene opacity',
         'Signature piece illustrating Between Places SS27 craftsmanship'
       ],
@@ -530,8 +595,8 @@
         { size: 'L', status: 'low-stock', note: '1 Left' }
       ],
       colors: [
-        { name: 'Warm Cream', pantone: 'Brand Cream', hex: '#F1E8D9' },
         { name: 'Warm Sand', pantone: 'Brand Sand', hex: '#DCC1A1' },
+        { name: 'Warm Cream', pantone: 'Brand Cream', hex: '#F1E8D9' },
         { name: 'Terracotta', pantone: 'Brand Clay', hex: '#A14C3C' }
       ],
       measurementsCm: {
@@ -551,33 +616,52 @@
       id: 'vespera-artisanal-whipstitch-maxi-dress',
       sku: 'TUL-27-SIG-09',
       name: 'Vespera Terracotta Crochet Fringe Dress',
-      colorway: 'Burnt Terracotta',
+      colorway: 'Terracotta',
       category: 'Dresses',
       tier: 'Signature',
       badge: 'SIGNATURE',
       priceEur: 285,
       prices: { EUR: 285, GBP: 245, USD: 310 },
       image: photo('card-crochet-model-front.jpg'),
-      altImage: photo('card-crochet-model-side.jpg'),
+      altImage: photo('card-crochet-product.jpg'),
       macroImage: photo('card-crochet-fabric.jpg'),
       gallery: [
         { src: photo('card-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-crochet-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
         { src: photo('card-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
         { src: photo('card-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
-        { src: photo('card-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Knit Detail' }
+        { src: photo('card-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Knit Detail' },
+        { src: photo('card-crochet-product.jpg'), type: 'product', label: 'Garment Only' }
       ],
-      subtitle: '70% Silk Habotai, 30% Linen · 140 gsm',
-      fabricComposition: '70% Mulberry Silk Habotai, 30% European Organic Linen',
-      fabricWeight: '140 gsm · Luminous crisp-fluid hybrid weave',
+      colorGalleries: {
+        'Terracotta': [
+          { src: photo('card-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+          { src: photo('card-crochet-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+          { src: photo('card-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+          { src: photo('card-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+          { src: photo('card-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Knit Detail' },
+          { src: photo('card-crochet-product.jpg'), type: 'product', label: 'Garment Only' }
+        ],
+        'Deep Clay': [
+          { src: photo('card-clay-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+          { src: photo('card-clay-crochet-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+          { src: photo('card-clay-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+          { src: photo('card-clay-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+          { src: photo('card-clay-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Fringe Detail' },
+          { src: photo('card-clay-crochet-product.jpg'), type: 'product', label: 'Garment Only' }
+        ]
+      },
+      subtitle: '70% Silk Habotai, 30% Organic Cotton Knit · 185 gsm',
+      fabricComposition: '100% Merc. Cotton Open-Work Crochet over Silk-Voile Slip',
+      fabricWeight: '185 gsm · Tactile open-work lattice weave',
       craftDetails: [
-        'Hand-smocked bodice panels framed by dense tonal blanket whipstitching',
-        'Architectural tiered skirt volume capturing Mediterranean breeze',
-        'Custom engraved natural bone & horn placket buttons',
-        'Self-sufficient statement piece — designed to be worn solo without companion layers'
+        'Hand-knotted diamond lattice crochet in sun-baked Terracotta',
+        'Architectural movement fringe hem capturing Mediterranean breeze',
+        'Includes removable organic voile under-slip with corozo clasp',
+        'Self-sufficient statement piece — designed to be worn solo'
       ],
-      careInstructions: 'Gentle specialist dry clean or cold silk hand wash.',
+      careInstructions: 'Gentle hand wash flat in cold water; reshape fringe on towel.',
       modelInfo: 'Model is 175 cm / 5\'9" and wears size S.',
-      /* Intentionally empty to satisfy Screen Schema rule: "Только если есть пара в коллекции" */
       pairWith: [],
       sizes: [
         { size: 'XS', status: 'low-stock', note: '1 Left' },
@@ -586,7 +670,7 @@
         { size: 'L', status: 'out-of-stock', note: 'Notify Me' }
       ],
       colors: [
-        { name: 'Warm Cream', pantone: 'Brand Cream', hex: '#F1E8D9' },
+        { name: 'Terracotta', pantone: 'Brand Terracotta', hex: '#A14C3C' },
         { name: 'Deep Clay', pantone: 'Brand Clay', hex: '#783E37' },
         { name: 'Antique Ochre', pantone: 'Ochre', hex: '#A78246' }
       ],
@@ -600,38 +684,38 @@
         fit: { label: 'Flowing', level: 4, scale: ['Fitted', 'Tailored', 'Relaxed', 'Flowing', 'Oversized'] },
         drape: { label: 'Fluid', level: 4, scale: ['Crisp', 'Structured', 'Balanced', 'Fluid', 'Liquid'] },
         opacity: { label: 'Opaque', level: 5, scale: ['Sheer', 'Semi-Sheer', 'Lined', 'Dense', 'Opaque'] },
-        weight: { label: 'Light (140 gsm)', level: 2, scale: ['Featherlight', 'Light', 'Medium', 'Med-Heavy', 'Substantial'] }
+        weight: { label: 'Light (185 gsm)', level: 3, scale: ['Featherlight', 'Light', 'Medium', 'Med-Heavy', 'Substantial'] }
       }
     },
     {
       id: 'solstice-hand-finished-silk-linen-kaftan-kimono',
       sku: 'TUL-27-SIG-10',
       name: 'Solstice Printed Silk-Linen Kaftan Dress',
-      colorway: 'Deep Clay Print',
-      category: 'Kimonos & Kaftans',
+      colorway: 'Deep Clay',
+      category: 'Dresses',
       tier: 'Signature',
       badge: 'SIGNATURE',
       priceEur: 320,
       prices: { EUR: 320, GBP: 275, USD: 350 },
-      image: photo('card-kaftan-product.jpg'),
-      altImage: photo('card-kaftan-model-front.jpg'),
+      image: photo('card-kaftan-model-front.jpg'),
+      altImage: photo('card-kaftan-product.jpg'),
       macroImage: photo('card-kaftan-fabric.jpg'),
       gallery: [
-        { src: photo('card-kaftan-product.jpg'), type: 'product', label: 'Garment Only' },
         { src: photo('card-kaftan-model-front.jpg'), type: 'model', label: 'On Model · Front' },
         { src: photo('card-kaftan-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
         { src: photo('card-kaftan-model-side.jpg'), type: 'model', label: 'On Model · Side' },
         { src: photo('card-kaftan-model-back.jpg'), type: 'model', label: 'On Model · Back' },
-        { src: photo('card-kaftan-fabric.jpg'), type: 'fabric', label: 'Fabric & Print Close-Up' }
+        { src: photo('card-kaftan-fabric.jpg'), type: 'fabric', label: 'Fabric & Print Close-Up' },
+        { src: photo('card-kaftan-product.jpg'), type: 'product', label: 'Garment Only' }
       ],
       subtitle: '60% Raw Silk Noil, 40% Handloom Linen · 230 gsm',
       fabricComposition: '60% Heavy Raw Silk Noil, 40% Handloom Cotton-Linen',
       fabricWeight: '230 gsm · Rich slubbed architectural outer weave',
       craftDetails: [
-        'Wide kimono-sleeve outerwear cut with soft dropped storm yoke',
-        'Geometric Istanbul hand-embroidery along wide lapels & removable tie belt',
-        'Bound interior seams crafted to wear open over slips or belted as an evening coat',
-        'Flagship heirloom piece of Between Places SS27 (Limited Pre-Order Drop)'
+        'Wide kaftan-sleeve cut with fluid architectural storm yoke',
+        'Geometric Istanbul motif print framed by hand-piped trim & belt',
+        'Bound interior seams crafted to wear loose or belted for evening',
+        'Flagship heirloom piece of Between Places SS27'
       ],
       careInstructions: 'Specialist dry clean only. Brush gently with soft garment brush.',
       modelInfo: 'Model is 178 cm / 5\'10" and wears size XS/S.',
@@ -641,9 +725,9 @@
         { size: 'M/L', status: 'low-stock', note: '2 Left' }
       ],
       colors: [
+        { name: 'Deep Clay', pantone: 'Brand Clay', hex: '#783E37' },
         { name: 'Warm Sand', pantone: 'Brand Sand', hex: '#DCC1A1' },
-        { name: 'Dusty Slate', pantone: '220° Slate', hex: '#A1AABC' },
-        { name: 'Warm Espresso', pantone: 'Ink', hex: '#241C19' }
+        { name: 'Dusty Slate', pantone: '220° Slate', hex: '#A1AABC' }
       ],
       measurementsCm: {
         'XS/S': { bust: '124', waist: '124', length: '128' },
@@ -1336,14 +1420,21 @@
   var EDITORIAL_PHOTOS = {
     heroA: photo('hero-editorial-atelier.jpg'),
     heroB: photo('hero-mediterranean-minimal.jpg'),
-    craftAtelier: photo('editorial-craft-atelier.jpg'),
+    atelierEditorialHero: photo('atelier-editorial-hero.jpg'),
+    aboutDoorway: photo('about-story-doorway.jpg'),
+    campaignSofa: photo('campaign-sofa-duo.jpg'),
+    craftAtelier: photo('about-story-doorway.jpg'),
     diptychLeftSkuId: 'talia-embroidered-silk-chiffon-midi-dress',
     diptychRightSkuId: 'lina-everyday-linen-midi-dress',
-    splitLeft: photo('prod-soraia-dress.jpg'),
-    splitRight: photo('editorial-craft-atelier.jpg'),
-    atelierBanner: photo('prod-zahara-kaftan.jpg'),
-    focusDetail: photo('macro-linen-embroidery.jpg'),
-    focusPortrait: photo('look-olive-walk.jpg'),
+    splitLeft: photo('card-chiffon-model-front.jpg'),
+    splitRight: photo('about-story-doorway.jpg'),
+    atelierBanner: photo('atelier-editorial-hero.jpg'),
+    focusDetail: photo('card-olive-fabric.jpg'),
+    focusPortrait: photo('card-chiffon-model-front.jpg'),
+    homeCategoryCards: [
+      { category: 'Skirts', title: 'Skirts', image: photo('card-skirt-model-front.jpg') },
+      { category: 'Dresses', title: 'Dresses', image: photo('card-chiffon-model-front.jpg') }
+    ],
     showcaseIds: [
       'solstice-hand-finished-silk-linen-kaftan-kimono',
       'paloma-wide-leg-linen-viscose-trousers',
@@ -1351,25 +1442,25 @@
       'alba-relaxed-poplin-atelier-shirt'
     ],
     categoriesA: [
-      { key: 'Dresses', label: 'Dresses', image: photo('prod-soraia-dress.jpg') },
-      { key: 'Shirts & Tops', label: 'Shirts & Tops', image: photo('flatlay-shirt-branch.jpg') },
-      { key: 'Trousers & Skirts', label: 'Trousers & Skirts', image: photo('prod-paloma-trouser.jpg') },
-      { key: 'Kimonos & Kaftans', label: 'Kimonos & Kaftans', image: photo('prod-noor-kimono.jpg') }
+      { key: 'Dresses', label: 'Dresses', image: photo('card-chiffon-model-front.jpg') },
+      { key: 'Trousers', label: 'Trousers', image: photo('card-suit-model-front.jpg') },
+      { key: 'Skirts', label: 'Skirts', image: photo('card-skirt-model-front.jpg') },
+      { key: 'Shirts', label: 'Shirts', image: photo('card-shirt-model-front.jpg') },
+      { key: 'Tops', label: 'Tops', image: photo('card-ruffle-model-front.jpg') }
     ],
     categoriesB: [
-      { key: 'Core', label: 'CORE ESSENTIALS', image: photo('prod-alba-shirt.jpg') },
-      { key: 'Signature', label: 'SIGNATURE CRAFT', image: photo('prod-solis-dress.jpg') },
-      { key: 'Kimonos & Kaftans', label: 'RESORT & KAFTANS', image: photo('prod-zahara-kaftan.jpg') }
+      { key: 'Skirts', label: 'SKIRTS', image: photo('card-skirt-model-front.jpg') },
+      { key: 'Dresses', label: 'DRESSES', image: photo('card-chiffon-model-front.jpg') }
     ],
     socialGrid: [
-      photo('prod-zahara-kaftan.jpg'),
-      photo('editorial-craft-atelier.jpg'),
-      photo('look-olive-walk.jpg'),
-      photo('macro-linen-embroidery.jpg'),
-      photo('prod-lina-slip.jpg'),
-      photo('flatlay-shirt-branch.jpg'),
-      photo('macro-olive-weave.jpg'),
-      photo('look-cala-duo.jpg')
+      photo('card-kaftan-model-front.jpg'),
+      photo('atelier-editorial-hero.jpg'),
+      photo('card-chiffon-model-front.jpg'),
+      photo('card-olive-fabric.jpg'),
+      photo('card-clay-crochet-model-front.jpg'),
+      photo('card-shirt-model-front.jpg'),
+      photo('about-story-doorway.jpg'),
+      photo('campaign-sofa-duo.jpg')
     ]
   };
 
@@ -1390,7 +1481,7 @@
     en: {
       modeProduct: 'Garment Only',
       modeModel: 'On Model',
-      hint: 'Hover to see on model · Click arrows to browse angles & fabric',
+      hint: 'Click a piece for garment view & sizes · Use arrows or swipe to browse',
       tagProduct: 'GARMENT',
       tagModel: 'ON MODEL',
       tagFabric: 'FABRIC',
@@ -1400,7 +1491,7 @@
     es: {
       modeProduct: 'Solo Prenda',
       modeModel: 'En Modelo',
-      hint: 'Pasa el cursor para ver en modelo · Usa las flechas para ángulos y tejido',
+      hint: 'Haz clic para ver la prenda y tallas · Desliza o usa las flechas',
       tagProduct: 'PRENDA',
       tagModel: 'EN MODELO',
       tagFabric: 'TEJIDO',
@@ -1410,7 +1501,7 @@
     ru: {
       modeProduct: 'Только изделие',
       modeModel: 'На модели',
-      hint: 'Наведите, чтобы увидеть на модели · Листайте ракурсы и крупно ткань',
+      hint: 'Нажмите на карточку, чтобы увидеть изделие и размеры · Свайп или стрелки для фото',
       tagProduct: 'ИЗДЕЛИЕ',
       tagModel: 'НА МОДЕЛИ',
       tagFabric: 'ТКАНЬ',
@@ -1424,34 +1515,50 @@
       return sku.gallery;
     }
     var list = [];
-    if (sku.image) list.push({ src: sku.image, type: 'product', label: 'Garment Only' });
-    if (sku.altImage && sku.altImage !== sku.image) list.push({ src: sku.altImage, type: 'model', label: 'On Model' });
+    if (sku.image) list.push({ src: sku.image, type: 'model', label: 'On Model' });
+    if (sku.altImage && sku.altImage !== sku.image) list.push({ src: sku.altImage, type: 'product', label: 'Garment Only' });
     if (sku.macroImage) list.push({ src: sku.macroImage, type: 'fabric', label: 'Fabric Close-Up' });
     return list;
   }
 
-  function getDefaultSlideIdx(sku, mode) {
-    var gallery = getCardGallery(sku);
+  function getCardGalleryForColor(sku, colorName) {
+    if (sku && sku.colorGalleries && colorName && Array.isArray(sku.colorGalleries[colorName]) && sku.colorGalleries[colorName].length) {
+      return sku.colorGalleries[colorName];
+    }
+    return getCardGallery(sku);
+  }
+
+  function getDefaultSlideIdx(sku, mode, galleryOverride) {
+    var gallery = Array.isArray(galleryOverride) ? galleryOverride : getCardGallery(sku);
     if (mode === 'model') {
       for (var i = 0; i < gallery.length; i++) {
         if (gallery[i].type === 'model') return i;
       }
-      return gallery.length > 1 ? 1 : 0;
+      return 0;
+    }
+    if (mode === 'fabric') {
+      for (var f = 0; f < gallery.length; f++) {
+        if (gallery[f].type === 'fabric') return f;
+      }
+      return gallery.length - 1;
     }
     for (var j = 0; j < gallery.length; j++) {
       if (gallery[j].type === 'product') return j;
     }
-    return 0;
+    for (var k = 0; k < gallery.length; k++) {
+      if (gallery[k].type === 'fabric') return k;
+    }
+    return gallery.length > 1 ? gallery.length - 1 : 0;
   }
 
-  function getHoverSlideIdx(sku, mode) {
-    var gallery = getCardGallery(sku);
-    var defIdx = getDefaultSlideIdx(sku, mode);
+  function getHoverSlideIdx(sku, mode, galleryOverride) {
+    var gallery = Array.isArray(galleryOverride) ? galleryOverride : getCardGallery(sku);
+    var defIdx = getDefaultSlideIdx(sku, mode, gallery);
     if (mode === 'model') {
       for (var i = defIdx + 1; i < gallery.length; i++) {
         if (gallery[i].type === 'model') return i;
       }
-      return defIdx === 0 && gallery.length > 1 ? 1 : 0;
+      return gallery.length > 1 ? (defIdx + 1) % gallery.length : 0;
     }
     for (var m = 0; m < gallery.length; m++) {
       if (gallery[m].type === 'model' && m !== defIdx) return m;
@@ -1471,6 +1578,7 @@
     brandLogo: brandLogo,
     cardUiCopy: CARD_UI_COPY,
     getCardGallery: getCardGallery,
+    getCardGalleryForColor: getCardGalleryForColor,
     getDefaultSlideIdx: getDefaultSlideIdx,
     getHoverSlideIdx: getHoverSlideIdx,
     logoSvg: logoSvg,

@@ -12,24 +12,43 @@
     return;
   }
 
-  var STORAGE_KEY = 'tululum_concept_b_state_v2';
+  var STORAGE_KEY = 'tululum_concept_b_state_v3';
 
   var EXTRA_COPY = {
     en: {
       home: 'Home',
       eyebrow: 'SPRING–SUMMER 2027 · BRAND MANIFESTO',
       discoverCollection: 'Read our story',
-      diptychEyebrow: 'Editorial Diptych · Silhouette & Textile',
-      slateEyebrow: 'Materials & Handwork · Dusty Slate Contrast',
-      slateTitle: 'Natural Weaves, Tonal Whipstitch & Corozo Hardware',
-      slateCta: 'About the Atelier',
+      viewCollection: 'View Collection',
+      announcements: [
+        'BETWEEN PLACES SS27 · NEW COLLECTION',
+        '24H EXPRESS DELIVERY · EASY RETURNS',
+        'NATURAL WEAVE · STONE WEAVE · COROZO HARDWARE'
+      ],
+      newsletterDesc: 'Early access to Between Places SS27 drops & private atelier salons — max once monthly.',
+      legalTermsBody: 'All orders placed on tululum.eu are fulfilled under European Union consumer protection directives. Prices display dynamically in EUR, GBP, or USD based on your shipping country.',
+      categories: {
+        all: 'All',
+        Dresses: 'Dresses',
+        Trousers: 'Trousers',
+        Skirts: 'Skirts',
+        Shirts: 'Shirts',
+        Tops: 'Tops'
+      },
+      atelierPillars: ['Natural Weave', 'Stone Weave', 'Corozo Hardware'],
+      atelierTitle: 'About the Atelier',
+      atelierBody: 'Stonewashed European flax linen, airy organic cotton voile, Bemberg cupro, and mulberry silk woven in Istanbul batches with zero synthetic drape.',
       craftBannerBody: 'Stonewashed European flax linen, airy organic cotton voile, Bemberg cupro, and mulberry silk woven in Istanbul batches with zero synthetic drape.',
+      trustPromises: [
+        { id: 'returns', title: 'Easy Returns', sub: 'Return guarantee' },
+        { id: 'delivery', title: '24h Delivery', sub: 'Fast delivery within 24 hours' },
+        { id: 'shopping', title: 'Easy Shopping', sub: 'Simple and effortless checkout' }
+      ],
       archiveTitle: 'Between Places SS27 Showcase',
-      shopCollection: 'VIEW FULL COLLECTION (10 MODELS)',
       modelsLabel: 'models',
       modelLabel: 'model',
-      viewModel: 'MODEL / FABRIC · MODEL',
-      viewFabric: 'MODEL / FABRIC · TEXTILE',
+      viewModel: 'MODEL / GARMENT · MODEL',
+      viewGarment: 'MODEL / GARMENT · GARMENT',
       filterBtn: 'FILTER',
       clearFilters: 'Clear Filters',
       categoryLabel: 'Category',
@@ -37,7 +56,6 @@
       colorwayLabel: 'Colorway',
       allLabel: 'All',
       pairWith: 'PAIR WITH',
-      viewAll: 'View full collection',
       saveWish: '♡ Save',
       savedWish: '♥ Saved',
       sizePrefix: 'SIZE:',
@@ -52,7 +70,7 @@
       remove: 'Remove',
       consentRequired: 'Please confirm monthly email consent above before subscribing.',
       invalidEmail: 'Please enter a valid email address.',
-      emptyBagPage: 'Your bag is currently empty. Add silhouettes from Between Places SS27 to apply the automatic 10% Welcome Bonus.',
+      emptyBagPage: 'Your bag is currently empty. Explore Between Places SS27 silhouettes crafted from natural European flax and silk.',
       viewFullBag: 'Open Full Bag Screen',
       demoBagBanner: 'Showing sample bag items so you can test all checkout steps right away.',
       cardNumber: 'Card Number',
@@ -71,17 +89,36 @@
       home: 'Inicio',
       eyebrow: 'PRIMAVERA–VERANO 2027 · MANIFIESTO',
       discoverCollection: 'Nuestra historia',
-      diptychEyebrow: 'Díptico Editorial · Silueta y Tejido',
-      slateEyebrow: 'Fibras Naturales · Contraste Dusty Slate',
-      slateTitle: 'Tejidos Naturales, Pespunte Tonal y Botones de Corozo',
-      slateCta: 'Sobre el Taller',
+      viewCollection: 'Ver Colección',
+      announcements: [
+        'BETWEEN PLACES SS27 · NUEVA COLECCIÓN',
+        'ENTREGA EN 24H · DEVOLUCIONES FÁCILES',
+        'TEJIDO NATURAL · LINO LAVADO · COROZO'
+      ],
+      newsletterDesc: 'Acceso anticipado a los lanzamientos de Between Places SS27 — máximo una vez al mes.',
+      legalTermsBody: 'Pedidos regulados por la normativa de consumo de la UE. Divisas EUR, GBP y USD según país de envío.',
+      categories: {
+        all: 'Todo',
+        Dresses: 'Vestidos',
+        Trousers: 'Pantalones',
+        Skirts: 'Faldas',
+        Shirts: 'Camisas',
+        Tops: 'Tops'
+      },
+      atelierPillars: ['Natural Weave', 'Stone Weave', 'Corozo Hardware'],
+      atelierTitle: 'About the Atelier',
+      atelierBody: 'Lino europeo lavado a la piedra, voile de algodón orgánico, cupro Bemberg y seda morera confeccionados en Estambul en pequeños lotes.',
       craftBannerBody: 'Lino europeo lavado a la piedra, voile de algodón orgánico, cupro Bemberg y seda morera confeccionados en Estambul en pequeños lotes.',
+      trustPromises: [
+        { id: 'returns', title: 'Easy Returns', sub: 'Garantía de devolución' },
+        { id: 'delivery', title: '24h Delivery', sub: 'Entrega rápida en 24 horas' },
+        { id: 'shopping', title: 'Easy Shopping', sub: 'Proceso de compra sencillo y cómodo' }
+      ],
       archiveTitle: 'Vitrina Between Places SS27',
-      shopCollection: 'VER TODA LA COLECCIÓN (10 MODELOS)',
       modelsLabel: 'modelos',
       modelLabel: 'modelo',
-      viewModel: 'MODELO / TEJIDO · MODELO',
-      viewFabric: 'MODELO / TEJIDO · FIBRA',
+      viewModel: 'MODELO / PRENDA · MODELO',
+      viewGarment: 'MODELO / PRENDA · PRENDA',
       filterBtn: 'FILTRAR',
       clearFilters: 'Limpiar Filtros',
       categoryLabel: 'Categoría',
@@ -89,7 +126,6 @@
       colorwayLabel: 'Color',
       allLabel: 'Todo',
       pairWith: 'COMBINAR CON',
-      viewAll: 'Ver colección completa',
       saveWish: '♡ Guardar',
       savedWish: '♥ Guardado',
       sizePrefix: 'TALLA:',
@@ -104,7 +140,7 @@
       remove: 'Eliminar',
       consentRequired: 'Por favor marca el consentimiento de correo antes de suscribirte.',
       invalidEmail: 'Introduce un correo válido.',
-      emptyBagPage: 'Tu bolsa está vacía. Explora Between Places SS27 para aplicar tu 10% de Bienvenida.',
+      emptyBagPage: 'Tu bolsa está vacía. Descubre las siluetas de Between Places SS27 en lino europeo y seda natural.',
       viewFullBag: 'Abrir Pantalla de Bolsa',
       demoBagBanner: 'Mostrando prendas de muestra para probar los pasos de pago.',
       cardNumber: 'Número de Tarjeta',
@@ -123,17 +159,36 @@
       home: 'Главная',
       eyebrow: 'ВЕСНА–ЛЕТО 2027 · МАНИФЕСТ ДОМА',
       discoverCollection: 'Читать историю бренда',
-      diptychEyebrow: 'Редакционный диптих · Силуэт и Ткань',
-      slateEyebrow: 'Фактура и мастерство · Пыльно-голубой акцент',
-      slateTitle: 'Натуральный лён, ручная строчка и пуговицы из корозо',
-      slateCta: 'Об ателье',
+      viewCollection: 'Смотреть коллекцию',
+      announcements: [
+        'BETWEEN PLACES SS27 · НОВАЯ КОЛЛЕКЦИЯ',
+        'ДОСТАВКА ЗА 24 ЧАСА · ПРОСТОЙ ВОЗВРАТ',
+        'НАТУРАЛЬНЫЙ ЛЁН · РУЧНАЯ ОТДЕЛКА · КОРОЗО'
+      ],
+      newsletterDesc: 'Ранний доступ к дропам Between Places SS27 и камерным показам ателье — не чаще одного раза в месяц.',
+      legalTermsBody: 'Заказы на tululum.eu регулируются директивами защиты прав потребителей ЕС. Цены автоматически адаптируются к стране доставки (EUR/GBP/USD).',
+      categories: {
+        all: 'Все',
+        Dresses: 'Платья',
+        Trousers: 'Брюки',
+        Skirts: 'Юбки',
+        Shirts: 'Рубашки',
+        Tops: 'Топы'
+      },
+      atelierPillars: ['Natural Weave', 'Stone Weave', 'Corozo Hardware'],
+      atelierTitle: 'About the Atelier',
+      atelierBody: 'Европейский лён деликатной стирки, органический хлопковый вуаль, купра Бемберг и шёлк малберри: малые тиражи в Стамбуле без синтетики.',
       craftBannerBody: 'Европейский лён деликатной стирки, органический хлопковый вуаль, купра Бемберг и шёлк малберри: малые тиражи в Стамбуле без синтетики.',
+      trustPromises: [
+        { id: 'returns', title: 'Easy Returns', sub: 'Гарантия возврата' },
+        { id: 'delivery', title: '24h Delivery', sub: 'Быстрая доставка в течение 24 часов' },
+        { id: 'shopping', title: 'Easy Shopping', sub: 'Простой и удобный процесс покупки' }
+      ],
       archiveTitle: 'Витрина Between Places SS27',
-      shopCollection: 'ВСЯ КОЛЛЕКЦИЯ (10 МОДЕЛЕЙ)',
       modelsLabel: 'моделей',
       modelLabel: 'модель',
-      viewModel: 'МОДЕЛЬ / ТКАНЬ · МОДЕЛЬ',
-      viewFabric: 'МОДЕЛЬ / ТКАНЬ · ТЕКСТИЛЬ',
+      viewModel: 'МОДЕЛЬ / ИЗДЕЛИЕ · МОДЕЛЬ',
+      viewGarment: 'МОДЕЛЬ / ИЗДЕЛИЕ · ИЗДЕЛИЕ',
       filterBtn: 'ФИЛЬТР',
       clearFilters: 'Сбросить',
       categoryLabel: 'Категория',
@@ -141,7 +196,6 @@
       colorwayLabel: 'Оттенок',
       allLabel: 'Все',
       pairWith: 'С ЧЕМ НОСИТЬ',
-      viewAll: 'Вся коллекция',
       saveWish: '♡ В избранное',
       savedWish: '♥ Сохранено',
       sizePrefix: 'РАЗМЕР:',
@@ -156,7 +210,7 @@
       remove: 'Удалить',
       consentRequired: 'Подтвердите согласие на ежемесячную рассылку.',
       invalidEmail: 'Введите корректный e-mail.',
-      emptyBagPage: 'Корзина пока пуста. Выберите модели Between Places SS27 — бонус 10% сработает автоматически.',
+      emptyBagPage: 'Корзина пока пуста. Откройте силуэты Between Places SS27 из европейского льна и натурального шёлка.',
       viewFullBag: 'Открыть экран корзины',
       demoBagBanner: 'Показан тестовый заказ для демонстрации всех шагов оплаты.',
       cardNumber: 'Номер карты',
@@ -182,7 +236,7 @@
   function defaultState() {
     return {
       view: 'home',
-      activeSkuId: DATA.skus[5].id, // Lina Everyday Linen Midi Dress default
+      activeSkuId: DATA.skus[5].id, // Lina Olive Botanical Halter Dress default
       selectedSize: 'S',
       selectedColor: DATA.skus[5].colors[0].name,
       pdpTab: 'fabric',
@@ -190,8 +244,7 @@
       lang: 'en',
       currency: 'EUR',
       country: 'Spain',
-      catalogViewMode: 'model', // 'model' | 'fabric'
-      cardDisplayMode: 'product', // 'product' (garment-only resting) | 'model' (on-model resting)
+      catalogViewMode: 'model', // 'model' | 'product'
       catalogCols: 3, // Strictly 3-COL default on 1440px desktop per Screen Schema
       filterOpen: false,
       filters: {
@@ -276,7 +329,7 @@
   }
 
   function getSwatchBackground(colorObj) {
-    var macroBg = DATA.photo('macro-linen-embroidery.jpg');
+    var macroBg = DATA.photo('card-olive-fabric.jpg');
     var hex = colorObj && colorObj.hex ? colorObj.hex : '#F7F4ED';
     return (
       'background-color: ' + hex + '; ' +
@@ -298,26 +351,26 @@
     }
     return {
       items: [
-        { skuId: 'talia-embroidered-silk-chiffon-midi-dress', size: 'S', color: 'Warm Cream', qty: 1 },
-        { skuId: 'lina-everyday-linen-midi-dress', size: 'S', color: 'Warm Cream', qty: 1 }
+        { skuId: 'talia-embroidered-silk-chiffon-midi-dress', size: 'S', color: 'Warm Sand', qty: 1 },
+        { skuId: 'lina-everyday-linen-midi-dress', size: 'S', color: 'Dusty Olive', qty: 1 }
       ],
       isDemo: true
     };
   }
 
   // ------------------------------------------------------------------------
-  // Brand Logo Injection (4-State Client Bird Rules)
+  // Brand Logo Injection (4-State Client Bird Rules — Deep Clay Terracotta)
   // ------------------------------------------------------------------------
   function injectBrandMarks() {
-    // 1. Header: Wordmark ONLY (white over hero -> espresso when scrolled/solid)
+    // 1. Header: Wordmark ONLY (white over hero -> Deep Clay #783E37 when scrolled/solid)
     var headerLogo = document.getElementById('header-logo');
     if (headerLogo) {
       headerLogo.innerHTML =
         '<span class="logo-slot-light">' + DATA.brandLogo('wordmark-light', 'TULULUM') + '</span>' +
-        '<span class="logo-slot-dark">' + DATA.brandLogo('wordmark-dark', 'TULULUM') + '</span>';
+        '<span class="logo-slot-dark">' + DATA.brandLogo('wordmark-clay', 'TULULUM') + '</span>';
     }
 
-    // 2. Block 2 Manifesto Band: 4-Color Client Bird exclusively on #F1E8D9 Warm Cream
+    // 2. Block 2 Manifesto Band: 4-Color Client Bird on #F7F4ED Coconut Milk canvas
     var narrativeEmblem = document.getElementById('narrative-emblem');
     if (narrativeEmblem) {
       narrativeEmblem.innerHTML = DATA.brandLogo('bird-color', 'TULULUM Bird Crest');
@@ -329,18 +382,18 @@
       aboutLockup.innerHTML = DATA.brandLogo('lockup-color', 'TULULUM');
     }
 
-    // 4. Footer & Newsletter Seals: Monochrome Clay Bird + Dark Wordmark
+    // 4. Footer & Newsletter Seals: Monochrome Deep Clay Bird + Deep Clay Wordmark
     var footerBird = document.getElementById('footer-bird-seal');
     if (footerBird) {
       footerBird.innerHTML = DATA.brandLogo('bird-mono-clay', 'TULULUM');
     }
     var footerWordmark = document.getElementById('footer-wordmark');
     if (footerWordmark) {
-      footerWordmark.innerHTML = DATA.brandLogo('wordmark-dark', 'TULULUM');
+      footerWordmark.innerHTML = DATA.brandLogo('wordmark-clay', 'TULULUM');
     }
     var flyoutBird = document.getElementById('flyout-bird-seal');
     if (flyoutBird) {
-      flyoutBird.innerHTML = DATA.brandLogo('bird-mono-dark', 'TULULUM');
+      flyoutBird.innerHTML = DATA.brandLogo('bird-mono-clay', 'TULULUM');
     }
   }
 
@@ -361,6 +414,7 @@
   }
 
   function applyHashRoute(rawHash, shouldRender) {
+    if (shouldRender) closeAllOverlays();
     var h = (rawHash || '#home').replace(/^#/, '');
     if (!h || h === 'home' || h === 'top') {
       state.view = 'home';
@@ -369,9 +423,14 @@
       var parts = h.split('/');
       if (parts[1]) {
         var fKey = decodeURIComponent(parts[1]);
-        if (fKey === 'core' || fKey === 'Core') state.filters.tier = 'Core';
-        else if (fKey === 'signature' || fKey === 'Signature') state.filters.tier = 'Signature';
-        else if (fKey === 'fabric') state.catalogViewMode = 'fabric';
+        var lower = fKey.toLowerCase();
+        if (lower === 'core') state.filters.tier = 'Core';
+        else if (lower === 'signature') state.filters.tier = 'Signature';
+        else if (lower === 'product' || lower === 'garment' || lower === 'fabric') state.catalogViewMode = 'product';
+        else {
+          var catMap = { dresses: 'Dresses', trousers: 'Trousers', skirts: 'Skirts', shirts: 'Shirts', tops: 'Tops', all: 'all' };
+          if (catMap[lower]) state.filters.category = catMap[lower];
+        }
       }
     } else if (h.indexOf('product/') === 0) {
       var skuId = decodeURIComponent(h.replace('product/', ''));
@@ -406,7 +465,7 @@
       }
       if (opts.category) state.filters.category = opts.category;
       if (opts.tier) state.filters.tier = opts.tier;
-      if (opts.viewMode) state.catalogViewMode = opts.viewMode;
+      if (opts.viewMode) state.catalogViewMode = opts.viewMode === 'product' ? 'product' : 'model';
       hashStr = '#collection';
     } else if (view === 'pdp') {
       if (opts.skuId) selectSkuForPdp(opts.skuId, false);
@@ -427,7 +486,9 @@
   function selectSkuForPdp(skuId, shouldNavigate) {
     var sku = getSku(skuId);
     state.activeSkuId = sku.id;
-    state.selectedColor = sku.colors[0].name;
+    var preferred = state.cardSelectedColor[sku.id];
+    var validPreferred = preferred && sku.colors.some(function (col) { return col.name === preferred; });
+    state.selectedColor = validPreferred ? preferred : sku.colors[0].name;
     state.selectedSize = getFirstAvailableSize(sku);
     if (shouldNavigate) navigateTo('pdp', { skuId: sku.id });
   }
@@ -476,6 +537,9 @@
       if (el) el.hidden = (state.view !== k);
     });
 
+    document.body.classList.toggle('is-home-view', state.view === 'home');
+    document.body.classList.toggle('is-pdp-view', state.view === 'pdp');
+
     var stickyBar = document.getElementById('mobile-pdp-sticky');
     if (stickyBar) stickyBar.hidden = (state.view !== 'pdp');
 
@@ -516,14 +580,15 @@
     renderAnnouncementText();
     setInterval(function () {
       if (state.announcementDismissed) return;
-      announcementIdx = (announcementIdx + 1) % 3;
+      var list = tx().announcements || [];
+      if (!list.length) return;
+      announcementIdx = (announcementIdx + 1) % list.length;
       renderAnnouncementText();
     }, 5200);
   }
 
   function renderAnnouncementText() {
-    var c = t();
-    var list = c.announcement || [];
+    var list = tx().announcements || [];
     if (!list.length) return;
     setText('announcement-trigger', list[announcementIdx % list.length]);
   }
@@ -557,11 +622,11 @@
     setText('mobile-footer-currency', curObj.regionLabel + ' (' + curObj.code + ' ' + curObj.symbol + ')');
 
     setText('footer-sub-title', c.newsletter.title);
-    setText('footer-sub-desc', c.newsletter.desc);
+    setText('footer-sub-desc', x.newsletterDesc);
     setText('footer-consent-label', c.newsletter.consent);
     setPlaceholder('footer-email', c.newsletter.emailPlaceholder);
     setText('flyout-news-title', c.newsletter.title);
-    setText('flyout-news-desc', c.newsletter.desc);
+    setText('flyout-news-desc', x.newsletterDesc);
     setText('flyout-consent-label', c.newsletter.consent);
     setPlaceholder('flyout-email', c.newsletter.emailPlaceholder);
 
@@ -585,10 +650,44 @@
     setText('account-wishlist-btn', t().utilities.wishlist + ' (' + n + ')');
   }
 
+  function trustIconSvg(id) {
+    if (id === 'returns') {
+      return (
+        '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M9 14L4 9l5-5"/>' +
+          '<path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>' +
+        '</svg>'
+      );
+    }
+    if (id === 'delivery') {
+      return (
+        '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="13" cy="12" r="8"/>' +
+          '<path d="M13 8v4l2.8 1.8"/>' +
+          '<path d="M2 10h3M1.5 14h3.5"/>' +
+        '</svg>'
+      );
+    }
+    return (
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M6 8h12l1 12H5L6 8z"/>' +
+        '<path d="M9 8V6a3 3 0 0 1 6 0v2"/>' +
+      '</svg>'
+    );
+  }
+
   function renderTrustBars() {
-    var items = t().trust || [];
-    var html = items.map(function (line) {
-      return '<div class="trust-bar__item">' + escHtml(line) + '</div>';
+    var items = tx().trustPromises || [];
+    var html = items.map(function (item) {
+      return (
+        '<div class="trust-bar__item">' +
+          '<span class="trust-bar__icon" aria-hidden="true">' + trustIconSvg(item.id) + '</span>' +
+          '<div>' +
+            '<span class="trust-bar__title">' + escHtml(item.title) + '</span>' +
+            '<span class="trust-bar__sub">' + escHtml(item.sub) + '</span>' +
+          '</div>' +
+        '</div>'
+      );
     }).join('');
     document.querySelectorAll('.trust-bar').forEach(function (bar) {
       bar.innerHTML = html;
@@ -596,73 +695,64 @@
   }
 
   // ------------------------------------------------------------------------
-  // View 1: #home (4 Blocks — Option B1 Hero + 4-Color Bird on Warm Cream + Showcase + Diptych + Dusty Slate)
+  // View 1: #home (Hero -> Manifesto -> 4 Interactive Cards -> Categories -> Fullscreen Atelier)
   // ------------------------------------------------------------------------
   function renderHome() {
     var c = t();
     var x = tx();
     var ed = DATA.editorial;
 
-    // Block 1: Option B1 Hero (Between Places SS27, ZERO bird over photo)
+    // Block 1: Option B1 Hero (SangBleu Sunrise Title + View Collection CTA only)
     setImg('home-hero-img', ed.heroB);
     setText('home-hero-eyebrow', c.heroB.eyebrow);
     setText('home-hero-title', c.heroB.title);
-    setText('home-hero-sub', c.heroB.subtitle);
-    setText('home-hero-cta', c.heroB.cta);
+    setText('home-hero-cta', x.viewCollection);
 
-    // Block 2A: Warm Cream #F1E8D9 Narrative Band w/ 4-Color Client Bird
+    // Block 2A: Brand Manifesto on Continuous #F7F4ED Coconut Milk Canvas + 4-Color Client Bird
     setText('narrative-eyebrow', c.narrative.eyebrow);
     setText('narrative-heading', c.narrative.heading);
     setText('narrative-body', c.narrative.body);
     setText('narrative-cta', c.narrative.cta);
 
-    // Block 2B: Showcase (4 Featured Models + Links to Full Collection)
+    // Block 2B: Showcase (4 Interactive Model/Garment Cards — Title only, click for garment & sizes)
     setText('showcase-eyebrow', c.showcase.eyebrow);
     setText('showcase-heading', c.showcase.title);
-    setText('showcase-view-all-top', c.showcase.viewAll);
-    setText('showcase-view-all-bottom', c.showcase.viewAll);
-
-    syncCardModeUi();
+    setText('showcase-card-hint', getCardUiCopy().hint);
+    setText('showcase-view-all-top', x.viewCollection);
+    setText('showcase-view-all-bottom', x.viewCollection);
 
     var showcaseWrap = document.getElementById('home-showcase-grid');
     if (showcaseWrap) {
       var ids = ed.showcaseIds || [];
       showcaseWrap.innerHTML = ids.map(function (id) {
-        return renderProductCardHtml(getSku(id), false);
+        return renderProductCardHtml(getSku(id), 'home');
       }).join('');
-      bindCardGalleryInteractions(showcaseWrap, state.cardDisplayMode || 'product');
+      bindCardGalleryInteractions(showcaseWrap, 'model', 'home');
     }
 
-    // Block 3A: Editorial Diptych (Silhouettes & Fabrics -> Direct PDP Links)
-    var leftSku = getSku(ed.diptychLeftSkuId || 'talia-embroidered-silk-chiffon-midi-dress');
-    var rightSku = getSku(ed.diptychRightSkuId || 'lina-everyday-linen-midi-dress');
-
-    setImg('focus-detail-img', ed.focusDetail);
-    setText('diptych-eyebrow', c.editorialSplit.eyebrow);
-    setText('diptych-right-title', c.editorialSplit.rightTitle);
-    setText('diptych-right-cta', c.editorialSplit.rightCta);
-    var diptychLeftCard = document.getElementById('diptych-left-card');
-    if (diptychLeftCard) diptychLeftCard.setAttribute('data-open-pdp', rightSku.id);
-
-    setImg('focus-portrait-img', ed.focusPortrait);
-    var portraitLink = document.getElementById('diptych-portrait-link');
-    if (portraitLink) {
-      portraitLink.setAttribute('href', '#product/' + leftSku.id);
-      portraitLink.setAttribute('data-open-pdp', leftSku.id);
+    // Block 3A: Two Standalone Category Cards (Skirts & Dresses)
+    var catCards = ed.homeCategoryCards || [];
+    for (var i = 0; i < 2; i++) {
+      var cardData = catCards[i];
+      if (!cardData) continue;
+      var cardBtn = document.getElementById('home-cat-card-' + i);
+      if (cardBtn) cardBtn.setAttribute('data-category', cardData.category);
+      setImg('home-cat-img-' + i, cardData.image);
+      setText('home-cat-title-' + i, (x.categories && x.categories[cardData.category]) || cardData.title);
+      setText('home-cat-cta-' + i, x.viewCollection);
     }
-    setText('diptych-left-title', c.editorialSplit.leftTitle);
-    setText('focus-desc', c.about.storyLead);
-    setText('diptych-left-cta', c.editorialSplit.leftCta);
-    var leftBtn = document.getElementById('diptych-left-cta');
-    if (leftBtn) leftBtn.setAttribute('data-open-pdp', leftSku.id);
 
-    // Block 3B: Dusty Slate #A1AABC Craftsmanship Contrast Band
-    setText('craft-slate-eyebrow', c.editorialSplit.craftBandEyebrow || x.slateEyebrow);
-    setText('craft-slate-title', c.editorialSplit.craftBandTitle || x.slateTitle);
-    setText('craft-slate-body', c.editorialSplit.craftBandBody || x.craftBannerBody);
-    setText('craft-slate-cta', c.editorialSplit.craftBandCta || x.slateCta);
-    setImg('craft-slate-img-1', DATA.photo('macro-linen-embroidery.jpg'));
-    setImg('craft-slate-img-2', DATA.photo('macro-sandwashed-silk.jpg'));
+    // Block 3B: Full-Screen Editorial Brand Block ("About the Atelier")
+    setImg('atelier-hero-bg', ed.atelierEditorialHero || ed.heroA);
+    var pillarsEl = document.getElementById('atelier-hero-pillars');
+    if (pillarsEl && x.atelierPillars) {
+      pillarsEl.innerHTML = x.atelierPillars.map(function (p) {
+        return '<span>' + escHtml(p) + '</span>';
+      }).join('<span aria-hidden="true">·</span>');
+    }
+    setText('atelier-hero-title', x.atelierTitle);
+    setText('atelier-hero-body', x.atelierBody);
+    setText('atelier-hero-cta', x.atelierTitle);
   }
 
   // ------------------------------------------------------------------------
@@ -705,9 +795,25 @@
     setText('catalog-toolbar-label', c.collectionName.toUpperCase());
     setText('catalog-count', items.length + ' ' + (items.length === 1 ? x.modelLabel : x.modelsLabel));
 
+    var catBar = document.getElementById('catalog-categories-bar');
+    var catKeys = ['all', 'Dresses', 'Trousers', 'Skirts', 'Shirts', 'Tops'];
+    if (catBar) {
+      catBar.innerHTML =
+        '<div class="catalog-categories-bar__inner">' +
+        catKeys.map(function (cat) {
+          var lbl = (x.categories && x.categories[cat]) || cat;
+          var isAct = state.filters.category === cat ? ' is-active' : '';
+          return '<button type="button" class="catalog-cat-btn' + isAct + '" data-filter-cat="' + escHtml(cat) + '">' + escHtml(lbl) + '</button>';
+        }).join('') +
+        '</div>';
+    }
+
     document.querySelectorAll('.col-toggle__btn').forEach(function (btn) {
       btn.classList.toggle('is-active', Number(btn.getAttribute('data-cols')) === state.catalogCols);
     });
+
+    var isProductMode = state.catalogViewMode === 'product';
+    var cardMode = isProductMode ? 'product' : 'model';
 
     var grid = document.getElementById('catalog-grid');
     if (grid) {
@@ -722,18 +828,18 @@
         if (resetBtn) resetBtn.addEventListener('click', clearAllFilters);
       } else {
         grid.innerHTML = items.map(function (sku) {
-          return renderProductCardHtml(sku, true);
+          return renderProductCardHtml(sku, 'catalog');
         }).join('');
-        bindCardGalleryInteractions(grid, state.catalogViewMode === 'fabric' ? 'fabric' : (state.cardDisplayMode || 'product'));
+        bindCardGalleryInteractions(grid, cardMode, 'catalog');
       }
     }
 
     var modeBtn = document.getElementById('catalog-mode-toggle');
     if (modeBtn) {
-      modeBtn.classList.toggle('is-fabric', state.catalogViewMode === 'fabric');
-      modeBtn.setAttribute('aria-pressed', String(state.catalogViewMode === 'fabric'));
+      modeBtn.classList.toggle('is-fabric', isProductMode);
+      modeBtn.setAttribute('aria-pressed', String(isProductMode));
     }
-    setText('catalog-mode-label', state.catalogViewMode === 'fabric' ? x.viewFabric : x.viewModel);
+    setText('catalog-mode-label', isProductMode ? x.viewGarment : x.viewModel);
 
     var sortEl = document.getElementById('catalog-sort-select');
     if (sortEl) {
@@ -765,11 +871,11 @@
     setText('filter-color-heading', x.colorwayLabel);
     setText('filter-clear-btn', x.clearFilters);
 
-    var cats = ['all', 'Dresses', 'Shirts & Tops', 'Trousers & Skirts', 'Kimonos & Kaftans'];
+    var cats = ['all', 'Dresses', 'Trousers', 'Skirts', 'Shirts', 'Tops'];
     var catWrap = document.getElementById('filter-category-pills');
     if (catWrap) {
       catWrap.innerHTML = cats.map(function (cat) {
-        var lbl = cat === 'all' ? x.allLabel : cat;
+        var lbl = (x.categories && x.categories[cat]) || (cat === 'all' ? x.allLabel : cat);
         return '<button type="button" class="filter-pill' + (state.filters.category === cat ? ' is-active' : '') + '" data-filter-cat="' + escHtml(cat) + '">' + escHtml(lbl) + '</button>';
       }).join('');
     }
@@ -834,45 +940,21 @@
     return (DATA.cardUiCopy && DATA.cardUiCopy[state.lang]) || DATA.cardUiCopy.en;
   }
 
-  function formatSlideTag(gallery, idx) {
-    var uiCopy = getCardUiCopy();
-    var item = gallery[idx] || gallery[0];
-    if (!item) return '';
-    if (item.type === 'product') return uiCopy.tagProduct;
-    if (item.type === 'fabric') return uiCopy.tagFabric;
-    var modelIndices = [];
-    for (var i = 0; i < gallery.length; i++) {
-      if (gallery[i].type === 'model') modelIndices.push(i);
-    }
-    var pos = modelIndices.indexOf(idx);
-    if (modelIndices.length > 1 && pos !== -1) {
-      return uiCopy.tagModel + ' ' + (pos + 1) + '/' + modelIndices.length;
-    }
-    return uiCopy.tagModel;
+  function heartSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4l-1.35-1.23C5.4 14.42 2 11.34 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.84-3.4 6.92-8.65 11.67L12 20.4z"/></svg>';
   }
 
-  function getModeStartIdx(sku, mode) {
-    var gallery = DATA.getCardGallery(sku);
-    if (mode === 'fabric') {
-      for (var f = 0; f < gallery.length; f++) {
-        if (gallery[f].type === 'fabric') return f;
-      }
-      return gallery.length - 1;
-    }
-    return DATA.getDefaultSlideIdx(sku, mode);
+  function chevronSvg(dir) {
+    var d = dir < 0 ? 'M14.5 5.5L8 12l6.5 6.5' : 'M9.5 5.5L16 12l-6.5 6.5';
+    return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
 
-  function getModeHoverIdx(sku, mode) {
-    if (mode === 'fabric') return DATA.getDefaultSlideIdx(sku, 'model');
-    return DATA.getHoverSlideIdx(sku, mode);
-  }
-
-  function buildCardSlidesHtml(sku, mode) {
-    var gallery = DATA.getCardGallery(sku);
-    var defIdx = getModeStartIdx(sku, mode);
+  function buildCardSlidesHtml(sku, mode, gallery) {
+    var list = gallery || DATA.getCardGallery(sku);
+    var defIdx = DATA.getDefaultSlideIdx(sku, mode, list);
     var slidesHtml = '';
-    for (var i = 0; i < gallery.length; i++) {
-      var g = gallery[i];
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i];
       slidesHtml +=
         '<img class="card-gallery__slide' + (i === defIdx ? ' is-active' : '') + '" ' +
         'src="' + escHtml(g.src) + '" alt="' + escHtml(sku.name + ' — ' + g.label) + '" ' +
@@ -881,29 +963,28 @@
     return slidesHtml;
   }
 
-  function buildCardControlsHtml(sku, mode) {
-    var gallery = DATA.getCardGallery(sku);
-    if (gallery.length <= 1) return '';
-    var defIdx = getModeStartIdx(sku, mode);
+  function buildCardControlsHtml(sku, mode, gallery) {
+    var list = gallery || DATA.getCardGallery(sku);
+    if (list.length <= 1) return '';
+    var defIdx = DATA.getDefaultSlideIdx(sku, mode, list);
     var barsHtml = '';
-    for (var i = 0; i < gallery.length; i++) {
-      var g = gallery[i];
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i];
       barsHtml +=
         '<button type="button" class="card-gallery__bar' + (i === defIdx ? ' is-active' : '') + '" ' +
         'data-card-slide-to="' + i + '" aria-label="View ' + escHtml(g.label) + '"></button>';
     }
     return (
-      '<button type="button" class="card-gallery__nav card-gallery__nav--prev" data-card-slide-dir="-1" aria-label="Previous photo">&lsaquo;</button>' +
-      '<button type="button" class="card-gallery__nav card-gallery__nav--next" data-card-slide-dir="1" aria-label="Next photo">&rsaquo;</button>' +
-      '<span class="card-gallery__tag" data-card-slide-tag>' + escHtml(formatSlideTag(gallery, defIdx)) + '</span>' +
+      '<button type="button" class="card-gallery__nav card-gallery__nav--prev" data-card-slide-dir="-1" aria-label="Previous photo">' + chevronSvg(-1) + '</button>' +
+      '<button type="button" class="card-gallery__nav card-gallery__nav--next" data-card-slide-dir="1" aria-label="Next photo">' + chevronSvg(1) + '</button>' +
       '<div class="card-gallery__bars" role="group" aria-label="Product angles">' + barsHtml + '</div>'
     );
   }
 
-  function setCardSlide(cardEl, sku, nextIdx) {
-    var gallery = DATA.getCardGallery(sku);
-    if (!gallery.length) return;
-    var total = gallery.length;
+  function setCardSlide(cardEl, gallery, nextIdx) {
+    var list = Array.isArray(gallery) ? gallery : [];
+    if (!list.length) return;
+    var total = list.length;
     var idx = ((nextIdx % total) + total) % total;
     cardEl.setAttribute('data-active-slide', String(idx));
     var slides = cardEl.querySelectorAll('.card-gallery__slide');
@@ -914,33 +995,102 @@
     for (var b = 0; b < bars.length; b++) {
       bars[b].classList.toggle('is-active', b === idx);
     }
-    var tag = cardEl.querySelector('[data-card-slide-tag]');
-    if (tag) tag.textContent = formatSlideTag(gallery, idx);
   }
 
-  function bindCardGalleryInteractions(container, mode) {
+  function bindCardGalleryInteractions(container, mode, context) {
     if (!container) return;
+    var isHome = context === 'home';
     var cards = container.querySelectorAll('[data-sku-id]');
     for (var i = 0; i < cards.length; i++) {
       (function (card) {
         var skuId = card.getAttribute('data-sku-id');
         var sku = getSku(skuId);
         if (!sku) return;
-        var defIdx = getModeStartIdx(sku, mode);
-        var hovIdx = getModeHoverIdx(sku, mode);
+        var activeColor = state.cardSelectedColor[skuId] || sku.colors[0].name;
+        var gallery = DATA.getCardGalleryForColor(sku, activeColor);
+        var defIdx = DATA.getDefaultSlideIdx(sku, mode, gallery);
+        var hovIdx = DATA.getHoverSlideIdx(sku, mode, gallery);
+        var garmentIdx = DATA.getDefaultSlideIdx(sku, 'product', gallery);
         card.setAttribute('data-active-slide', String(defIdx));
         var manualBrowse = false;
+        var justSwiped = false;
+        var swipeTimer = null;
 
-        card.addEventListener('mouseenter', function () {
-          if (!manualBrowse && hovIdx !== defIdx) {
-            setCardSlide(card, sku, hovIdx);
+        var mediaEl = card.querySelector('.product-card__media');
+        if (mediaEl) {
+          var startX = 0;
+          var startY = 0;
+          var tracking = false;
+
+          mediaEl.addEventListener('click', function (e) {
+            if (justSwiped) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }, true);
+
+          mediaEl.addEventListener('touchstart', function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            if (e.target.closest('.product-card__quickadd, .card-gallery__bars, .product-card__wish')) {
+              tracking = false;
+              return;
+            }
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            tracking = true;
+          }, { passive: true });
+
+          mediaEl.addEventListener('touchend', function (e) {
+            if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+            tracking = false;
+            var dx = e.changedTouches[0].clientX - startX;
+            var dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) >= 34 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              manualBrowse = true;
+              card.classList.add('is-browsing');
+              var cur = parseInt(card.getAttribute('data-active-slide') || String(defIdx), 10);
+              setCardSlide(card, gallery, cur + (dx < 0 ? 1 : -1));
+              justSwiped = true;
+              if (swipeTimer) clearTimeout(swipeTimer);
+              swipeTimer = setTimeout(function () { justSwiped = false; }, 350);
+            }
+          }, { passive: true });
+        }
+
+        if (isHome) {
+          var stageEl = card.querySelector('[data-home-card-stage]');
+          if (stageEl) {
+            var toggleHomeStage = function () {
+              if (justSwiped) return;
+              var isOpen = card.classList.toggle('is-size-open');
+              stageEl.setAttribute('aria-expanded', String(isOpen));
+              manualBrowse = false;
+              setCardSlide(card, gallery, isOpen ? garmentIdx : defIdx);
+            };
+            stageEl.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleHomeStage();
+            });
+            stageEl.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleHomeStage();
+              }
+            });
           }
-        });
-        card.addEventListener('mouseleave', function () {
-          manualBrowse = false;
-          card.classList.remove('is-browsing');
-          setCardSlide(card, sku, defIdx);
-        });
+        } else {
+          card.addEventListener('mouseenter', function () {
+            if (!manualBrowse && hovIdx !== defIdx) {
+              setCardSlide(card, gallery, hovIdx);
+            }
+          });
+          card.addEventListener('mouseleave', function () {
+            manualBrowse = false;
+            card.classList.remove('is-browsing');
+            setCardSlide(card, gallery, defIdx);
+          });
+        }
 
         var navBtns = card.querySelectorAll('[data-card-slide-dir]');
         for (var n = 0; n < navBtns.length; n++) {
@@ -951,7 +1101,7 @@
             card.classList.add('is-browsing');
             var dir = parseInt(this.getAttribute('data-card-slide-dir'), 10);
             var cur = parseInt(card.getAttribute('data-active-slide') || String(defIdx), 10);
-            setCardSlide(card, sku, cur + dir);
+            setCardSlide(card, gallery, cur + dir);
           });
         }
 
@@ -963,32 +1113,65 @@
             manualBrowse = true;
             card.classList.add('is-browsing');
             var targetIdx = parseInt(this.getAttribute('data-card-slide-to'), 10);
-            setCardSlide(card, sku, targetIdx);
+            setCardSlide(card, gallery, targetIdx);
           });
         }
       })(cards[i]);
     }
   }
 
-  function syncCardModeUi() {
-    var uiCopy = getCardUiCopy();
-    setText('showcase-card-hint', uiCopy.hint);
-    var mode = state.cardDisplayMode || 'product';
-    var btns = document.querySelectorAll('[data-card-mode]');
-    for (var i = 0; i < btns.length; i++) {
-      var val = btns[i].getAttribute('data-card-mode');
-      btns[i].textContent = val === 'model' ? uiCopy.modeModel : uiCopy.modeProduct;
-      var active = val === mode;
-      btns[i].classList.toggle('is-active', active);
-      btns[i].setAttribute('aria-pressed', String(active));
-    }
-  }
-
-  function renderProductCardHtml(sku, respectModeToggle) {
-    var isFabricMode = respectModeToggle && state.catalogViewMode === 'fabric';
-    var effectiveMode = isFabricMode ? 'fabric' : (state.cardDisplayMode || 'product');
+  function renderProductCardHtml(sku, context) {
+    var ctx = context || 'catalog';
+    var isHome = ctx === 'home';
+    var isProductMode = ctx === 'catalog' && state.catalogViewMode === 'product';
+    var effectiveMode = isProductMode ? 'product' : 'model';
     var activeColorName = state.cardSelectedColor[sku.id] || sku.colors[0].name;
+    var gallery = DATA.getCardGalleryForColor(sku, activeColorName);
     var isSaved = state.wishlist.indexOf(sku.id) !== -1;
+
+    var sizesBar = sku.sizes.map(function (sz) {
+      var oosCls = sz.status === 'out-of-stock' ? ' is-oos' : '';
+      return (
+        '<button type="button" class="quickadd-size-btn' + oosCls + '" ' +
+        'data-quickadd-sku="' + escHtml(sku.id) + '" data-quickadd-size="' + escHtml(sz.size) + '" ' +
+        'title="' + escHtml(sz.size) + '">' + escHtml(sz.size) + '</button>'
+      );
+    }).join('');
+
+    var wishBtnHtml =
+      '<button type="button" class="product-card__wish' + (isSaved ? ' is-saved' : '') + '" ' +
+        'data-toggle-wish="' + escHtml(sku.id) + '" aria-label="Save ' + escHtml(sku.name) + ' to wishlist" aria-pressed="' + (isSaved ? 'true' : 'false') + '">' +
+        heartSvg() +
+      '</button>';
+
+    var quickaddHtml =
+      '<div class="product-card__quickadd">' +
+        '<div class="quickadd-head">' +
+          '<span>' + escHtml(t().catalog.addToBag) + '</span>' +
+          '<span>' + escHtml(t().catalog.quickAddHint) + '</span>' +
+        '</div>' +
+        '<div class="quickadd-sizes">' + sizesBar + '</div>' +
+      '</div>';
+
+    if (isHome) {
+      return (
+        '<article class="product-card product-card--home" data-sku-id="' + escHtml(sku.id) + '">' +
+          '<div class="product-card__media">' +
+            wishBtnHtml +
+            '<div class="product-card__stage" data-home-card-stage role="button" tabindex="0" aria-expanded="false" aria-label="Show garment view and sizes for ' + escHtml(sku.name) + '">' +
+              buildCardSlidesHtml(sku, 'model', gallery) +
+            '</div>' +
+            buildCardControlsHtml(sku, 'model', gallery) +
+            quickaddHtml +
+          '</div>' +
+          '<div class="product-card__meta">' +
+            '<div class="product-card__info">' +
+              '<button type="button" class="product-card__title" data-open-pdp="' + escHtml(sku.id) + '">' + escHtml(sku.name) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
 
     var swatchesHtml = sku.colors.map(function (col, idx) {
       var activeCls = col.name === activeColorName ? ' is-active' : '';
@@ -1005,34 +1188,16 @@
       ? '<span class="swatch-overflow swatch-mobile-only">+' + (sku.colors.length - 2) + '</span>'
       : '';
 
-    var sizesBar = sku.sizes.map(function (sz) {
-      var oosCls = sz.status === 'out-of-stock' ? ' is-oos' : '';
-      return (
-        '<button type="button" class="quickadd-size-btn' + oosCls + '" ' +
-        'data-quickadd-sku="' + escHtml(sku.id) + '" data-quickadd-size="' + escHtml(sz.size) + '" ' +
-        'title="' + escHtml(sz.size) + '">' + escHtml(sz.size) + '</button>'
-      );
-    }).join('');
-
     return (
       '<article class="product-card" data-sku-id="' + escHtml(sku.id) + '">' +
-        '<div class="product-card__media' + (isFabricMode ? ' product-card__media--fabric' : '') + '">' +
-          '<button type="button" class="product-card__wish' + (isSaved ? ' is-saved' : '') + '" ' +
-            'data-toggle-wish="' + escHtml(sku.id) + '" aria-label="Save ' + escHtml(sku.name) + ' to wishlist" aria-pressed="' + (isSaved ? 'true' : 'false') + '">' +
-            (isSaved ? '♥' : '♡') +
-          '</button>' +
+        '<div class="product-card__media' + (isProductMode ? ' product-card__media--fabric' : '') + '">' +
+          wishBtnHtml +
           '<span class="product-card__badge ' + badgeModifier(sku.badge) + '">' + escHtml(sku.badge) + '</span>' +
-          '<a href="#product/' + escHtml(sku.id) + '" data-open-pdp="' + escHtml(sku.id) + '" aria-label="View ' + escHtml(sku.name) + '">' +
-            buildCardSlidesHtml(sku, effectiveMode) +
+          '<a class="product-card__stage" href="#product/' + escHtml(sku.id) + '" data-open-pdp="' + escHtml(sku.id) + '" aria-label="View ' + escHtml(sku.name) + '">' +
+            buildCardSlidesHtml(sku, effectiveMode, gallery) +
           '</a>' +
-          buildCardControlsHtml(sku, effectiveMode) +
-          '<div class="product-card__quickadd">' +
-            '<div class="quickadd-head">' +
-              '<span>' + escHtml(t().catalog.addToBag) + '</span>' +
-              '<span>' + escHtml(t().catalog.quickAddHint) + '</span>' +
-            '</div>' +
-            '<div class="quickadd-sizes">' + sizesBar + '</div>' +
-          '</div>' +
+          buildCardControlsHtml(sku, effectiveMode, gallery) +
+          quickaddHtml +
         '</div>' +
         '<div class="product-card__meta">' +
           '<div class="product-card__info">' +
@@ -1069,7 +1234,8 @@
     }
     state.selectedColor = colorObj.name;
 
-    var frames = DATA.getCardGallery(sku).map(function (g) {
+    var gallery = DATA.getCardGalleryForColor(sku, state.selectedColor);
+    var frames = gallery.map(function (g) {
       return {
         src: g.src,
         label: sku.name + ' — ' + g.label,
@@ -1093,7 +1259,7 @@
           '<div class="pdp-frame" data-frame-idx="' + idx + '" data-frame-type="' + escHtml(fr.type) + '">' +
             '<img src="' + escHtml(fr.src) + '" alt="' + escHtml(fr.label) + '">' +
             '<button type="button" class="pdp-zoom-trigger" data-open-zoom="' + idx + '">' +
-              '<span>+</span><span>' + (idx === 2 ? 'MACRO 3X' : 'ZOOM') + '</span>' +
+              '<span>+</span><span>' + (fr.type === 'macro' ? 'MACRO 3X' : 'ZOOM') + '</span>' +
             '</button>' +
           '</div>'
         );
@@ -1102,8 +1268,8 @@
       stackEl.onscroll = function () {
         if (window.innerWidth > 767) return;
         var activeIdx = Math.round(stackEl.scrollLeft / Math.max(1, stackEl.clientWidth));
-        document.querySelectorAll('.pdp-pager-dot').forEach(function (dot, i) {
-          dot.classList.toggle('is-active', i === activeIdx);
+        document.querySelectorAll('.pdp-pager-dot').forEach(function (dot, idxDot) {
+          dot.classList.toggle('is-active', idxDot === activeIdx);
         });
       };
     }
@@ -1133,10 +1299,26 @@
       wishBtn.setAttribute('aria-pressed', String(isSaved));
     }
 
-    setText('pdp-welcome-note', c.pdp.welcomeNote);
     var formattedPrice = formatSkuPrice(sku);
     setText('pdp-price', formattedPrice);
     setText('pdp-sku-meta', sku.tier.toUpperCase() + ' · ' + sku.sku);
+
+    var swatchesBar = document.getElementById('pdp-swatches-bar');
+    if (swatchesBar) {
+      swatchesBar.innerHTML =
+        '<div class="pdp-swatches-bar__label">' + escHtml(c.pdp.colorLabel) + ': <strong>' + escHtml(state.selectedColor) + '</strong></div>' +
+        '<div class="pdp-swatches-bar__list">' +
+        sku.colors.map(function (col) {
+          var isAct = col.name === state.selectedColor ? ' is-active' : '';
+          return (
+            '<button type="button" class="swatch-dot' + isAct + '" ' +
+            'style="' + escHtml(getSwatchBackground(col)) + '" ' +
+            'data-select-color="' + escHtml(col.name) + '" ' +
+            'title="' + escHtml(col.name) + '" aria-label="Select color ' + escHtml(col.name) + '"></button>'
+          );
+        }).join('') +
+        '</div>';
+    }
 
     setText('pdp-size-val', x.sizePrefix + ' ' + state.selectedSize);
     var colorValEl = document.getElementById('pdp-color-val');
@@ -1204,7 +1386,6 @@
     setText('pdp-macro-btn', '+ ' + c.pdp.zoomFabric);
 
     renderPdpInfoTabsAndAccordions(sku);
-    renderGarmentMeters(sku, 'pdp-garment-meters');
 
     // Block 3: Pre-Purchase Shipping & Returns box
     setText('pdp-ship-box-title', c.pdp.shippingBeforePurchaseTitle);
@@ -1222,12 +1403,13 @@
       } else {
         pairSection.hidden = false;
         setText('curated-heading', x.pairWith);
-        setText('curated-view-all', x.viewAll);
+        setText('curated-view-all', x.viewCollection);
         pairGrid.classList.toggle('is-cols-1', pairSkus.length === 1);
         pairGrid.classList.toggle('is-cols-2', pairSkus.length === 2);
         pairGrid.innerHTML = pairSkus.map(function (pSku) {
-          return renderProductCardHtml(pSku, false);
+          return renderProductCardHtml(pSku, 'pair');
         }).join('');
+        bindCardGalleryInteractions(pairGrid, 'model', 'pair');
       }
     }
 
@@ -1298,36 +1480,6 @@
     }
   }
 
-  function renderGarmentMeters(sku, containerId) {
-    var wrap = document.getElementById(containerId);
-    if (!wrap || !sku || !sku.meters) return;
-    var c = t();
-    var order = [
-      { key: 'fit', title: c.pdp.meters.fit },
-      { key: 'drape', title: c.pdp.meters.drape },
-      { key: 'opacity', title: c.pdp.meters.opacity },
-      { key: 'weight', title: c.pdp.meters.weight }
-    ];
-
-    wrap.innerHTML = order.map(function (row) {
-      var m = sku.meters[row.key];
-      if (!m) return '';
-      var segs = [1, 2, 3, 4, 5].map(function (step) {
-        return '<div class="meter-seg' + (step === m.level ? ' is-active' : '') + '"></div>';
-      }).join('');
-      var scales = m.scale.map(function (lbl, idx) {
-        return '<span class="' + (idx + 1 === m.level ? 'is-active' : '') + '">' + escHtml(lbl) + '</span>';
-      }).join('');
-      return (
-        '<div class="meter-row">' +
-          '<div class="meter-row__head"><span class="meter-row__label">' + escHtml(row.title) + '</span><span class="meter-row__val">' + escHtml(m.label) + '</span></div>' +
-          '<div class="meter-track">' + segs + '</div>' +
-          '<div class="meter-scale">' + scales + '</div>' +
-        '</div>'
-      );
-    }).join('');
-  }
-
   // ------------------------------------------------------------------------
   // Shopping Bag Operations (Desktop Slide Drawer vs Mobile/Dedicated #cart Page)
   // ------------------------------------------------------------------------
@@ -1335,13 +1487,12 @@
     var subtotalEur = items.reduce(function (sum, item) {
       return sum + getSku(item.skuId).priceEur * item.qty;
     }, 0);
-    var discountEur = Math.round(subtotalEur * 0.10);
     var sEur = shipEur || 0;
     return {
       subtotalEur: subtotalEur,
-      discountEur: discountEur,
+      discountEur: 0,
       shipEur: sEur,
-      finalEur: Math.max(0, subtotalEur - discountEur + sEur)
+      finalEur: Math.max(0, subtotalEur + sEur)
     };
   }
 
@@ -1350,9 +1501,11 @@
     return items.map(function (item, idx) {
       var sku = getSku(item.skuId);
       var colObj = sku.colors.find(function (col) { return col.name === (item.color || item.colorName); }) || sku.colors[0];
+      var colGallery = DATA.getCardGalleryForColor(sku, colObj.name);
+      var thumbSrc = (colGallery[0] && colGallery[0].src) || sku.image;
       return (
         '<div class="bag-item">' +
-          '<img src="' + escHtml(sku.image) + '" alt="' + escHtml(sku.name) + '" class="bag-item__img">' +
+          '<img src="' + escHtml(thumbSrc) + '" alt="' + escHtml(sku.name) + '" class="bag-item__img">' +
           '<div>' +
             '<div class="bag-item__top">' +
               '<strong style="font-size:12px;">' + escHtml(sku.name) + '</strong>' +
@@ -1422,7 +1575,7 @@
       itemsEl.innerHTML =
         '<div style="padding:36px 0; text-align:center;">' +
           '<p style="color:var(--muted); margin-bottom:20px;">' + escHtml(c.bag.empty) + '</p>' +
-          '<button type="button" class="btn-outlined" data-nav="collection" data-filter-reset="true" data-close-overlay>' + escHtml(c.bag.continueShopping) + '</button>' +
+          '<button type="button" class="btn-outlined" data-nav="collection" data-filter-reset="true" data-close-overlay>' + escHtml(x.viewCollection) + '</button>' +
         '</div>';
       footerEl.innerHTML = '<p style="font-size:11px; color:var(--muted); text-align:center;">' + escHtml(c.bag.freeReturns) + '</p>';
       return;
@@ -1433,7 +1586,6 @@
 
     footerEl.innerHTML =
       '<div class="bag-summary-row"><span>' + escHtml(c.bag.subtotal) + '</span><span>' + escHtml(DATA.formatAmount(totals.subtotalEur, state.currency)) + '</span></div>' +
-      '<div class="bag-summary-row bag-summary-row--discount"><span>' + escHtml(c.bag.welcomeDiscount) + '</span><span>−' + escHtml(DATA.formatAmount(totals.discountEur, state.currency)) + '</span></div>' +
       '<div class="bag-summary-row"><span>' + escHtml(c.bag.shippingLine) + '</span><span>' + escHtml(c.bag.shippingFreeLabel) + '</span></div>' +
       '<div class="bag-summary-row bag-summary-row--total"><span>' + escHtml(c.bag.total) + '</span><span>' + escHtml(DATA.formatAmount(totals.finalEur, state.currency)) + '</span></div>' +
       '<p style="font-size:10.5px; color:var(--muted); margin-bottom:12px;">' + escHtml(c.bag.freeReturns) + ' · <button type="button" class="u-link-underline" style="font-size:10px;" data-nav="shipping-returns" data-close-overlay>' + escHtml(c.bag.shippingPolicyLink) + '</button></p>' +
@@ -1471,7 +1623,7 @@
     }
     setText('cart-page-eyebrow', c.collectionName.toUpperCase() + ' · ' + c.bag.title.toUpperCase());
     setText('cart-page-title', c.bag.title);
-    setText('cart-continue-link', c.bag.continueShopping);
+    setText('cart-continue-link', x.viewCollection);
 
     var wrap = document.getElementById('cart-page-content');
     if (!wrap) return;
@@ -1481,9 +1633,10 @@
       wrap.innerHTML =
         '<div class="arch-panel arch-panel--cream" style="margin-bottom:32px;">' +
           '<p style="margin-bottom:18px; font-size:14px;">' + escHtml(x.emptyBagPage) + '</p>' +
-          '<button type="button" class="btn-solid" data-nav="collection" data-filter-reset="true">' + escHtml(c.bag.continueShopping) + '</button>' +
+          '<button type="button" class="btn-solid" data-nav="collection" data-filter-reset="true">' + escHtml(x.viewCollection) + '</button>' +
         '</div>' +
-        '<div class="curated-grid is-cols-2">' + highlights.map(function (s) { return renderProductCardHtml(s, false); }).join('') + '</div>';
+        '<div class="curated-grid is-cols-2">' + highlights.map(function (s) { return renderProductCardHtml(s, 'pair'); }).join('') + '</div>';
+      bindCardGalleryInteractions(wrap, 'model', 'pair');
       return;
     }
 
@@ -1494,7 +1647,6 @@
         '<aside class="arch-panel arch-panel--cream">' +
           '<p class="t-micro-sm" style="margin-bottom:14px;">' + escHtml(x.summaryTitle.toUpperCase()) + '</p>' +
           '<div class="bag-summary-row"><span>' + escHtml(c.bag.subtotal) + '</span><span>' + escHtml(DATA.formatAmount(totals.subtotalEur, state.currency)) + '</span></div>' +
-          '<div class="bag-summary-row bag-summary-row--discount"><span>' + escHtml(c.bag.welcomeDiscount) + '</span><span>−' + escHtml(DATA.formatAmount(totals.discountEur, state.currency)) + '</span></div>' +
           '<div class="bag-summary-row"><span>' + escHtml(c.bag.shippingLine) + '</span><span>' + escHtml(c.bag.shippingFreeLabel) + '</span></div>' +
           '<div class="bag-summary-row bag-summary-row--total"><span>' + escHtml(c.bag.total) + '</span><span>' + escHtml(DATA.formatAmount(totals.finalEur, state.currency)) + '</span></div>' +
           '<p style="font-size:11px; color:var(--muted); margin-bottom:16px;">' + escHtml(c.bag.freeReturns) + ' · <button type="button" class="u-link-underline" style="font-size:10px;" data-nav="shipping-returns">' + escHtml(c.bag.shippingPolicyLink) + '</button></p>' +
@@ -1575,7 +1727,6 @@
           '<p class="t-micro-sm" style="margin-bottom:12px;">' + escHtml(x.summaryTitle.toUpperCase()) + '</p>' +
           buildBagItemsHtml(effective.items, false) +
           '<div class="bag-summary-row" style="margin-top:14px;"><span>' + escHtml(c.bag.subtotal) + '</span><span>' + escHtml(DATA.formatAmount(totals.subtotalEur, state.currency)) + '</span></div>' +
-          '<div class="bag-summary-row bag-summary-row--discount"><span>' + escHtml(c.bag.welcomeDiscount) + '</span><span>−' + escHtml(DATA.formatAmount(totals.discountEur, state.currency)) + '</span></div>' +
           '<div class="bag-summary-row"><span>' + escHtml(c.bag.shippingLine) + '</span><span>' + (shipEur === 0 ? escHtml(c.bag.shippingFreeLabel) : escHtml(DATA.formatAmount(shipEur, state.currency))) + '</span></div>' +
           '<div class="bag-summary-row bag-summary-row--total"><span>' + escHtml(c.bag.total) + '</span><span>' + escHtml(DATA.formatAmount(totals.finalEur, state.currency)) + '</span></div>' +
           '<p style="font-size:11px; color:var(--muted); margin-bottom:16px;">' + escHtml(c.bag.freeReturns) + ' · <button type="button" class="u-link-underline" style="font-size:10px;" data-nav="shipping-returns">' + escHtml(c.bag.shippingPolicyLink) + '</button></p>' +
@@ -1693,21 +1844,22 @@
   // ------------------------------------------------------------------------
   function renderAboutPage() {
     var c = t();
+    var x = tx();
     setText('about-eyebrow', c.about.eyebrow);
     setText('about-title', c.about.title);
     setText('about-story-lead', c.about.storyLead);
     setText('about-story-body', c.about.storyBody);
-    setImg('about-story-img', DATA.editorial.craftAtelier);
+    setImg('about-story-img', DATA.editorial.aboutDoorway || DATA.editorial.craftAtelier);
 
     setText('about-craft-eyebrow', c.about.craftEyebrow);
     setText('about-craft-title', c.about.craftTitle);
     setText('about-cta-title', c.about.ctaTitle);
-    setText('about-cta-btn', c.about.ctaBtn);
+    setText('about-cta-btn', x.viewCollection);
 
     var imgs = [
       DATA.photo('macro-linen-embroidery.jpg'),
       DATA.photo('macro-sandwashed-silk.jpg'),
-      DATA.photo('look-studio-ecru.jpg')
+      DATA.editorial.campaignSofa || DATA.photo('look-studio-ecru.jpg')
     ];
     var grid = document.getElementById('about-craft-grid');
     if (grid) {
@@ -1747,7 +1899,7 @@
         '<h2 class="t-h2" style="margin-bottom:10px;">' + escHtml(c.shippingPage.returnsTitle) + '</h2>' +
         '<p style="font-size:13.5px; color:var(--muted); line-height:1.65; margin-bottom:20px;">' + escHtml(c.shippingPage.returnsBody) + '</p>' +
         '<div style="display:flex; gap:12px; flex-wrap:wrap;">' +
-          '<button type="button" class="btn-solid" data-nav="collection" data-filter-reset="true">' + escHtml(c.heroB.cta) + '</button>' +
+          '<button type="button" class="btn-solid" data-nav="collection" data-filter-reset="true">' + escHtml(x.viewCollection) + '</button>' +
           '<button type="button" class="btn-outlined" data-nav="contact">' + escHtml(c.nav.contact) + '</button>' +
         '</div>' +
       '</div>';
@@ -1828,13 +1980,15 @@
         }).join('') +
       '</div>';
 
+    var bodyText = active.id === 'terms' ? x.legalTermsBody : active.body;
+
     mount.innerHTML =
       '<nav class="breadcrumbs-bar"><button type="button" data-nav="home">' + escHtml(x.home) + '</button><span class="breadcrumbs-sep">/</span><span>' + escHtml(c.legalPage.title) + '</span></nav>' +
       '<div class="page-head"><div><p class="t-micro-sm page-eyebrow">' + escHtml(c.legalPage.eyebrow) + '</p><h1 class="page-title">' + escHtml(c.legalPage.title) + '</h1></div></div>' +
       tabBar +
       '<article class="arch-panel arch-panel--cream">' +
         '<h2 class="t-h2" style="margin-bottom:14px;">' + escHtml(active.heading) + '</h2>' +
-        '<p style="font-size:14px; line-height:1.75; color:var(--tll-ink);">' + escHtml(active.body) + '</p>' +
+        '<p style="font-size:14px; line-height:1.75; color:var(--tll-ink);">' + escHtml(bodyText) + '</p>' +
       '</article>';
 
     mount.querySelectorAll('[data-b-legal]').forEach(function (btn) {
@@ -1890,7 +2044,7 @@
   function renderSearchResults(query) {
     var tagsEl = document.getElementById('search-quick-tags');
     if (tagsEl) {
-      tagsEl.innerHTML = ['Linen', 'Silk', 'Cupro', 'Dress', 'Kimono', 'Signature'].map(function (tag) {
+      tagsEl.innerHTML = ['Linen', 'Silk', 'Cupro', 'Dress', 'Kaftan', 'Signature'].map(function (tag) {
         return '<button type="button" class="filter-pill" data-search-tag="' + tag + '">' + tag + '</button>';
       }).join('');
     }
@@ -1938,13 +2092,29 @@
   var zoomState = { frameIdx: 0, level: 1, frames: [] };
   function openZoomLightbox(skuId, frameIdx) {
     var sku = getSku(skuId || state.activeSkuId);
-    zoomState.frames = [
-      { src: sku.image, label: '01 Studio Silhouette' },
-      { src: sku.altImage, label: '02 Movement Drape' },
-      { src: sku.macroImage, label: '03 Macro Fabric Weave (' + sku.fabricWeight + ')' }
-    ];
-    zoomState.frameIdx = typeof frameIdx === 'number' ? frameIdx : 2;
-    zoomState.level = zoomState.frameIdx === 2 ? 2 : 1;
+    var activeColor = (sku.id === state.activeSkuId ? state.selectedColor : state.cardSelectedColor[sku.id]) || sku.colors[0].name;
+    var gallery = DATA.getCardGalleryForColor(sku, activeColor);
+    zoomState.frames = gallery.map(function (g, idx) {
+      var num = idx + 1;
+      var prefix = (num < 10 ? '0' : '') + num;
+      return { src: g.src, type: g.type, label: prefix + ' ' + g.label };
+    });
+    var targetIdx = 0;
+    if (frameIdx === 'macro') {
+      targetIdx = -1;
+      for (var fi = 0; fi < gallery.length; fi++) {
+        if (gallery[fi].type === 'fabric') {
+          targetIdx = fi;
+          break;
+        }
+      }
+      if (targetIdx === -1) targetIdx = Math.max(0, gallery.length - 1);
+    } else if (typeof frameIdx === 'number' && frameIdx >= 0 && frameIdx < gallery.length) {
+      targetIdx = frameIdx;
+    }
+    zoomState.frameIdx = targetIdx;
+    var chosen = zoomState.frames[targetIdx];
+    zoomState.level = chosen && chosen.type === 'fabric' ? 2 : 1;
     renderZoomLightbox(sku);
     openOverlay('modal-zoom');
   }
@@ -2095,12 +2265,6 @@
         return;
       }
 
-      // Explore all fabrics action
-      if (target.closest('[data-action="explore-fabric"]')) {
-        navigateTo('catalog', { resetFilters: true, viewMode: 'fabric' });
-        return;
-      }
-
       // Open modals/drawers via data-action
       var actEl = target.closest('[data-action]');
       if (actEl) {
@@ -2134,6 +2298,7 @@
       // Product Card swatches, wishlist, quick-add
       var cardSwatch = target.closest('[data-card-swatch]');
       if (cardSwatch) {
+        e.stopPropagation();
         var sId = cardSwatch.getAttribute('data-card-swatch');
         state.cardSelectedColor[sId] = cardSwatch.getAttribute('data-color-name');
         saveState();
@@ -2145,12 +2310,14 @@
 
       var wishToggle = target.closest('[data-toggle-wish]');
       if (wishToggle) {
+        e.stopPropagation();
         toggleWishlist(wishToggle.getAttribute('data-toggle-wish'));
         return;
       }
 
       var quickBtn = target.closest('[data-quickadd-sku]');
       if (quickBtn) {
+        e.stopPropagation();
         addToBag(quickBtn.getAttribute('data-quickadd-sku'), quickBtn.getAttribute('data-quickadd-size'));
         return;
       }
@@ -2161,7 +2328,7 @@
         return;
       }
 
-      // Filter Drawer controls
+      // Category Bar & Filter Drawer controls
       var fCat = target.closest('[data-filter-cat]');
       if (fCat) { state.filters.category = fCat.getAttribute('data-filter-cat'); saveState(); renderCatalog(); return; }
       var fTier = target.closest('[data-filter-tier]');
@@ -2309,22 +2476,11 @@
     onClick('mobile-menu-trigger', function () { openOverlay('drawer-mobile-nav'); });
     onClick('overlay-backdrop', function () { closeAllOverlays(); });
     onClick('catalog-mode-toggle', function () {
-      state.catalogViewMode = state.catalogViewMode === 'model' ? 'fabric' : 'model';
+      state.catalogViewMode = state.catalogViewMode === 'model' ? 'product' : 'model';
       saveState();
       renderCatalog();
     });
 
-    document.addEventListener('click', function (e) {
-      var modeBtn = e.target.closest('[data-card-mode]');
-      if (!modeBtn) return;
-      var nextMode = modeBtn.getAttribute('data-card-mode') || 'product';
-      if (state.cardDisplayMode === nextMode) return;
-      state.cardDisplayMode = nextMode;
-      saveState();
-      syncCardModeUi();
-      if (state.view === 'home') renderHome();
-      if (state.view === 'catalog') renderCatalog();
-    });
     onClick('catalog-filter-toggle', function () {
       state.filterOpen = !state.filterOpen;
       renderCatalog();
@@ -2355,8 +2511,8 @@
       addToBag(state.activeSkuId, state.selectedSize, state.selectedColor);
     });
     onClick('pdp-wish-btn', function () { toggleWishlist(state.activeSkuId); });
-    onClick('pdp-macro-btn', function () { openZoomLightbox(state.activeSkuId, 2); });
-    onClick('pdp-mobile-zoom-btn', function () { openZoomLightbox(state.activeSkuId, 2); });
+    onClick('pdp-macro-btn', function () { openZoomLightbox(state.activeSkuId, 'macro'); });
+    onClick('pdp-mobile-zoom-btn', function () { openZoomLightbox(state.activeSkuId, 'macro'); });
 
     var mobSizeSel = document.getElementById('mobile-sticky-size');
     if (mobSizeSel) {

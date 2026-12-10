@@ -332,15 +332,17 @@
     var map = {
       es: {
         'Dresses': 'Vestidos',
-        'Shirts & Tops': 'Camisas y Tops',
-        'Trousers & Skirts': 'Pantalones y Faldas',
-        'Kimonos & Kaftans': 'Kimonos y Kaftanes'
+        'Trousers': 'Pantalones',
+        'Skirts': 'Faldas',
+        'Shirts': 'Camisas',
+        'Tops': 'Tops'
       },
       ru: {
         'Dresses': 'Платья',
-        'Shirts & Tops': 'Рубашки и топы',
-        'Trousers & Skirts': 'Брюки и юбки',
-        'Kimonos & Kaftans': 'Кимоно и кафтаны'
+        'Trousers': 'Брюки',
+        'Skirts': 'Юбки',
+        'Shirts': 'Рубашки',
+        'Tops': 'Топы'
       }
     };
     return (map[state.lang] && map[state.lang][catKey]) || catKey;
