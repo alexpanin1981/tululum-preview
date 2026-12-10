@@ -45,6 +45,7 @@
         { id: 'shopping', title: 'Easy Shopping', sub: 'Simple and effortless checkout' }
       ],
       archiveTitle: 'Between Places SS27 Showcase',
+      showcaseTitle: 'Ten Silhouettes in Motion',
       modelsLabel: 'models',
       modelLabel: 'model',
       viewModel: 'MODEL / GARMENT · MODEL',
@@ -115,6 +116,7 @@
         { id: 'shopping', title: 'Easy Shopping', sub: 'Proceso de compra sencillo y cómodo' }
       ],
       archiveTitle: 'Vitrina Between Places SS27',
+      showcaseTitle: 'Diez Siluetas en Movimiento',
       modelsLabel: 'modelos',
       modelLabel: 'modelo',
       viewModel: 'MODELO / PRENDA · MODELO',
@@ -185,6 +187,7 @@
         { id: 'shopping', title: 'Easy Shopping', sub: 'Простой и удобный процесс покупки' }
       ],
       archiveTitle: 'Витрина Between Places SS27',
+      showcaseTitle: 'Десять силуэтов в движении',
       modelsLabel: 'моделей',
       modelLabel: 'модель',
       viewModel: 'МОДЕЛЬ / ИЗДЕЛИЕ · МОДЕЛЬ',
@@ -694,8 +697,98 @@
     });
   }
 
+  var SHOWCASE_SLIDER_IDS = [
+    'solstice-hand-finished-silk-linen-kaftan-kimono',
+    'paloma-wide-leg-linen-viscose-trousers',
+    'vespera-artisanal-whipstitch-maxi-dress',
+    'alba-relaxed-poplin-atelier-shirt',
+    'talia-embroidered-silk-chiffon-midi-dress',
+    'kira-wrap-waist-silk-viscose-skirt',
+    'maris-draped-cupro-column-dress',
+    'sora-raw-seam-cotton-voile-top',
+    'lina-everyday-linen-midi-dress',
+    'nysa-whipstitch-linen-tank'
+  ];
+  var showcaseSliderState = { index: 0, total: 10, wheelLock: 0 };
+
+  function getShowcaseSkus() {
+    var seen = {};
+    var list = [];
+    SHOWCASE_SLIDER_IDS.forEach(function (id) {
+      var sku = getSku(id);
+      if (sku && !seen[sku.id]) {
+        seen[sku.id] = true;
+        list.push(sku);
+      }
+    });
+    (DATA.skus || []).forEach(function (sku) {
+      if (sku && !seen[sku.id]) {
+        seen[sku.id] = true;
+        list.push(sku);
+      }
+    });
+    return list;
+  }
+
+  function getShowcaseVisibleCount() {
+    return window.innerWidth <= 1024 ? 2 : 4;
+  }
+
+  function getShowcaseStepCount() {
+    return window.innerWidth <= 1024 ? 2 : 1;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function updateShowcaseSlider() {
+    var total = showcaseSliderState.total || 10;
+    var vis = getShowcaseVisibleCount();
+    var maxIdx = Math.max(0, total - vis);
+    if (showcaseSliderState.index > maxIdx) showcaseSliderState.index = maxIdx;
+    if (showcaseSliderState.index < 0) showcaseSliderState.index = 0;
+    var idx = showcaseSliderState.index;
+
+    var gridEl = document.getElementById('home-showcase-grid');
+    if (gridEl) {
+      gridEl.style.transform = 'translate3d(-' + ((idx * 100) / vis) + '%, 0, 0)';
+    }
+
+    var countText = pad2(idx + 1) + '–' + pad2(Math.min(total, idx + vis)) + ' / ' + pad2(total);
+    setText('showcase-slider-count', countText);
+    setText('showcase-slider-count-bottom', countText);
+
+    ['showcase-prev', 'showcase-prev-bottom'].forEach(function (btnId) {
+      var btn = document.getElementById(btnId);
+      if (btn) btn.disabled = idx <= 0;
+    });
+    ['showcase-next', 'showcase-next-bottom'].forEach(function (btnId) {
+      var btn = document.getElementById(btnId);
+      if (btn) btn.disabled = idx >= maxIdx;
+    });
+
+    var thumbWidth = (vis / total) * 100;
+    var thumbLeft = maxIdx > 0 ? (idx / maxIdx) * (100 - thumbWidth) : 0;
+    var thumbEl = document.getElementById('showcase-progress-thumb');
+    if (thumbEl) {
+      thumbEl.style.width = thumbWidth + '%';
+      thumbEl.style.left = thumbLeft + '%';
+    }
+    var trackEl = document.getElementById('showcase-progress-track');
+    if (trackEl) {
+      trackEl.setAttribute('aria-valuemax', String(Math.max(1, maxIdx + 1)));
+      trackEl.setAttribute('aria-valuenow', String(idx + 1));
+    }
+  }
+
+  function stepShowcaseSlider(dir) {
+    showcaseSliderState.index += dir * getShowcaseStepCount();
+    updateShowcaseSlider();
+  }
+
   // ------------------------------------------------------------------------
-  // View 1: #home (Hero -> Manifesto -> 4 Interactive Cards -> Categories -> Fullscreen Atelier)
+  // View 1: #home (Hero -> Manifesto -> 10-Item Slider -> Categories -> Fullscreen Atelier)
   // ------------------------------------------------------------------------
   function renderHome() {
     var c = t();
@@ -714,20 +807,22 @@
     setText('narrative-body', c.narrative.body);
     setText('narrative-cta', c.narrative.cta);
 
-    // Block 2B: Showcase (4 Interactive Model/Garment Cards — Title only, click for garment & sizes)
+    // Block 2B: Showcase (All 10 Interactive Model/Garment Cards in Horizontal Slider)
     setText('showcase-eyebrow', c.showcase.eyebrow);
-    setText('showcase-heading', c.showcase.title);
+    setText('showcase-heading', x.showcaseTitle || c.showcase.title);
     setText('showcase-card-hint', getCardUiCopy().hint);
     setText('showcase-view-all-top', x.viewCollection);
     setText('showcase-view-all-bottom', x.viewCollection);
 
     var showcaseWrap = document.getElementById('home-showcase-grid');
     if (showcaseWrap) {
-      var ids = ed.showcaseIds || [];
-      showcaseWrap.innerHTML = ids.map(function (id) {
-        return renderProductCardHtml(getSku(id), 'home');
+      var skus = getShowcaseSkus();
+      showcaseWrap.innerHTML = skus.map(function (sku) {
+        return renderProductCardHtml(sku, 'home');
       }).join('');
       bindCardGalleryInteractions(showcaseWrap, 'model', 'home');
+      showcaseSliderState.total = skus.length;
+      updateShowcaseSlider();
     }
 
     // Block 3A: Two Standalone Category Cards (Skirts & Dresses)
@@ -2607,6 +2702,48 @@
         zStage.classList.remove('is-loupe-active');
       });
     }
+
+    onClick('showcase-prev', function () { stepShowcaseSlider(-1); });
+    onClick('showcase-prev-bottom', function () { stepShowcaseSlider(-1); });
+    onClick('showcase-next', function () { stepShowcaseSlider(1); });
+    onClick('showcase-next-bottom', function () { stepShowcaseSlider(1); });
+
+    var trackEl = document.getElementById('showcase-progress-track');
+    if (trackEl) {
+      trackEl.addEventListener('click', function (e) {
+        var rect = trackEl.getBoundingClientRect();
+        if (!rect.width) return;
+        var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        var maxIdx = Math.max(0, (showcaseSliderState.total || 10) - getShowcaseVisibleCount());
+        showcaseSliderState.index = Math.round(ratio * maxIdx);
+        updateShowcaseSlider();
+      });
+      trackEl.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepShowcaseSlider(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepShowcaseSlider(1);
+        }
+      });
+    }
+
+    var viewportEl = document.getElementById('showcase-slider-viewport');
+    if (viewportEl) {
+      viewportEl.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 22) {
+          e.preventDefault();
+          var now = Date.now();
+          if (now - showcaseSliderState.wheelLock > 380) {
+            showcaseSliderState.wheelLock = now;
+            stepShowcaseSlider(e.deltaX > 0 ? 1 : -1);
+          }
+        }
+      }, { passive: false });
+    }
+
+    window.addEventListener('resize', updateShowcaseSlider);
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeAllOverlays();

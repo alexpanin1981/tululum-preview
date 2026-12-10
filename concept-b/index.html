@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210-4">
+  <link rel="stylesheet" href="styles.css?v=20261210-5">
   <script>
     window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
   </script>
@@ -100,19 +100,52 @@
         </div>
       </section>
 
-      <!-- Block 2B: Showcase (Витрина — 4 Featured Silhouettes) -->
+      <!-- Block 2B: Showcase (Витрина — 10-Item Edge-to-Edge Horizontal Slider) -->
       <section class="showcase-section" aria-labelledby="showcase-heading">
         <div class="showcase-head">
           <div>
             <p class="t-micro-sm" style="color:var(--muted);" id="showcase-eyebrow">Curated Showcase · Between Places SS27</p>
-            <h2 class="showcase-title" id="showcase-heading">Four Silhouettes in Motion</h2>
+            <h2 class="showcase-title" id="showcase-heading">Ten Silhouettes in Motion</h2>
             <p class="showcase-hint" id="showcase-card-hint">Click a piece for garment view &amp; sizes · Use arrows or swipe to browse</p>
           </div>
           <div class="showcase-head__actions">
+            <div class="showcase-slider-nav" aria-label="Showcase slider controls">
+              <button type="button" class="showcase-nav-btn" id="showcase-prev" aria-label="Previous items">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+                </svg>
+              </button>
+              <span class="showcase-slider-count" id="showcase-slider-count">01–04 / 10</span>
+              <button type="button" class="showcase-nav-btn" id="showcase-next" aria-label="Next items">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+                </svg>
+              </button>
+            </div>
             <button type="button" class="u-link-underline" data-nav="collection" data-filter-reset="true" id="showcase-view-all-top">View Collection</button>
           </div>
         </div>
-        <div class="showcase-grid" id="home-showcase-grid"></div>
+        <div class="showcase-slider-viewport" id="showcase-slider-viewport">
+          <div class="showcase-grid showcase-grid--slider" id="home-showcase-grid"></div>
+        </div>
+        <div class="showcase-slider-bar">
+          <div class="showcase-progress-track" id="showcase-progress-track" role="slider" tabindex="0" aria-label="Showcase collection position" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+            <span class="showcase-progress-thumb" id="showcase-progress-thumb"></span>
+          </div>
+          <div class="showcase-slider-bar__controls">
+            <button type="button" class="showcase-nav-btn showcase-nav-btn--sm" id="showcase-prev-bottom" aria-label="Previous items">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <span class="showcase-slider-count" id="showcase-slider-count-bottom">01–04 / 10</span>
+            <button type="button" class="showcase-nav-btn showcase-nav-btn--sm" id="showcase-next-bottom" aria-label="Next items">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+              </svg>
+            </button>
+          </div>
+        </div>
         <div class="showcase-foot">
           <button type="button" class="btn-outlined" data-nav="collection" data-filter-reset="true" id="showcase-view-all-bottom">View Collection</button>
         </div>
@@ -783,7 +816,7 @@
     <button type="button" class="toast-banner__action" id="toast-action-btn" hidden>View</button>
   </div>
 
-  <script src="../shared/catalog-data.js?v=20261210-4"></script>
-  <script src="app.js?v=20261210-4"></script>
+  <script src="../shared/catalog-data.js?v=20261210-5"></script>
+  <script src="app.js?v=20261210-5"></script>
 </body>
 </html>
