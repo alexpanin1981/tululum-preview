@@ -724,8 +724,6 @@ body.announcement-dismissed .site-main.has-chrome-offset {
 }
 
 .showcase-head {
-  max-width: 1560px;
-  margin: 0 auto;
   padding: 0 32px 24px;
   display: flex;
   align-items: flex-end;
@@ -744,30 +742,27 @@ body.announcement-dismissed .site-main.has-chrome-offset {
 }
 
 .showcase-grid {
-  max-width: 1560px;
-  margin: 0 auto;
-  padding: 0 32px;
+  width: 100%;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 18px;
+  column-gap: 0px;
   row-gap: 28px;
 }
 
 .showcase-foot {
-  max-width: 1560px;
-  margin: 0 auto;
   padding: 40px 32px 0;
   text-align: center;
 }
 
-/* Block 3A: Two Standalone Category Cards (Skirts & Dresses) */
+/* Block 3A: Two Standalone Category Cards (Skirts & Dresses) — Full-Bleed Edge-to-Edge */
 .category-split {
-  max-width: 1560px;
-  margin: 0 auto;
-  padding: 28px 32px 88px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 0;
   background-color: var(--bg-canvas);
   border: none;
 }
@@ -785,7 +780,7 @@ body.announcement-dismissed .site-main.has-chrome-offset {
 .category-card__media {
   width: 100%;
   aspect-ratio: 3 / 4;
-  max-height: 760px;
+  max-height: 860px;
   overflow: hidden;
   background-color: var(--tll-cream);
 }
@@ -1051,8 +1046,6 @@ body.announcement-dismissed .catalog-toolbar-wrap {
 }
 
 .catalog-categories-bar__inner {
-  max-width: 1560px;
-  margin: 0 auto;
   padding: 12px 32px;
   display: flex;
   align-items: center;
@@ -1087,8 +1080,6 @@ body.announcement-dismissed .catalog-toolbar-wrap {
 }
 
 .catalog-toolbar {
-  max-width: 1560px;
-  margin: 0 auto;
   padding: 14px 32px;
   display: flex;
   align-items: center;
@@ -1213,8 +1204,6 @@ body.announcement-dismissed .catalog-toolbar-wrap {
 }
 
 .filter-grid {
-  max-width: 1560px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1.3fr 1fr 1.4fr auto;
   gap: 24px;
@@ -1276,8 +1265,6 @@ body.announcement-dismissed .catalog-toolbar-wrap {
 }
 
 .active-filter-strip {
-  max-width: 1560px;
-  margin: 0 auto;
   padding: 10px 32px;
   display: flex;
   align-items: center;
@@ -1290,15 +1277,14 @@ body.announcement-dismissed .catalog-toolbar-wrap {
   display: none;
 }
 
-/* Catalog Grid: Default 3-Col on 1440px Desktop, Toggleable to 4-Col, 2-Col Mobile */
+/* Catalog Grid: Default 3-Col on Desktop, Toggleable to 4-Col, 2-Col Mobile — Full-Bleed Edge-to-Edge */
 .catalog-grid {
-  max-width: 1560px;
-  margin: 0 auto;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: 18px;
-  row-gap: 32px;
-  padding: 24px 32px 64px;
+  column-gap: 0px;
+  row-gap: 28px;
+  padding: 0 0 64px;
   background-color: var(--bg-canvas);
 }
 
@@ -1595,8 +1581,6 @@ body.announcement-dismissed .catalog-toolbar-wrap {
    ========================================================================== */
 
 .pdp-split {
-  max-width: 1560px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
@@ -2159,8 +2143,6 @@ body.announcement-dismissed .pdp-info-sticky {
 }
 
 .curated-header {
-  max-width: 1560px;
-  margin: 0 auto;
   padding: 28px 32px 18px;
   display: flex;
   align-items: center;
@@ -2168,13 +2150,12 @@ body.announcement-dismissed .pdp-info-sticky {
 }
 
 .curated-grid {
-  max-width: 1560px;
-  margin: 0 auto;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: 18px;
+  column-gap: 0;
   row-gap: 24px;
-  padding: 0 32px 48px;
+  padding: 0 0 48px;
 }
 
 .curated-grid.is-cols-2 {
@@ -2492,11 +2473,10 @@ body.is-home-view .site-footer {
 }
 
 .footer-top {
-  max-width: 1560px;
-  margin: 0 auto 48px;
   display: grid;
   grid-template-columns: minmax(300px, 460px) 1fr;
   gap: clamp(32px, 6vw, 96px);
+  margin-bottom: 48px;
 }
 
 .subscribe-seal-head {
@@ -2642,8 +2622,6 @@ body.is-home-view .site-footer {
 }
 
 .footer-bottom {
-  max-width: 1560px;
-  margin: 0 auto;
   padding-top: 24px;
   border-top: var(--border-subtle);
   display: flex;
@@ -3522,8 +3500,8 @@ body.is-home-view .site-footer {
 
   .showcase-grid {
     grid-template-columns: repeat(2, 1fr);
-    padding: 0 12px;
-    column-gap: 10px;
+    padding: 0;
+    column-gap: 0px;
     row-gap: 24px;
   }
 
@@ -3534,8 +3512,8 @@ body.is-home-view .site-footer {
   /* Mobile Category Cards & Atelier Hero */
   .category-split {
     grid-template-columns: 1fr;
-    padding: 16px 16px 56px;
-    gap: 16px;
+    padding: 0;
+    gap: 0;
   }
 
   .atelier-hero-band {
@@ -3610,9 +3588,9 @@ body.is-home-view .site-footer {
   .catalog-grid,
   .catalog-grid.is-cols-4 {
     grid-template-columns: repeat(2, 1fr);
-    column-gap: 10px;
+    column-gap: 0px;
     row-gap: 24px;
-    padding: 16px 12px 48px;
+    padding: 0 0 48px;
   }
 
   .product-card__meta {
@@ -3717,9 +3695,9 @@ body.is-home-view .site-footer {
   .curated-grid.is-cols-2,
   .curated-grid.is-cols-1 {
     grid-template-columns: repeat(2, 1fr);
-    column-gap: 10px;
+    column-gap: 0px;
     row-gap: 20px;
-    padding: 0 12px 32px;
+    padding: 0 0 32px;
   }
 
   /* Mobile Sticky Bottom 56px Action Bar */
@@ -4082,6 +4060,6 @@ body.is-home-view .site-footer {
 }
 
 .product-card--home .product-card__meta {
-  padding: 12px 4px 4px;
+  padding: 10px 14px 4px;
 }
 
