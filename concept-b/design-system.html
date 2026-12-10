@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TULULUM — Concept B Design System | Between Places SS27</title>
+  <meta name="description" content="Complete Design System for TULULUM Concept B (Mediterranean Minimalist, faithfullthebrand.com reference): SangBleu Kingdom + Cygre + Newsreader, 7-color + 3-neutral palette, 4-state client bird logo rules, 11-screen sitemap, and live component playground.">
+  <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
+  </script>
+  <style>
+    .ds-back-link { justify-self: end; white-space: nowrap; display: flex; gap: 14px; align-items: center; }
+    .ds-back-short { display: none; }
+    .ds-subgrid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .ds-sitemap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+    .ds-sitemap-card { border: var(--border-structural); background: var(--bg-canvas); padding: 14px 12px; display: block; transition: background-color var(--transition-fast); }
+    .ds-sitemap-card:hover { background: var(--tll-cream); }
+    .ds-hero-compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+    .ds-hero-mock { position: relative; aspect-ratio: 16 / 10; border: var(--border-structural); overflow: hidden; }
+    .ds-zoom-widget { position: relative; height: 320px; border: var(--border-structural); background-color: var(--tll-cream); overflow: hidden; cursor: crosshair; display: flex; align-items: center; justify-content: center; }
+    .ds-zoom-widget img { width: 100%; height: 100%; object-fit: cover; transition: transform 180ms ease-out; }
+    .ds-zoom-widget.is-loupe-active .zoom-lightbox__loupe { display: block; width: 130px; height: 130px; }
+    #ds-b-manifesto-bird img { height: 84px; width: auto; object-fit: contain; }
+    @media (max-width: 1023px) {
+      .ds-sitemap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .ds-subgrid-2, .ds-hero-compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .ds-header { padding: 0 12px; gap: 8px; }
+      .ds-back-long { display: none; }
+      .ds-back-short { display: inline; font-size: 11px; }
+      .ds-sitemap-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ds-header">
+    <nav class="ds-nav-links" aria-label="Design System Sections">
+      <a href="#sec-colors" class="nav-link">01 Colors</a>
+      <a href="#sec-typography" class="nav-link">02 Typography</a>
+      <a href="#sec-grid" class="nav-link">03 Grid &amp; Sitemap</a>
+      <a href="#sec-identity" class="nav-link">04 Client Bird</a>
+      <a href="#sec-playground" class="nav-link">05 Playground</a>
+    </nav>
+
+    <a href="index.html#home" class="site-header__logo" id="ds-header-logo" aria-label="TULULUM Storefront"></a>
+
+    <div class="ds-back-link">
+      <a href="../concept-a/design-system.html" data-concept-a-link class="u-link-underline"><span class="ds-back-long">&larr; Concept A DS</span><span class="ds-back-short">A &larr;</span></a>
+      <a href="index.html#home" class="u-link-underline"><span class="ds-back-long">Storefront &rarr;</span><span class="ds-back-short">Shop</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Specification Header -->
+    <section class="ds-hero">
+      <div class="ds-hero-grid">
+        <div>
+          <p class="t-micro-sm" style="color:var(--muted); margin-bottom:10px;">TULULUM.EU · CONCEPT B DESIGN SYSTEM V2.0 · BETWEEN PLACES SS27</p>
+          <h1 class="t-h1" style="margin-bottom:16px;">Mediterranean Minimalist</h1>
+          <p class="t-editorial" style="max-width:620px;">
+            Architectural ecommerce system modeled after <em>faithfullthebrand.com</em> and unified under TULULUM&rsquo;s approved tokens: continuous Coconut Milk canvas (<code>#F7F4ED</code>), <code>1px solid #241C19</code> Warm Espresso structural hairlines, Warm Cream (<code>#F1E8D9</code>) narrative bands with the 4-color bird crest, and Dusty Slate (<code>#A1AABC</code>) craft contrast.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; align-items:center;">
+            <span class="t-micro-sm" style="color:var(--muted); margin-right:4px;">Canvas Scenario:</span>
+            <button type="button" class="filter-pill is-active" data-b-theme="alabaster">Coconut Milk #F7F4ED (B Default)</button>
+            <button type="button" class="filter-pill" data-b-theme="cream">Warm Cream #F1E8D9 (Sun-Baked)</button>
+            <button type="button" class="filter-pill" data-b-theme="white">Pure White #FFFFFF (Hybrid A)</button>
+          </div>
+        </div>
+        <div class="arch-panel arch-panel--cream">
+          <p class="t-micro-sm" style="margin-bottom:10px;">Approved Brand Baseline</p>
+          <ul class="pdp-detail-list">
+            <li>Collection Focus: <strong>Between Places SS27</strong> (10 found. pieces)</li>
+            <li>Typography: <strong>SangBleu Kingdom</strong> (Hero/Titles) + <strong>Cygre</strong> (UI) + <strong>Newsreader</strong> (Manifesto)</li>
+            <li>7 Brand Colors + 3 Technical Neutrals with WCAG AA/AAA compliance</li>
+            <li>Header: <strong>Wordmark ONLY</strong> &mdash; 4-color bird appears inside Block 2 &amp; <code>#about</code></li>
+            <li>Catalog Grid: Strict <strong>3-COL Desktop / 2-COL Mobile</strong> + <code>⇄ MODEL / FABRIC</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. 7-Color Palette + 3 Neutrals -->
+    <section class="ds-section" id="sec-colors">
+      <div class="ds-container">
+        <div class="ds-section-head">
+          <div>
+            <p class="t-micro-sm" style="color:var(--muted); margin-bottom:6px;">01 / COLOR ARCHITECTURE &amp; CONTRAST</p>
+            <h2 class="t-h2">7 Brand Colors + 3 Technical Neutrals</h2>
+          </div>
+          <span style="font-size:12px; color:var(--muted);">Click any card to copy token</span>
+        </div>
+
+        <div class="ds-ratio-bar">
+          <div class="ds-ratio-seg" style="background:#F7F4ED; color:#241C19;">65% Coconut Milk / Warm Cream / Warm Sand</div>
+          <div class="ds-ratio-seg" style="background:#241C19; color:#F1E8D9;">25% Espresso / Deep Clay</div>
+          <div class="ds-ratio-seg" style="background:#A1AABC; color:#241C19;">10% Accents</div>
+        </div>
+
+        <div class="ds-palette-grid" id="ds-palette-grid"></div>
+      </div>
+    </section>
+
+    <!-- 02. Typography + Terracotta Stress Test -->
+    <section class="ds-section" id="sec-typography">
+      <div class="ds-container">
+        <div class="ds-section-head">
+          <div>
+            <p class="t-micro-sm" style="color:var(--muted); margin-bottom:6px;">02 / SANGBLEU KINGDOM × CYGRE × NEWSREADER</p>
+            <h2 class="t-h2">Multilingual Typography Hierarchy (EN / ES / RU)</h2>
+          </div>
+        </div>
+
+        <div class="ds-subgrid-2" style="margin-bottom:28px;">
+          <div class="arch-panel" style="background:#EFEAE4; border-color:#C49B73;">
+            <p class="t-micro-sm" style="color:#B1644A; margin-bottom:8px;">LARGE DISPLAY STRESS TEST · #B1644A on #EFEAE4 (3.66:1 AA Large)</p>
+            <div style="font-family:var(--font-display); font-size:44px; line-height:1.05; color:#B1644A;">Between Places SS27</div>
+            <p style="font-size:12px; color:var(--tll-ink); margin-top:8px;">Validated for Display Hero titles (&ge;24px). Never use #B1644A for 12px UI controls.</p>
+          </div>
+          <div class="arch-panel" style="background:#A1AABC;">
+            <p class="t-micro-sm" style="color:#241C19; margin-bottom:8px;">DUSTY SLATE CRAFT CONTRAST · #241C19 on #A1AABC (7.16:1 AAA)</p>
+            <div style="font-family:var(--font-display); font-size:44px; line-height:1.05; color:#241C19;">Between Places SS27</div>
+            <p style="font-size:12px; color:#241C19; margin-top:8px;">Cool 220° balance for Natural Fabrics band, NEW IN tags, and sustainable transparency.</p>
+          </div>
+        </div>
+
+        <div class="ds-type-table">
+          <div class="ds-type-row">
+            <div><strong class="t-micro-sm">HERO DISPLAY · SANGBLEU</strong><div style="font-size:11px; color:var(--muted);">56px Desktop / 38px Mobile</div></div>
+            <div style="font-family:var(--font-display); font-size:48px; line-height:1.04;">Between Places SS27</div>
+            <div style="font-size:11.5px; color:var(--muted);">Latin + CSTM Cyrillic</div>
+          </div>
+          <div class="ds-type-row">
+            <div><strong class="t-micro-sm">PRIMARY UI · CYGRE</strong><div style="font-size:11px; color:var(--muted);">11–13px · +0.08em uppercase</div></div>
+            <div class="t-micro">BETWEEN PLACES SS27 · 3-COL · MODEL / FABRIC · ADD TO BAG</div>
+            <div style="font-size:11.5px; color:var(--muted);">Catalog, PDP Matrix, Forms</div>
+          </div>
+          <div class="ds-type-row">
+            <div><strong class="t-micro-sm">EDITORIAL LEAD · NEWSREADER</strong><div style="font-size:11px; color:var(--muted);">16px Italic / 1.55 leading</div></div>
+            <div class="t-editorial">Not a woman in boho — a contemporary woman carrying free spirit through effortless natural flax and silk.</div>
+            <div style="font-size:11.5px; color:var(--muted);">Manifesto &amp; About story prose</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Grid & 11-Page Storefront Architecture -->
+    <section class="ds-section" id="sec-grid">
+      <div class="ds-container">
+        <div class="ds-section-head">
+          <div>
+            <p class="t-micro-sm" style="color:var(--muted); margin-bottom:6px;">03 / SCREEN ARCHITECTURE &amp; RADII</p>
+            <h2 class="t-h2">3-Col Desktop / 2-Col Mobile &amp; 11 Storefront Screens</h2>
+          </div>
+        </div>
+
+        <div class="ds-subgrid-2">
+          <div class="arch-panel arch-panel--cream">
+            <p class="t-micro-sm" style="margin-bottom:8px;">Catalog Layout Specification</p>
+            <p style="font-size:13px; line-height:1.6;">
+              <strong>Desktop (1440px):</strong> Default 3-column architectural hairline grid with optional 4-col toggle and signature <code>⇄ MODEL / FABRIC</code> global image flip. PDP features sticky info right-column with <code>1px</code> matrix dropdowns; Bag opens right slide-over drawer.
+            </p>
+          </div>
+          <div class="arch-panel">
+            <p class="t-micro-sm" style="margin-bottom:8px;">Mobile (390px) &amp; 0px Radius Rule</p>
+            <p style="font-size:13px; line-height:1.6;">
+              <strong>Mobile (390px):</strong> 2-column catalog grid; PDP swipe gallery positioned strictly above size dropdown + 56px bottom sticky buy bar; clicking Bag opens dedicated <code>#cart</code> screen. Zero border-radius except circular <code>50%</code> fabric swatches &amp; gallery pager dots.
+            </p>
+          </div>
+        </div>
+
+        <div class="ds-sitemap-grid">
+          <a href="index.html#home" class="ds-sitemap-card"><span class="t-micro-sm">01 · #home</span><div style="font-size:13px; margin-top:4px;">Option B1 Hero + 4-Col Bird Band</div></a>
+          <a href="index.html#collection" class="ds-sitemap-card"><span class="t-micro-sm">02 · #collection</span><div style="font-size:13px; margin-top:4px;">3-Col Catalog + MODEL/FABRIC</div></a>
+          <a href="index.html#product/lina-everyday-linen-midi-dress" class="ds-sitemap-card"><span class="t-micro-sm">03 · #product/&lt;id&gt;</span><div style="font-size:13px; margin-top:4px;">1px Matrix + Meters + Pair With</div></a>
+          <a href="index.html#cart" class="ds-sitemap-card"><span class="t-micro-sm">04 · #cart</span><div style="font-size:13px; margin-top:4px;">Dedicated Cart Screen</div></a>
+          <a href="index.html#checkout" class="ds-sitemap-card"><span class="t-micro-sm">05 · #checkout</span><div style="font-size:13px; margin-top:4px;">3-Step Order Checkout</div></a>
+          <a href="index.html#payment-failed" class="ds-sitemap-card"><span class="t-micro-sm">06 · #payment-failed</span><div style="font-size:13px; margin-top:4px;">Terracotta Error + Retry</div></a>
+          <a href="index.html#order-confirmed" class="ds-sitemap-card"><span class="t-micro-sm">07 · #order-confirmed</span><div style="font-size:13px; margin-top:4px;">Confirmed #TUL-2027-0148</div></a>
+          <a href="index.html#about" class="ds-sitemap-card"><span class="t-micro-sm">08 · #about</span><div style="font-size:13px; margin-top:4px;">4-Color Lockup + Slate Craft</div></a>
+          <a href="index.html#shipping-returns" class="ds-sitemap-card"><span class="t-micro-sm">09 · #shipping-returns</span><div style="font-size:13px; margin-top:4px;">EU / UK / US Delivery Matrix</div></a>
+          <a href="index.html#contact" class="ds-sitemap-card"><span class="t-micro-sm">10 · #contact</span><div style="font-size:13px; margin-top:4px;">Client Care &amp; Concierge Form</div></a>
+          <a href="index.html#legal" class="ds-sitemap-card"><span class="t-micro-sm">11 · #legal</span><div style="font-size:13px; margin-top:4px;">4 Tabbed Legal Policies</div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Authentic Client Bird Logo System -->
+    <section class="ds-section" id="sec-identity">
+      <div class="ds-container">
+        <div class="ds-section-head">
+          <div>
+            <p class="t-micro-sm" style="color:var(--muted); margin-bottom:6px;">04 / CLIENT BIRD LOGO PLACEMENT</p>
+            <h2 class="t-h2">Option B1+B2 Logo Distribution (Wordmark-Only Header)</h2>
+          </div>
+        </div>
+
+        <div class="ds-logo-cards" id="ds-logo-cards"></div>
+
+        <div class="ds-hero-compare">
+          <div class="ds-hero-mock">
+            <img id="ds-b-hero-good" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%; height:100%; object-fit:cover; object-position:center 22%;" alt="Option B1 Clean Hero">
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(36,28,25,0.12) 0%, rgba(36,28,25,0.68) 100%); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px; color:#FFFFFF;">
+              <span style="background:#241C19; color:#F7F4ED; padding:4px 10px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;">APPROVED · OPTION B1+B2</span>
+              <div style="font-family:var(--font-display); font-size:32px; line-height:1.05;">Between Places SS27</div>
+              <p style="font-size:12px; max-width:340px; margin-top:8px;">Hero stays pure editorial photography; the 4-color bird greets visitors right below on solid #F1E8D9 Warm Cream.</p>
+            </div>
+          </div>
+
+          <div class="ds-hero-mock" style="background:#F1E8D9; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:28px;">
+            <div id="ds-b-manifesto-bird" style="margin-bottom:12px;"></div>
+            <span style="background:#783E37; color:#F1E8D9; padding:4px 10px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;">BLOCK 2 · SOLID #F1E8D9 SURFACE</span>
+            <div style="font-family:var(--font-editorial); font-size:20px; max-width:360px;">Full 4-color illustrated bird plumage preserved at full vibrancy without photo background interference.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Interactive Concept B Component Playground -->
+    <section class="ds-section" id="sec-playground" style="border-bottom:none;">
+      <div class="ds-container">
+        <div class="ds-section-head">
+          <div>
+            <p class="t-micro-sm" style="color:var(--muted); margin-bottom:6px;">05 / LIVE COMPONENT PLAYGROUND</p>
+            <h2 class="t-h2">1px Action Matrix, Garment Meters &amp; Macro Fabric Loupe</h2>
+          </div>
+          <select id="pg-b-sku-select" class="toolbar-select" aria-label="Select Garment Specimen"></select>
+        </div>
+
+        <div class="ds-playground-grid">
+          <div class="ds-box">
+            <div class="ds-box__label">
+              <span>4-Row Garment Attribute Meters &amp; 1px Matrix</span>
+              <span id="pg-b-sku-meta" class="t-micro-sm"></span>
+            </div>
+
+            <div class="pdp-action-matrix" style="margin-bottom:22px;">
+              <div class="pdp-matrix-top">
+                <div class="pdp-dropdown-cell">
+                  <button type="button" class="pdp-dropdown-trigger" id="pg-b-size-btn">
+                    <span class="pdp-dropdown-val" id="pg-b-size-lbl">SIZE: S</span>
+                    <span>⌄</span>
+                  </button>
+                </div>
+                <div class="pdp-dropdown-cell">
+                  <button type="button" class="pdp-dropdown-trigger" id="pg-b-color-btn">
+                    <span class="pdp-dropdown-val" id="pg-b-color-lbl">Warm Cream</span>
+                    <span>⌄</span>
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="pdp-add-btn" id="pg-b-add-btn">
+                <span>ADD TO BAG</span>
+                <span id="pg-b-price">€170</span>
+              </button>
+            </div>
+
+            <div class="garment-meters" id="pg-b-meters"></div>
+          </div>
+
+          <div class="ds-box">
+            <div class="ds-box__label">
+              <span>⇄ MODEL / FABRIC Card Flip &amp; Macro Loupe (1× / 2× / 3×)</span>
+              <button type="button" class="mode-toggle-btn" id="pg-b-flip-btn">⇄ MODEL / FABRIC</button>
+            </div>
+
+            <div class="ds-zoom-widget" id="pg-b-zoom-box">
+              <img id="pg-b-zoom-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Garment macro inspection">
+              <div class="zoom-lightbox__loupe" id="pg-b-loupe"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px;">
+              <div class="zoom-controls">
+                <button type="button" class="zoom-level-btn is-active" data-pg-z="1">1X</button>
+                <button type="button" class="zoom-level-btn" data-pg-z="2">2X</button>
+                <button type="button" class="zoom-level-btn" data-pg-z="3">3X</button>
+              </div>
+              <span style="font-size:11.5px; color:var(--muted);" id="pg-b-fabric-lbl">Hover across image to inspect natural fiber weave</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-top:32px;">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <div class="footer-brand-seal">
+        <span id="ds-b-footer-bird"></span>
+        <span>&copy; TULULUM 2027 · CONCEPT B DESIGN SYSTEM · BETWEEN PLACES SS27</span>
+      </div>
+      <div class="footer-socials">
+        <a href="index.html#home">Open Storefront &rarr;</a>
+        <a href="../concept-a/design-system.html" data-concept-a-link>Compare Concept A &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-banner" id="ds-b-toast" hidden><span id="ds-b-toast-msg">Copied</span></div>
+
+  <script src="../shared/catalog-data.js"></script>
+  <script>
+    (function () {
+      var DATA = window.TULULUM_DATA;
+      if (!DATA) return;
+
+      var path = window.location.pathname || '';
+      if (path.indexOf('/concept-b/') !== -1 && path.indexOf('concept-b-faithfull') === -1) {
+        document.querySelectorAll('[data-concept-a-link]').forEach(function (a) {
+          a.setAttribute('href', '../concept-a/design-system.html');
+        });
+      }
+
+      function toast(msg) {
+        var b = document.getElementById('ds-b-toast');
+        var m = document.getElementById('ds-b-toast-msg');
+        if (!b || !m) return;
+        m.textContent = msg;
+        b.hidden = false;
+        setTimeout(function () { b.hidden = true; }, 2200);
+      }
+
+      document.getElementById('ds-header-logo').innerHTML = DATA.brandLogo('wordmark-dark', 'TULULUM');
+      document.getElementById('ds-b-hero-good').src = DATA.editorial.heroB;
+      document.getElementById('ds-b-manifesto-bird').innerHTML = DATA.brandLogo('bird-color', 'TULULUM 4-Color Bird');
+      document.getElementById('ds-b-footer-bird').innerHTML = DATA.brandLogo('bird-mono-clay', 'TULULUM Bird');
+
+      // Render 7 brand + 3 technical neutral swatches
+      var allColors = DATA.palette.brandPalette.concat(DATA.palette.technicalNeutrals);
+      var neutralBadges = { '#FFFFFF': '16.73:1 AAA', '#241C19': '16.73:1 AAA', '#6B6059': '6.10:1 AA' };
+      document.getElementById('ds-palette-grid').innerHTML = allColors.map(function (c) {
+        var isDark = ['#783E37', '#A14C3C', '#241C19', '#6B6059'].indexOf(c.hex) !== -1;
+        var fg = isDark ? '#F1E8D9' : '#241C19';
+        var badgeText = c.hex === '#A14C3C' ? c.contrastWhite : (neutralBadges[c.hex] || c.contrastInk || c.contrastWhite || 'AA');
+        return (
+          '<button type="button" class="ds-color-card" style="text-align:left;" data-b-copy="' + c.hex + ' (' + c.token + ')">' +
+            '<div class="ds-color-chip" style="background:' + c.hex + '; color:' + fg + ';">' +
+              '<strong>' + c.hex + '</strong>' +
+              '<span style="font-size:10px; background:rgba(255,255,255,0.92); color:#241C19; padding:2px 6px; border:1px solid #C49B73;">' + badgeText + '</span>' +
+            '</div>' +
+            '<div class="ds-color-meta">' +
+              '<strong style="font-family:var(--font-display); font-size:18px;">' + c.name + '</strong>' +
+              '<code style="font-size:11px; color:var(--muted);">' + c.token + '</code>' +
+              '<span style="font-size:11.5px; line-height:1.45; margin-top:4px;">' + c.role + '</span>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join('');
+
+      document.querySelectorAll('[data-b-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = this.getAttribute('data-b-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).catch(function () {});
+          toast('Copied ' + v);
+        });
+      });
+
+      // Logo Cards
+      document.getElementById('ds-logo-cards').innerHTML = [
+        { bg: '#F7F4ED', fg: '#241C19', title: 'Header (#F7F4ED / Overlay)', desc: 'Wordmark ONLY — zero bird icon clutter', html: '<img src="' + DATA.photo('brand/logo-wordmark-dark.png') + '" alt="TULULUM Wordmark" style="height:22px; width:auto;" />' },
+        { bg: '#F1E8D9', fg: '#241C19', title: 'Manifesto & About (#F1E8D9)', desc: 'Full 4-color bird crest on warm cream', html: '<img src="' + DATA.photo('brand/logo-lockup-color.png') + '" alt="TULULUM 4-Color Lockup" style="height:84px; width:auto;" />' },
+        { bg: '#F7F4ED', fg: '#241C19', title: 'Subscribe Seal (Concept B)', desc: 'Monochrome Deep Clay silhouette', html: '<img src="' + DATA.photo('brand/logo-bird-mono-clay.png') + '" alt="TULULUM Clay Bird" style="height:78px; width:auto;" />' },
+        { bg: '#783E37', fg: '#F1E8D9', title: 'Dark Footer / Contrast', desc: 'Monochrome cream lockup', html: '<img src="' + DATA.photo('brand/logo-lockup-mono-cream.png') + '" alt="TULULUM Mono Cream" style="height:84px; width:auto;" />' }
+      ].map(function (c) {
+        return (
+          '<div class="ds-logo-card" style="background:' + c.bg + '; color:' + c.fg + ';">' +
+            '<div style="width:100%; height:88px; display:flex; align-items:center; justify-content:center;">' + c.html + '</div>' +
+            '<div><div class="t-micro-sm">' + c.title + '</div><div style="font-size:11px; opacity:0.85; margin-top:4px;">' + c.desc + '</div></div>' +
+          '</div>'
+        );
+      }).join('');
+
+      // Scenario canvas toggle
+      document.querySelectorAll('[data-b-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = this.getAttribute('data-b-theme');
+          document.querySelectorAll('[data-b-theme]').forEach(function (b) { b.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          if (mode === 'alabaster') document.documentElement.style.setProperty('--bg-canvas', '#F7F4ED');
+          else if (mode === 'cream') document.documentElement.style.setProperty('--bg-canvas', '#F1E8D9');
+          else document.documentElement.style.setProperty('--bg-canvas', '#FFFFFF');
+          toast('Concept B Canvas: ' + mode.toUpperCase());
+        });
+      });
+
+      // Playground SKU switcher
+      var pgSelect = document.getElementById('pg-b-sku-select');
+      pgSelect.innerHTML = DATA.skus.map(function (s, i) {
+        return '<option value="' + s.id + '"' + (i === 5 ? ' selected' : '') + '>' + s.name + ' (€' + s.priceEur + ')</option>';
+      }).join('');
+
+      var pgState = { sku: DATA.skus[5], fabricMode: false, zoom: 1 };
+
+      function renderPg() {
+        var sku = pgState.sku;
+        document.getElementById('pg-b-sku-meta').textContent = sku.tier.toUpperCase() + ' · ' + sku.sku;
+        document.getElementById('pg-b-size-lbl').textContent = 'SIZE: ' + sku.sizes[0].size;
+        document.getElementById('pg-b-color-lbl').textContent = sku.colors[0].name;
+        document.getElementById('pg-b-price').textContent = DATA.formatPrice(sku, 'EUR');
+        document.getElementById('pg-b-fabric-lbl').textContent = sku.fabricComposition;
+
+        var src = pgState.fabricMode ? sku.macroImage : sku.image;
+        var img = document.getElementById('pg-b-zoom-img');
+        img.src = src;
+        img.style.transform = 'scale(' + pgState.zoom + ')';
+        document.getElementById('pg-b-loupe').style.backgroundImage = 'url("' + src + '")';
+
+        var order = [
+          { key: 'fit', title: 'Silhouette Fit' },
+          { key: 'drape', title: 'Textile Drape' },
+          { key: 'opacity', title: 'Opacity / Lining' },
+          { key: 'weight', title: 'Fabric Weight' }
+        ];
+        document.getElementById('pg-b-meters').innerHTML = order.map(function (r) {
+          var m = sku.meters[r.key];
+          var segs = [1, 2, 3, 4, 5].map(function (st) { return '<div class="meter-seg' + (st === m.level ? ' is-active' : '') + '"></div>'; }).join('');
+          return '<div class="meter-row"><div class="meter-row__head"><span class="meter-row__label">' + r.title + '</span><span class="meter-row__val">' + m.label + '</span></div><div class="meter-track">' + segs + '</div></div>';
+        }).join('');
+      }
+
+      pgSelect.addEventListener('change', function () {
+        pgState.sku = DATA.skus.find(function (s) { return s.id === pgSelect.value; }) || DATA.skus[0];
+        renderPg();
+      });
+
+      document.getElementById('pg-b-flip-btn').addEventListener('click', function () {
+        pgState.fabricMode = !pgState.fabricMode;
+        this.classList.toggle('is-fabric', pgState.fabricMode);
+        renderPg();
+      });
+
+      document.querySelectorAll('[data-pg-z]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-pg-z]').forEach(function (b) { b.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          pgState.zoom = Number(this.getAttribute('data-pg-z')) || 1;
+          renderPg();
+        });
+      });
+
+      document.getElementById('pg-b-add-btn').addEventListener('click', function () {
+        toast('Demo Add to Bag: ' + pgState.sku.name);
+      });
+
+      var zBox = document.getElementById('pg-b-zoom-box');
+      zBox.addEventListener('mousemove', function (e) {
+        var loupe = document.getElementById('pg-b-loupe');
+        var rect = zBox.getBoundingClientRect();
+        var rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        var ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        zBox.classList.add('is-loupe-active');
+        loupe.style.left = (e.clientX - rect.left - 65) + 'px';
+        loupe.style.top = (e.clientY - rect.top - 65) + 'px';
+        loupe.style.backgroundSize = (pgState.zoom * 220) + '%';
+        loupe.style.backgroundPosition = (rx * 100) + '% ' + (ry * 100) + '%';
+      });
+      zBox.addEventListener('mouseleave', function () { zBox.classList.remove('is-loupe-active'); });
+
+      renderPg();
+    })();
+  </script>
+</body>
+</html>

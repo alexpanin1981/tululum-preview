@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TULULUM — Between Places SS27 | Editorial Atelier</title>
+  <meta name="description" content="TULULUM Modern Bohemian luxury womenswear. Between Places SS27 — handcrafted in natural European flax linen, organic cotton voile, and mulberry silk in Istanbul.">
+  <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
+  </script>
+  <script src="../shared/catalog-data.js"></script>
+</head>
+<body class="is-home">
+
+  <!-- 1. Dismissible 37px Deep Clay Announcement Bar (#783E37 / #F1E8D9) -->
+  <div id="announcement-bar" class="announcement-bar" role="region" aria-label="Brand Announcement">
+    <div id="announcement-text" class="announcement-bar__text" style="cursor:pointer;">
+      Between Places SS27 · Complimentary 30-day EU, UK &amp; US returns · 10% Welcome Bonus auto-applied in bag
+    </div>
+    <button id="announcement-dismiss" class="announcement-bar__dismiss" type="button" aria-label="Dismiss announcement">&times;</button>
+  </div>
+
+  <!-- 2. 80px Fixed Header (60px Mobile) — WORDMARK ONLY (Zero Bird Silhouette in Nav) -->
+  <header id="site-header" class="site-header is-transparent">
+    <div class="header-inner">
+      <!-- Mobile Left: 2-line minimal hamburger -->
+      <div class="header-mobile-left">
+        <button id="mobile-menu-open" class="hamburger-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Desktop Left: Wordmark ONLY + Nav -->
+      <div class="header-left">
+        <a href="#home" class="header-logo js-header-wordmark" data-nav="home" aria-label="TULULUM Home"></a>
+        <nav class="header-nav" aria-label="Primary Navigation">
+          <button type="button" class="header-nav__link is-active" data-nav="home" data-mega="home" data-copy="nav.newArrivals">Between Places</button>
+          <button type="button" class="header-nav__link" data-nav="collection" data-mega="collection" data-copy="nav.collection">Collection</button>
+          <button type="button" class="header-nav__link" data-nav="catalog-core" data-mega="core" data-copy="nav.core">Core</button>
+          <button type="button" class="header-nav__link" data-nav="catalog-signature" data-mega="signature" data-copy="nav.signature">Signature</button>
+          <button type="button" class="header-nav__link" data-nav="about" data-copy="nav.about">About</button>
+          <button type="button" class="header-nav__link" data-nav="shipping-returns" data-copy="nav.shipping">Shipping &amp; Returns</button>
+          <a href="design-system.html" class="header-nav__link" data-copy="nav.designSystem">Design System</a>
+        </nav>
+      </div>
+
+      <!-- Mobile Center: Wordmark ONLY -->
+      <a href="#home" class="header-mobile-center js-header-wordmark" data-nav="home" aria-label="TULULUM Home"></a>
+
+      <!-- Desktop Right Utilities -->
+      <div class="header-utilities">
+        <button type="button" id="open-search" class="header-util-btn" aria-label="Search">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+          </svg>
+        </button>
+
+        <button type="button" id="open-country-modal" class="header-util-btn" aria-label="Select Shipping Country and Currency">
+          <span id="header-currency-label">EU / &euro;</span>
+        </button>
+
+        <div class="header-lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button type="button" id="open-wishlist-drawer" class="header-util-btn">
+          <span data-copy="utilities.wishlist">Wishlist</span> (<span id="wishlist-count">0</span>)
+        </button>
+
+        <button type="button" id="open-bag-drawer" class="header-util-btn" aria-label="Open Shopping Bag">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 6.5H15L14 15.5H4L3 6.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/>
+            <path d="M6.2 6.5V5C6.2 3.35 7.45 2.2 9 2.2C10.55 2.2 11.8 3.35 11.8 5V6.5" stroke="currentColor" stroke-width="1.25"/>
+          </svg>
+          <span><span data-copy="utilities.bag">Bag</span> (<span id="bag-count">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Mobile Right Icons (Bag opens dedicated #cart screen per screen schema) -->
+      <div class="header-mobile-right">
+        <button type="button" id="open-search-mobile" class="header-util-btn" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+          </svg>
+        </button>
+        <button type="button" id="open-bag-drawer-mobile" class="header-util-btn" aria-label="Open Bag Screen">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 6.5H15L14 15.5H4L3 6.5Z" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M6.2 6.5V5C6.2 3.35 7.45 2.2 9 2.2C10.55 2.2 11.8 3.35 11.8 5V6.5" stroke="currentColor" stroke-width="1.25"/>
+          </svg>
+          <span id="bag-count-mobile">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Mega Nav Dropdown Strip (#F1E8D9 Warm Cream) -->
+    <div id="mega-nav-panel" class="mega-nav-panel" aria-label="Collection Quick Navigation">
+      <div class="mega-nav-grid">
+        <div>
+          <div class="mega-nav-col__title" data-copy="collectionName">Between Places SS27</div>
+          <ul class="mega-nav-list">
+            <li><button type="button" class="mega-nav-link" data-mega-filter="tier:All">All 10 Silhouettes</button></li>
+            <li><button type="button" class="mega-nav-link" data-mega-filter="tier:Entry">Entry Pieces</button></li>
+            <li><button type="button" class="mega-nav-link" data-mega-filter="tier:Core">Core Wardrobes</button></li>
+            <li><button type="button" class="mega-nav-link" data-mega-filter="tier:Signature">Signature Atelier</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="mega-nav-col__title">By Category</div>
+          <ul class="mega-nav-list">
+            <li><button type="button" class="mega-nav-link" data-mega-filter="cat:Dresses">Dresses</button></li>
+            <li><button type="button" class="mega-nav-link" data-mega-filter="cat:Shirts &amp; Tops">Shirts &amp; Tops</button></li>
+            <li><button type="button" class="mega-nav-link" data-mega-filter="cat:Trousers &amp; Skirts">Trousers &amp; Skirts</button></li>
+            <li><button type="button" class="mega-nav-link" data-mega-filter="cat:Kimonos &amp; Kaftans">Kimonos &amp; Kaftans</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="mega-nav-col__title">Brand &amp; Service</div>
+          <ul class="mega-nav-list">
+            <li><button type="button" class="mega-nav-link" data-nav="about" data-copy="nav.about">About TULULUM</button></li>
+            <li><button type="button" class="mega-nav-link" data-nav="shipping-returns" data-copy="nav.shipping">Shipping &amp; Returns</button></li>
+            <li><button type="button" class="mega-nav-link" data-nav="contact" data-copy="nav.contact">Client Concierge</button></li>
+            <li><button type="button" class="mega-nav-link" data-nav="legal" data-copy="legalPage.title">Legal &amp; Company</button></li>
+          </ul>
+        </div>
+        <button type="button" class="mega-nav-feature" id="mega-feature-btn">
+          <img id="mega-feature-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Between Places SS27 featured dress">
+          <div class="eyebrow" id="mega-feature-caption" style="color:var(--tll-text-secondary);">Between Places SS27</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================================================================
+         VIEW 1: #home (4-Block Architecture — Option A1 Mono Light Bird + Between Places SS27)
+         ================================================================== -->
+    <section id="view-home" class="view-section is-active" aria-label="Home — Between Places SS27">
+      <!-- Block 1 — Campaign Hero -->
+      <div class="hero-editorial">
+        <img id="home-hero-img" class="hero-editorial__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Between Places SS27 sunlit colonnade editorial">
+        <div class="hero-editorial__scrim"></div>
+        <div class="hero-editorial__content">
+          <div id="hero-crest-mount" class="hero-crest-wrap"></div>
+          <div class="eyebrow hero-editorial__eyebrow" data-copy="heroA.eyebrow">Spring&ndash;Summer 2027 &middot; Debut Collection</div>
+          <h1 class="hero-editorial__title" data-copy="heroA.title">Between Places SS27</h1>
+          <div class="hero-editorial__actions">
+            <button type="button" class="btn-primary" id="hero-shop-cta" data-copy="heroA.cta">Shop the collection</button>
+            <button type="button" class="link-underlined" id="hero-about-cta" data-nav="about" data-copy="nav.about" style="color:#FFFFFF;">About</button>
+            <span class="hero-editorial__note" id="hero-welcome-note" data-copy="heroB.subtitle">Modern Bohemian &middot; 10 Foundational Pieces</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2 — Curated 4-Model Showcase + Link to All 10 Models -->
+      <section class="showcase-section" aria-label="Collection Showcase">
+        <div class="showcase-head">
+          <div>
+            <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="showcase.eyebrow">Between Places SS27</div>
+            <h2 class="showcase-title" data-copy="showcase.title">Key Silhouettes</h2>
+          </div>
+          <button type="button" class="link-underlined" id="showcase-top-cta" data-copy="showcase.viewAll">View Full Collection (10)</button>
+        </div>
+        <div id="home-showcase-grid" class="showcase-grid"></div>
+        <div class="showcase-foot">
+          <button type="button" class="btn-secondary" id="showcase-bottom-cta" data-copy="showcase.viewAll">View Full Collection (10)</button>
+        </div>
+      </section>
+
+      <!-- Block 3 — Editorial Diptych (Silhouettes & Fabrics -> Direct PDP Links) + Dusty Slate Craft Band -->
+      <div class="editorial-split">
+        <a href="#product/talia-embroidered-silk-chiffon-midi-dress" class="editorial-split__pane editorial-split__pane--left" id="diptych-left-link">
+          <img id="split-left-img" class="editorial-split__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Between Places SS27 embroidered silk dress silhouette">
+          <div class="editorial-split__overlay">
+            <div class="eyebrow editorial-split__eyebrow" data-copy="editorialSplit.eyebrow">Between Places SS27 &middot; Material Focus</div>
+            <h2 class="editorial-split__title" data-copy="editorialSplit.leftTitle">Architectural Linen &amp; Silk</h2>
+            <span class="link-underlined" data-copy="editorialSplit.leftCta">View Talia Dress</span>
+          </div>
+        </a>
+        <a href="#product/lina-everyday-linen-midi-dress" class="editorial-split__pane editorial-split__pane--right" id="diptych-right-link">
+          <img id="split-right-img" class="editorial-split__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Tactile craft washed flax linen weave close-up">
+          <div class="editorial-split__overlay">
+            <div class="eyebrow editorial-split__eyebrow" data-copy="editorialSplit.eyebrow">Between Places SS27 &middot; Material Focus</div>
+            <h2 class="editorial-split__title" data-copy="editorialSplit.rightTitle">Hand-Loomed Natural Fibers</h2>
+            <span class="link-underlined" data-copy="editorialSplit.rightCta">View Lina Dress</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Dusty Slate (#A1AABC) Craftsmanship & Fabrics Contrast Band (7.16:1 AAA) -->
+      <section class="craft-slate-band" aria-label="Natural Fabrics & Istanbul Atelier Craft">
+        <div class="craft-slate-band__inner">
+          <div>
+            <div class="eyebrow craft-slate-band__eyebrow" data-copy="narrative.eyebrow">Istanbul Atelier &middot; Between Places SS27</div>
+            <h2 class="craft-slate-band__title" data-copy="narrative.heading">Sunlit Ease, Handcrafted Form</h2>
+            <p class="craft-slate-band__body" data-copy="narrative.body"></p>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <button type="button" class="btn-slate-outline" id="craft-about-cta" data-nav="about" data-copy="narrative.cta">Read Atelier Story</button>
+              <button type="button" class="btn-primary" id="craft-collection-cta" data-nav="collection" data-copy="heroA.cta">Explore Collection</button>
+            </div>
+          </div>
+          <div class="craft-slate-band__media">
+            <div class="craft-slate-band__thumb">
+              <img id="craft-thumb-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Stonewashed natural linen macro grain">
+            </div>
+            <div class="craft-slate-band__thumb">
+              <img id="craft-thumb-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Istanbul atelier sunlit limestone workshop">
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: #collection (3-Col Desktop / 2-Col Mobile — All 10 Models)
+         ================================================================== -->
+    <section id="view-catalog" class="view-section view-offset-top" aria-label="Between Places SS27 Collection">
+      <div class="catalog-header">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="collectionName">Between Places SS27</span>
+          </nav>
+          <div class="eyebrow" data-copy="heroA.eyebrow">Spring&ndash;Summer 2027 &middot; Debut Collection</div>
+          <h1 class="catalog-header__title" id="catalog-page-title" data-copy="catalog.title">Between Places SS27</h1>
+          <p class="catalog-header__desc" data-copy="catalog.intro"></p>
+        </div>
+        <div class="catalog-header__bonus" id="catalog-bonus-pill" data-copy="pdp.welcomeNote">
+          10% Welcome Bonus Auto-Applied &middot; Free EU, UK &amp; US Returns
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="catalog-toolbar__left">
+          <span id="catalog-count" class="catalog-count">10 silhouettes</span>
+          <div class="filter-pills" id="tier-filter-pills" role="group" aria-label="Filter by Tier">
+            <button type="button" class="filter-pill is-active" data-tier="All">All</button>
+            <button type="button" class="filter-pill" data-tier="Entry">Entry</button>
+            <button type="button" class="filter-pill" data-tier="Core">Core</button>
+            <button type="button" class="filter-pill" data-tier="Signature">Signature</button>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar__right">
+          <select id="category-filter-select" class="toolbar-select" aria-label="Filter by Category">
+            <option value="All">All Categories</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Shirts &amp; Tops">Shirts &amp; Tops</option>
+            <option value="Trousers &amp; Skirts">Trousers &amp; Skirts</option>
+            <option value="Kimonos &amp; Kaftans">Kimonos &amp; Kaftans</option>
+          </select>
+
+          <select id="sort-select" class="toolbar-select" aria-label="Sort Collection">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+
+          <div class="density-toggle" role="group" aria-label="Mobile Grid Density">
+            <button type="button" class="density-toggle__btn" data-density="1x">1&times;</button>
+            <button type="button" class="density-toggle__btn is-active" data-density="2x">2&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: #product/<id> (PDP 50/50 Sticky Split + 4 Blocks)
+         ================================================================== -->
+    <section id="view-pdp" class="view-section view-offset-top" aria-label="Product Detail">
+      <div class="pdp-layout">
+        <!-- Left 50% (Desktop Vertical Stack) / Mobile Top Carousel above Size Selector -->
+        <div id="pdp-gallery-desktop" class="pdp-gallery-desktop"></div>
+        <div id="pdp-gallery-mobile" class="pdp-gallery-mobile"></div>
+
+        <!-- Right 50%: Sticky Buy Panel (Blocks 1, 2, 3) -->
+        <div class="pdp-sticky-panel">
+          <div id="pdp-buy-box" class="pdp-buy-box"></div>
+        </div>
+      </div>
+
+      <!-- Block 4 — Pair With (Hidden automatically when sku.pairWith.length === 0) -->
+      <section id="pair-with-section" class="pair-with-section" aria-label="Pair With">
+        <div class="pair-with-head">
+          <div>
+            <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="collectionName">Between Places SS27</div>
+            <h2 class="pair-with-title" data-copy="pdp.completeLook">Pair With</h2>
+          </div>
+          <button type="button" class="link-underlined" data-nav="collection" data-copy="showcase.viewAll">View Full Collection (10)</button>
+        </div>
+        <div id="pair-with-grid" class="pair-with-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 4: #cart (Dedicated Cart Screen — Default on Mobile & Direct URL)
+         ================================================================== -->
+    <section id="view-cart" class="view-section view-offset-top" aria-label="Your Bag">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <button type="button" data-nav="collection" data-copy="collectionName">Between Places SS27</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="bag.title">Your Bag</span>
+          </nav>
+          <h1 class="page-title" data-copy="bag.title">Your Bag</h1>
+          <p class="page-subtitle" data-copy="pdp.welcomeNote">10% Welcome Bonus auto-applied at checkout &mdash; no promo code needed.</p>
+        </div>
+        <div id="cart-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 5: #checkout (3-Block Checkout Flow + Payment Error Simulation)
+         ================================================================== -->
+    <section id="view-checkout" class="view-section view-offset-top" aria-label="Checkout">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <button type="button" data-nav="cart" data-copy="bag.title">Your Bag</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="checkout.title">Checkout</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="checkout.eyebrow">Between Places SS27 &middot; Secure Checkout</div>
+          <h1 class="page-title" data-copy="checkout.title">Complete Your Order</h1>
+        </div>
+        <div id="checkout-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 6: #payment-failed (Terracotta Alert Preserving Bag Items + Retry)
+         ================================================================== -->
+    <section id="view-payment-failed" class="view-section view-offset-top" aria-label="Payment Declined">
+      <div class="page-shell">
+        <div id="payment-failed-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 7: #order-confirmed (Order #TUL-2027-0148 Confirmation)
+         ================================================================== -->
+    <section id="view-order-confirmed" class="view-section view-offset-top" aria-label="Order Confirmed">
+      <div class="page-shell">
+        <div id="order-confirmed-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 8: #about (4-Color Bird Seal on Warm Cream + Dusty Slate Craftsmanship)
+         ================================================================== -->
+    <section id="view-about" class="view-section view-offset-top" aria-label="About TULULUM">
+      <div class="about-story-band">
+        <div class="about-story-grid">
+          <div>
+            <nav class="breadcrumbs" aria-label="Breadcrumbs">
+              <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+              <span class="breadcrumbs__sep">/</span>
+              <span class="breadcrumbs__current" data-copy="nav.about">About TULULUM</span>
+            </nav>
+            <div id="about-lockup-mount" class="about-brand-seal"></div>
+            <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="about.eyebrow">Our House &middot; Modern Bohemian</div>
+            <h1 class="page-title" data-copy="about.title">Born Between Places</h1>
+            <p style="font-family:var(--font-display); font-size:21px; line-height:1.45; margin:16px 0 18px;" data-copy="about.storyLead"></p>
+            <p class="page-subtitle" style="max-width:none;" data-copy="about.storyBody"></p>
+          </div>
+          <div class="about-story-photo">
+            <img id="about-story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Istanbul atelier natural linen silhouette">
+          </div>
+        </div>
+      </div>
+
+      <section class="craft-slate-band" aria-label="Craftsmanship & Natural Fabrics">
+        <div style="max-width:1280px; margin:0 auto;">
+          <div class="eyebrow craft-slate-band__eyebrow" data-copy="about.craftEyebrow">Material Honesty &middot; Istanbul Atelier</div>
+          <h2 class="craft-slate-band__title" data-copy="about.craftTitle">Craftsmanship &amp; Natural Fabrics</h2>
+        </div>
+        <div id="about-craft-grid" class="about-craft-grid"></div>
+      </section>
+
+      <div class="about-cta-band">
+        <div class="eyebrow" style="color:var(--tll-text-secondary); margin-bottom:10px;" data-copy="collectionName">Between Places SS27</div>
+        <h2 class="showcase-title" style="margin-bottom:20px;" data-copy="about.ctaTitle">Discover Between Places SS27</h2>
+        <button type="button" class="btn-primary" data-nav="collection" data-copy="about.ctaBtn">Explore Collection (10 Models)</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 9: #shipping-returns (Delivery Zones + Complimentary 30-Day Returns)
+         ================================================================== -->
+    <section id="view-shipping-returns" class="view-section view-offset-top" aria-label="Shipping & Returns">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="nav.shipping">Shipping &amp; Returns</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="shippingPage.eyebrow">Client Care &middot; Tracked Worldwide Dispatch</div>
+          <h1 class="page-title" data-copy="shippingPage.title">Shipping &amp; Complimentary Returns</h1>
+          <p class="page-subtitle" data-copy="shippingPage.deliveryTitle"></p>
+        </div>
+        <div id="shipping-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 10: #contact (Client Concierge Channels & Contact Form)
+         ================================================================== -->
+    <section id="view-contact" class="view-section view-offset-top" aria-label="Contact & Concierge">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="nav.contact">Contact</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="contactPage.eyebrow">Client Concierge &middot; Press &amp; Wholesale</div>
+          <h1 class="page-title" data-copy="contactPage.title">Contact the Atelier</h1>
+          <p class="page-subtitle" data-copy="contactPage.intro"></p>
+        </div>
+        <div id="contact-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 11: #legal (4 Tabbed Policy Documents)
+         ================================================================== -->
+    <section id="view-legal" class="view-section view-offset-top" aria-label="Legal Documents">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="legalPage.title">Legal Documents</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="legalPage.eyebrow">European House &middot; Bulgaria (EU Entity)</div>
+          <h1 class="page-title" data-copy="legalPage.title">Legal &amp; Company Details</h1>
+        </div>
+        <div id="legal-page-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       ARCHITECTURAL DEEP CLAY FOOTER (#783E37 + #DCC1A1 Subscribe + Mono Cream Lockup)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <!-- Left: #DCC1A1 Warm Sand Subscribe Card w/ Clay Monochrome Bird -->
+      <div class="footer-subscribe-card">
+        <div id="footer-subscribe-bird"></div>
+        <h2 class="footer-subscribe-card__title" data-copy="newsletter.title">Let's Keep in Touch</h2>
+        <p class="footer-subscribe-card__desc" data-copy="newsletter.desc"></p>
+        <form id="footer-subscribe-form" class="ecru-form" novalidate>
+          <select id="footer-country" class="ecru-form__select" aria-label="Shipping Country"></select>
+          <div class="ecru-form__row">
+            <input id="footer-email" type="email" class="ecru-form__input" required placeholder="Email address" aria-label="Email address">
+            <button type="submit" class="ecru-form__submit" aria-label="Subscribe">&rarr;</button>
+          </div>
+          <label class="ecru-form__consent">
+            <input id="footer-consent" type="checkbox" required>
+            <span data-copy="newsletter.consent">I consent to receive monthly TULULUM updates and may unsubscribe anytime.</span>
+          </label>
+          <div id="footer-subscribe-feedback" class="ecru-form__feedback" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Right: 4-Column Uppercase Sitemap (Accordions on Mobile) -->
+      <div class="footer-sitemap" id="footer-sitemap">
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span data-copy="collectionName">BETWEEN PLACES SS27</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-footer-cat="All">All 10 Silhouettes</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Dresses">Dresses</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Shirts &amp; Tops">Shirts &amp; Tops</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Trousers &amp; Skirts">Trousers &amp; Skirts</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Kimonos &amp; Kaftans">Kimonos &amp; Kaftans</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span>CLIENT CARE</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-nav="shipping-returns" data-copy="nav.shipping">Shipping &amp; Returns</button></li>
+            <li><button type="button" class="footer-col__link" id="footer-size-guide">Size Guide (cm)</button></li>
+            <li><button type="button" class="footer-col__link" id="footer-country-link">Shipping &amp; Currency</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="cart" data-copy="utilities.bag">Bag &amp; Checkout</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span>THE HOUSE</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-nav="about" data-copy="nav.about">About TULULUM</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="contact" data-copy="nav.contact">Contact Concierge</button></li>
+            <li><a href="design-system.html" class="footer-col__link">Concept A Design System</a></li>
+            <li><a href="../concept-b/design-system.html" data-concept-b-link class="footer-col__link">Compare Concept B</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span>LEGAL &amp; CONTACT</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-nav="legal" data-legal-tab="terms">Terms of Sale</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="legal" data-legal-tab="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="legal" data-legal-tab="company">Company Details (EU)</button></li>
+            <li><a href="mailto:customercare@tululum.eu" class="footer-col__link">customercare@tululum.eu</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom__brand">
+        <div id="footer-lockup-mount"></div>
+        <div>&copy; TULULUM 2027 &middot; Between Places SS27 &middot; EU Entity: Bulgaria</div>
+      </div>
+      <div class="footer-bottom__controls">
+        <button type="button" id="footer-currency-trigger" class="link-underlined" style="color:var(--tll-cream);">EU / EUR &euro;</button>
+        <div class="header-lang-group" role="group" aria-label="Footer Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       OVERLAYS, DRAWERS & MODALS (Flat rgba(36,28,25,0.22) Scrim, ZERO Blur)
+       ==================================================================== -->
+  <div id="global-backdrop" class="backdrop"></div>
+
+  <!-- Mobile Nav Drawer -->
+  <aside id="mobile-nav-drawer" class="drawer drawer--left" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span id="mobile-drawer-wordmark"></span>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="home" data-copy="nav.newArrivals">Between Places</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="collection" data-copy="nav.collection">Collection</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="catalog-core" data-copy="nav.core">Core</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="catalog-signature" data-copy="nav.signature">Signature</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="about" data-copy="nav.about">About</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="shipping-returns" data-copy="nav.shipping">Shipping &amp; Returns</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="contact" data-copy="nav.contact">Contact</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="legal" data-copy="legalPage.title">Legal Documents</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="cart" data-copy="bag.title">Your Bag</button></li>
+        <li class="mobile-nav-item"><a href="design-system.html" class="mobile-nav-link" data-copy="nav.designSystem">Design System</a></li>
+      </ul>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <button type="button" id="mobile-currency-btn" class="btn-secondary">EU / EUR &euro;</button>
+        <button type="button" id="mobile-wishlist-btn" class="btn-secondary">Wishlist (<span id="wishlist-count-mobile">0</span>)</button>
+        <div class="header-lang-group" style="align-self:flex-start; border-left:none; padding-left:0;">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Desktop Shopping Bag Drawer (389px slide-over on Desktop >= 768px) -->
+  <aside id="bag-drawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2 class="drawer-title" data-copy="bag.title">Your Bag</h2>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close bag">&times;</button>
+    </div>
+    <div id="bag-items-container" class="drawer-body"></div>
+    <div id="bag-footer" class="drawer-footer"></div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside id="wishlist-drawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h2 class="drawer-title" data-copy="utilities.wishlist">Wishlist</h2>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div id="wishlist-items-container" class="drawer-body"></div>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search Between Places SS27">
+    <div class="search-overlay__bar">
+      <input id="search-input" type="search" class="search-overlay__input" placeholder="Search Between Places SS27 (linen, silk, kaftan, Alba, Vespera...)" aria-label="Search garments">
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close search">&times;</button>
+    </div>
+    <div id="search-results" class="search-results-grid"></div>
+  </div>
+
+  <!-- Country & Currency Modal -->
+  <div id="country-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="country-modal-title">
+    <div class="modal-card modal-card--ecru">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close currency modal">&times;</button>
+      <div class="eyebrow" style="margin-bottom:8px;">TULULUM &middot; Between Places SS27</div>
+      <h2 id="country-modal-title" class="modal-card__title" data-copy="countryModal.title">Select Shipping Country &amp; Currency</h2>
+      <p class="modal-card__subtitle" data-copy="countryModal.subtitle"></p>
+
+      <div class="currency-options" id="currency-option-buttons">
+        <button type="button" class="currency-option-btn is-active" data-currency="EUR">EU &middot; EUR (&euro;)</button>
+        <button type="button" class="currency-option-btn" data-currency="GBP">UK &middot; GBP (&pound;)</button>
+        <button type="button" class="currency-option-btn" data-currency="USD">US &middot; USD ($)</button>
+      </div>
+
+      <label for="modal-country-select" class="pdp-field-label" style="display:block; margin-bottom:8px;" data-copy="newsletter.countryLabel">Shipping Country</label>
+      <select id="modal-country-select" class="ecru-form__select" style="margin-bottom:20px;"></select>
+
+      <button type="button" id="apply-country-btn" class="btn-primary btn-primary--full" data-copy="countryModal.apply">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Newsletter Modal (#F1E8D9 Warm Cream + Monochrome Dark Bird) -->
+  <div id="newsletter-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="newsletter-modal-title">
+    <div class="modal-card modal-card--ecru">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close newsletter modal">&times;</button>
+      <div id="modal-newsletter-bird" style="margin-bottom:14px;"></div>
+      <h2 id="newsletter-modal-title" class="modal-card__title font-display" style="font-style:italic;" data-copy="newsletter.title">Let's Keep in Touch</h2>
+      <p class="modal-card__subtitle" data-copy="newsletter.desc"></p>
+      <form id="modal-subscribe-form" class="ecru-form" novalidate>
+        <input id="modal-email" type="email" class="ecru-form__input" required placeholder="Email address" aria-label="Email address">
+        <select id="modal-sub-country" class="ecru-form__select" aria-label="Shipping Country"></select>
+        <label class="ecru-form__consent">
+          <input id="modal-consent" type="checkbox" required>
+          <span data-copy="newsletter.consent">I consent to receive monthly TULULUM updates and may unsubscribe anytime.</span>
+        </label>
+        <button type="submit" class="btn-primary btn-primary--full" data-copy="newsletter.submit">Subscribe</button>
+        <div id="modal-subscribe-feedback" class="ecru-form__feedback" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal (Inside PDP per Sitemap) -->
+  <div id="size-guide-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
+    <div class="modal-card modal-card--wide">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close size guide">&times;</button>
+      <div class="eyebrow" style="margin-bottom:6px;">Istanbul Atelier Pattern Standard</div>
+      <h2 id="size-guide-title" class="modal-card__title" data-copy="pdp.sizeGuide">Size Guide (cm)</h2>
+      <p class="modal-card__subtitle">Modern Bohemian silhouettes are cut with architectural ease. Choose your standard European size for the intended fluid drape.</p>
+      <table class="cm-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>EU Equivalent</th>
+            <th>Bust (cm)</th>
+            <th>Waist (cm)</th>
+            <th>Hip (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>34</td><td>82&ndash;86</td><td>64&ndash;68</td><td>90&ndash;94</td></tr>
+          <tr><td>S</td><td>36</td><td>86&ndash;90</td><td>68&ndash;72</td><td>94&ndash;98</td></tr>
+          <tr><td>M</td><td>38</td><td>90&ndash;94</td><td>72&ndash;76</td><td>98&ndash;102</td></tr>
+          <tr><td>L</td><td>40&ndash;42</td><td>96&ndash;102</td><td>78&ndash;84</td><td>104&ndash;110</td></tr>
+          <tr><td>XL</td><td>44</td><td>102&ndash;108</td><td>84&ndash;90</td><td>110&ndash;116</td></tr>
+          <tr><td>XS/S</td><td>34&ndash;36</td><td>82&ndash;90</td><td>64&ndash;72</td><td>90&ndash;98</td></tr>
+          <tr><td>M/L</td><td>38&ndash;42</td><td>90&ndash;102</td><td>72&ndash;84</td><td>98&ndash;110</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Macro Fabric Zoom Lightbox (1x / 2x / 3x Rounded-Pill Control + 35px Circular Close) -->
+  <div id="fabric-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Macro Fabric Viewer">
+    <div class="lightbox-header">
+      <div>
+        <span class="eyebrow" id="lightbox-eyebrow">Macro Textile Inspection</span>
+        <span id="lightbox-title" class="font-display" style="font-size:20px; margin-left:12px;"></span>
+      </div>
+      <button type="button" id="lightbox-close" class="modal-close-btn" aria-label="Close lightbox">&times;</button>
+    </div>
+
+    <div id="lightbox-stage" class="lightbox-stage">
+      <div id="lightbox-thumbs" class="lightbox-thumbs"></div>
+      <img id="lightbox-img" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="High-resolution garment and textile macro view">
+      <div class="lightbox-zoom-pill" role="group" aria-label="Magnification Level">
+        <button type="button" class="zoom-pill-btn is-active" data-zoom="1">1&times;</button>
+        <button type="button" class="zoom-pill-btn" data-zoom="2">2&times;</button>
+        <button type="button" class="zoom-pill-btn" data-zoom="3">3&times;</button>
+      </div>
+    </div>
+
+    <div class="lightbox-footer">
+      <span id="lightbox-fabric-meta">100% Natural Fiber &middot; Drag or move cursor at 2&times;/3&times; to inspect weave</span>
+      <span id="lightbox-gsm-meta" class="eyebrow">Istanbul Atelier Proof</span>
+    </div>
+  </div>
+
+  <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

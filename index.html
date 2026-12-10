@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TULULUM — Between Places SS27 | Client Presentation Hub</title>
+  <meta name="description" content="TULULUM Between Places SS27: Two distinct interactive storefront concepts, complete 11-page sitemap, SangBleu Kingdom + Cygre typography, 7-color palette, and 1440px/390px Design Systems." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Crect width='36' height='32' fill='%23241c19'/%3E%3Cpath d='M4 9.5C9.5 6.8 14.5 7.4 18 11.2C21.5 7.4 26.5 6.8 32 9.5' stroke='%23f1e8d9' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12.5 14H23.5M18 14V25.5' stroke='%23f1e8d9' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./presenter.css" />
+  <script>window.TULULUM_ASSET_BASE = './assets/photos/';</script>
+  <script src="./shared/catalog-data.js"></script>
+</head>
+<body>
+  <div class="hub-shell">
+    <header class="hub-bar">
+      <div class="hub-brand">
+        <span id="hub-brand-mark" class="hub-brand__mark" aria-hidden="true"></span>
+        <div class="hub-brand__title">
+          <span class="hub-brand__name">TULULUM · Between Places SS27</span>
+          <span class="hub-brand__sub">SangBleu Kingdom × Cygre · 7-Color System</span>
+        </div>
+      </div>
+
+      <div class="hub-controls">
+        <div class="hub-group" role="group" aria-label="Concept selection">
+          <button type="button" class="hub-btn is-active" data-concept="a">Concept A · Editorial Atelier</button>
+          <button type="button" class="hub-btn" data-concept="b">Concept B · Mediterranean Minimal</button>
+        </div>
+
+        <div class="hub-group" role="group" aria-label="View mode">
+          <button type="button" class="hub-btn is-active" data-mode="site">Website</button>
+          <button type="button" class="hub-btn" data-mode="ds">Design System</button>
+          <button type="button" class="hub-btn" data-mode="compare">A vs B</button>
+        </div>
+
+        <div class="hub-group" role="group" aria-label="Viewport size">
+          <button type="button" class="hub-btn" data-viewport="wide">1920px</button>
+          <button type="button" class="hub-btn is-active" data-viewport="desktop">1440px</button>
+          <button type="button" class="hub-btn" data-viewport="mobile">390px</button>
+          <button type="button" class="hub-btn" data-viewport="dual">Dual</button>
+        </div>
+      </div>
+
+      <div class="hub-actions">
+        <button type="button" id="hub-notes-btn" class="hub-action-btn">Brief &amp; Specs</button>
+        <a id="hub-open-tab" class="hub-action-btn" href="./concept-a/index.html#home" target="_blank" rel="noopener">Open Tab ↗</a>
+      </div>
+    </header>
+
+    <nav class="hub-pages" aria-label="Sitemap Pages Quick Jump">
+      <div class="hub-pages__list">
+        <span class="hub-pages__label">Pages:</span>
+        <button type="button" class="hub-page-chip is-active" data-page-hash="#home">Home</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#collection">Collection (10)</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#product/talia-embroidered-silk-chiffon-midi-dress">PDP</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#cart">Cart</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#checkout">Checkout</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#payment-failed">Pay Failed</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#order-confirmed">Confirmed</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#about">About</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#shipping-returns">Shipping</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#contact">Contact</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#legal">Legal</button>
+      </div>
+      <span id="hub-meta-scale" class="hub-meta__scale">Scale: 1440px</span>
+    </nav>
+
+    <main id="hub-stage" class="hub-stage" aria-label="Interactive prototype preview stage"></main>
+  </div>
+
+  <div id="notes-backdrop" class="notes-backdrop"></div>
+  <aside id="notes-drawer" class="notes-drawer" aria-hidden="true" aria-label="Client presentation notes">
+    <div class="notes-drawer__head">
+      <h2 class="notes-drawer__title">TULULUM · Between Places SS27</h2>
+      <button type="button" id="notes-close" class="notes-drawer__close" aria-label="Close notes">×</button>
+    </div>
+    <div class="notes-drawer__body">
+      <div class="notes-card">
+        <h3>Единые стандарты бренда (внедрены в A и B)</h3>
+        <ul>
+          <li><strong>Коллекция на Hero:</strong> <code>Between Places SS27</code> (10 SKU: Entry €85–95, Core €135–180, Signature €245–320).</li>
+          <li><strong>Типографика:</strong> <code>SangBleu Kingdom</code> (акцентный, Hero &amp; кампании) + <code>Cygre</code> (основной UI, каталог, PDP).</li>
+          <li><strong>7-цветная палитра + нейтралы:</strong> Warm Cream <code>#F1E8D9</code>, Warm Sand <code>#DCC1A1</code>, Caramel <code>#C49B73</code>, Ochre <code>#A78246</code>, Terracotta <code>#A14C3C</code>, Dusty Slate <code>#A1AABC</code>, Deep Clay <code>#783E37</code> + <code>#FFFFFF / #241C19 / #6B6059</code>.</li>
+          <li><strong>Логотип с птицей:</strong> в шапке — только <code>Wordmark TULULUM</code>; в Концепции A Hero — монохромный герб-птица (A1); в Концепции B Hero — чистый кадр (B1) + оригинальная 4-цветная птица на чистом креме во 2-м блоке и на странице «О бренде».</li>
+        </ul>
+      </div>
+
+      <div class="notes-card">
+        <h3>Полная карта экранов (11 страниц)</h3>
+        <ul>
+          <li><strong>Путь покупки:</strong> Главная (4 блока) → Коллекция (3 колонки / 2 на моб., 10 моделей) → Карточка товара (50/50, лупа ткани, доставка до покупки, «С чем носить») → Корзина (Drawer 389px на десктопе / отдельный экран на мобильном) → Оформление → Оплата не прошла / Заказ принят.</li>
+          <li><strong>Служебные страницы:</strong> О бренде, Доставка и возврат, Контакты, Правовые документы (4 вкладки).</li>
+        </ul>
+      </div>
+
+      <div class="notes-card">
+        <h3>Прямые ссылки</h3>
+        <div class="notes-links">
+          <a class="notes-link" href="./concept-a/index.html#home" target="_blank" rel="noopener">Сайт A</a>
+          <a class="notes-link" href="./concept-a/design-system.html" target="_blank" rel="noopener">Дизайн-система A</a>
+          <a class="notes-link" href="./concept-b/index.html#home" target="_blank" rel="noopener">Сайт B</a>
+          <a class="notes-link" href="./concept-b/design-system.html" target="_blank" rel="noopener">Дизайн-система B</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./presenter.js"></script>
+</body>
+</html>
