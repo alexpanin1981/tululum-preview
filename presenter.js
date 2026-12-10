@@ -6,16 +6,18 @@
 (function () {
   'use strict';
 
+  var CACHE_V = '?v=20261210-4';
+
   var ROUTES = {
     a: {
       name: 'Concept A · Editorial Atelier',
-      site: './concept-a/index.html',
-      ds: './concept-a/design-system.html'
+      site: './concept-a/index.html' + CACHE_V,
+      ds: './concept-a/design-system.html' + CACHE_V
     },
     b: {
       name: 'Concept B · Mediterranean Minimalist',
-      site: './concept-b/index.html',
-      ds: './concept-b/design-system.html'
+      site: './concept-b/index.html' + CACHE_V,
+      ds: './concept-b/design-system.html' + CACHE_V
     }
   };
 
