@@ -35,8 +35,13 @@
         Shirts: 'Shirts',
         Tops: 'Tops'
       },
-      atelierPillars: ['Natural Weave', 'Stone Weave', 'Corozo Hardware'],
-      atelierTitle: 'About the Atelier',
+      atelierPillars: ['Natural Weave', 'Stonewashed Linen', 'Corozo Hardware'],
+      atelierTitle: 'Crafted in Istanbul',
+      atelierCta: 'Read Our Story',
+      heroEyebrow: 'Spring–Summer 2027 · SS27',
+      heroTitle: 'Between Places',
+      shopPrefix: 'Shop ',
+      shippingNote: '24h EU dispatch · Complimentary 30-day returns.',
       atelierBody: 'Stonewashed European flax linen, airy organic cotton voile, Bemberg cupro, and mulberry silk woven in Istanbul batches with zero synthetic drape.',
       craftBannerBody: 'Stonewashed European flax linen, airy organic cotton voile, Bemberg cupro, and mulberry silk woven in Istanbul batches with zero synthetic drape.',
       trustPromises: [
@@ -106,8 +111,13 @@
         Shirts: 'Camisas',
         Tops: 'Tops'
       },
-      atelierPillars: ['Natural Weave', 'Stone Weave', 'Corozo Hardware'],
-      atelierTitle: 'About the Atelier',
+      atelierPillars: ['Natural Weave', 'Stonewashed Linen', 'Corozo Hardware'],
+      atelierTitle: 'Hecho en Estambul',
+      atelierCta: 'Nuestra Historia',
+      heroEyebrow: 'Primavera–Verano 2027 · SS27',
+      heroTitle: 'Between Places',
+      shopPrefix: 'Ver ',
+      shippingNote: 'Envío en 24h en la UE · Devoluciones gratuitas 30 días.',
       atelierBody: 'Lino europeo lavado a la piedra, voile de algodón orgánico, cupro Bemberg y seda morera confeccionados en Estambul en pequeños lotes.',
       craftBannerBody: 'Lino europeo lavado a la piedra, voile de algodón orgánico, cupro Bemberg y seda morera confeccionados en Estambul en pequeños lotes.',
       trustPromises: [
@@ -177,8 +187,13 @@
         Shirts: 'Рубашки',
         Tops: 'Топы'
       },
-      atelierPillars: ['Natural Weave', 'Stone Weave', 'Corozo Hardware'],
-      atelierTitle: 'About the Atelier',
+      atelierPillars: ['Natural Weave', 'Stonewashed Linen', 'Corozo Hardware'],
+      atelierTitle: 'Создано в Стамбуле',
+      atelierCta: 'История ателье',
+      heroEyebrow: 'Весна–Лето 2027 · SS27',
+      heroTitle: 'Between Places',
+      shopPrefix: 'Смотреть: ',
+      shippingNote: 'Отправка по ЕС за 24 часа · Бесплатный возврат 30 дней.',
       atelierBody: 'Европейский лён деликатной стирки, органический хлопковый вуаль, купра Бемберг и шёлк малберри: малые тиражи в Стамбуле без синтетики.',
       craftBannerBody: 'Европейский лён деликатной стирки, органический хлопковый вуаль, купра Бемберг и шёлк малберри: малые тиражи в Стамбуле без синтетики.',
       trustPromises: [
@@ -795,10 +810,10 @@
     var x = tx();
     var ed = DATA.editorial;
 
-    // Block 1: Option B1 Hero (SangBleu Sunrise Title + View Collection CTA only)
+    // Block 1: Option B1 Hero (Clean SangBleu Sunrise Title + View Collection CTA)
     setImg('home-hero-img', ed.heroB);
-    setText('home-hero-eyebrow', c.heroB.eyebrow);
-    setText('home-hero-title', c.heroB.title);
+    setText('home-hero-eyebrow', x.heroEyebrow || c.heroB.eyebrow);
+    setText('home-hero-title', x.heroTitle || c.heroB.title);
     setText('home-hero-cta', x.viewCollection);
 
     // Block 2A: Brand Manifesto on Continuous #F7F4ED Coconut Milk Canvas + 4-Color Client Bird
@@ -808,10 +823,7 @@
     setText('narrative-cta', c.narrative.cta);
 
     // Block 2B: Showcase (All 10 Interactive Model/Garment Cards in Horizontal Slider)
-    setText('showcase-eyebrow', c.showcase.eyebrow);
     setText('showcase-heading', x.showcaseTitle || c.showcase.title);
-    setText('showcase-card-hint', getCardUiCopy().hint);
-    setText('showcase-view-all-top', x.viewCollection);
     setText('showcase-view-all-bottom', x.viewCollection);
 
     var showcaseWrap = document.getElementById('home-showcase-grid');
@@ -833,11 +845,12 @@
       var cardBtn = document.getElementById('home-cat-card-' + i);
       if (cardBtn) cardBtn.setAttribute('data-category', cardData.category);
       setImg('home-cat-img-' + i, cardData.image);
-      setText('home-cat-title-' + i, (x.categories && x.categories[cardData.category]) || cardData.title);
-      setText('home-cat-cta-' + i, x.viewCollection);
+      var catTitle = (x.categories && x.categories[cardData.category]) || cardData.title;
+      setText('home-cat-title-' + i, catTitle);
+      setText('home-cat-cta-' + i, (x.shopPrefix || 'Shop ') + catTitle);
     }
 
-    // Block 3B: Full-Screen Editorial Brand Block ("About the Atelier")
+    // Block 3B: Full-Screen Editorial Brand Block ("Crafted in Istanbul")
     setImg('atelier-hero-bg', ed.atelierEditorialHero || ed.heroA);
     var pillarsEl = document.getElementById('atelier-hero-pillars');
     if (pillarsEl && x.atelierPillars) {
@@ -846,8 +859,7 @@
       }).join('<span aria-hidden="true">·</span>');
     }
     setText('atelier-hero-title', x.atelierTitle);
-    setText('atelier-hero-body', x.atelierBody);
-    setText('atelier-hero-cta', x.atelierTitle);
+    setText('atelier-hero-cta', x.atelierCta || x.discoverCollection);
   }
 
   // ------------------------------------------------------------------------
@@ -868,6 +880,13 @@
       list.sort(function (a, b) { return a.priceEur - b.priceEur; });
     } else if (state.filters.sort === 'price-desc') {
       list.sort(function (a, b) { return b.priceEur - a.priceEur; });
+    } else {
+      // Keep cohesive studio white-background SKUs first (Nysa last until Feb studio shoot)
+      list.sort(function (a, b) {
+        var ia = SHOWCASE_SLIDER_IDS.indexOf(a.id);
+        var ib = SHOWCASE_SLIDER_IDS.indexOf(b.id);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
     }
     return list;
   }
@@ -1283,11 +1302,16 @@
       ? '<span class="swatch-overflow swatch-mobile-only">+' + (sku.colors.length - 2) + '</span>'
       : '';
 
+    var showBadge = sku.badge && String(sku.badge).toUpperCase().indexOf('SIGNATURE') !== -1;
+    var badgeHtml = showBadge
+      ? '<span class="product-card__badge ' + badgeModifier(sku.badge) + '">' + escHtml(sku.badge) + '</span>'
+      : '';
+
     return (
       '<article class="product-card" data-sku-id="' + escHtml(sku.id) + '">' +
         '<div class="product-card__media' + (isProductMode ? ' product-card__media--fabric' : '') + '">' +
           wishBtnHtml +
-          '<span class="product-card__badge ' + badgeModifier(sku.badge) + '">' + escHtml(sku.badge) + '</span>' +
+          badgeHtml +
           '<a class="product-card__stage" href="#product/' + escHtml(sku.id) + '" data-open-pdp="' + escHtml(sku.id) + '" aria-label="View ' + escHtml(sku.name) + '">' +
             buildCardSlidesHtml(sku, effectiveMode, gallery) +
           '</a>' +
@@ -1389,7 +1413,8 @@
     var wishBtn = document.getElementById('pdp-wish-btn');
     var isSaved = state.wishlist.indexOf(sku.id) !== -1;
     if (wishBtn) {
-      wishBtn.textContent = isSaved ? x.savedWish : x.saveWish;
+      wishBtn.textContent = isSaved ? '♥' : '♡';
+      wishBtn.setAttribute('aria-label', isSaved ? x.savedWish : x.saveWish);
       wishBtn.classList.toggle('is-saved', isSaved);
       wishBtn.setAttribute('aria-pressed', String(isSaved));
     }
@@ -1482,10 +1507,9 @@
 
     renderPdpInfoTabsAndAccordions(sku);
 
-    // Block 3: Pre-Purchase Shipping & Returns box
-    setText('pdp-ship-box-title', c.pdp.shippingBeforePurchaseTitle);
-    setText('pdp-ship-box-text', c.pdp.shippingBeforePurchaseText);
-    setText('pdp-ship-box-link', c.pdp.shippingBeforePurchaseLink);
+    // Block 3: Concise 1-line Pre-Purchase Shipping & Returns note
+    setText('pdp-ship-box-text', x.shippingNote || c.pdp.shippingBeforePurchaseText);
+    setText('pdp-ship-box-link', c.nav.shipping || 'Shipping & Returns');
 
     // Block 4: Pair With — Hidden automatically when sku.pairWith.length === 0
     var pairSection = document.getElementById('pdp-pair-section');

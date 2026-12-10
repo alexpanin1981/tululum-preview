@@ -944,6 +944,12 @@
       list.sort(function (a, b) { return a.priceEur - b.priceEur; });
     } else if (state.sortBy === 'price-desc') {
       list.sort(function (a, b) { return b.priceEur - a.priceEur; });
+    } else {
+      list.sort(function (a, b) {
+        var an = a.id === 'nysa-whipstitch-linen-tank' ? 1 : 0;
+        var bn = b.id === 'nysa-whipstitch-linen-tank' ? 1 : 0;
+        return an - bn;
+      });
     }
     return list;
   }
@@ -955,7 +961,7 @@
 
     var list = getFilteredSkus();
     if (countEl) {
-      countEl.textContent = getCopy('collectionName') + ' · ' + list.length + ' ' + (list.length === 1 ? ui().silhouetteCount : ui().silhouettesCount);
+      countEl.textContent = list.length + ' ' + (list.length === 1 ? ui().silhouetteCount : ui().silhouettesCount);
     }
 
     var html = '';
@@ -1119,11 +1125,10 @@
         '&#8853; ' + escapeHtml(ui().macroBtn) +
       '</button>' +
       infoTriggersHtml +
-      '<div class="pdp-shipping-box">' +
-        '<h3 class="pdp-shipping-box__title">' + escapeHtml(getCopy('pdp.shippingBeforePurchaseTitle')) + '</h3>' +
-        '<p class="pdp-shipping-box__body">' + escapeHtml(getCopy('pdp.shippingBeforePurchaseText')) + '</p>' +
-        '<button type="button" class="link-underlined" data-nav="shipping-returns">' + escapeHtml(getCopy('pdp.shippingBeforePurchaseLink')) + '</button>' +
-      '</div>';
+      '<p class="pdp-shipping-note">' +
+        '<span>24h EU dispatch &middot; Complimentary 30-day returns.</span> ' +
+        '<button type="button" class="link-underlined" data-nav="shipping-returns">' + escapeHtml(getCopy('nav.shipping') || 'Shipping & Returns') + '</button>' +
+      '</p>';
 
     bindPdpEvents(sku, frames);
 

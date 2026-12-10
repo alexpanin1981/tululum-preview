@@ -61,8 +61,8 @@
   --font-sans: 'Cygre', 'Inter', 'DM Sans', -apple-system, sans-serif;
   --font-display: 'SangBleu Kingdom', 'Cormorant Garamond', 'Forum', Georgia, serif;
   --font-hero-accent: 'SangBleu Sunrise', 'Cormorant Garamond', Georgia, serif;
-  --font-editorial: 'Newsreader', Georgia, serif;
-  --font-serif: var(--font-editorial);
+  --font-editorial: var(--font-sans);
+  --font-serif: var(--font-display);
 
   /* 5. Geometry & Motion */
   --radius-none: 0px;
@@ -617,16 +617,16 @@ body.announcement-dismissed .site-main.has-chrome-offset {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(94, 45, 40, 0.28) 0%, rgba(94, 45, 40, 0.05) 30%, rgba(94, 45, 40, 0.22) 60%, rgba(94, 45, 40, 0.44) 100%),
-    radial-gradient(ellipse at 50% 62%, rgba(94, 45, 40, 0.22) 0%, rgba(94, 45, 40, 0) 58%);
+    linear-gradient(180deg, rgba(94, 45, 40, 0.24) 0%, rgba(94, 45, 40, 0) 26%, rgba(94, 45, 40, 0.08) 58%, rgba(94, 45, 40, 0.56) 100%);
   pointer-events: none;
 }
 
 .hero-b__content {
   position: absolute;
   left: 50%;
-  top: 64%;
-  transform: translate(-50%, -50%);
+  top: auto;
+  bottom: clamp(48px, 7.5vh, 84px);
+  transform: translateX(-50%);
   text-align: center;
   color: var(--tll-white);
   width: min(90vw, 760px);
@@ -1017,23 +1017,20 @@ body.announcement-dismissed .site-main.has-chrome-offset {
 }
 
 .atelier-hero-band__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 46px;
-  padding: 0 28px;
-  border: 1px solid var(--tll-white);
+  display: inline-block;
+  padding: 0 0 5px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
   color: var(--tll-white);
   font-size: 11.5px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  letter-spacing: 0.14em;
+  transition: opacity var(--transition-fast);
 }
 
 .atelier-hero-band__cta:hover {
-  background-color: var(--tll-ink);
-  border-color: var(--tll-ink);
+  opacity: 0.72;
 }
 
 /* Keep legacy About slate helper for #about craft cards */
@@ -1460,9 +1457,11 @@ body.announcement-dismissed .catalog-toolbar-wrap {
 }
 
 .product-card__badge--signature {
-  background-color: var(--tll-sand);
-  border-color: var(--tll-ink);
+  background-color: rgba(247, 244, 237, 0.88);
+  border: none;
   color: var(--tll-ink);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
 }
 
 .product-card__badge--preorder {
@@ -1855,22 +1854,37 @@ body.announcement-dismissed .pdp-info-sticky {
 }
 
 .pdp-wish-btn {
-  padding: 6px 10px;
-  border: 1px solid rgba(120, 62, 55, 0.28);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  white-space: nowrap;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: var(--tll-ink);
+  font-size: 20px;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.pdp-wish-btn:hover {
+  opacity: 0.72;
 }
 
 .pdp-wish-btn.is-saved {
-  background-color: var(--tll-ink);
-  border-color: var(--tll-ink);
-  color: var(--tll-alabaster);
+  color: var(--tll-terracotta);
+}
+
+.pdp-shipping-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding: 12px 0 4px;
+  margin-bottom: 18px;
 }
 
 .pdp-price-row {
@@ -1944,12 +1958,20 @@ body.announcement-dismissed .pdp-info-sticky {
   position: relative;
 }
 
+.pdp-matrix-top--single {
+  grid-template-columns: 1fr;
+}
+
 .pdp-dropdown-cell {
   position: relative;
 }
 
 .pdp-dropdown-cell:first-child {
   border-right: var(--border-structural);
+}
+
+.pdp-matrix-top--single .pdp-dropdown-cell:first-child {
+  border-right: none;
 }
 
 .pdp-dropdown-trigger {
@@ -3675,27 +3697,28 @@ body.is-home-view .site-footer {
   }
 
   .hero-b__content {
-    top: 66%;
+    top: auto;
+    bottom: 44px;
   }
 
   .hero-b__title {
-    font-size: 36px;
-    line-height: 1.08;
+    font-size: 38px;
+    line-height: 1.06;
   }
 
-  /* Mobile Brand Narrative (#F1E8D9 + 4-Color Bird) */
+  /* Mobile Brand Narrative (Centered symmetry matching Desktop) */
   .narrative-section {
-    padding: 48px 16px;
+    padding: 52px 20px;
   }
 
   .narrative-inner {
-    text-align: left;
-    margin: 0;
+    text-align: center;
+    margin: 0 auto;
     max-width: 100%;
   }
 
   .narrative-emblem {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .narrative-emblem .tululum-brand-img {
@@ -3703,7 +3726,7 @@ body.is-home-view .site-footer {
   }
 
   .narrative-body {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   /* Mobile Showcase (2 Columns) */
@@ -3772,13 +3795,18 @@ body.is-home-view .site-footer {
     border-top: var(--border-subtle);
   }
 
-  /* Mobile Catalog: 2 Columns Full-Bleed + 2 Swatches Max */
+  /* Mobile Catalog: Compact 1-Row Header so Products Appear High in Viewport */
   .catalog-entry {
-    padding: 24px 16px 18px;
+    padding: 16px 16px 12px;
   }
 
   .catalog-entry__title {
-    font-size: 28px;
+    font-size: 24px;
+    margin-bottom: 0;
+  }
+
+  .catalog-entry__intro {
+    display: none;
   }
 
   .catalog-toolbar-wrap {
@@ -3790,12 +3818,17 @@ body.is-home-view .site-footer {
   }
 
   .catalog-categories-bar__inner {
-    padding: 10px 16px;
-    gap: 18px;
+    padding: 8px 16px;
+    gap: 16px;
   }
 
   .catalog-toolbar {
-    padding: 12px 16px;
+    padding: 8px 16px;
+    gap: 8px;
+  }
+
+  .catalog-title-group {
+    display: none;
   }
 
   .col-toggle {
@@ -3805,15 +3838,19 @@ body.is-home-view .site-footer {
   .catalog-controls {
     width: 100%;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
   .mode-toggle-btn,
   .toolbar-btn,
   .toolbar-select {
-    height: 34px;
-    padding: 0 10px;
-    font-size: 10px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 9.5px;
+    border: none;
+    border-bottom: 1px solid rgba(120, 62, 55, 0.22);
+    background-color: transparent;
   }
 
   .filter-drawer-bar {
@@ -3895,13 +3932,15 @@ body.is-home-view .site-footer {
   }
 
   .pdp-mobile-zoom-btn {
-    padding: 7px 11px;
-    background-color: rgba(247, 244, 237, 0.94);
-    border: var(--border-structural);
-    font-size: 10px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(247, 244, 237, 0.82);
+    border: none;
+    border-radius: 50%;
     color: var(--tll-ink);
   }
 

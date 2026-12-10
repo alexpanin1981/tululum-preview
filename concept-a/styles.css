@@ -4880,3 +4880,35 @@ code {
     font-size: 18px;
   }
 }
+
+/* Anti-Slop Polish: Unboxed PDP Heart, Calm 1-Line Shipping Note, Compact Mobile PLP */
+.pdp-icon-action {
+  border: none !important;
+  background: transparent !important;
+  color: var(--tll-ink) !important;
+  font-size: 20px !important;
+}
+.pdp-icon-action.is-active {
+  background: transparent !important;
+  color: var(--tll-terracotta) !important;
+}
+.pdp-shipping-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--tll-text-secondary);
+  padding: 14px 0 4px;
+  margin-top: 8px;
+}
+@media (max-width: 767px) {
+  .catalog-header {
+    padding: 18px 16px 12px !important;
+  }
+  .catalog-header__desc {
+    display: none !important;
+  }
+}

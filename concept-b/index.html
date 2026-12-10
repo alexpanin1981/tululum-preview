@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210-5">
+  <link rel="stylesheet" href="styles.css?v=20261210-6">
   <script>
     window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
   </script>
@@ -27,10 +27,8 @@
     <header class="site-header" id="site-header">
       <nav class="site-header__left" aria-label="Primary Navigation">
         <button type="button" class="nav-link" data-nav="collection" data-filter-reset="true" data-i18n="nav.collection">Collection</button>
-        <button type="button" class="nav-link" data-nav="collection" data-tier="Core" data-i18n="nav.core">Core</button>
-        <button type="button" class="nav-link" data-nav="collection" data-tier="Signature" data-i18n="nav.signature">Signature</button>
+        <button type="button" class="nav-link" data-nav="collection" data-filter-reset="true" data-category="Dresses">Dresses</button>
         <button type="button" class="nav-link" data-nav="about" data-i18n="nav.about">About</button>
-        <a href="design-system.html" class="nav-link" data-i18n="nav.designSystem">Design System</a>
       </nav>
 
       <div class="mobile-left-cluster">
@@ -83,8 +81,8 @@
         <img src="" alt="TULULUM Between Places SS27 Mediterranean Minimalist campaign" class="hero-b__img" id="home-hero-img">
         <div class="hero-b__scrim"></div>
         <div class="hero-b__content">
-          <p class="t-micro-sm hero-b__eyebrow" id="home-hero-eyebrow">Spring–Summer 2027</p>
-          <h1 class="hero-b__title" id="home-hero-title">Between Places SS27</h1>
+          <p class="t-micro-sm hero-b__eyebrow" id="home-hero-eyebrow">Spring–Summer 2027 · SS27</p>
+          <h1 class="hero-b__title" id="home-hero-title">Between Places</h1>
           <button type="button" class="hero-b__cta" id="home-hero-cta" data-nav="collection" data-filter-reset="true">View Collection</button>
         </div>
       </div>
@@ -100,30 +98,10 @@
         </div>
       </section>
 
-      <!-- Block 2B: Showcase (Витрина — 10-Item Edge-to-Edge Horizontal Slider) -->
+      <!-- Block 2B: Showcase (Витрина — 10-Item Edge-to-Edge Horizontal Slider, Single Control Bar) -->
       <section class="showcase-section" aria-labelledby="showcase-heading">
         <div class="showcase-head">
-          <div>
-            <p class="t-micro-sm" style="color:var(--muted);" id="showcase-eyebrow">Curated Showcase · Between Places SS27</p>
-            <h2 class="showcase-title" id="showcase-heading">Ten Silhouettes in Motion</h2>
-            <p class="showcase-hint" id="showcase-card-hint">Click a piece for garment view &amp; sizes · Use arrows or swipe to browse</p>
-          </div>
-          <div class="showcase-head__actions">
-            <div class="showcase-slider-nav" aria-label="Showcase slider controls">
-              <button type="button" class="showcase-nav-btn" id="showcase-prev" aria-label="Previous items">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
-                </svg>
-              </button>
-              <span class="showcase-slider-count" id="showcase-slider-count">01–04 / 10</span>
-              <button type="button" class="showcase-nav-btn" id="showcase-next" aria-label="Next items">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
-                </svg>
-              </button>
-            </div>
-            <button type="button" class="u-link-underline" data-nav="collection" data-filter-reset="true" id="showcase-view-all-top">View Collection</button>
-          </div>
+          <h2 class="showcase-title" id="showcase-heading">Ten Silhouettes in Motion</h2>
         </div>
         <div class="showcase-slider-viewport" id="showcase-slider-viewport">
           <div class="showcase-grid showcase-grid--slider" id="home-showcase-grid"></div>
@@ -160,7 +138,7 @@
           <div class="category-card__scrim"></div>
           <div class="category-card__caption">
             <h2 class="category-card__title" id="home-cat-title-0">Skirts</h2>
-            <span class="category-card__cta" id="home-cat-cta-0">View Collection</span>
+            <span class="category-card__cta" id="home-cat-cta-0">Shop Skirts</span>
           </div>
         </button>
 
@@ -171,22 +149,21 @@
           <div class="category-card__scrim"></div>
           <div class="category-card__caption">
             <h2 class="category-card__title" id="home-cat-title-1">Dresses</h2>
-            <span class="category-card__cta" id="home-cat-cta-1">View Collection</span>
+            <span class="category-card__cta" id="home-cat-cta-1">Shop Dresses</span>
           </div>
         </button>
       </section>
 
-      <!-- Block 3B: Full-Screen Editorial Brand Block ("About the Atelier") -->
+      <!-- Block 3B: Full-Screen Editorial Brand Block ("Crafted in Istanbul") -->
       <section class="atelier-hero-band" aria-labelledby="atelier-hero-title">
         <img src="" alt="TULULUM Atelier editorial campaign" class="atelier-hero-band__bg" id="atelier-hero-bg" loading="lazy">
         <div class="atelier-hero-band__scrim"></div>
         <div class="atelier-hero-band__content">
           <p class="atelier-hero-band__pillars" id="atelier-hero-pillars">
-            <span>Natural Weave</span><span aria-hidden="true">·</span><span>Stone Weave</span><span aria-hidden="true">·</span><span>Corozo Hardware</span>
+            <span>Natural Weave</span><span aria-hidden="true">·</span><span>Stonewashed Linen</span><span aria-hidden="true">·</span><span>Corozo Hardware</span>
           </p>
-          <h2 class="atelier-hero-band__title" id="atelier-hero-title">About the Atelier</h2>
-          <p class="atelier-hero-band__body" id="atelier-hero-body"></p>
-          <button type="button" class="atelier-hero-band__cta" data-nav="about" id="atelier-hero-cta">About the Atelier</button>
+          <h2 class="atelier-hero-band__title" id="atelier-hero-title">Crafted in Istanbul</h2>
+          <button type="button" class="atelier-hero-band__cta" data-nav="about" id="atelier-hero-cta">Read Our Story</button>
         </div>
       </section>
     </section>
@@ -203,7 +180,6 @@
             <h1 class="catalog-entry__title" id="catalog-heading">Between Places SS27</h1>
             <p class="catalog-entry__intro" id="catalog-intro"></p>
           </div>
-          <span class="catalog-count" id="catalog-count">10 models</span>
         </div>
       </div>
 
@@ -211,7 +187,7 @@
         <div class="catalog-categories-bar" id="catalog-categories-bar" role="navigation" aria-label="Collection Categories"></div>
         <div class="catalog-toolbar">
           <div class="catalog-title-group">
-            <span class="t-micro-sm" id="catalog-toolbar-label">BETWEEN PLACES SS27</span>
+            <span class="catalog-count" id="catalog-count">10 models</span>
           </div>
 
           <div class="catalog-controls">
@@ -280,7 +256,13 @@
           <div class="pdp-stack" id="pdp-stack"></div>
           <div class="pdp-mobile-dots" id="pdp-mobile-dots" aria-label="Gallery Pagination"></div>
           <div class="pdp-mobile-zoom-bar">
-            <button type="button" class="pdp-mobile-zoom-btn" id="pdp-mobile-zoom-btn">+ Inspect Macro Fabric</button>
+            <button type="button" class="pdp-mobile-zoom-btn" id="pdp-mobile-zoom-btn" aria-label="Inspect Macro Fabric">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M13 13L17.5 17.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+                <path d="M8.75 6.25V11.25M6.25 8.75H11.25" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -290,7 +272,7 @@
 
             <div class="pdp-title-row">
               <h1 class="t-pdp-title" id="pdp-title">Lina Olive Botanical Halter Dress</h1>
-              <button type="button" class="pdp-wish-btn" id="pdp-wish-btn" aria-pressed="false">♡ Save</button>
+              <button type="button" class="pdp-wish-btn" id="pdp-wish-btn" aria-pressed="false" aria-label="Save to wishlist">♡</button>
             </div>
 
             <div class="pdp-price-row">
@@ -298,28 +280,20 @@
                 <span class="pdp-price" id="pdp-price">€170</span>
                 <span class="pdp-scarcity-inline" id="pdp-scarcity-inline" hidden></span>
               </div>
-              <span class="pdp-sku-meta" id="pdp-sku-meta">CORE · TUL-27-COR-06</span>
+              <span class="pdp-sku-meta" id="pdp-sku-meta">TUL-27-COR-06</span>
             </div>
 
             <div class="pdp-swatches-bar" id="pdp-swatches-bar" aria-label="Colorways"></div>
 
-            <!-- 1px Solid #783E37 Bordered Action Matrix -->
+            <!-- 1px Solid #783E37 Bordered Action Matrix (Single Size Dropdown + Add to Bag) -->
             <div class="pdp-action-matrix" id="pdp-action-matrix">
-              <div class="pdp-matrix-top">
+              <div class="pdp-matrix-top pdp-matrix-top--single">
                 <div class="pdp-dropdown-cell">
                   <button type="button" class="pdp-dropdown-trigger" id="pdp-size-trigger" aria-expanded="false" aria-haspopup="listbox">
                     <span class="pdp-dropdown-val" id="pdp-size-val">SIZE: S</span>
                     <span aria-hidden="true">⌄</span>
                   </button>
                   <div class="pdp-dropdown-menu" id="pdp-size-menu" role="listbox" hidden></div>
-                </div>
-
-                <div class="pdp-dropdown-cell">
-                  <button type="button" class="pdp-dropdown-trigger" id="pdp-color-trigger" aria-expanded="false" aria-haspopup="listbox">
-                    <span class="pdp-dropdown-val" id="pdp-color-val"></span>
-                    <span aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="pdp-dropdown-menu" id="pdp-color-menu" role="listbox" hidden></div>
                 </div>
               </div>
 
@@ -346,6 +320,11 @@
               <button type="button" class="u-link-underline" id="pdp-macro-btn">+ Inspect Macro Fabric (1× / 2× / 3×)</button>
             </div>
 
+            <p class="pdp-shipping-note" id="pdp-shipping-before-purchase">
+              <span id="pdp-ship-box-text">24h EU dispatch · Complimentary 30-day returns.</span>
+              <button type="button" class="u-link-underline" data-nav="shipping-returns" id="pdp-ship-box-link">Shipping &amp; Returns</button>
+            </p>
+
             <!-- Block 2: Fit & Fabric (Desktop Tabs + Mobile Accordions) -->
             <div class="pdp-tabs" id="pdp-tabs">
               <div class="pdp-tab-list" role="tablist" aria-label="Product Information">
@@ -358,13 +337,6 @@
             </div>
 
             <div class="pdp-accordions" id="pdp-accordions"></div>
-
-            <!-- Block 3: Shipping & Returns Before Purchase -->
-            <div class="pdp-shipping-box" id="pdp-shipping-before-purchase">
-              <h2 class="pdp-shipping-box__title" id="pdp-ship-box-title">Delivery &amp; Free Returns</h2>
-              <p class="pdp-shipping-box__text" id="pdp-ship-box-text"></p>
-              <button type="button" class="u-link-underline" data-nav="shipping-returns" id="pdp-ship-box-link">Full delivery &amp; return terms →</button>
-            </div>
           </div>
         </div>
       </div>
@@ -816,7 +788,7 @@
     <button type="button" class="toast-banner__action" id="toast-action-btn" hidden>View</button>
   </div>
 
-  <script src="../shared/catalog-data.js?v=20261210-5"></script>
-  <script src="app.js?v=20261210-5"></script>
+  <script src="../shared/catalog-data.js?v=20261210-6"></script>
+  <script src="app.js?v=20261210-6"></script>
 </body>
 </html>
