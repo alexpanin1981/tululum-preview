@@ -202,6 +202,7 @@
       categoryFilter: 'All',
       sortBy: 'featured',
       density: '2x',
+      cardDisplayMode: 'product',
       activeSkuId: 'talia-embroidered-silk-chiffon-midi-dress',
       pdpColorIdx: 0,
       pdpSelectedSize: 'S',
@@ -623,6 +624,137 @@
     return '';
   }
 
+  function getCardUiCopy() {
+    return (DATA.cardUiCopy && DATA.cardUiCopy[state.lang]) || DATA.cardUiCopy.en;
+  }
+
+  function formatSlideTag(gallery, idx) {
+    var uiCopy = getCardUiCopy();
+    var item = gallery[idx] || gallery[0];
+    if (!item) return '';
+    if (item.type === 'product') return uiCopy.tagProduct;
+    if (item.type === 'fabric') return uiCopy.tagFabric;
+    var modelIndices = [];
+    for (var i = 0; i < gallery.length; i++) {
+      if (gallery[i].type === 'model') modelIndices.push(i);
+    }
+    var pos = modelIndices.indexOf(idx);
+    if (modelIndices.length > 1 && pos !== -1) {
+      return uiCopy.tagModel + ' ' + (pos + 1) + '/' + modelIndices.length;
+    }
+    return uiCopy.tagModel;
+  }
+
+  function buildCardGalleryHtml(sku, mode) {
+    var gallery = DATA.getCardGallery(sku);
+    var defIdx = DATA.getDefaultSlideIdx(sku, mode);
+    var slidesHtml = '';
+    var barsHtml = '';
+    for (var i = 0; i < gallery.length; i++) {
+      var g = gallery[i];
+      slidesHtml +=
+        '<img class="card-gallery__slide' + (i === defIdx ? ' is-active' : '') + '" ' +
+        'src="' + escapeHtml(g.src) + '" alt="' + escapeHtml(sku.name + ' — ' + g.label) + '" ' +
+        'data-slide-idx="' + i + '" data-slide-type="' + escapeHtml(g.type) + '" loading="lazy">';
+      barsHtml +=
+        '<button type="button" class="card-gallery__bar' + (i === defIdx ? ' is-active' : '') + '" ' +
+        'data-card-slide-to="' + i + '" data-stop-pdp="1" aria-label="View ' + escapeHtml(g.label) + '"></button>';
+    }
+    var navHtml = gallery.length > 1
+      ? '<button type="button" class="card-gallery__nav card-gallery__nav--prev" data-card-slide-dir="-1" data-stop-pdp="1" aria-label="Previous photo">&lsaquo;</button>' +
+        '<button type="button" class="card-gallery__nav card-gallery__nav--next" data-card-slide-dir="1" data-stop-pdp="1" aria-label="Next photo">&rsaquo;</button>' +
+        '<span class="card-gallery__tag" data-card-slide-tag>' + escapeHtml(formatSlideTag(gallery, defIdx)) + '</span>' +
+        '<div class="card-gallery__bars" data-stop-pdp="1" role="group" aria-label="Product angles">' + barsHtml + '</div>'
+      : '';
+    return slidesHtml + navHtml;
+  }
+
+  function setCardSlide(cardEl, sku, nextIdx) {
+    var gallery = DATA.getCardGallery(sku);
+    if (!gallery.length) return;
+    var total = gallery.length;
+    var idx = ((nextIdx % total) + total) % total;
+    cardEl.setAttribute('data-active-slide', String(idx));
+    var slides = cardEl.querySelectorAll('.card-gallery__slide');
+    for (var s = 0; s < slides.length; s++) {
+      slides[s].classList.toggle('is-active', s === idx);
+    }
+    var bars = cardEl.querySelectorAll('.card-gallery__bar');
+    for (var b = 0; b < bars.length; b++) {
+      bars[b].classList.toggle('is-active', b === idx);
+    }
+    var tag = cardEl.querySelector('[data-card-slide-tag]');
+    if (tag) tag.textContent = formatSlideTag(gallery, idx);
+  }
+
+  function bindCardGalleryInteractions(container) {
+    if (!container) return;
+    var mode = state.cardDisplayMode || 'product';
+    var cards = container.querySelectorAll('[data-sku-card]');
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var skuId = card.getAttribute('data-sku-card');
+        var sku = findSku(skuId);
+        if (!sku) return;
+        var defIdx = DATA.getDefaultSlideIdx(sku, mode);
+        var hovIdx = DATA.getHoverSlideIdx(sku, mode);
+        card.setAttribute('data-active-slide', String(defIdx));
+        var manualBrowse = false;
+
+        card.addEventListener('mouseenter', function () {
+          if (!manualBrowse && hovIdx !== defIdx) {
+            setCardSlide(card, sku, hovIdx);
+          }
+        });
+        card.addEventListener('mouseleave', function () {
+          manualBrowse = false;
+          card.classList.remove('is-browsing');
+          setCardSlide(card, sku, defIdx);
+        });
+
+        var navBtns = card.querySelectorAll('[data-card-slide-dir]');
+        for (var n = 0; n < navBtns.length; n++) {
+          navBtns[n].addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            manualBrowse = true;
+            card.classList.add('is-browsing');
+            var dir = parseInt(this.getAttribute('data-card-slide-dir'), 10);
+            var cur = parseInt(card.getAttribute('data-active-slide') || String(defIdx), 10);
+            setCardSlide(card, sku, cur + dir);
+          });
+        }
+
+        var barBtns = card.querySelectorAll('[data-card-slide-to]');
+        for (var k = 0; k < barBtns.length; k++) {
+          barBtns[k].addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            manualBrowse = true;
+            card.classList.add('is-browsing');
+            var targetIdx = parseInt(this.getAttribute('data-card-slide-to'), 10);
+            setCardSlide(card, sku, targetIdx);
+          });
+        }
+      })(cards[i]);
+    }
+  }
+
+  function syncCardModeUi() {
+    var uiCopy = getCardUiCopy();
+    var hintEl = document.getElementById('showcase-card-hint');
+    if (hintEl) hintEl.textContent = uiCopy.hint;
+    var mode = state.cardDisplayMode || 'product';
+    var btns = document.querySelectorAll('[data-card-mode]');
+    for (var i = 0; i < btns.length; i++) {
+      var val = btns[i].getAttribute('data-card-mode');
+      btns[i].textContent = val === 'model' ? uiCopy.modeModel : uiCopy.modeProduct;
+      var active = val === mode;
+      btns[i].classList.toggle('is-active', active);
+      btns[i].setAttribute('aria-pressed', String(active));
+    }
+  }
+
   function buildProductCardHtml(sku) {
     var cIdx = state.cardColorIdx[sku.id] || 0;
     var activeColor = sku.colors[cIdx] || sku.colors[0];
@@ -657,10 +789,9 @@
     return (
       '<article class="product-card" data-sku-card="' + sku.id + '">' +
         '<div class="product-card__media" data-action="open-pdp" data-sku="' + sku.id + '">' +
-          '<img class="product-card__img" src="' + sku.image + '" alt="' + escapeHtml(sku.name) + '">' +
-          '<img class="product-card__img product-card__img--alt" src="' + (sku.altImage || sku.macroImage) + '" alt="' + escapeHtml(sku.name) + ' detail">' +
+          buildCardGalleryHtml(sku, state.cardDisplayMode || 'product') +
           badgeHtml +
-          '<button type="button" class="product-card__wish' + (isWished ? ' is-wished' : '') + '" data-action="wish" data-sku="' + sku.id + '" aria-label="Save to Wishlist">' + (isWished ? '&hearts;' : '&#9825;') + '</button>' +
+          '<button type="button" class="product-card__wish' + (isWished ? ' is-wished' : '') + '" data-action="wish" data-sku="' + sku.id + '" data-stop-pdp="1" aria-label="Save to Wishlist" aria-pressed="' + (isWished ? 'true' : 'false') + '">' + (isWished ? '&hearts;' : '&#9825;') + '</button>' +
           '<div class="product-card__quickadd" data-stop-pdp="1">' +
             '<span class="quickadd-label">' + escapeHtml(getCopy('catalog.quickAddHint')) + '</span>' +
             sizeBtnsHtml +
@@ -718,6 +849,8 @@
       if (mCap) mCap.textContent = megaFeatureSku.name;
     }
 
+    syncCardModeUi();
+
     var showcaseGrid = document.getElementById('home-showcase-grid');
     if (showcaseGrid) {
       var ids = DATA.editorial.showcaseIds || [];
@@ -726,6 +859,7 @@
         html += buildProductCardHtml(findSku(ids[i]));
       }
       showcaseGrid.innerHTML = html;
+      bindCardGalleryInteractions(showcaseGrid);
     }
   }
 
@@ -779,6 +913,7 @@
       html += buildProductCardHtml(list[i]);
     }
     grid.innerHTML = html;
+    bindCardGalleryInteractions(grid);
   }
 
   // ------------------------------------------------------------------------
@@ -791,11 +926,17 @@
     var buyBox = document.getElementById('pdp-buy-box');
     if (!galleryDesktop || !galleryMobile || !buyBox) return;
 
-    var frames = [
-      { src: sku.image, caption: sku.name + ' · Studio Silhouette', isMacro: false },
-      { src: sku.altImage || sku.image, caption: sku.modelInfo, isMacro: false },
-      { src: sku.macroImage, caption: 'Macro Fabric Proof · ' + sku.fabricComposition, isMacro: true }
-    ];
+    var rawGallery = DATA.getCardGallery(sku);
+    var frames = [];
+    for (var gf = 0; gf < rawGallery.length; gf++) {
+      var item = rawGallery[gf];
+      var isMacro = item.type === 'fabric';
+      frames.push({
+        src: item.src,
+        caption: isMacro ? ('Macro Fabric Proof · ' + sku.fabricComposition) : (sku.name + ' · ' + item.label),
+        isMacro: isMacro
+      });
+    }
 
     var dHtml = '';
     for (var f = 0; f < frames.length; f++) {
@@ -2077,6 +2218,17 @@
           return;
         }
       }
+    });
+
+    document.addEventListener('click', function (e) {
+      var modeBtn = e.target.closest('[data-card-mode]');
+      if (!modeBtn) return;
+      var nextMode = modeBtn.getAttribute('data-card-mode') || 'product';
+      if (state.cardDisplayMode === nextMode) return;
+      state.cardDisplayMode = nextMode;
+      syncCardModeUi();
+      renderHome();
+      if (state.view === 'collection') renderCatalog();
     });
 
     // Hero & Showcase CTAs

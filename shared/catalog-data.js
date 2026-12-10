@@ -339,16 +339,24 @@
     {
       id: 'paloma-wide-leg-linen-viscose-trousers',
       sku: 'TUL-27-COR-05',
-      name: 'Paloma Wide-Leg Linen-Viscose Trousers',
-      colorway: 'Warm Sand',
+      name: 'Paloma Caramel Linen Suit & Bustier Set',
+      colorway: 'Caramel Linen',
       category: 'Trousers & Skirts',
       tier: 'Core',
-      badge: 'CORE',
-      priceEur: 160,
-      prices: { EUR: 160, GBP: 138, USD: 175 },
-      image: photo('prod-paloma-trouser.jpg'),
-      altImage: photo('hero-mediterranean-minimal.jpg'),
-      macroImage: photo('macro-olive-weave.jpg'),
+      badge: 'NEW IN',
+      priceEur: 195,
+      prices: { EUR: 195, GBP: 168, USD: 215 },
+      image: photo('card-suit-product.jpg'),
+      altImage: photo('card-suit-model-front.jpg'),
+      macroImage: photo('card-suit-fabric.jpg'),
+      gallery: [
+        { src: photo('card-suit-product.jpg'), type: 'product', label: 'Garment Only' },
+        { src: photo('card-suit-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-suit-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+        { src: photo('card-suit-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-suit-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-suit-fabric.jpg'), type: 'fabric', label: 'Fabric Close-Up' }
+      ],
       subtitle: '55% European Linen, 45% EcoVero Viscose · 210 gsm',
       fabricComposition: '55% European Flax Linen, 45% Lenzing EcoVero Viscose',
       fabricWeight: '210 gsm · Substantially weighted tailored twill',
@@ -542,16 +550,22 @@
     {
       id: 'vespera-artisanal-whipstitch-maxi-dress',
       sku: 'TUL-27-SIG-09',
-      name: 'Vespera Artisanal Whipstitch Maxi Dress',
-      colorway: 'Warm Cream',
+      name: 'Vespera Terracotta Crochet Fringe Dress',
+      colorway: 'Burnt Terracotta',
       category: 'Dresses',
       tier: 'Signature',
       badge: 'SIGNATURE',
       priceEur: 285,
       prices: { EUR: 285, GBP: 245, USD: 310 },
-      image: photo('prod-solis-dress.jpg'),
-      altImage: photo('prod-zahara-kaftan.jpg'),
-      macroImage: photo('macro-sand-drape.jpg'),
+      image: photo('card-crochet-model-front.jpg'),
+      altImage: photo('card-crochet-model-side.jpg'),
+      macroImage: photo('card-crochet-fabric.jpg'),
+      gallery: [
+        { src: photo('card-crochet-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-crochet-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-crochet-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-crochet-fabric.jpg'), type: 'fabric', label: 'Crochet Knit Detail' }
+      ],
       subtitle: '70% Silk Habotai, 30% Linen · 140 gsm',
       fabricComposition: '70% Mulberry Silk Habotai, 30% European Organic Linen',
       fabricWeight: '140 gsm · Luminous crisp-fluid hybrid weave',
@@ -592,16 +606,24 @@
     {
       id: 'solstice-hand-finished-silk-linen-kaftan-kimono',
       sku: 'TUL-27-SIG-10',
-      name: 'Solstice Hand-Finished Silk-Linen Kaftan Kimono',
-      colorway: 'Warm Sand',
+      name: 'Solstice Printed Silk-Linen Kaftan Dress',
+      colorway: 'Deep Clay Print',
       category: 'Kimonos & Kaftans',
       tier: 'Signature',
-      badge: 'PRE-ORDER',
+      badge: 'SIGNATURE',
       priceEur: 320,
       prices: { EUR: 320, GBP: 275, USD: 350 },
-      image: photo('prod-noor-kimono.jpg'),
-      altImage: photo('look-noor-back.jpg'),
-      macroImage: photo('macro-olive-weave.jpg'),
+      image: photo('card-kaftan-product.jpg'),
+      altImage: photo('card-kaftan-model-front.jpg'),
+      macroImage: photo('card-kaftan-fabric.jpg'),
+      gallery: [
+        { src: photo('card-kaftan-product.jpg'), type: 'product', label: 'Garment Only' },
+        { src: photo('card-kaftan-model-front.jpg'), type: 'model', label: 'On Model · Front' },
+        { src: photo('card-kaftan-model-angle.jpg'), type: 'model', label: 'On Model · 3/4' },
+        { src: photo('card-kaftan-model-side.jpg'), type: 'model', label: 'On Model · Side' },
+        { src: photo('card-kaftan-model-back.jpg'), type: 'model', label: 'On Model · Back' },
+        { src: photo('card-kaftan-fabric.jpg'), type: 'fabric', label: 'Fabric & Print Close-Up' }
+      ],
       subtitle: '60% Raw Silk Noil, 40% Handloom Linen · 230 gsm',
       fabricComposition: '60% Heavy Raw Silk Noil, 40% Handloom Cotton-Linen',
       fabricWeight: '230 gsm · Rich slubbed architectural outer weave',
@@ -1323,10 +1345,10 @@
     focusDetail: photo('macro-linen-embroidery.jpg'),
     focusPortrait: photo('look-olive-walk.jpg'),
     showcaseIds: [
-      'talia-embroidered-silk-chiffon-midi-dress',
-      'alba-relaxed-poplin-atelier-shirt',
+      'solstice-hand-finished-silk-linen-kaftan-kimono',
       'paloma-wide-leg-linen-viscose-trousers',
-      'solstice-hand-finished-silk-linen-kaftan-kimono'
+      'vespera-artisanal-whipstitch-maxi-dress',
+      'alba-relaxed-poplin-atelier-shirt'
     ],
     categoriesA: [
       { key: 'Dresses', label: 'Dresses', image: photo('prod-soraia-dress.jpg') },
@@ -1364,6 +1386,79 @@
     return cur.symbol + formatted;
   }
 
+  var CARD_UI_COPY = {
+    en: {
+      modeProduct: 'Garment Only',
+      modeModel: 'On Model',
+      hint: 'Hover to see on model · Click arrows to browse angles & fabric',
+      tagProduct: 'GARMENT',
+      tagModel: 'ON MODEL',
+      tagFabric: 'FABRIC',
+      wishlistAdded: 'Saved to Wishlist',
+      wishlistRemoved: 'Removed from Wishlist'
+    },
+    es: {
+      modeProduct: 'Solo Prenda',
+      modeModel: 'En Modelo',
+      hint: 'Pasa el cursor para ver en modelo · Usa las flechas para ángulos y tejido',
+      tagProduct: 'PRENDA',
+      tagModel: 'EN MODELO',
+      tagFabric: 'TEJIDO',
+      wishlistAdded: 'Guardado en Favoritos',
+      wishlistRemoved: 'Eliminado de Favoritos'
+    },
+    ru: {
+      modeProduct: 'Только изделие',
+      modeModel: 'На модели',
+      hint: 'Наведите, чтобы увидеть на модели · Листайте ракурсы и крупно ткань',
+      tagProduct: 'ИЗДЕЛИЕ',
+      tagModel: 'НА МОДЕЛИ',
+      tagFabric: 'ТКАНЬ',
+      wishlistAdded: 'Добавлено в вишлист',
+      wishlistRemoved: 'Удалено из вишлиста'
+    }
+  };
+
+  function getCardGallery(sku) {
+    if (sku && Array.isArray(sku.gallery) && sku.gallery.length) {
+      return sku.gallery;
+    }
+    var list = [];
+    if (sku.image) list.push({ src: sku.image, type: 'product', label: 'Garment Only' });
+    if (sku.altImage && sku.altImage !== sku.image) list.push({ src: sku.altImage, type: 'model', label: 'On Model' });
+    if (sku.macroImage) list.push({ src: sku.macroImage, type: 'fabric', label: 'Fabric Close-Up' });
+    return list;
+  }
+
+  function getDefaultSlideIdx(sku, mode) {
+    var gallery = getCardGallery(sku);
+    if (mode === 'model') {
+      for (var i = 0; i < gallery.length; i++) {
+        if (gallery[i].type === 'model') return i;
+      }
+      return gallery.length > 1 ? 1 : 0;
+    }
+    for (var j = 0; j < gallery.length; j++) {
+      if (gallery[j].type === 'product') return j;
+    }
+    return 0;
+  }
+
+  function getHoverSlideIdx(sku, mode) {
+    var gallery = getCardGallery(sku);
+    var defIdx = getDefaultSlideIdx(sku, mode);
+    if (mode === 'model') {
+      for (var i = defIdx + 1; i < gallery.length; i++) {
+        if (gallery[i].type === 'model') return i;
+      }
+      return defIdx === 0 && gallery.length > 1 ? 1 : 0;
+    }
+    for (var m = 0; m < gallery.length; m++) {
+      if (gallery[m].type === 'model' && m !== defIdx) return m;
+    }
+    return gallery.length > 1 ? (defIdx + 1) % gallery.length : 0;
+  }
+
   global.TULULUM_DATA = {
     typography: TYPOGRAPHY_APPROVED,
     palette: PALETTE,
@@ -1374,6 +1469,10 @@
     editorial: EDITORIAL_PHOTOS,
     brandLogos: BRAND_LOGOS,
     brandLogo: brandLogo,
+    cardUiCopy: CARD_UI_COPY,
+    getCardGallery: getCardGallery,
+    getDefaultSlideIdx: getDefaultSlideIdx,
+    getHoverSlideIdx: getHoverSlideIdx,
     logoSvg: logoSvg,
     formatPrice: formatPrice,
     formatAmount: formatAmount,

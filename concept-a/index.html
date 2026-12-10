@@ -168,8 +168,15 @@
           <div>
             <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="showcase.eyebrow">Between Places SS27</div>
             <h2 class="showcase-title" data-copy="showcase.title">Key Silhouettes</h2>
+            <p class="showcase-hint" id="showcase-card-hint">Hover to see on model &middot; Click arrows to browse angles &amp; fabric</p>
           </div>
-          <button type="button" class="link-underlined" id="showcase-top-cta" data-copy="showcase.viewAll">View Full Collection (10)</button>
+          <div class="showcase-head__actions">
+            <div class="card-mode-switch" role="group" aria-label="Card Display Mode">
+              <button type="button" class="card-mode-switch__btn is-active" data-card-mode="product" aria-pressed="true">Garment Only</button>
+              <button type="button" class="card-mode-switch__btn" data-card-mode="model" aria-pressed="false">On Model</button>
+            </div>
+            <button type="button" class="link-underlined" id="showcase-top-cta" data-copy="showcase.viewAll">View Full Collection (10)</button>
+          </div>
         </div>
         <div id="home-showcase-grid" class="showcase-grid"></div>
         <div class="showcase-foot">
@@ -518,7 +525,7 @@
             <li><button type="button" class="footer-col__link" data-nav="about" data-copy="nav.about">About TULULUM</button></li>
             <li><button type="button" class="footer-col__link" data-nav="contact" data-copy="nav.contact">Contact Concierge</button></li>
             <li><a href="design-system.html" class="footer-col__link">Concept A Design System</a></li>
-            <li><a href="../concept-b/design-system.html" data-concept-b-link class="footer-col__link">Compare Concept B</a></li>
+            <li><a href="../concept-b-faithfull/design-system.html" data-concept-b-link class="footer-col__link">Compare Concept B</a></li>
           </ul>
         </div>
 

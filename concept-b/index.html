@@ -107,8 +107,15 @@
           <div>
             <p class="t-micro-sm" style="color:var(--muted);" id="showcase-eyebrow">Curated Showcase · Between Places SS27</p>
             <h2 class="showcase-title" id="showcase-heading">Four Silhouettes in Motion</h2>
+            <p class="showcase-hint" id="showcase-card-hint">Hover to see on model · Click arrows to browse angles &amp; fabric</p>
           </div>
-          <button type="button" class="u-link-underline" data-nav="collection" data-filter-reset="true" id="showcase-view-all-top">View full collection (10 models)</button>
+          <div class="showcase-head__actions">
+            <div class="card-mode-switch" role="group" aria-label="Card Display Mode">
+              <button type="button" class="card-mode-switch__btn is-active" data-card-mode="product" aria-pressed="true">Garment Only</button>
+              <button type="button" class="card-mode-switch__btn" data-card-mode="model" aria-pressed="false">On Model</button>
+            </div>
+            <button type="button" class="u-link-underline" data-nav="collection" data-filter-reset="true" id="showcase-view-all-top">View full collection (10 models)</button>
+          </div>
         </div>
         <div class="showcase-grid" id="home-showcase-grid"></div>
         <div class="showcase-foot">
