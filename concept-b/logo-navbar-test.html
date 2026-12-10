@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TULULUM — Тест полного логотипа с птицей в Navbar (Hero Section)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'SangBleu Sunrise';
+      src: url('fonts/SangBleuSunriseTrial-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0020-002F, U+003A-00FF, U+0100-024F, U+2000-206F;
+    }
+
+    :root {
+      --bg-canvas: #F7F4ED;
+      --tll-ink: #783E37;
+      --tll-ink-deep: #5E2D28;
+      --tll-muted: #8C625B;
+      --tll-sand: #DCC1A1;
+      --tll-danger: #A14C3C;
+      --tll-ok: #4E6B52;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hero: 'SangBleu Sunrise', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--tll-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ======================================================================
+       CONTROL PANEL (Top switcher for client demo)
+       ====================================================================== */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #241C19;
+      color: #F7F4ED;
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(247, 244, 237, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .demo-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar__label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DCC1A1;
+      font-weight: 500;
+    }
+
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .demo-tab {
+      appearance: none;
+      border: 1px solid rgba(247, 244, 237, 0.24);
+      background: transparent;
+      color: rgba(247, 244, 237, 0.84);
+      font-family: inherit;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .demo-tab:hover {
+      border-color: #F7F4ED;
+      color: #FFFFFF;
+    }
+
+    .demo-tab.is-active {
+      background: #F7F4ED;
+      color: #241C19;
+      border-color: #F7F4ED;
+      font-weight: 500;
+    }
+
+    .demo-tab--bad.is-active {
+      background: #A14C3C;
+      color: #F7F4ED;
+      border-color: #A14C3C;
+    }
+
+    .demo-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-toggle {
+      appearance: none;
+      border: 1px solid rgba(220, 193, 161, 0.35);
+      background: rgba(220, 193, 161, 0.1);
+      color: #F7F4ED;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+
+    .demo-toggle.is-active {
+      background: #DCC1A1;
+      color: #241C19;
+      border-color: #DCC1A1;
+    }
+
+    .demo-back {
+      color: #DCC1A1;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+
+    .demo-back:hover { text-decoration: underline; }
+
+    /* ======================================================================
+       VERDICT STRIP (Explains why each variant works or fails)
+       ====================================================================== */
+    .verdict-strip {
+      background: #F1E8D9;
+      border-bottom: 1px solid rgba(120, 62, 55, 0.16);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .verdict-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--tll-ink-deep);
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      color: #F7F4ED;
+      flex-shrink: 0;
+    }
+
+    .verdict-badge--ok { background: var(--tll-ok); }
+    .verdict-badge--bad { background: var(--tll-danger); }
+
+    .verdict-metrics {
+      display: flex;
+      gap: 18px;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--tll-muted);
+      flex-wrap: wrap;
+    }
+
+    .verdict-metrics strong {
+      color: var(--tll-ink-deep);
+      font-weight: 500;
+    }
+
+    /* ======================================================================
+       STAGE WRAPPER (Desktop 100% or Mobile 390px)
+       ====================================================================== */
+    .stage-outer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #EAE4D9;
+      padding: 0;
+      transition: padding 0.25s ease;
+    }
+
+    .stage-outer.is-mobile {
+      padding: 28px 16px 48px;
+    }
+
+    .stage-frame {
+      width: 100%;
+      position: relative;
+      background: var(--bg-canvas);
+      overflow: hidden;
+      transition: width 0.25s ease;
+    }
+
+    .stage-outer.is-mobile .stage-frame {
+      width: 390px;
+      box-shadow: 0 24px 60px rgba(36, 28, 25, 0.18);
+      border: 1px solid rgba(120, 62, 55, 0.2);
+    }
+
+    /* ======================================================================
+       SIMULATED REAL CONCEPT B NAVBAR + HERO
+       ====================================================================== */
+    .mock-announce {
+      height: 30px;
+      background: var(--tll-sand);
+      color: var(--tll-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .mock-header {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      height: 61px;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: #F7F4ED;
+      background: transparent;
+      transition: height 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .stage-frame.is-solid-nav .mock-header {
+      background: var(--bg-canvas);
+      color: var(--tll-ink);
+      border-bottom: 1px solid rgba(120, 62, 55, 0.14);
+    }
+
+    .mock-nav-left,
+    .mock-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .mock-nav-right {
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .mock-mobile-burger,
+    .mock-mobile-icons {
+      display: none;
+    }
+
+    .stage-outer.is-mobile .mock-header {
+      padding: 0 16px;
+    }
+
+    .stage-outer.is-mobile .mock-nav-left,
+    .stage-outer.is-mobile .mock-nav-right {
+      display: none;
+    }
+
+    .stage-outer.is-mobile .mock-mobile-burger {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    .stage-outer.is-mobile .mock-mobile-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .mock-logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Variant 1: Recommended — Wordmark only in 61px navbar */
+    .logo-v1 {
+      height: 19px;
+      width: auto;
+      display: block;
+    }
+
+    /* Variant 2: Full Bird + Text Lockup squeezed into 61px navbar */
+    .logo-v2 {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    /* Variant 3: Inflated 128px navbar so text in lockup becomes readable (~16px) */
+    .stage-frame[data-variant="v3"] .mock-header {
+      height: 128px;
+    }
+
+    .logo-v3 {
+      height: 104px;
+      width: auto;
+      display: block;
+    }
+
+    /* Variant 4: Bird next to Wordmark horizontally + 4-color lockup duplicated in Hero */
+    .logo-v4-bird {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-v4-wordmark {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+
+    /* Hero section */
+    .mock-hero {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 140px);
+      min-height: 640px;
+      max-height: 920px;
+      overflow: hidden;
+      background: #2C211C;
+    }
+
+    .stage-outer.is-mobile .mock-hero {
+      height: 700px;
+      min-height: 640px;
+    }
+
+    .mock-hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .mock-hero__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(36, 28, 25, 0.34) 0%,
+        rgba(36, 28, 25, 0.04) 30%,
+        rgba(36, 28, 25, 0.08) 60%,
+        rgba(36, 28, 25, 0.56) 100%
+      );
+      pointer-events: none;
+    }
+
+    .mock-hero__content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(44px, 7vh, 88px);
+      text-align: center;
+      color: #F7F4ED;
+      padding: 0 24px;
+      z-index: 5;
+    }
+
+    .mock-hero__dup-lockup {
+      display: none;
+      margin: 0 auto 14px;
+      height: 96px;
+      width: auto;
+    }
+
+    .stage-frame[data-variant="v4"] .mock-hero__dup-lockup {
+      display: block;
+    }
+
+    .mock-hero__title {
+      font-family: var(--font-hero);
+      font-size: clamp(34px, 4.4vw, 64px);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1;
+      margin-bottom: 18px;
+    }
+
+    .stage-outer.is-mobile .mock-hero__title {
+      font-size: 34px;
+    }
+
+    .mock-hero__cta {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F7F4ED;
+      border-bottom: 1px solid rgba(247, 244, 237, 0.82);
+      padding-bottom: 5px;
+      text-decoration: none;
+    }
+
+    /* Measurement callout overlay on V2 & V3 to make the flaw unmistakable */
+    .measure-tag {
+      position: absolute;
+      top: 102px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: rgba(36, 28, 25, 0.88);
+      color: #F7F4ED;
+      border: 1px solid rgba(220, 193, 161, 0.5);
+      padding: 8px 14px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      text-align: center;
+      max-width: 520px;
+      pointer-events: none;
+    }
+
+    .stage-frame[data-variant="v3"] .measure-tag {
+      top: 168px;
+    }
+
+    .measure-tag strong { color: #F1C9B0; font-weight: 500; }
+
+    /* ======================================================================
+       SIDE-BY-SIDE COMPARISON MATRIX BELOW
+       ====================================================================== */
+    .compare-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 56px 28px 80px;
+    }
+
+    .compare-section__head {
+      margin-bottom: 28px;
+    }
+
+    .compare-section__eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tll-muted);
+      margin-bottom: 6px;
+    }
+
+    .compare-section__title {
+      font-family: var(--font-hero);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--tll-ink);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1100px) {
+      .compare-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(120, 62, 55, 0.14);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .compare-card:hover,
+    .compare-card.is-active {
+      border-color: var(--tll-ink);
+    }
+
+    .compare-card__preview {
+      height: 112px;
+      background: #2C211C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compare-card__preview--light {
+      background: var(--bg-canvas);
+      border: 1px solid rgba(120, 62, 55, 0.1);
+    }
+
+    .compare-card__title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--tll-ink-deep);
+    }
+
+    .compare-card__desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--tll-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Interactive Switcher -->
+  <div class="demo-bar">
+    <div class="demo-bar__left">
+      <span class="demo-bar__label">Тест логотипа в Navbar:</span>
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab is-active" data-set-variant="v1">1. Только TULULUM (Рекомендация)</button>
+        <button type="button" class="demo-tab demo-tab--bad" data-set-variant="v2">2. Полный логотип в 61px шапке</button>
+        <button type="button" class="demo-tab demo-tab--bad" data-set-variant="v3">3. Раздуть шапку до 128px</button>
+        <button type="button" class="demo-tab demo-tab--bad" data-set-variant="v4">4. Птица + текст + дубль в Hero</button>
+      </div>
+    </div>
+    <div class="demo-bar__right">
+      <button type="button" class="demo-toggle" id="btn-solid-nav">Кремовая шапка (скролл)</button>
+      <button type="button" class="demo-toggle" id="btn-mobile">Мобилка 390px</button>
+      <a href="index.html#home" class="demo-back">← Вернуться на сайт B</a>
+    </div>
+  </div>
+
+  <!-- Live Verdict Strip -->
+  <div class="verdict-strip">
+    <div class="verdict-strip__text">
+      <span class="verdict-badge verdict-badge--ok" id="verdict-badge">Рекомендовано</span>
+      <span id="verdict-copy">В 61px шапке выводится только чистый wordmark TULULUM (19px). Птица в полном цвете появляется во 2-м блоке на чистом кремовом фоне — без потерь читаемости и перегруза Hero.</span>
+    </div>
+    <div class="verdict-metrics" id="verdict-metrics">
+      <span>Высота шапки: <strong>61px</strong></span>
+      <span>Высота букв TULULUM: <strong>19px (читаемо)</strong></span>
+      <span>Потеря Hero: <strong>0%</strong></span>
+    </div>
+  </div>
+
+  <!-- Live Hero + Navbar Stage -->
+  <div class="stage-outer" id="stage-outer">
+    <div class="stage-frame" id="stage-frame" data-variant="v1">
+      <div class="mock-announce">BETWEEN PLACES SS27 · NEW COLLECTION</div>
+
+      <header class="mock-header">
+        <div class="mock-nav-left">
+          <span>Collection</span>
+          <span>Core</span>
+          <span>Signature</span>
+          <span>About</span>
+          <span>Design System</span>
+        </div>
+        <div class="mock-mobile-burger">☰</div>
+
+        <div class="mock-logo-slot" id="mock-logo-slot"></div>
+
+        <div class="mock-nav-right">
+          <span>Search</span>
+          <span>Account</span>
+          <span>Bag (0)</span>
+          <span>EU (EUR €)</span>
+          <span>EN | ES | RU</span>
+        </div>
+        <div class="mock-mobile-icons">🔍 👜 0</div>
+      </header>
+
+      <div class="measure-tag" id="measure-tag" hidden></div>
+
+      <section class="mock-hero">
+        <img class="mock-hero__img" src="../assets/photos/hero-mediterranean-minimal.jpg" alt="TULULUM Between Places SS27 Hero">
+        <div class="mock-hero__scrim"></div>
+        <div class="mock-hero__content">
+          <img class="mock-hero__dup-lockup" src="../assets/photos/brand/logo-lockup-color.png" alt="TULULUM Full Color Lockup">
+          <h1 class="mock-hero__title">Between Places SS27</h1>
+          <a href="index.html#collection" class="mock-hero__cta">VIEW COLLECTION</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Visual Breakdown Cards -->
+  <section class="compare-section">
+    <div class="compare-section__head">
+      <p class="compare-section__eyebrow">Наглядное обоснование для клиента</p>
+      <h2 class="compare-section__title">Почему полный логотип (птица + текст) не работает в Navbar</h2>
+    </div>
+
+    <div class="compare-grid">
+      <article class="compare-card is-active" data-set-variant="v1">
+        <div class="compare-card__preview compare-card__preview--light">
+          <img src="../assets/photos/brand/logo-wordmark-clay.png" alt="Wordmark" style="height:20px; width:auto;">
+        </div>
+        <span class="verdict-badge verdict-badge--ok" style="align-self:flex-start;">1 · Рекомендовано</span>
+        <h3 class="compare-card__title">Только wordmark TULULUM</h3>
+        <p class="compare-card__desc">Стандарт люксовых брендов (Ulla Johnson, Faithfull, Jacquemus): в 61px шапке только чёткое название (19px), а фирменная птица получает крупную сцену во 2-м блоке и в About.</p>
+      </article>
+
+      <article class="compare-card" data-set-variant="v2">
+        <div class="compare-card__preview compare-card__preview--light">
+          <img src="../assets/photos/brand/logo-lockup-color.png" alt="Full lockup 48px" style="height:48px; width:auto;">
+        </div>
+        <span class="verdict-badge verdict-badge--bad" style="align-self:flex-start;">2 · Нечитаемо</span>
+        <h3 class="compare-card__title">Полный логотип в 61px шапке</h3>
+        <p class="compare-card__desc">Птица занимает ~78% высоты файла, а слово TULULUM — всего ~18%. При высоте логотипа 48px буквы сжимаются до <strong>~8.5px</strong> — название бренда невозможно прочитать, особенно на мобильном.</p>
+      </article>
+
+      <article class="compare-card" data-set-variant="v3">
+        <div class="compare-card__preview compare-card__preview--light">
+          <img src="../assets/photos/brand/logo-lockup-color.png" alt="Full lockup 104px" style="height:94px; width:auto;">
+        </div>
+        <span class="verdict-badge verdict-badge--bad" style="align-self:flex-start;">3 · Съедает экран</span>
+        <h3 class="compare-card__title">Раздутая шапка 128px</h3>
+        <p class="compare-card__desc">Чтобы буквы TULULUM дотянули хотя бы до 16–18px, шапку приходится раздувать до 128px. Возникает огромная пустая полоса по бокам, которая отрезает до 20% высоты Hero и режет голову модели.</p>
+      </article>
+
+      <article class="compare-card" data-set-variant="v4">
+        <div class="compare-card__preview">
+          <img src="../assets/photos/brand/logo-bird-color.png" alt="Bird" style="height:36px; width:auto; margin-right:8px;">
+          <img src="../assets/photos/brand/logo-wordmark-light.png" alt="Wordmark" style="height:18px; width:auto;">
+        </div>
+        <span class="verdict-badge verdict-badge--bad" style="align-self:flex-start;">4 · Визуальный шум</span>
+        <h3 class="compare-card__title">Горизонтальная склейка + дубль</h3>
+        <p class="compare-card__desc">Нарушает композицию оригинального герба, а 4-цветная птица поверх фотографии теряет контраст, спорит с одеждой в кадре и выглядит «грязно» при скролле.</p>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var BASE = '../assets/photos/brand/';
+      var state = { variant: 'v1', solid: false, mobile: false };
+
+      var VARIANTS = {
+        v1: {
+          ok: true,
+          badge: 'Рекомендовано',
+          copy: 'В 61px шапке выводится только чистый wordmark TULULUM (19px). Птица в полном цвете появляется во 2-м блоке на чистом кремовом фоне — без потерь читаемости и перегруза Hero.',
+          metrics: '<span>Высота шапки: <strong>61px</strong></span><span>Высота букв TULULUM: <strong>19px (читаемо)</strong></span><span>Потеря Hero: <strong>0%</strong></span>',
+          callout: ''
+        },
+        v2: {
+          ok: false,
+          badge: 'Нечитаемо в 61px',
+          copy: 'Исходный герб имеет пропорцию 1.17:1 (78% птица, 18% текст). В стандартной шапке 61px слово TULULUM сжимается до ~8.5px и превращается в нечитаемую полоску, а 4-цветная птица тонет на фоне фото.',
+          metrics: '<span>Высота шапки: <strong>61px</strong></span><span>Высота букв TULULUM: <strong>~8.5px (брак)</strong></span><span>Контраст на фото: <strong>низкий</strong></span>',
+          callout: '▲ Посмотрите на логотип выше: <strong>слово TULULUM сжалось до ~8.5px</strong> — оно почти не читается, а сама птица выглядит как мелкая иконка.'
+        },
+        v3: {
+          ok: false,
+          badge: 'Ломает пропорции экрана',
+          copy: 'Чтобы слово TULULUM внутри полного герба читалось (~18px), логотип нужно увеличить до 104px, а шапку раздуть до 128px. Появляется пустая полоса, которая съедает почти 20% первого экрана и давит на Hero.',
+          metrics: '<span>Высота шапки: <strong>128px (×2.1)</strong></span><span>Высота букв TULULUM: <strong>~18px</strong></span><span>Потеря Hero: <strong>~18–22% экрана</strong></span>',
+          callout: '▲ Шапка выросла до <strong>128px</strong> (в 2 раза выше нормы): огромные пустые поля слева и справа от птицы, первый экран визуально зажат.'
+        },
+        v4: {
+          ok: false,
+          badge: 'Анти-паттерн (перегруз)',
+          copy: 'Если поставить птицу рядом с текстом горизонтально и/или продублировать 4-цветной логотип в Hero — ломается оригинальная симметрия знака, а цветная птица спорит с фотографией кампании.',
+          metrics: '<span>Симметрия герба: <strong>нарушена</strong></span><span>Дублирование логотипа: <strong>2 раза на экране</strong></span><span>Восприятие: <strong>масс-маркет</strong></span>',
+          callout: '▲ <strong>Визуальный шум:</strong> 4-цветная птица накладывается поверх фотографии и дублируется в шапке и в Hero одновременно.'
+        }
+      };
+
+      var stageOuter = document.getElementById('stage-outer');
+      var stageFrame = document.getElementById('stage-frame');
+      var logoSlot = document.getElementById('mock-logo-slot');
+      var badgeEl = document.getElementById('verdict-badge');
+      var copyEl = document.getElementById('verdict-copy');
+      var metricsEl = document.getElementById('verdict-metrics');
+      var tagEl = document.getElementById('measure-tag');
+
+      function render() {
+        var v = VARIANTS[state.variant];
+        stageFrame.setAttribute('data-variant', state.variant);
+        stageFrame.classList.toggle('is-solid-nav', state.solid);
+        stageOuter.classList.toggle('is-mobile', state.mobile);
+
+        badgeEl.textContent = v.badge;
+        badgeEl.className = 'verdict-badge ' + (v.ok ? 'verdict-badge--ok' : 'verdict-badge--bad');
+        copyEl.textContent = v.copy;
+        metricsEl.innerHTML = v.metrics;
+
+        if (v.callout) {
+          tagEl.innerHTML = v.callout;
+          tagEl.hidden = false;
+        } else {
+          tagEl.hidden = true;
+        }
+
+        var wm = state.solid ? 'logo-wordmark-clay.png' : 'logo-wordmark-light.png';
+        if (state.variant === 'v1') {
+          logoSlot.innerHTML = '<img class="logo-v1" src="' + BASE + wm + '" alt="TULULUM">';
+        } else if (state.variant === 'v2') {
+          logoSlot.innerHTML = '<img class="logo-v2" src="' + BASE + 'logo-lockup-color.png" alt="TULULUM Full Lockup">';
+        } else if (state.variant === 'v3') {
+          logoSlot.innerHTML = '<img class="logo-v3" src="' + BASE + 'logo-lockup-color.png" alt="TULULUM Full Lockup Large">';
+        } else {
+          logoSlot.innerHTML =
+            '<img class="logo-v4-bird" src="' + BASE + 'logo-bird-color.png" alt="TULULUM Bird">' +
+            '<img class="logo-v4-wordmark" src="' + BASE + wm + '" alt="TULULUM">';
+        }
+
+        document.querySelectorAll('[data-set-variant]').forEach(function (el) {
+          el.classList.toggle('is-active', el.getAttribute('data-set-variant') === state.variant);
+        });
+        document.getElementById('btn-solid-nav').classList.toggle('is-active', state.solid);
+        document.getElementById('btn-mobile').classList.toggle('is-active', state.mobile);
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-set-variant]');
+        if (btn) {
+          state.variant = btn.getAttribute('data-set-variant');
+          render();
+          if (btn.classList.contains('compare-card')) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        if (e.target.id === 'btn-solid-nav') {
+          state.solid = !state.solid;
+          render();
+        }
+        if (e.target.id === 'btn-mobile') {
+          state.mobile = !state.mobile;
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
