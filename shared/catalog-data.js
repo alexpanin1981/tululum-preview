@@ -11,7 +11,7 @@
 (function (global) {
   'use strict';
 
-  var assetBase = global.TULULUM_ASSET_BASE || '../../assets/photos/';
+  var assetBase = global.TULULUM_ASSET_BASE || '../assets/photos/';
 
   function photo(name) {
     return assetBase + name;
