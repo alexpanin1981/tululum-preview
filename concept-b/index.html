@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
+    window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../../assets/photos/';
   </script>
 </head>
 <body>
@@ -474,15 +474,16 @@
     </button>
   </div>
 
-  <!-- Persistent Footer (#F7F4ED with 1px solid #783E37 hairline + 44px Bird Seal + Wordmark) -->
+  <!-- Persistent Footer (Terracotta Debossed Feather Texture + Airy Editorial Layout) -->
   <footer class="site-footer" id="site-footer">
+    <div class="footer-hero-head">
+      <h2 class="footer-sub-title" id="footer-sub-title">Let's Keep in Touch</h2>
+      <p class="footer-sub-desc" id="footer-sub-desc"></p>
+    </div>
+
     <div class="footer-top">
-      <div>
-        <div class="subscribe-seal-head">
-          <span class="subscribe-bird-seal" id="footer-bird-seal"></span>
-          <h2 class="footer-sub-title" id="footer-sub-title">Let's Keep in Touch</h2>
-        </div>
-        <p class="footer-sub-desc" id="footer-sub-desc"></p>
+      <div class="footer-form-col">
+        <p class="footer-form-label" id="footer-form-label">JOIN PRIVATE PREVIEWS &amp; LAUNCHES</p>
         <form id="footer-newsletter-form" novalidate>
           <div class="underline-field-wrap">
             <label class="sr-only" for="footer-email">Email address</label>
@@ -500,6 +501,8 @@
           <p class="form-feedback" id="footer-newsletter-feedback" hidden></p>
         </form>
       </div>
+
+      <div class="footer-feather-spacer" aria-hidden="true"></div>
 
       <div class="footer-cols">
         <div>

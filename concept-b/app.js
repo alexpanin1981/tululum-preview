@@ -389,7 +389,7 @@
     }
     var footerWordmark = document.getElementById('footer-wordmark');
     if (footerWordmark) {
-      footerWordmark.innerHTML = DATA.brandLogo('wordmark-clay', 'TULULUM');
+      footerWordmark.innerHTML = DATA.brandLogo('wordmark-cream', 'TULULUM');
     }
     var flyoutBird = document.getElementById('flyout-bird-seal');
     if (flyoutBird) {
