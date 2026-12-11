@@ -2685,11 +2685,11 @@ body.announcement-dismissed .pdp-info-sticky {
   background-color: #9A523F;
   background-image: url('../assets/photos/footer-debossed-feather.jpg');
   background-size: cover;
-  background-position: center 54%;
+  background-position: center 20%;
   background-repeat: no-repeat;
   color: #F7F4ED;
-  padding: clamp(72px, 7vw, 112px) clamp(28px, 4.5vw, 72px) 40px;
-  min-height: clamp(600px, 46vw, 780px);
+  padding: clamp(56px, 5vw, 84px) clamp(28px, 4.5vw, 72px) 40px;
+  min-height: clamp(640px, 48vw, 820px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
