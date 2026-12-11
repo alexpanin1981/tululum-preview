@@ -4990,8 +4990,9 @@ h1, h2, h3,
 
 /* 3. Editorial Split: fit titles + CTAs cleanly within 1440x900 viewport */
 .editorial-split__pane {
-  aspect-ratio: 1 / 1.05;
-  max-height: calc(100vh - var(--header-h));
+  width: 100%;
+  aspect-ratio: auto;
+  height: clamp(640px, 52vw, calc(100vh - var(--header-h)));
 }
 
 .editorial-split__pane--right .editorial-split__img {
@@ -5228,6 +5229,8 @@ h1, h2, h3,
   }
 
   .editorial-split__pane {
+    width: 100%;
+    height: auto;
     aspect-ratio: auto;
     max-height: none;
     display: flex;
