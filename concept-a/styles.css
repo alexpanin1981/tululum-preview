@@ -897,9 +897,14 @@ code {
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  padding: 40px 44px;
-  background: linear-gradient(180deg, rgba(120, 62, 55, 0) 45%, rgba(120, 62, 55, 0.62) 100%);
-  color: var(--tll-white);
+  padding: 36px 36px;
+  background: none;
+  color: var(--tll-deep-clay);
+}
+
+.editorial-split__overlay .link-underlined {
+  color: var(--tll-deep-clay);
+  border-bottom-color: var(--tll-deep-clay);
 }
 
 .editorial-split__eyebrow {
@@ -910,10 +915,10 @@ code {
 .editorial-split__title {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: clamp(26px, 2.1vw, 34px);
   font-weight: 400;
   line-height: 1.12;
-  max-width: 440px;
+  max-width: 230px;
 }
 
 /* Dusty Slate (#A1AABC) Craftsmanship & Fabrics Contrast Band (7.16:1 AAA w/ #783E37) */
@@ -3526,15 +3531,27 @@ code {
   }
 
   .editorial-split__pane {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--tll-white);
+  }
+
+  .editorial-split__img {
+    aspect-ratio: 4 / 5;
+    height: auto;
   }
 
   .editorial-split__overlay {
-    padding: 26px 20px;
+    position: static;
+    padding: 20px 20px 28px;
+    background: var(--tll-white);
   }
 
   .editorial-split__title {
-    font-size: 28px;
+    font-size: 26px;
+    max-width: none;
   }
 
   .craft-slate-band {
@@ -5208,6 +5225,30 @@ h1, h2, h3,
   .manifesto-fullscreen__title {
     font-size: 28px;
     margin-bottom: 16px;
+  }
+
+  .editorial-split__pane {
+    aspect-ratio: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--tll-white);
+  }
+
+  .editorial-split__img {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+
+  .editorial-split__overlay {
+    position: static;
+    padding: 20px 20px 28px;
+    background: var(--tll-white);
+  }
+
+  .editorial-split__title {
+    font-size: 26px;
+    max-width: none;
   }
 }
 
