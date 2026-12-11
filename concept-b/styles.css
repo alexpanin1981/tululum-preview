@@ -974,7 +974,7 @@ body.announcement-dismissed .site-main.has-chrome-offset {
 .category-card__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(94, 45, 40, 0) 52%, rgba(94, 45, 40, 0.64) 100%);
+  background: none;
   pointer-events: none;
 }
 
@@ -984,7 +984,7 @@ body.announcement-dismissed .site-main.has-chrome-offset {
   right: 28px;
   bottom: 28px;
   z-index: 2;
-  color: var(--tll-white);
+  color: var(--tll-ink);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -996,7 +996,7 @@ body.announcement-dismissed .site-main.has-chrome-offset {
   font-size: clamp(28px, 2.5vw, 40px);
   line-height: 1.05;
   font-weight: 400;
-  color: var(--tll-white);
+  color: var(--tll-ink);
 }
 
 .category-card__cta {
@@ -1005,8 +1005,8 @@ body.announcement-dismissed .site-main.has-chrome-offset {
   text-transform: uppercase;
   letter-spacing: 0.11em;
   padding-bottom: 3px;
-  border-bottom: 1px solid var(--tll-white);
-  color: var(--tll-white);
+  border-bottom: 1px solid var(--tll-ink);
+  color: var(--tll-ink);
   white-space: nowrap;
 }
 
