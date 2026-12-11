@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var CACHE_V = '?v=20261211-5';
+  var CACHE_V = '?v=20261211-6';
 
   var ROUTES = {
     a: {
@@ -18,12 +18,22 @@
       name: 'Concept B · Mediterranean Minimalist',
       site: './concept-b/index.html' + CACHE_V,
       ds: './concept-b/design-system.html' + CACHE_V
+    },
+    c: {
+      name: 'Concept C · Embroidered Atelier',
+      site: './concept-c/index.html' + CACHE_V,
+      ds: './concept-c/design-system.html' + CACHE_V
     }
   };
 
   var VALID_PAGES = [
     '#home',
     '#collection',
+    '#collection/dresses',
+    '#collection/trousers',
+    '#collection/skirts',
+    '#collection/shirts',
+    '#collection/tops',
     '#product/talia-embroidered-silk-chiffon-midi-dress',
     '#cart',
     '#checkout',
@@ -36,9 +46,9 @@
   ];
 
   var state = {
-    concept: 'a',
+    concept: 'c',
     mode: 'site',         // 'site' | 'ds' | 'compare'
-    viewport: 'desktop',  // 'desktop' | 'mobile' | 'dual'
+    viewport: 'desktop',  // 'wide' | 'desktop' | 'mobile' | 'dual'
     pageHash: '#home'
   };
 
@@ -66,7 +76,7 @@
     var raw = (window.location.hash || '').replace('#', '');
     if (!raw) return;
     var parts = raw.split('/');
-    if (parts[0] === 'a' || parts[0] === 'b') state.concept = parts[0];
+    if (parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
     if (parts[1] === 'site' || parts[1] === 'ds' || parts[1] === 'compare') state.mode = parts[1];
     if (parts[2] === 'wide' || parts[2] === 'desktop' || parts[2] === 'mobile' || parts[2] === 'dual') state.viewport = parts[2];
     if (parts[3]) {
@@ -113,9 +123,9 @@
         isMobile: isMobCmp
       });
       slots.push({
-        label: 'Concept B · Mediterranean Minimal (' + state.pageHash + ')',
+        label: 'Concept C · Embroidered Atelier (' + state.pageHash + ')',
         badge: w + '×' + h,
-        src: ROUTES.b.site + state.pageHash,
+        src: ROUTES.c.site + state.pageHash,
         width: w,
         height: h,
         isMobile: isMobCmp

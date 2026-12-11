@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TULULUM — Concept C | Embroidered Atelier</title>
+  <meta name="description" content="TULULUM Modern Bohemian luxury womenswear. Handcrafted in natural European flax linen, organic cotton voile, and mulberry silk in Istanbul.">
+  <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
+  </script>
+  <script src="../shared/catalog-data.js"></script>
+</head>
+<body class="is-home">
+
+  <!-- 1. 80px Fixed Header (60px Mobile) — Left: Wordmark + Highlighted Page Buttons (Home, Collection 5-group menu, Discovery) | Right: Utilities -->
+  <header id="site-header" class="site-header is-transparent-light">
+    <div class="header-inner">
+      <!-- Mobile Left: 2-line minimal hamburger -->
+      <div class="header-mobile-left">
+        <button id="mobile-menu-open" class="hamburger-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Desktop Left: Wordmark + Highlighted Page Buttons -->
+      <div class="header-left">
+        <a href="#home" class="header-logo js-header-wordmark" data-nav="home" aria-label="TULULUM Home"></a>
+        <nav class="header-nav" aria-label="Primary Navigation">
+          <button type="button" class="header-nav__link header-nav__btn is-active" data-nav="home" data-ui="homeLabel">Home</button>
+          <div class="nav-collection-wrap" id="nav-collection-wrap">
+            <button type="button" id="nav-collection-trigger" class="header-nav__link header-nav__btn header-nav__btn--dropdown" aria-haspopup="true" aria-expanded="false" aria-controls="collection-dropdown-menu">
+              <span data-copy="nav.collection">Collection</span>
+              <svg class="nav-dropdown-caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true">
+                <path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+            </button>
+            <div id="collection-dropdown-menu" class="collection-dropdown" role="menu" aria-label="Product Groups">
+              <button type="button" class="collection-dropdown__item" role="menuitem" data-group-nav="Dresses">
+                <span class="collection-dropdown__name" data-group-label="Dresses">Dresses</span>
+                <span class="collection-dropdown__count" data-group-count="Dresses"></span>
+              </button>
+              <button type="button" class="collection-dropdown__item" role="menuitem" data-group-nav="Trousers">
+                <span class="collection-dropdown__name" data-group-label="Trousers">Trousers</span>
+                <span class="collection-dropdown__count" data-group-count="Trousers"></span>
+              </button>
+              <button type="button" class="collection-dropdown__item" role="menuitem" data-group-nav="Skirts">
+                <span class="collection-dropdown__name" data-group-label="Skirts">Skirts</span>
+                <span class="collection-dropdown__count" data-group-count="Skirts"></span>
+              </button>
+              <button type="button" class="collection-dropdown__item" role="menuitem" data-group-nav="Shirts">
+                <span class="collection-dropdown__name" data-group-label="Shirts">Shirts</span>
+                <span class="collection-dropdown__count" data-group-count="Shirts"></span>
+              </button>
+              <button type="button" class="collection-dropdown__item" role="menuitem" data-group-nav="Tops">
+                <span class="collection-dropdown__name" data-group-label="Tops">Tops</span>
+                <span class="collection-dropdown__count" data-group-count="Tops"></span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="header-nav__link header-nav__btn" data-nav="about" data-ui="discoveryLabel">Discovery</button>
+        </nav>
+      </div>
+
+      <!-- Mobile Center: Wordmark ONLY -->
+      <a href="#home" class="header-mobile-center js-header-wordmark" data-nav="home" aria-label="TULULUM Home"></a>
+
+      <!-- Desktop Right Utilities -->
+      <div class="header-utilities">
+        <button type="button" id="open-search" class="header-util-btn" aria-label="Search">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+          </svg>
+        </button>
+
+        <div class="lang-dropdown" data-lang-dropdown>
+          <button type="button" class="header-util-btn lang-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Region, Currency and Language">
+            <span id="header-currency-label">EU &euro;</span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="js-lang-current">EN</span>
+            <svg class="lang-dropdown__caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true">
+              <path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <div class="lang-dropdown__menu" role="listbox" aria-label="Language and Currency">
+            <button type="button" class="lang-dropdown__option lang-btn is-active" data-lang="en" role="option">EN &middot; English</button>
+            <button type="button" class="lang-dropdown__option lang-btn" data-lang="es" role="option">ES &middot; Espa&ntilde;ol</button>
+            <button type="button" class="lang-dropdown__option lang-btn" data-lang="ru" role="option">RU &middot; Русский</button>
+            <div class="lang-dropdown__divider"></div>
+            <button type="button" id="open-country-modal" class="lang-dropdown__option">Region &amp; Currency &rarr;</button>
+          </div>
+        </div>
+
+        <button type="button" id="open-wishlist-drawer" class="header-util-btn">
+          <span data-copy="utilities.wishlist">Wishlist</span> (<span id="wishlist-count">0</span>)
+        </button>
+
+        <button type="button" id="open-bag-drawer" class="header-util-btn" aria-label="Open Shopping Bag">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 6.5H15L14 15.5H4L3 6.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/>
+            <path d="M6.2 6.5V5C6.2 3.35 7.45 2.2 9 2.2C10.55 2.2 11.8 3.35 11.8 5V6.5" stroke="currentColor" stroke-width="1.25"/>
+          </svg>
+          <span><span data-copy="utilities.bag">Bag</span> (<span id="bag-count">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Mobile Right Icons (Bag opens dedicated #cart screen per screen schema) -->
+      <div class="header-mobile-right">
+        <button type="button" id="open-search-mobile" class="header-util-btn" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+          </svg>
+        </button>
+        <button type="button" id="open-bag-drawer-mobile" class="header-util-btn" aria-label="Open Bag Screen">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 6.5H15L14 15.5H4L3 6.5Z" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M6.2 6.5V5C6.2 3.35 7.45 2.2 9 2.2C10.55 2.2 11.8 3.35 11.8 5V6.5" stroke="currentColor" stroke-width="1.25"/>
+          </svg>
+          <span id="bag-count-mobile">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================================================================
+         VIEW 1: #home (3-Block Architecture: Embroidered Logo Hero → Big Collection Vibe Photo → Footer)
+         ================================================================== -->
+    <section id="view-home" class="view-section is-active" aria-label="Home — TULULUM">
+      <!-- Block 1 — Full-Bleed Embroidered Bird + TULULUM Logo Hero (Linen / Terracotta Suede Switch) -->
+      <div id="hero-embroidered-block" class="hero-editorial hero-editorial--embroidered is-fabric-linen">
+        <picture class="hero-editorial__picture">
+          <source id="home-hero-source-mobile" media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <img id="home-hero-img" class="hero-editorial__img hero-editorial__img--embroidered" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM hand-embroidered bird emblem and wordmark">
+        </picture>
+        <a href="#home-vibe" class="hero-scroll-cue" id="hero-scroll-cue" aria-label="Scroll to collection mood">
+          <span class="eyebrow" data-ui="scrollCue">Scroll</span>
+          <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+            <path d="M1.5 1.5L7 7L12.5 1.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+          </svg>
+        </a>
+        <div id="hero-fabric-switch" class="hero-fabric-switch" role="group" aria-label="Hero Embroidery Texture">
+          <button type="button" class="hero-fabric-switch__btn is-active" data-hero-fabric="linen" aria-pressed="true">
+            <span class="hero-fabric-switch__dot" style="background-color:#DFD6C7;"></span>
+            <span data-ui="fabricLinen">Flax Linen</span>
+          </button>
+          <button type="button" class="hero-fabric-switch__btn" data-hero-fabric="suede" aria-pressed="false">
+            <span class="hero-fabric-switch__dot" style="background-color:#9C5C36;"></span>
+            <span data-ui="fabricSuede">Terracotta Suede</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Block 2 — Full-Screen Collection Vibe Photo -->
+      <section id="home-vibe" class="manifesto-fullscreen vibe-fullscreen" aria-label="Collection Mood">
+        <img id="manifesto-bg-img" class="manifesto-fullscreen__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Modern Bohemian collection mood campaign">
+        <div class="manifesto-fullscreen__scrim"></div>
+        <div class="manifesto-fullscreen__inner">
+          <div class="manifesto-fullscreen__content">
+            <h2 class="manifesto-fullscreen__title" data-copy="narrative.heading">Not a woman in boho &mdash; a woman with bohemian spirit.</h2>
+            <div class="manifesto-fullscreen__actions">
+              <button type="button" class="hero-cta-link" id="vibe-shop-cta" data-group-nav="Dresses" data-copy="heroA.cta">Shop the Collection</button>
+              <button type="button" class="hero-cta-link" id="craft-about-cta" data-nav="about" data-ui="discoveryLabel">Discovery</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: #collection (Pure Group Grid + Right-Aligned Color & Size Filter Trigger — Zero Collection Text)
+         ================================================================== -->
+    <section id="view-catalog" class="view-section view-offset-top" aria-label="Products">
+      <div class="catalog-toolbar catalog-toolbar--pure">
+        <div class="catalog-toolbar__left">
+          <h1 class="catalog-group-title" id="catalog-page-title">Dresses</h1>
+          <span id="catalog-count" class="catalog-count"></span>
+        </div>
+
+        <div class="catalog-toolbar__right">
+          <button type="button" id="catalog-clear-inline" class="link-underlined" style="font-size:10px; display:none;" data-ui="resetLabel">Reset</button>
+
+          <div class="density-toggle" role="group" aria-label="Mobile Grid Density">
+            <button type="button" class="density-toggle__btn" data-density="1x">1&times;</button>
+            <button type="button" class="density-toggle__btn is-active" data-density="2x">2&times;</button>
+          </div>
+
+          <button type="button" id="open-filter-drawer" class="filter-drawer-trigger" aria-haspopup="dialog" aria-controls="filter-drawer">
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2 4.5H16M4.5 9H13.5M7 13.5H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+            </svg>
+            <span id="filter-trigger-label" data-ui="filtersLabel">Filters</span>
+            <span id="filter-active-badge" class="filter-active-badge" hidden></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid catalog-grid--pure"></div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: #product/<id> (PDP 50/50 Sticky Split + 4 Blocks)
+         ================================================================== -->
+    <section id="view-pdp" class="view-section view-offset-top" aria-label="Product Detail">
+      <div class="pdp-layout">
+        <!-- Left 50% (Desktop Vertical Stack) / Mobile Top Carousel above Size Selector -->
+        <div id="pdp-gallery-desktop" class="pdp-gallery-desktop"></div>
+        <div id="pdp-gallery-mobile" class="pdp-gallery-mobile"></div>
+
+        <!-- Right 50%: Sticky Buy Panel (Blocks 1, 2, 3) -->
+        <div class="pdp-sticky-panel">
+          <div id="pdp-buy-box" class="pdp-buy-box"></div>
+        </div>
+
+        <!-- Large Reading Panel Overlay covering ~half of the PDP card over product description -->
+        <div id="pdp-info-backdrop" class="pdp-info-backdrop" aria-hidden="true"></div>
+        <aside id="pdp-info-panel" class="pdp-info-panel" role="dialog" aria-modal="true" aria-label="Product Information">
+          <div class="pdp-info-panel__header">
+            <div id="pdp-info-panel-tabs" class="pdp-info-panel__tabs" role="tablist"></div>
+            <button type="button" id="pdp-info-panel-close" class="modal-close-btn" aria-label="Close details panel"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+          </div>
+          <div id="pdp-info-panel-body" class="pdp-info-panel__body"></div>
+        </aside>
+      </div>
+
+      <!-- Block 4 — Pair With (Hidden automatically when sku.pairWith.length === 0) -->
+      <section id="pair-with-section" class="pair-with-section" aria-label="Pair With">
+        <div class="pair-with-head">
+          <div>
+            <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="collectionName">Between Places SS27</div>
+            <h2 class="pair-with-title" data-copy="pdp.completeLook">Pair With</h2>
+          </div>
+          <button type="button" class="link-underlined" data-nav="collection" data-copy="showcase.viewAll">View Full Collection (10)</button>
+        </div>
+        <div id="pair-with-grid" class="pair-with-grid"></div>
+      </section>
+
+      <section class="trust-bar-wrap" aria-label="Client Service Promises">
+        <div class="trust-bar" id="trust-bar-pdp"></div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 4: #cart (Dedicated Cart Screen — Default on Mobile & Direct URL)
+         ================================================================== -->
+    <section id="view-cart" class="view-section view-offset-top" aria-label="Your Bag">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <button type="button" data-nav="collection" data-copy="collectionName">Between Places SS27</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="bag.title">Your Bag</span>
+          </nav>
+          <h1 class="page-title" data-copy="bag.title">Your Bag</h1>
+          <p class="page-subtitle" data-copy="bag.freeReturns">Complimentary 30-day EU, UK &amp; US returns covered by TULULUM.</p>
+        </div>
+        <div id="cart-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 5: #checkout (3-Block Checkout Flow + Payment Error Simulation)
+         ================================================================== -->
+    <section id="view-checkout" class="view-section view-offset-top" aria-label="Checkout">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <button type="button" data-nav="cart" data-copy="bag.title">Your Bag</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="checkout.title">Checkout</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="checkout.eyebrow">Between Places SS27 &middot; Secure Checkout</div>
+          <h1 class="page-title" data-copy="checkout.title">Complete Your Order</h1>
+        </div>
+        <div id="checkout-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 6: #payment-failed (Terracotta Alert Preserving Bag Items + Retry)
+         ================================================================== -->
+    <section id="view-payment-failed" class="view-section view-offset-top" aria-label="Payment Declined">
+      <div class="page-shell">
+        <div id="payment-failed-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 7: #order-confirmed (Order #TUL-2027-0148 Confirmation)
+         ================================================================== -->
+    <section id="view-order-confirmed" class="view-section view-offset-top" aria-label="Order Confirmed">
+      <div class="page-shell">
+        <div id="order-confirmed-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 8: #about (6-Chapter Editorial Journal — Modern Bohemian House)
+         ================================================================== -->
+    <section id="view-about" class="view-section" aria-label="About TULULUM">
+      <!-- Chapter 1: Full-Bleed Editorial Opening -->
+      <div class="about-hero">
+        <img id="about-hero-img" class="about-hero__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Modern Bohemian sunlit terracotta doorway">
+        <div class="about-hero__scrim"></div>
+        <div class="about-hero__inner">
+          <div class="about-hero__content">
+            <div class="eyebrow about-hero__eyebrow" id="about-hero-eyebrow">Our House &middot; Modern Bohemian</div>
+            <h1 class="about-hero__title" id="about-hero-title">Born Between Places</h1>
+            <p class="about-hero__lead" id="about-hero-lead">A Modern Bohemian house shaped by movement, natural fibre, and unhurried craft.</p>
+          </div>
+          <a href="#about-letter" class="about-hero__scroll" id="about-scroll-cue" aria-label="Scroll to read story">
+            <span id="about-scroll-label">Scroll to read</span>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <path d="M1.5 1.5L7 7.5L12.5 1.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Chapter 2: Manifesto Letter & 4-Color Bird Crest (Warm Cream #F1E8D9) -->
+      <div id="about-letter" class="about-letter-band">
+        <div class="about-letter-inner">
+          <div id="about-lockup-mount" class="about-letter-crest"></div>
+          <blockquote class="about-letter-quote" id="about-letter-quote">Not a woman in boho &mdash; a woman with bohemian spirit.</blockquote>
+          <div class="about-letter-prose" id="about-letter-prose"></div>
+        </div>
+      </div>
+
+      <!-- Chapter 3: Asymmetric Editorial Spread — The Sign & The Hand (#FFFFFF) -->
+      <div class="about-spread-band">
+        <div class="about-spread-grid">
+          <figure class="about-spread-primary">
+            <div class="about-spread-primary__frame">
+              <img id="about-story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM hand-embroidered bird motif detail">
+            </div>
+            <figcaption class="about-spread-caption" id="about-spread-cap-1">Hand-embroidered bird emblem &middot; Tonal threadwork</figcaption>
+          </figure>
+          <figure class="about-spread-secondary">
+            <div class="about-spread-secondary__frame">
+              <img id="about-atelier-detail-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Istanbul atelier textile craft">
+            </div>
+            <figcaption class="about-spread-note">
+              <p class="about-spread-note__quote" id="about-spread-quote">The bird is not a badge &mdash; it is a stitch, a silhouette, a direction of movement.</p>
+              <span class="about-spread-caption" id="about-spread-cap-2">Istanbul Partner Atelier &middot; Small-Batch Seamwork</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Chapter 4: Interactive Material Ledger (Airy Dusty Slate #D6DCE6) -->
+      <section class="about-materials-band" aria-label="Material Intelligence & Natural Fabrics">
+        <div class="about-materials-inner">
+          <div class="about-materials-media">
+            <div class="about-materials-stage">
+              <img id="about-material-preview-img" class="about-materials-stage__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Macro natural fabric weave">
+              <button type="button" id="about-material-zoom-btn" class="about-materials-zoom" aria-label="Inspect fabric weave up close">
+                <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M12.2 12.2L16 16M8 5.5V10.5M5.5 8H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+                </svg>
+                <span id="about-material-zoom-label">Inspect Weave</span>
+              </button>
+            </div>
+            <div class="about-materials-meta" id="about-material-meta">155&ndash;185 gsm &middot; OEKO-TEX&reg; Certified</div>
+          </div>
+
+          <div class="about-materials-ledger">
+            <div class="eyebrow about-materials-eyebrow" id="about-materials-eyebrow">Material Intelligence &middot; Istanbul Atelier</div>
+            <h2 class="about-materials-title" id="about-materials-title">Built From Natural Yarn &amp; Honest Seamwork</h2>
+            <div id="about-materials-list" class="about-materials-list" role="tablist" aria-label="Signature Materials"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 5: Istanbul Atelier Film & EU Provenance Ledger (#FFFFFF) -->
+      <section class="about-atelier-band" aria-label="Istanbul Atelier & Provenance">
+        <div class="about-atelier-shell">
+          <button type="button" id="about-video-trigger" class="about-film-frame" aria-label="Play Istanbul Atelier Making-Of Film">
+            <img id="about-video-poster" class="about-film-frame__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Istanbul atelier silhouettes and natural textiles">
+            <span class="about-film-frame__scrim"></span>
+            <span class="about-film-trigger">
+              <span class="about-film-trigger__icon" aria-hidden="true">
+                <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+                  <path d="M1.5 1.5L10.5 7L1.5 12.5V1.5Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="about-film-trigger__text" id="about-film-label">Watch Atelier Film &middot; Istanbul Workshop</span>
+            </span>
+          </button>
+
+          <div id="about-provenance-ledger" class="about-provenance-ledger"></div>
+        </div>
+      </section>
+
+      <!-- Chapter 6: Visual Lookbook Exit (Warm Cream #F1E8D9) -->
+      <section class="about-exit-band" aria-label="Explore Between Places SS27">
+        <div class="about-exit-grid">
+          <div class="about-exit-media">
+            <img id="about-exit-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Between Places SS27 campaign lookbook">
+          </div>
+          <div class="about-exit-content">
+            <div class="eyebrow" style="color:var(--tll-text-secondary);" id="about-exit-eyebrow">Debut Collection &middot; SS27</div>
+            <h2 class="about-exit-title" id="about-exit-title">Between Places &mdash; Ten Silhouettes</h2>
+            <p class="about-exit-desc" id="about-exit-desc">A focused capsule of washed linen, mulberry silk, and hand-finished crochet designed to move effortlessly between city mornings and coastal evenings.</p>
+            <div class="about-exit-cats" id="about-exit-cats">
+              <button type="button" class="about-exit-cat" data-about-cat="Dresses">Dresses</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Trousers">Trousers</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Skirts">Skirts</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Shirts">Shirts</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Tops">Tops</button>
+            </div>
+            <div>
+              <button type="button" class="btn-primary" data-nav="collection" id="about-exit-cta" data-copy="heroA.cta">Explore the Collection</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 9: #shipping-returns (Delivery Zones + Complimentary 30-Day Returns)
+         ================================================================== -->
+    <section id="view-shipping-returns" class="view-section view-offset-top" aria-label="Shipping & Returns">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="nav.shipping">Shipping &amp; Returns</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="shippingPage.eyebrow">Client Care &middot; Tracked Worldwide Dispatch</div>
+          <h1 class="page-title" data-copy="shippingPage.title">Shipping &amp; Complimentary Returns</h1>
+          <p class="page-subtitle" data-copy="shippingPage.deliveryTitle"></p>
+        </div>
+        <div id="shipping-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 10: #contact (Client Concierge Channels & Contact Form)
+         ================================================================== -->
+    <section id="view-contact" class="view-section view-offset-top" aria-label="Contact & Concierge">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="nav.contact">Contact</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="contactPage.eyebrow">Client Concierge &middot; Press &amp; Wholesale</div>
+          <h1 class="page-title" data-copy="contactPage.title">Contact the Atelier</h1>
+          <p class="page-subtitle" data-copy="contactPage.intro"></p>
+        </div>
+        <div id="contact-page-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 11: #legal (4 Tabbed Policy Documents)
+         ================================================================== -->
+    <section id="view-legal" class="view-section view-offset-top" aria-label="Legal Documents">
+      <div class="page-shell">
+        <div class="page-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumbs">
+            <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
+            <span class="breadcrumbs__sep">/</span>
+            <span class="breadcrumbs__current" data-copy="legalPage.title">Legal Documents</span>
+          </nav>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="legalPage.eyebrow">European House &middot; Bulgaria (EU Entity)</div>
+          <h1 class="page-title" data-copy="legalPage.title">Legal &amp; Company Details</h1>
+        </div>
+        <div id="legal-page-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       UNIFIED DEEP CLAY TERRACOTTA FOOTER (#783E37)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <!-- Left: Unified Terracotta Subscribe Column w/ Bird beside Let's Keep in Touch -->
+      <div class="footer-subscribe-card">
+        <div class="footer-subscribe-head">
+          <div id="footer-subscribe-bird"></div>
+          <h2 class="footer-subscribe-card__title" data-copy="newsletter.title">Let's Keep in Touch</h2>
+        </div>
+        <p class="footer-subscribe-card__desc" id="footer-newsletter-desc">Early access to Between Places SS27 drops, atelier notes &amp; private European salons &mdash; sent at most once monthly.</p>
+        <form id="footer-subscribe-form" class="ecru-form" novalidate>
+          <select id="footer-country" class="ecru-form__select" aria-label="Shipping Country"></select>
+          <div class="ecru-form__row">
+            <input id="footer-email" type="email" class="ecru-form__input" required placeholder="Email address" aria-label="Email address">
+            <button type="submit" class="ecru-form__submit" aria-label="Subscribe">&rarr;</button>
+          </div>
+          <label class="ecru-form__consent">
+            <input id="footer-consent" type="checkbox" required>
+            <span data-copy="newsletter.consent">I consent to receive monthly TULULUM updates and may unsubscribe anytime.</span>
+          </label>
+          <div id="footer-subscribe-feedback" class="ecru-form__feedback" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Right: 4-Column Uppercase Sitemap (Accordions on Mobile) -->
+      <div class="footer-sitemap" id="footer-sitemap">
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span data-copy="collectionName">BETWEEN PLACES SS27</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-footer-cat="All">All 10 Silhouettes</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Dresses">Dresses</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Trousers">Trousers</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Skirts">Skirts</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Shirts">Shirts</button></li>
+            <li><button type="button" class="footer-col__link" data-footer-cat="Tops">Tops</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span>CLIENT CARE</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-nav="shipping-returns" data-copy="nav.shipping">Shipping &amp; Returns</button></li>
+            <li><button type="button" class="footer-col__link" id="footer-size-guide">Size Guide (cm)</button></li>
+            <li><button type="button" class="footer-col__link" id="footer-country-link">Shipping &amp; Currency</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="cart" data-copy="utilities.bag">Bag &amp; Checkout</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span>THE HOUSE</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-nav="about" data-copy="nav.about">About TULULUM</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="contact" data-copy="nav.contact">Contact Concierge</button></li>
+            <li><a href="design-system.html" class="footer-col__link">Design System</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button type="button" class="footer-col__head" aria-expanded="false">
+            <span>LEGAL &amp; CONTACT</span><span class="footer-col__plus">+</span>
+          </button>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-nav="legal" data-legal-tab="terms">Terms of Sale</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="legal" data-legal-tab="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="footer-col__link" data-nav="legal" data-legal-tab="company">Company Details (EU)</button></li>
+            <li><a href="mailto:customercare@tululum.eu" class="footer-col__link">customercare@tululum.eu</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom__brand">
+        <div id="footer-lockup-mount"></div>
+        <div>&copy; TULULUM 2027 &middot; Between Places SS27</div>
+      </div>
+      <div class="footer-bottom__controls">
+        <button type="button" id="footer-currency-trigger" class="link-underlined" style="color:var(--tll-cream);">EU / EUR &euro;</button>
+        <div class="lang-dropdown lang-dropdown--up lang-dropdown--footer" data-lang-dropdown>
+          <button type="button" class="header-util-btn lang-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <span class="js-lang-current">EN</span>
+            <svg class="lang-dropdown__caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true">
+              <path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <div class="lang-dropdown__menu" role="listbox" aria-label="Available Languages">
+            <button type="button" class="lang-dropdown__option lang-btn is-active" data-lang="en" role="option">EN &middot; English</button>
+            <button type="button" class="lang-dropdown__option lang-btn" data-lang="es" role="option">ES &middot; Espa&ntilde;ol</button>
+            <button type="button" class="lang-dropdown__option lang-btn" data-lang="ru" role="option">RU &middot; Русский</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       OVERLAYS, DRAWERS & MODALS (Warm Terracotta Scrim, ZERO Black)
+       ==================================================================== -->
+  <div id="global-backdrop" class="backdrop"></div>
+
+  <!-- Right-Side Filter Drawer (Strictly Color & Size — Zero Collection Mention) -->
+  <aside id="filter-drawer" class="drawer drawer--right drawer--filters" role="dialog" aria-modal="true" aria-label="Filter Products">
+    <div class="drawer-header">
+      <h2 class="drawer-title" data-ui="filtersLabel">Filters</h2>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close filters"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+    </div>
+    <div class="drawer-body filter-drawer__body">
+      <div class="filter-drawer__group">
+        <div class="filter-drawer__label" data-ui="colorFilterLabel">Color</div>
+        <div id="filter-drawer-colors" class="filter-color-list"></div>
+      </div>
+
+      <div class="filter-drawer__group">
+        <div class="filter-drawer__label" data-ui="sizeFilterLabel">Size</div>
+        <div id="filter-drawer-sizes" class="filter-size-grid"></div>
+      </div>
+    </div>
+    <div class="drawer-footer filter-drawer__footer">
+      <button type="button" id="filter-reset-btn" class="btn-secondary" data-ui="resetLabel">Reset</button>
+      <button type="button" id="filter-apply-btn" class="btn-primary"><span data-ui="showResultsLabel">Show Results</span> (<span id="filter-apply-count">0</span>)</button>
+    </div>
+  </aside>
+
+  <!-- About Atelier Film Preview Modal -->
+  <div id="about-video-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-video-modal-title">
+    <div class="modal-card modal-card--wide about-video-modal-card">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close atelier film"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+      <div class="eyebrow" style="margin-bottom:6px;">Istanbul Atelier Film &middot; Between Places SS27</div>
+      <h2 id="about-video-modal-title" class="modal-card__title">Behind the Seams &mdash; Garment Craftsmanship</h2>
+      <div class="about-video-player-mock">
+        <img id="about-video-modal-poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Atelier film storyboard frame">
+        <div class="about-video-player-bar">
+          <span>Enzyme-Washed European Flax &amp; Hand Whipstitching</span>
+          <span class="eyebrow" style="color:var(--tll-cream);">Istanbul Atelier Preview</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer (Home, Collection 5 Groups, Discovery + compact utility footer) -->
+  <aside id="mobile-nav-drawer" class="drawer drawer--left" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span id="mobile-drawer-wordmark"></span>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close menu"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="home" data-ui="homeLabel">Home</button></li>
+        <li class="mobile-nav-item mobile-nav-item--groups">
+          <div class="mobile-nav-group-head" data-copy="nav.collection">Collection</div>
+          <div class="mobile-nav-groups">
+            <button type="button" class="mobile-nav-group-btn" data-group-nav="Dresses" data-group-label="Dresses">Dresses</button>
+            <button type="button" class="mobile-nav-group-btn" data-group-nav="Trousers" data-group-label="Trousers">Trousers</button>
+            <button type="button" class="mobile-nav-group-btn" data-group-nav="Skirts" data-group-label="Skirts">Skirts</button>
+            <button type="button" class="mobile-nav-group-btn" data-group-nav="Shirts" data-group-label="Shirts">Shirts</button>
+            <button type="button" class="mobile-nav-group-btn" data-group-nav="Tops" data-group-label="Tops">Tops</button>
+          </div>
+        </li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="about" data-ui="discoveryLabel">Discovery</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="shipping-returns" data-copy="nav.shipping">Shipping &amp; Returns</button></li>
+        <li class="mobile-nav-item"><button type="button" class="mobile-nav-link" data-nav="contact" data-copy="nav.contact">Contact</button></li>
+      </ul>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <button type="button" id="mobile-currency-btn" class="btn-secondary">EU / EUR &euro;</button>
+        <button type="button" id="mobile-wishlist-btn" class="btn-secondary">Wishlist (<span id="wishlist-count-mobile">0</span>)</button>
+        <div class="mobile-nav-sublinks">
+          <div class="header-lang-group" style="border:none; padding:0;">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <button type="button" class="link-underlined" style="font-size:10px;" data-nav="legal" data-copy="legalPage.title">Legal</button>
+            <a href="design-system.html" class="link-underlined" style="font-size:10px;" data-copy="nav.designSystem">Design System</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Desktop Shopping Bag Drawer (389px slide-over on Desktop >= 768px) -->
+  <aside id="bag-drawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2 class="drawer-title" data-copy="bag.title">Your Bag</h2>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close bag"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+    </div>
+    <div id="bag-items-container" class="drawer-body"></div>
+    <div id="bag-footer" class="drawer-footer"></div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside id="wishlist-drawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h2 class="drawer-title" data-copy="utilities.wishlist">Wishlist</h2>
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close wishlist"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+    </div>
+    <div id="wishlist-items-container" class="drawer-body"></div>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search Between Places SS27">
+    <div class="search-overlay__bar">
+      <input id="search-input" type="search" class="search-overlay__input" placeholder="Search Between Places SS27 (linen, silk, kaftan, Alba, Vespera...)" aria-label="Search garments">
+      <button type="button" class="modal-close-btn js-close-all" aria-label="Close search"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+    </div>
+    <div id="search-results" class="search-results-grid"></div>
+  </div>
+
+  <!-- Country & Currency Modal -->
+  <div id="country-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="country-modal-title">
+    <div class="modal-card modal-card--ecru">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close currency modal"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+      <div class="eyebrow" style="margin-bottom:8px;">TULULUM &middot; Between Places SS27</div>
+      <h2 id="country-modal-title" class="modal-card__title" data-copy="countryModal.title">Select Shipping Country &amp; Currency</h2>
+      <p class="modal-card__subtitle" data-copy="countryModal.subtitle"></p>
+
+      <div class="currency-options" id="currency-option-buttons">
+        <button type="button" class="currency-option-btn is-active" data-currency="EUR">EU &middot; EUR (&euro;)</button>
+        <button type="button" class="currency-option-btn" data-currency="GBP">UK &middot; GBP (&pound;)</button>
+        <button type="button" class="currency-option-btn" data-currency="USD">US &middot; USD ($)</button>
+      </div>
+
+      <label for="modal-country-select" class="pdp-field-label" style="display:block; margin-bottom:8px;" data-copy="newsletter.countryLabel">Shipping Country</label>
+      <select id="modal-country-select" class="ecru-form__select" style="margin-bottom:20px;"></select>
+
+      <button type="button" id="apply-country-btn" class="btn-primary btn-primary--full" data-copy="countryModal.apply">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Newsletter Modal (#F1E8D9 Warm Cream + Monochrome Dark Bird) -->
+  <div id="newsletter-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="newsletter-modal-title">
+    <div class="modal-card modal-card--ecru">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close newsletter modal"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+      <div id="modal-newsletter-bird" style="margin-bottom:14px;"></div>
+      <h2 id="newsletter-modal-title" class="modal-card__title font-display" style="font-style:italic;" data-copy="newsletter.title">Let's Keep in Touch</h2>
+      <p class="modal-card__subtitle" data-copy="newsletter.desc"></p>
+      <form id="modal-subscribe-form" class="ecru-form" novalidate>
+        <input id="modal-email" type="email" class="ecru-form__input" required placeholder="Email address" aria-label="Email address">
+        <select id="modal-sub-country" class="ecru-form__select" aria-label="Shipping Country"></select>
+        <label class="ecru-form__consent">
+          <input id="modal-consent" type="checkbox" required>
+          <span data-copy="newsletter.consent">I consent to receive monthly TULULUM updates and may unsubscribe anytime.</span>
+        </label>
+        <button type="submit" class="btn-primary btn-primary--full" data-copy="newsletter.submit">Subscribe</button>
+        <div id="modal-subscribe-feedback" class="ecru-form__feedback" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal (Inside PDP per Sitemap) -->
+  <div id="size-guide-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
+    <div class="modal-card modal-card--wide">
+      <button type="button" class="modal-close-btn modal-card__close js-close-all" aria-label="Close size guide"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+      <div class="eyebrow" style="margin-bottom:6px;">Istanbul Atelier Pattern Standard</div>
+      <h2 id="size-guide-title" class="modal-card__title" data-copy="pdp.sizeGuide">Size Guide (cm)</h2>
+      <p class="modal-card__subtitle">Modern Bohemian silhouettes are cut with architectural ease. Choose your standard European size for the intended fluid drape.</p>
+      <table class="cm-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>EU Equivalent</th>
+            <th>Bust (cm)</th>
+            <th>Waist (cm)</th>
+            <th>Hip (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>34</td><td>82&ndash;86</td><td>64&ndash;68</td><td>90&ndash;94</td></tr>
+          <tr><td>S</td><td>36</td><td>86&ndash;90</td><td>68&ndash;72</td><td>94&ndash;98</td></tr>
+          <tr><td>M</td><td>38</td><td>90&ndash;94</td><td>72&ndash;76</td><td>98&ndash;102</td></tr>
+          <tr><td>L</td><td>40&ndash;42</td><td>96&ndash;102</td><td>78&ndash;84</td><td>104&ndash;110</td></tr>
+          <tr><td>XL</td><td>44</td><td>102&ndash;108</td><td>84&ndash;90</td><td>110&ndash;116</td></tr>
+          <tr><td>XS/S</td><td>34&ndash;36</td><td>82&ndash;90</td><td>64&ndash;72</td><td>90&ndash;98</td></tr>
+          <tr><td>M/L</td><td>38&ndash;42</td><td>90&ndash;102</td><td>72&ndash;84</td><td>98&ndash;110</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Macro Fabric Zoom Lightbox (1x / 2x / 3x Rounded-Pill Control + 35px Circular Close) -->
+  <div id="fabric-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Macro Fabric Viewer">
+    <div class="lightbox-header">
+      <div>
+        <span class="eyebrow" id="lightbox-eyebrow">Macro Textile Inspection</span>
+        <span id="lightbox-title" class="font-display" style="font-size:20px; margin-left:12px;"></span>
+      </div>
+      <button type="button" id="lightbox-close" class="modal-close-btn" aria-label="Close lightbox"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></button>
+    </div>
+
+    <div id="lightbox-stage" class="lightbox-stage">
+      <div id="lightbox-thumbs" class="lightbox-thumbs"></div>
+      <img id="lightbox-img" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="High-resolution garment and textile macro view">
+      <div class="lightbox-zoom-pill" role="group" aria-label="Magnification Level">
+        <button type="button" class="zoom-pill-btn is-active" data-zoom="1">1&times;</button>
+        <button type="button" class="zoom-pill-btn" data-zoom="2">2&times;</button>
+        <button type="button" class="zoom-pill-btn" data-zoom="3">3&times;</button>
+      </div>
+    </div>
+
+    <div class="lightbox-footer">
+      <span id="lightbox-fabric-meta">100% Natural Fiber &middot; Drag or move cursor at 2&times;/3&times; to inspect weave</span>
+      <span id="lightbox-gsm-meta" class="eyebrow">Istanbul Atelier Proof</span>
+    </div>
+  </div>
+
+  <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

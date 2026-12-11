@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TULULUM Design System — Concept A: Between Places SS27 | Editorial Atelier</title>
+  <meta name="description" content="Complete Design System for TULULUM Concept A (Editorial Atelier, ullajohnson.com reference): SangBleu Kingdom + Cygre typography, 7-color + 3-neutral palette, 4-state client bird logo rules, 11-screen sitemap, and live component playground.">
+  <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
+  </script>
+  <script src="../shared/catalog-data.js"></script>
+</head>
+<body id="ds-root">
+
+  <!-- Solid White Editorial Header (Wordmark ONLY — No Bird Silhouette in Header) -->
+  <header class="site-header" style="top:0;">
+    <div class="header-inner">
+      <div class="header-mobile-left">
+        <a href="index.html#home" class="header-util-btn" style="font-size:10.5px;">&larr; Site</a>
+      </div>
+
+      <div class="header-left">
+        <a href="index.html#home" class="header-logo js-ds-wordmark" aria-label="Back to TULULUM Storefront"></a>
+        <nav class="header-nav" aria-label="Design System Navigation">
+          <a href="index.html#home" class="header-nav__link">&larr; Concept A Storefront</a>
+          <a href="#overview" class="header-nav__link is-active">Design System</a>
+          <a href="../concept-b-faithfull/design-system.html" data-concept-b-link class="header-nav__link">Concept B DS &rarr;</a>
+        </nav>
+      </div>
+
+      <a href="index.html#home" class="header-mobile-center js-ds-wordmark" aria-label="Back to Storefront"></a>
+
+      <div class="header-utilities">
+        <span class="eyebrow" style="color:var(--tll-text-secondary);">Concept A &middot; Deep Clay</span>
+        <a href="index.html#collection" class="btn-secondary" style="height:34px; padding:0 14px; font-size:10.5px;">Between Places SS27</a>
+      </div>
+
+      <div class="header-mobile-right">
+        <a href="../concept-b-faithfull/design-system.html" data-concept-b-link class="header-util-btn" style="font-size:10px;">B &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell" style="padding-top:var(--header-h);">
+    <!-- 01. DESIGN SYSTEM HERO + SCENARIO THEME SWITCHER -->
+    <section id="overview" class="ds-hero">
+      <div class="ds-hero__grid">
+        <div>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);">TULULUM Design System &middot; Concept A (v2.1 · Between Places SS27)</div>
+          <h1 class="ds-hero__title">Editorial Atelier</h1>
+          <p class="ds-hero__thesis">
+            Modeled after <strong>ullajohnson.com</strong> and refined for TULULUM&rsquo;s <em>Modern Bohemian</em> architecture: gallery white canvas (<code>#FFFFFF</code>) with zero pure black — anchored in Deep Clay (<code>#783E37</code>), Warm Cream (<code>#F1E8D9</code>), Warm Sand (<code>#DCC1A1</code>), and Airy Dusty Slate (<code>#D6DCE6</code>), framed in strict <code>0px</code> radii with <strong>SangBleu</strong> &times; <strong>Cygre</strong> typography.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; align-items:center;">
+            <span class="eyebrow" style="margin-right:6px;">Color Scenario:</span>
+            <button type="button" class="filter-pill is-active" data-set-theme="hybrid">Deep Clay Hybrid (Approved)</button>
+            <button type="button" class="filter-pill" data-set-theme="scenario-a">Scenario A (Light)</button>
+            <button type="button" class="filter-pill" data-set-theme="scenario-b">Scenario B (Sun-Baked)</button>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:18px;">
+            <a href="index.html#home" class="btn-primary">Launch Between Places SS27</a>
+            <a href="../concept-b-faithfull/design-system.html" data-concept-b-link class="btn-secondary">Compare Concept B Design System</a>
+          </div>
+        </div>
+
+        <aside class="ds-meta-card">
+          <div class="eyebrow" style="margin-bottom:10px;">System Token Specification</div>
+          <div style="font-size:12.5px; line-height:1.7; color:var(--tll-text-primary);">
+            <div><strong>Debut Campaign:</strong> Between Places SS27 (10 SKUs)</div>
+            <div><strong>Display Serif:</strong> SangBleu Sunrise / Kingdom (Lining Numerals)</div>
+            <div><strong>UI &amp; Catalog Sans:</strong> Cygre (400 / 500 / 600)</div>
+            <div><strong>Ink System:</strong> Zero Black &mdash; Deep Clay <code>#783E37</code> (8.26:1 AAA on White)</div>
+            <div><strong>Entity &amp; Atelier:</strong> Sofia (EU) &middot; Istanbul (Small-Batch Production)</div>
+            <div><strong>Service Standard:</strong> 24h EU Dispatch &middot; Complimentary 30-Day Returns</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sticky Sub-Navigation -->
+    <nav class="ds-subnav" aria-label="Design System Sections">
+      <div class="ds-subnav__links">
+        <a href="#overview" class="ds-subnav__link">01 Overview</a>
+        <a href="#colors" class="ds-subnav__link">02 7-Color Palette</a>
+        <a href="#typography" class="ds-subnav__link">03 SangBleu + Cygre</a>
+        <a href="#grids" class="ds-subnav__link">04 Grids &amp; 11 Screens</a>
+        <a href="#logos" class="ds-subnav__link">05 Client Bird Logos</a>
+        <a href="#playground" class="ds-subnav__link">06 Component Playground</a>
+      </div>
+    </nav>
+
+    <!-- ================================================================
+         02. 7-COLOR BRAND PALETTE + 3 TECHNICAL NEUTRALS
+         ================================================================ -->
+    <section id="colors" class="ds-section">
+      <div class="ds-section__head">
+        <div>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);">02 &middot; Palette &amp; WCAG Contrast</div>
+          <h2 class="ds-section__title">7-Color Brand System &amp; Zero-Black Neutrals</h2>
+        </div>
+        <span style="font-size:12px; color:var(--tll-text-secondary);">Click any swatch to copy HEX + CSS token</span>
+      </div>
+
+      <div class="proportion-bar" aria-label="Color proportion distribution">
+        <div class="proportion-seg" style="width:65%; background:#F1E8D9; color:#783E37;">65% White (#FFFFFF) / Warm Cream (#F1E8D9) &amp; Sand</div>
+        <div class="proportion-seg" style="width:25%; background:#783E37; color:#F1E8D9;">25% Deep Clay &amp; Caramel</div>
+        <div class="proportion-seg" style="width:10%; background:#A14C3C; color:#FFFFFF;">10% Accents</div>
+      </div>
+
+      <h3 class="eyebrow" style="margin:0 0 14px; color:var(--tll-text-secondary);">Brand Identity (7 Colors)</h3>
+      <div id="ds-brand-swatches" class="ds-swatch-grid"></div>
+
+      <h3 class="eyebrow" style="margin:32px 0 14px; color:var(--tll-text-secondary);">Technical Neutrals (Zero Black — Deep Clay Ink)</h3>
+      <div id="ds-neutral-swatches" class="ds-swatch-grid"></div>
+    </section>
+
+    <!-- ================================================================
+         03. TYPOGRAPHY (SANGBLEU + CYGRE) + TERRACOTTA STRESS TEST
+         ================================================================ -->
+    <section id="typography" class="ds-section">
+      <div class="ds-section__head">
+        <div>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);">03 &middot; Typographic Hierarchy (EN / ES / RU)</div>
+          <h2 class="ds-section__title">SangBleu &times; Cygre</h2>
+        </div>
+        <span style="font-size:12px; color:var(--tll-text-secondary);">Strict 2-family system with lining numerals</span>
+      </div>
+
+      <div class="stress-grid">
+        <div class="stress-card" style="background:#EFEAE4; color:#783E37;">
+          <div class="eyebrow" style="color:#783E37; margin-bottom:8px;">Deep Clay on Warm Cream &middot; #783E37 on #EFEAE4 (6.80:1 AA+)</div>
+          <div class="font-display" style="font-size:42px; line-height:1.08;">Between Places SS27</div>
+          <div style="margin-top:8px; font-size:12px; color:#783E37;">Primary ink on Warm Cream drawers, menus, and About story bands.</div>
+        </div>
+
+        <div class="stress-card" style="background:#FFFFFF; color:#A14C3C;">
+          <div class="eyebrow" style="color:#A14C3C; margin-bottom:8px;">Terracotta Accent on White &middot; #A14C3C on #FFFFFF (5.81:1 AA)</div>
+          <div class="font-display" style="font-size:42px; line-height:1.08;">Between Places SS27</div>
+          <div style="margin-top:8px; font-size:12px; color:#783E37;">Used selectively for low-stock notes (1 Left), saved hearts, and hover accents.</div>
+        </div>
+      </div>
+
+      <div id="ds-type-table">
+        <div class="type-specimen-row">
+          <div class="type-specimen-meta">
+            <strong>Display Hero H1</strong><br>
+            SangBleu Kingdom · 62px / 1.05 (Mobile 38px)
+          </div>
+          <div style="font-family:var(--font-display); font-size:52px; line-height:1.06;">Between Places SS27</div>
+        </div>
+
+        <div class="type-specimen-row">
+          <div class="type-specimen-meta">
+            <strong>Section Heading H2</strong><br>
+            SangBleu Kingdom · 36–38px / 1.12
+          </div>
+          <div style="font-family:var(--font-display); font-size:36px; line-height:1.12;">Architectural Linen, Crafted in Istanbul</div>
+        </div>
+
+        <div class="type-specimen-row">
+          <div class="type-specimen-meta">
+            <strong>Card Italic Colorway</strong><br>
+            SangBleu Kingdom Italic · 15px / 1.3 · Warm Taupe
+          </div>
+          <div class="italic-colorway" style="font-size:18px;">Warm Cream &middot; Stonewashed Belgian Flax Linen</div>
+        </div>
+
+        <div class="type-specimen-row">
+          <div class="type-specimen-meta">
+            <strong>Primary UI / Navigation</strong><br>
+            Cygre · 11.5px Medium · +0.10em · Uppercase
+          </div>
+          <div class="eyebrow">BETWEEN PLACES &nbsp;&middot;&nbsp; COLLECTION &nbsp;&middot;&nbsp; CORE &nbsp;&middot;&nbsp; SIGNATURE &nbsp;&middot;&nbsp; ABOUT</div>
+        </div>
+
+        <div class="type-specimen-row">
+          <div class="type-specimen-meta">
+            <strong>Catalog / PDP Body Copy</strong><br>
+            Cygre · 13.5–14px Regular · 1.62 line-height · Warm Espresso
+          </div>
+          <div style="font-size:14px; line-height:1.62; max-width:680px;">
+            Between Places SS27 translates quiet Mediterranean sunlight into 10 enduring silhouettes cut from washed European linen, organic cotton voile, Bemberg cupro, and mulberry silk — finished with tonal whipstitching in small batches.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. GRIDS, RADII & 11-SCREEN SITEMAP EXPLORER
+         ================================================================ -->
+    <section id="grids" class="ds-section">
+      <div class="ds-section__head">
+        <div>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);">04 &middot; Breakpoints &amp; Storefront Sitemap</div>
+          <h2 class="ds-section__title">3-Col Desktop / 2-Col Mobile &amp; 11-Page Flow</h2>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:32px;">
+        <div class="grid-spec-box">
+          <div class="eyebrow" style="margin-bottom:6px;">Desktop Catalog &ge; 1121px (1440px Spec)</div>
+          <p style="margin:0; font-size:12.5px; color:var(--tll-text-secondary);">Strict <strong>3-column 2:3 grid</strong> with 2px hairlines on #FFFFFF; sticky 50/50 split on PDP; right slide-over Cart Drawer (389px).</p>
+          <div class="wireframe-grid-3">
+            <div class="wireframe-cell">2:3 Col 1</div>
+            <div class="wireframe-cell">2:3 Col 2</div>
+            <div class="wireframe-cell">2:3 Col 3</div>
+          </div>
+        </div>
+
+        <div class="grid-spec-box">
+          <div class="eyebrow" style="margin-bottom:6px;">Mobile &le; 767px (390px Spec)</div>
+          <p style="margin:0; font-size:12.5px; color:var(--tll-text-secondary);"><strong>2-column grid</strong> (with 1&times;/2&times; toggle); PDP photo strictly above size selector; Bag opens dedicated full-screen <code>#cart</code>.</p>
+          <div class="wireframe-grid-2">
+            <div class="wireframe-cell">2:3 Col 1</div>
+            <div class="wireframe-cell">2:3 Col 2</div>
+          </div>
+        </div>
+
+        <div class="grid-spec-box">
+          <div class="eyebrow" style="margin-bottom:6px;">Architectural 0px Radius Policy</div>
+          <p style="margin:0 0 14px; font-size:12.5px; color:var(--tll-text-secondary);">Sharp <code>0px</code> corners on all buttons, inputs, cards &amp; tiles — with ONLY 2 intentional tactile exceptions:</p>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <span class="modal-close-btn" aria-hidden="true"><svg class="modal-close-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg></span>
+            <span style="font-size:11.5px;">35px circular modal close</span>
+            <span class="zoom-pill-btn is-active" style="border-radius:9999px; background:#241C19; color:#FFFFFF; padding:6px 14px; font-size:10.5px;">9999px Macro Zoom Pill</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="eyebrow" style="margin:0 0 14px; color:var(--tll-text-secondary);">Interactive 11-Page Storefront Architecture (Click to Open in Concept A)</h3>
+      <div class="sitemap-nodes-grid">
+        <a href="index.html#home" class="sitemap-node-btn is-active"><div class="eyebrow">01 · #home</div><div style="font-size:13px; margin-top:4px;">Campaign + Showcase + Split</div></a>
+        <a href="index.html#collection" class="sitemap-node-btn"><div class="eyebrow">02 · #collection</div><div style="font-size:13px; margin-top:4px;">10 Models (3-Col / 2-Col)</div></a>
+        <a href="index.html#product/talia-embroidered-silk-chiffon-midi-dress" class="sitemap-node-btn"><div class="eyebrow">03 · #product/&lt;id&gt;</div><div style="font-size:13px; margin-top:4px;">PDP + Size Modal + Pair With</div></a>
+        <a href="index.html#cart" class="sitemap-node-btn"><div class="eyebrow">04 · #cart</div><div style="font-size:13px; margin-top:4px;">Dedicated Cart Screen</div></a>
+        <a href="index.html#checkout" class="sitemap-node-btn"><div class="eyebrow">05 · #checkout</div><div style="font-size:13px; margin-top:4px;">Contacts, Delivery, Payment</div></a>
+        <a href="index.html#payment-failed" class="sitemap-node-btn"><div class="eyebrow">06 · #payment-failed</div><div style="font-size:13px; margin-top:4px;">Terracotta Error + Retry</div></a>
+        <a href="index.html#order-confirmed" class="sitemap-node-btn"><div class="eyebrow">07 · #order-confirmed</div><div style="font-size:13px; margin-top:4px;">Order #TUL-2027-0148</div></a>
+        <a href="index.html#about" class="sitemap-node-btn"><div class="eyebrow">08 · #about</div><div style="font-size:13px; margin-top:4px;">4-Color Bird + Dusty Slate</div></a>
+        <a href="index.html#shipping-returns" class="sitemap-node-btn"><div class="eyebrow">09 · #shipping-returns</div><div style="font-size:13px; margin-top:4px;">EU / UK / US + 30d Returns</div></a>
+        <a href="index.html#contact" class="sitemap-node-btn"><div class="eyebrow">10 · #contact</div><div style="font-size:13px; margin-top:4px;">Concierge &amp; Inquiry Form</div></a>
+        <a href="index.html#legal" class="sitemap-node-btn"><div class="eyebrow">11 · #legal</div><div style="font-size:13px; margin-top:4px;">Terms, Privacy, Cookies, EU</div></a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. AUTHENTIC CLIENT BIRD LOGO SYSTEM (4 STATES + A1 vs A4 RULE)
+         ================================================================ -->
+    <section id="logos" class="ds-section">
+      <div class="ds-section__head">
+        <div>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);">05 &middot; Authentic Client Brand Mark</div>
+          <h2 class="ds-section__title">4-State Bird &amp; Wordmark Usage Rules</h2>
+        </div>
+        <span style="font-size:12px; color:var(--tll-text-secondary);">Source: Client bird-silhouette lockup &mdash; Header uses Wordmark ONLY</span>
+      </div>
+
+      <div class="logo-surface-grid" id="ds-logo-surfaces"></div>
+
+      <div class="logo-hero-compare-grid">
+        <div class="logo-hero-mock">
+          <img id="ds-hero-good-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%; height:100%; object-fit:cover; object-position:center 25%;" alt="Approved Option A1 Hero">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(36,28,25,0) 35%, rgba(36,28,25,0.68) 100%); display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:24px; color:#FFFFFF;">
+            <span class="contrast-badge" style="background:#783E37; color:#F1E8D9; border-color:#783E37; margin-bottom:10px;">APPROVED · OPTION A1</span>
+            <div id="ds-hero-good-crest" style="margin-bottom:8px;"></div>
+            <div style="font-family:var(--font-display); font-size:28px; line-height:1.08;">Between Places SS27</div>
+            <div style="font-size:11.5px; opacity:0.9; margin-top:4px;">Monochrome #F1E8D9 crest above SangBleu title; zero header bird clutter.</div>
+          </div>
+        </div>
+
+        <div class="logo-hero-mock">
+          <img id="ds-hero-bad-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%; height:100%; object-fit:cover; object-position:center 25%;" alt="Forbidden Option A4 Anti-Pattern">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(36,28,25,0.2) 0%, rgba(36,28,25,0.55) 100%); display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:24px; color:#FFFFFF;">
+            <span class="contrast-badge" style="background:#A14C3C; color:#FFFFFF; border-color:#A14C3C; margin-bottom:10px;">FORBIDDEN · OPTION A4</span>
+            <div id="ds-hero-bad-lockup" style="margin-bottom:8px; opacity:0.9;"></div>
+            <div style="font-size:12px;">Never place 4-color lockup directly over variable photography (loses wings/contrast). Reserve 4-color lockup exclusively for solid Warm Cream (#F1E8D9) bands.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. INTERACTIVE COMPONENT PLAYGROUND
+         ================================================================ -->
+    <section id="playground" class="ds-section" style="border-bottom:none;">
+      <div class="ds-section__head">
+        <div>
+          <div class="eyebrow" style="color:var(--tll-text-secondary);">06 &middot; Live Spec Controls</div>
+          <h2 class="ds-section__title">Interactive Component Playground</h2>
+        </div>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Panel 1: 43x40px Sizes + Buttons -->
+        <div class="playground-panel">
+          <h3 class="playground-panel__title">43&times;40px Size Tiles &middot; Caramel Border &amp; Diagonal Sold-Out</h3>
+          <div class="size-grid" id="pg-size-grid">
+            <button type="button" class="size-box" data-pg-size="XS" data-pg-status="in-stock">XS</button>
+            <button type="button" class="size-box is-selected" data-pg-size="S" data-pg-status="in-stock">S</button>
+            <button type="button" class="size-box is-low" data-pg-size="M" data-pg-status="low-stock">M</button>
+            <button type="button" class="size-box is-oos" data-pg-size="L" data-pg-status="out-of-stock">L</button>
+          </div>
+          <div id="pg-size-note" class="pdp-stock-note pdp-stock-note--neutral" style="margin-bottom:18px;">
+            Selected: S &mdash; Available for immediate atelier dispatch.
+          </div>
+
+          <h3 class="playground-panel__title" style="margin-top:20px;">Button Hierarchy (44px, 0px Radius)</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <button type="button" class="btn-primary">Primary CTA (#783E37 &rarr; #A14C3C)</button>
+            <button type="button" class="btn-accent">Terracotta Accent (#A14C3C)</button>
+            <button type="button" class="btn-secondary">Secondary Outline</button>
+          </div>
+
+          <div style="background:#D6DCE6; color:#783E37; padding:16px 18px; border:1px solid rgba(120,62,55,0.2);">
+            <div class="eyebrow" style="color:#783E37; margin-bottom:4px;">Airy Dusty Slate #D6DCE6 Contrast Proof &middot; 6.02:1 AA+</div>
+            <div style="font-size:13px;">Natural Fabrics band paired with Deep Clay #783E37 ink (zero pure black).</div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Macro Fabric Loupe & Subscribe Card -->
+        <div class="playground-panel playground-panel--ecru">
+          <h3 class="playground-panel__title">Macro Fabric Proof + Deep Clay Subscribe Module</h3>
+          <div style="position:relative; aspect-ratio:16 / 9; overflow:hidden; border:1px solid var(--tll-border-strong); margin-bottom:18px;">
+            <img id="pg-macro-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%; height:100%; object-fit:cover; transition:transform 260ms ease;" alt="Linen weave macro inspection">
+            <div style="position:absolute; bottom:10px; right:10px; display:flex; gap:4px; background:rgba(120,62,55,0.88); padding:4px; border-radius:9999px;">
+              <button type="button" class="zoom-pill-btn is-active" data-pg-zoom="1" style="padding:4px 10px; color:#FFFFFF;">1&times;</button>
+              <button type="button" class="zoom-pill-btn" data-pg-zoom="2" style="padding:4px 10px; color:#FFFFFF;">2&times;</button>
+              <button type="button" class="zoom-pill-btn" data-pg-zoom="3" style="padding:4px 10px; color:#FFFFFF;">3&times;</button>
+            </div>
+          </div>
+
+          <div style="background:#783E37; color:#F1E8D9; padding:18px; border:1px solid #C49B73;">
+            <div id="pg-bird-seal" style="margin-bottom:8px;"></div>
+            <div class="font-display" style="font-style:italic; font-size:22px; margin-bottom:6px; color:#FFFFFF;">Let&rsquo;s Keep in Touch</div>
+            <div class="ecru-form__row">
+              <input type="email" class="ecru-form__input" placeholder="Email address" aria-label="Playground email preview">
+              <button type="button" class="ecru-form__submit" id="pg-sub-preview" style="background:#F1E8D9; color:#783E37; border-color:#F1E8D9;">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="footer-bottom__brand">
+        <div id="ds-footer-lockup"></div>
+        <div>&copy; TULULUM 2027 &middot; Between Places SS27 Design System &middot; Concept A</div>
+      </div>
+      <div class="footer-bottom__controls">
+        <a href="index.html#home" class="link-underlined" style="color:var(--tll-cream);">Open Storefront &rarr;</a>
+        <a href="../concept-b-faithfull/design-system.html" data-concept-b-link class="link-underlined" style="color:var(--tll-cream);">Concept B DS &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var DATA = window.TULULUM_DATA;
+      if (!DATA) return;
+
+      var path = window.location.pathname || '';
+      if (path.indexOf('/concept-a/') !== -1 && path.indexOf('concept-a-ulla') === -1) {
+        document.querySelectorAll('[data-concept-b-link]').forEach(function (a) {
+          a.setAttribute('href', '../concept-b/design-system.html');
+        });
+      }
+
+      function toast(msg) {
+        var t = document.getElementById('toast-notice');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('is-visible');
+        setTimeout(function () { t.classList.remove('is-visible'); }, 2200);
+      }
+
+      document.querySelectorAll('.js-ds-wordmark').forEach(function (el) {
+        el.innerHTML = DATA.brandLogo('wordmark-clay', 'TULULUM', 'logo-wordmark-dark');
+      });
+
+      document.getElementById('ds-hero-good-img').src = DATA.editorial.heroA;
+      document.getElementById('ds-hero-bad-img').src = DATA.editorial.heroA;
+      document.getElementById('ds-hero-good-crest').innerHTML = DATA.brandLogo('bird-mono-light', 'TULULUM', 'hero-crest');
+      document.getElementById('ds-hero-bad-lockup').innerHTML = '<img src="' + DATA.photo('brand/logo-lockup-color.png') + '" alt="TULULUM 4-Color Lockup" style="height:68px; width:auto; display:block;" />';
+      document.getElementById('pg-macro-img').src = DATA.photo('macro-linen-embroidery.jpg');
+      document.getElementById('pg-bird-seal').innerHTML = DATA.brandLogo('bird-mono-light', 'TULULUM', 'subscribe-bird-seal');
+      document.getElementById('ds-footer-lockup').innerHTML = DATA.brandLogo('wordmark-cream', 'TULULUM', 'footer-wordmark-img');
+
+      function renderSwatches(items, containerId) {
+        var wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        wrap.innerHTML = items.map(function (c) {
+          var isDark = ['#783E37', '#A14C3C', '#8E5B54'].indexOf(c.hex) !== -1;
+          var fg = isDark ? '#F1E8D9' : '#783E37';
+          var badgeText = c.contrastBadge || c.contrastClay || c.contrastWhite || 'AA';
+          return (
+            '<button type="button" class="ds-swatch-card" data-copy-token="' + c.hex + ' (' + c.token + ')">' +
+              '<div class="ds-swatch-card__fill" style="background:' + c.hex + '; color:' + fg + ';">' +
+                '<strong style="font-size:14px;">' + c.hex + '</strong>' +
+                '<span class="contrast-badge">' + badgeText + '</span>' +
+              '</div>' +
+              '<div class="ds-swatch-card__body">' +
+                '<div style="font-family:var(--font-display); font-size:20px; margin-bottom:2px;">' + c.name + '</div>' +
+                '<div style="font-size:11px; color:var(--tll-text-secondary); margin-bottom:6px;"><code>' + c.token + '</code>' + (c.ratio ? ' &middot; ' + c.ratio : '') + '</div>' +
+                '<div style="font-size:12px; color:var(--tll-text-primary); line-height:1.45;">' + c.role + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        wrap.querySelectorAll('[data-copy-token]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = this.getAttribute('data-copy-token');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).catch(function () {});
+            }
+            toast('Copied ' + val);
+          });
+        });
+      }
+
+      var conceptABrandPalette = DATA.palette.brandPalette.map(function (c) {
+        if (c.id === 'dusty-slate') {
+          return Object.assign({}, c, {
+            name: 'Airy Dusty Slate',
+            hex: '#D6DCE6',
+            contrastBadge: '6.02:1 AA+',
+            role: 'Cool 220° balance for Craftsmanship & Natural Fabrics band paired with Deep Clay #783E37 ink'
+          });
+        }
+        return Object.assign({}, c, { contrastBadge: c.hex === '#A14C3C' ? '5.81:1 AA' : (c.contrastClay || c.contrastWhite) });
+      });
+
+      var conceptANeutrals = [
+        { name: 'Pure White', token: '--tll-white', hex: '#FFFFFF', contrastBadge: '8.26:1 AAA', role: 'Catalog (PLP) & PDP true garment color fidelity canvas' },
+        { name: 'Deep Clay Ink', token: '--tll-ink', hex: '#783E37', contrastBadge: '8.26:1 AAA', role: 'Zero-black primary text, navigation, icons & primary CTA fill' },
+        { name: 'Warm Clay Taupe', token: '--tll-ink-muted', hex: '#8E5B54', contrastBadge: '5.56:1 AA', role: 'Breadcrumbs, captions, metadata & subtle secondary labels' }
+      ];
+
+      renderSwatches(conceptABrandPalette, 'ds-brand-swatches');
+      renderSwatches(conceptANeutrals, 'ds-neutral-swatches');
+
+      document.getElementById('ds-logo-surfaces').innerHTML = [
+        { bg: '#F1E8D9', fg: '#783E37', label: '01 · Solid Warm Cream', desc: 'About page, editorial bands', html: '<img src="' + DATA.photo('brand/logo-lockup-color.png') + '" alt="TULULUM Color Lockup" style="height:84px; width:auto;" />' },
+        { bg: '#FFFFFF', fg: '#783E37', label: '02 · Sticky Header (#FFFFFF)', desc: 'Wordmark ONLY — No bird in nav', html: '<img src="' + DATA.photo('brand/logo-wordmark-clay.png') + '" alt="TULULUM Wordmark Clay" style="height:22px; width:auto;" />' },
+        { bg: '#783E37', fg: '#F1E8D9', label: '03 · Deep Clay Footer', desc: 'Monochrome cream wordmark & bird', html: '<img src="' + DATA.photo('brand/logo-lockup-mono-cream.png') + '" alt="TULULUM Mono Cream" style="height:84px; width:auto;" />' },
+        { bg: '#5E2D28', fg: '#F1E8D9', label: '04 · Dark Hero / Overlay', desc: 'Monochrome cream bird crest', html: '<img src="' + DATA.photo('brand/logo-bird-mono-light.png') + '" alt="TULULUM Mono Light" style="height:84px; width:auto;" />' }
+      ].map(function (card) {
+        return (
+          '<div class="logo-surface-card" style="background:' + card.bg + '; color:' + card.fg + ';">' +
+            '<div style="width:100%; height:92px; display:flex; align-items:center; justify-content:center;">' + card.html + '</div>' +
+            '<div><div class="eyebrow" style="color:' + card.fg + ';">' + card.label + '</div><div style="font-size:11.5px; opacity:0.85; margin-top:4px;">' + card.desc + '</div></div>' +
+          '</div>'
+        );
+      }).join('');
+
+      document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = this.getAttribute('data-set-theme');
+          if (mode === 'hybrid') document.documentElement.removeAttribute('data-tll-theme');
+          else document.documentElement.setAttribute('data-tll-theme', mode);
+          document.querySelectorAll('[data-set-theme]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          toast('Theme switched: ' + mode.toUpperCase());
+        });
+      });
+
+      document.querySelectorAll('#pg-size-grid [data-pg-size]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#pg-size-grid [data-pg-size]').forEach(function (b) { b.classList.remove('is-selected'); });
+          this.classList.add('is-selected');
+          var sz = this.getAttribute('data-pg-size');
+          var st = this.getAttribute('data-pg-status');
+          var note = document.getElementById('pg-size-note');
+          if (st === 'out-of-stock') {
+            note.className = 'pdp-stock-note';
+            note.textContent = 'Selected: ' + sz + ' — Diagonal Caramel strikethrough triggers Waitlist alert.';
+          } else if (st === 'low-stock') {
+            note.className = 'pdp-stock-note';
+            note.textContent = 'Selected: ' + sz + ' — Low availability (1 Left Terracotta indicator).';
+          } else {
+            note.className = 'pdp-stock-note pdp-stock-note--neutral';
+            note.textContent = 'Selected: ' + sz + ' — Available for immediate atelier dispatch.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-pg-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-pg-zoom]').forEach(function (b) { b.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          var z = this.getAttribute('data-pg-zoom');
+          document.getElementById('pg-macro-img').style.transform = 'scale(' + z + ')';
+        });
+      });
+
+      document.getElementById('pg-sub-preview').addEventListener('click', function () {
+        toast('Subscribe card verified (#DCC1A1 Warm Sand + #A14C3C CTA)');
+      });
+    })();
+  </script>
+</body>
+</html>
