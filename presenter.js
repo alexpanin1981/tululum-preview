@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var CACHE_V = '?v=20261210-6';
+  var CACHE_V = '?v=20261210-7';
 
   var ROUTES = {
     a: {

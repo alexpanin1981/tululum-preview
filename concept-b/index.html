@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Crect width='36' height='32' fill='%23F7F4ED'/%3E%3Cpath d='M4 9.5C9.5 6.8 14.5 7.4 18 11.2C21.5 7.4 26.5 6.8 32 9.5' stroke='%23783E37' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12.5 14H23.5M18 14V25.5' stroke='%23783E37' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210-6">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Forum&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210-7">
   <script>
     window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
   </script>
@@ -29,6 +29,7 @@
         <button type="button" class="nav-link" data-nav="collection" data-filter-reset="true" data-i18n="nav.collection">Collection</button>
         <button type="button" class="nav-link" data-nav="collection" data-filter-reset="true" data-category="Dresses">Dresses</button>
         <button type="button" class="nav-link" data-nav="about" data-i18n="nav.about">About</button>
+        <a href="design-system.html" class="nav-link" data-i18n="nav.designSystem">Design System</a>
       </nav>
 
       <div class="mobile-left-cluster">
@@ -43,13 +44,21 @@
         <button type="button" class="utility-link" data-action="open-search" data-i18n="utilities.search">Search</button>
         <button type="button" class="utility-link" data-action="open-account" data-i18n="utilities.account">Account</button>
         <button type="button" class="utility-link" id="desktop-bag-trigger" data-action="open-bag">Bag (0)</button>
-        <button type="button" class="utility-link" id="desktop-currency-trigger" data-action="open-country">EU (EUR €)</button>
-        <div class="lang-toggle" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
-          <span class="lang-sep">|</span>
-          <button type="button" class="lang-btn" data-lang="es">ES</button>
-          <span class="lang-sep">|</span>
-          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <div class="locale-popover-wrap" id="desktop-locale-wrap">
+          <button type="button" class="utility-link locale-trigger" id="desktop-locale-trigger" aria-expanded="false" aria-haspopup="true">EU € · EN ⌄</button>
+          <div class="locale-popover" id="desktop-locale-menu" hidden>
+            <div class="locale-popover__row">
+              <span class="locale-popover__label">Language</span>
+              <div class="lang-toggle" role="group" aria-label="Language Switcher">
+                <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+                <span class="lang-sep">|</span>
+                <button type="button" class="lang-btn" data-lang="es">ES</button>
+                <span class="lang-sep">|</span>
+                <button type="button" class="lang-btn" data-lang="ru">RU</button>
+              </div>
+            </div>
+            <button type="button" class="locale-popover__currency" id="desktop-currency-trigger" data-action="open-country">EU (EUR €)</button>
+          </div>
         </div>
       </div>
 
@@ -788,7 +797,7 @@
     <button type="button" class="toast-banner__action" id="toast-action-btn" hidden>View</button>
   </div>
 
-  <script src="../shared/catalog-data.js?v=20261210-6"></script>
-  <script src="app.js?v=20261210-6"></script>
+  <script src="../shared/catalog-data.js?v=20261210-7"></script>
+  <script src="app.js?v=20261210-7"></script>
 </body>
 </html>

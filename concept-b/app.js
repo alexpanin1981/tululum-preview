@@ -42,6 +42,8 @@
       heroTitle: 'Between Places',
       shopPrefix: 'Shop ',
       shippingNote: '24h EU dispatch · Complimentary 30-day returns.',
+      narrativeBody: 'Washed European flax linen, airy organic cotton voile, and sandwashed silk — tailored in small Istanbul batches for sunlit days and long evenings.',
+      catalogIntro: 'Ten pieces in washed linen, silk chiffon, and hand-crocheted cotton — made in small runs between Sofia and Istanbul.',
       atelierBody: 'Stonewashed European flax linen, airy organic cotton voile, Bemberg cupro, and mulberry silk woven in Istanbul batches with zero synthetic drape.',
       craftBannerBody: 'Stonewashed European flax linen, airy organic cotton voile, Bemberg cupro, and mulberry silk woven in Istanbul batches with zero synthetic drape.',
       trustPromises: [
@@ -53,8 +55,8 @@
       showcaseTitle: 'Ten Silhouettes in Motion',
       modelsLabel: 'models',
       modelLabel: 'model',
-      viewModel: 'MODEL / GARMENT · MODEL',
-      viewGarment: 'MODEL / GARMENT · GARMENT',
+      viewModel: 'Model',
+      viewGarment: 'Garment',
       filterBtn: 'FILTER',
       clearFilters: 'Clear Filters',
       categoryLabel: 'Category',
@@ -76,9 +78,9 @@
       remove: 'Remove',
       consentRequired: 'Please confirm monthly email consent above before subscribing.',
       invalidEmail: 'Please enter a valid email address.',
-      emptyBagPage: 'Your bag is currently empty. Explore Between Places SS27 silhouettes crafted from natural European flax and silk.',
+      emptyBagPage: 'Your bag is currently empty. Explore Between Places SS27 silhouettes in European flax and silk.',
       viewFullBag: 'Open Full Bag Screen',
-      demoBagBanner: 'Showing sample bag items so you can test all checkout steps right away.',
+      demoBagBanner: 'Sample piece pre-loaded for checkout preview.',
       cardNumber: 'Card Number',
       cardExpiry: 'Expiry (MM/YY)',
       cardCvc: 'CVC',
@@ -118,6 +120,8 @@
       heroTitle: 'Between Places',
       shopPrefix: 'Ver ',
       shippingNote: 'Envío en 24h en la UE · Devoluciones gratuitas 30 días.',
+      narrativeBody: 'Lino europeo lavado, voile de algodón orgánico y seda lavada a la arena: confeccionados en pequeños lotes en Estambul para días de sol y tardes largas.',
+      catalogIntro: 'Diez prendas en lino lavado, gasa de seda y algodón tejido a mano — confeccionadas en pequeños lotes entre Sofía y Estambul.',
       atelierBody: 'Lino europeo lavado a la piedra, voile de algodón orgánico, cupro Bemberg y seda morera confeccionados en Estambul en pequeños lotes.',
       craftBannerBody: 'Lino europeo lavado a la piedra, voile de algodón orgánico, cupro Bemberg y seda morera confeccionados en Estambul en pequeños lotes.',
       trustPromises: [
@@ -129,8 +133,8 @@
       showcaseTitle: 'Diez Siluetas en Movimiento',
       modelsLabel: 'modelos',
       modelLabel: 'modelo',
-      viewModel: 'MODELO / PRENDA · MODELO',
-      viewGarment: 'MODELO / PRENDA · PRENDA',
+      viewModel: 'Modelo',
+      viewGarment: 'Prenda',
       filterBtn: 'FILTRAR',
       clearFilters: 'Limpiar Filtros',
       categoryLabel: 'Categoría',
@@ -154,7 +158,7 @@
       invalidEmail: 'Introduce un correo válido.',
       emptyBagPage: 'Tu bolsa está vacía. Descubre las siluetas de Between Places SS27 en lino europeo y seda natural.',
       viewFullBag: 'Abrir Pantalla de Bolsa',
-      demoBagBanner: 'Mostrando prendas de muestra para probar los pasos de pago.',
+      demoBagBanner: 'Prenda de muestra cargada para revisar el proceso de pago.',
       cardNumber: 'Número de Tarjeta',
       cardExpiry: 'Caducidad (MM/AA)',
       cardCvc: 'CVC',
@@ -194,6 +198,8 @@
       heroTitle: 'Between Places',
       shopPrefix: 'Смотреть: ',
       shippingNote: 'Отправка по ЕС за 24 часа · Бесплатный возврат 30 дней.',
+      narrativeBody: 'Европейский лён деликатной стирки, лёгкий органический хлопок и матовый шёлк — малые партии в Стамбуле для солнечных дней и долгих вечеров.',
+      catalogIntro: 'Десять моделей из мытого льна, шёлкового шифона и хлопка ручной вязки — малые тиражи между Софией и Стамбулом.',
       atelierBody: 'Европейский лён деликатной стирки, органический хлопковый вуаль, купра Бемберг и шёлк малберри: малые тиражи в Стамбуле без синтетики.',
       craftBannerBody: 'Европейский лён деликатной стирки, органический хлопковый вуаль, купра Бемберг и шёлк малберри: малые тиражи в Стамбуле без синтетики.',
       trustPromises: [
@@ -205,8 +211,8 @@
       showcaseTitle: 'Десять силуэтов в движении',
       modelsLabel: 'моделей',
       modelLabel: 'модель',
-      viewModel: 'МОДЕЛЬ / ИЗДЕЛИЕ · МОДЕЛЬ',
-      viewGarment: 'МОДЕЛЬ / ИЗДЕЛИЕ · ИЗДЕЛИЕ',
+      viewModel: 'На модели',
+      viewGarment: 'Изделие',
       filterBtn: 'ФИЛЬТР',
       clearFilters: 'Сбросить',
       categoryLabel: 'Категория',
@@ -230,7 +236,7 @@
       invalidEmail: 'Введите корректный e-mail.',
       emptyBagPage: 'Корзина пока пуста. Откройте силуэты Between Places SS27 из европейского льна и натурального шёлка.',
       viewFullBag: 'Открыть экран корзины',
-      demoBagBanner: 'Показан тестовый заказ для демонстрации всех шагов оплаты.',
+      demoBagBanner: 'Показан пример заказа для проверки всех шагов оформления.',
       cardNumber: 'Номер карты',
       cardExpiry: 'Срок (ММ/ГГ)',
       cardCvc: 'CVC',
@@ -586,7 +592,7 @@
       chrome.classList.remove('is-scrolled');
     } else {
       chrome.classList.remove('is-solid');
-      chrome.classList.toggle('is-scrolled', window.scrollY > 36);
+      chrome.classList.toggle('is-scrolled', window.scrollY > 24);
     }
 
     var bar = document.getElementById('announcement-bar');
@@ -635,6 +641,7 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-lang') === state.lang);
     });
 
+    setText('desktop-locale-trigger', curObj.regionLabel + ' ' + curObj.symbol + ' · ' + state.lang.toUpperCase() + ' ⌄');
     setText('desktop-currency-trigger', curObj.regionLabel + ' (' + curObj.code + ' ' + curObj.symbol + ')');
     setText('mobile-nav-currency-btn', 'Shipping: ' + state.country + ' (' + curObj.code + ' ' + curObj.symbol + ')');
     setText('mobile-footer-currency', curObj.regionLabel + ' (' + curObj.code + ' ' + curObj.symbol + ')');
@@ -819,7 +826,7 @@
     // Block 2A: Brand Manifesto on Continuous #F7F4ED Coconut Milk Canvas + 4-Color Client Bird
     setText('narrative-eyebrow', c.narrative.eyebrow);
     setText('narrative-heading', c.narrative.heading);
-    setText('narrative-body', c.narrative.body);
+    setText('narrative-body', x.narrativeBody || c.narrative.body);
     setText('narrative-cta', c.narrative.cta);
 
     // Block 2B: Showcase (All 10 Interactive Model/Garment Cards in Horizontal Slider)
@@ -905,7 +912,7 @@
     }
 
     setText('catalog-heading', c.catalog.title);
-    setText('catalog-intro', c.catalog.intro);
+    setText('catalog-intro', x.catalogIntro || c.catalog.intro);
     setText('catalog-toolbar-label', c.collectionName.toUpperCase());
     setText('catalog-count', items.length + ' ' + (items.length === 1 ? x.modelLabel : x.modelsLabel));
 
@@ -2286,7 +2293,15 @@
       el.hidden = true;
     });
     closePdpDropdowns();
+    closeLocalePopover();
     if (!keepLock) document.body.style.overflow = '';
+  }
+
+  function closeLocalePopover() {
+    var lm = document.getElementById('desktop-locale-menu');
+    var lt = document.getElementById('desktop-locale-trigger');
+    if (lm) lm.hidden = true;
+    if (lt) lt.setAttribute('aria-expanded', 'false');
   }
 
   function closePdpDropdowns() {
@@ -2545,6 +2560,7 @@
       var langBtn = target.closest('.lang-btn');
       if (langBtn) {
         state.lang = langBtn.getAttribute('data-lang');
+        closeLocalePopover();
         saveState();
         renderAll();
         return;
@@ -2584,6 +2600,18 @@
       }
 
       if (!target.closest('.pdp-dropdown-cell')) closePdpDropdowns();
+      if (!target.closest('#desktop-locale-wrap')) closeLocalePopover();
+    });
+
+    onClick('desktop-locale-trigger', function (e) {
+      e.stopPropagation();
+      var menu = document.getElementById('desktop-locale-menu');
+      var trig = document.getElementById('desktop-locale-trigger');
+      if (!menu) return;
+      var willOpen = menu.hidden;
+      closePdpDropdowns();
+      menu.hidden = !willOpen;
+      if (trig) trig.setAttribute('aria-expanded', String(willOpen));
     });
 
     onClick('announcement-close', function () {
