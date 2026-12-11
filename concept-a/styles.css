@@ -7,6 +7,15 @@
    - TULULUM_·_Sitemap_&_Purchase_Flow.png & TULULUM_·_Схема_экранов.png
    ========================================================================== */
 
+@font-face {
+  font-family: 'SangBleu Sunrise';
+  src: url('fonts/SangBleuSunriseTrial-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+002C-002F, U+0041-005A, U+0061-007A, U+00A0, U+00B7, U+00C0-00D6, U+00D8-00F6, U+00F8-017E, U+0401-045F, U+2019, U+2022;
+}
+
 :root {
   /* 1. Approved Brand Palette (7 source colors) */
   --tll-cream:       #F1E8D9; /* Warm Cream — primary brand surface */
@@ -14,12 +23,12 @@
   --tll-caramel:     #C49B73; /* Caramel Clay — 43x40 tile borders & sold-out diagonal */
   --tll-ochre:       #A78246; /* Antique Ochre — decorative icons & Signature markers */
   --tll-terracotta:  #A14C3C; /* Terracotta — Sale prices, scarcity, Subscribe CTA, error */
-  --tll-slate:       #A1AABC; /* Dusty Slate — 220° cool balance, Craftsmanship band, NEW IN */
-  --tll-deep-clay:   #783E37; /* Deep Clay — Announcement bar, btn hover, Deep Clay Footer */
+  --tll-slate:       #D6DCE6; /* Airy Dusty Slate — 220° cool balance (6.02:1 AA+ w/ #783E37) */
+  --tll-deep-clay:   #783E37; /* Deep Clay — primary ink & Deep Clay Footer */
 
   /* 2. Technical Neutrals (WCAG AAA & garment photo color fidelity) */
   --tll-white:       #FFFFFF; /* Catalog (PLP) & PDP canvas */
-  --tll-ink:         #783E37; /* Warm Espresso primary text & 44px primary CTAs */
+  --tll-ink:         #783E37; /* Deep Clay primary text & 44px primary CTAs */
   --tll-ink-muted:   #8E5B54; /* Warm Taupe breadcrumbs, captions, compare-at */
   --tll-border-soft: #E8E0D5; /* 1px architectural hairlines on white */
   --tll-scrim:       rgba(120, 62, 55, 0.36); /* Flat drawer scrim (ZERO backdrop-filter) */
@@ -58,9 +67,9 @@
   --tll-radius:            0px;
   --tll-transition:        0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-  /* 4. Approved Typography Stack (SangBleu Kingdom + Cygre) */
-  --font-display: 'SangBleu Kingdom', 'Cormorant Garamond', 'Forum', Georgia, serif;
-  --font-ui:      'Cygre', 'DM Sans', 'Inter', -apple-system, sans-serif;
+  /* 4. Approved Typography Stack (Strict 2-Family System: SangBleu + Cygre) */
+  --font-display: 'SangBleu Sunrise', 'SangBleu Kingdom', 'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Cygre', 'DM Sans', -apple-system, sans-serif;
   --font-serif:   var(--font-display);
   --font-sans:    var(--font-ui);
 
@@ -4881,17 +4890,186 @@ code {
   }
 }
 
-/* Anti-Slop Polish: Unboxed PDP Heart, Calm 1-Line Shipping Note, Compact Mobile PLP */
+/* ==========================================================================
+   CONCEPT A — ANTI-SLOP DESIGN AUDIT REFINEMENTS
+   ========================================================================== */
+
+/* 1. Typography: Lining figures everywhere on Display headings */
+h1, h2, h3,
+.font-display,
+.hero-editorial__title,
+.catalog-header__title,
+.showcase-title,
+.page-title,
+.pdp-title,
+.manifesto-fullscreen__title,
+.editorial-split__title,
+.craft-slate-band__title {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.lang-dropdown__divider {
+  height: 1px;
+  background-color: var(--tll-border-subtle);
+  margin: 4px 0;
+}
+
+/* 2. Quiet Showcase Header & Unified Studio Canvas */
+.showcase-head--quiet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px 20px;
+  margin-bottom: 0;
+}
+
+.showcase-head__label {
+  color: var(--tll-text-secondary);
+}
+
+.card-mode-switch {
+  border-color: var(--tll-border-strong);
+}
+
+.card-mode-switch--toolbar {
+  height: 36px;
+}
+
+.card-mode-switch--toolbar .card-mode-switch__btn {
+  padding: 0 12px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+}
+
+.product-card__media {
+  background-color: #F7F4ED;
+}
+
+.card-gallery__slide[data-slide-type="product"] {
+  mix-blend-mode: multiply;
+}
+
+.product-card--home .product-card__body {
+  padding: 14px 16px 8px;
+}
+
+/* 3. Editorial Split: fit titles + CTAs cleanly within 1440x900 viewport */
+.editorial-split__pane {
+  aspect-ratio: 1 / 1.05;
+  max-height: calc(100vh - var(--header-h));
+}
+
+.editorial-split__pane--right .editorial-split__img {
+  object-position: center 4%;
+}
+
+/* 4. Rooftop Manifesto Framing (unobstructed portrait on Desktop & Mobile) */
+.manifesto-fullscreen__img {
+  object-position: center 20%;
+}
+
+.manifesto-fullscreen__scrim {
+  background:
+    linear-gradient(180deg, rgba(120, 62, 55, 0.04) 0%, rgba(120, 62, 55, 0.08) 54%, rgba(94, 45, 40, 0.72) 100%);
+}
+
+/* 5. PLP Toolbar & Badge Fixes (fix stuck [0], unify 36px height, fix z-index) */
+.filter-active-badge[hidden] {
+  display: none !important;
+}
+
+.filter-drawer-trigger {
+  height: 36px;
+  padding: 0 16px;
+  border-color: var(--tll-border-strong);
+}
+
+.toolbar-select {
+  height: 36px;
+  padding: 0 28px 0 12px;
+  border-color: var(--tll-border-strong);
+}
+
+.product-card__badge {
+  z-index: 4;
+}
+
+.product-card__badge--quiet {
+  top: 12px;
+  left: 12px;
+  padding: 3px 7px;
+  background-color: rgba(247, 244, 237, 0.92);
+  color: var(--tll-deep-clay);
+  border: none;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+/* 6. Compact Filter Drawer (all 10 options visible without scroll on 1440x900) */
+.drawer--filters {
+  width: clamp(340px, 30vw, 440px) !important;
+}
+
+.filter-drawer__body {
+  padding: 20px 28px !important;
+  gap: 20px !important;
+}
+
+.filter-drawer__label {
+  margin-bottom: 10px;
+}
+
+.filter-drawer__list {
+  gap: 6px;
+}
+
+.filter-drawer__item {
+  min-height: 42px;
+  padding: 9px 16px;
+}
+
+.filter-drawer__item-name {
+  font-size: 13px;
+}
+
+.filter-drawer__footer {
+  padding: 16px 28px !important;
+}
+
+/* 7. PDP: Compact Loupe Icon, Full-Height Reading Panel, Unboxed Heart, Calm Shipping Line */
+.pdp-zoom-btn {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(120, 62, 55, 0.22);
+  color: var(--tll-deep-clay);
+}
+
+.pdp-info-panel {
+  top: 0;
+  height: 100vh;
+  width: min(500px, 100vw);
+  min-width: 0;
+  z-index: 200;
+}
+
 .pdp-icon-action {
   border: none !important;
   background: transparent !important;
   color: var(--tll-ink) !important;
   font-size: 20px !important;
 }
+
 .pdp-icon-action.is-active {
   background: transparent !important;
   color: var(--tll-terracotta) !important;
 }
+
 .pdp-shipping-note {
   display: flex;
   align-items: baseline;
@@ -4904,11 +5082,116 @@ code {
   padding: 14px 0 4px;
   margin-top: 8px;
 }
+
+/* 8. About Page: 16:10 Embroidery Photo + Quiet Provenance + Mobile Nav Footer */
+.about-provenance {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--tll-border-strong);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tll-text-secondary);
+}
+
+.about-story-photo {
+  aspect-ratio: 16 / 10;
+  max-height: 440px;
+}
+
+.about-story-photo img {
+  object-position: center center;
+}
+
+.mobile-nav-sublinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tll-surface-secondary);
+}
+
+/* 9. Mobile 390px Declutter (PLP 1-row toolbar, clean cards, rooftop manifesto framing) */
 @media (max-width: 767px) {
-  .catalog-header {
-    padding: 18px 16px 12px !important;
+  .showcase-head--quiet {
+    padding: 0 16px 14px;
   }
+
+  .card-gallery__nav,
+  .card-gallery__tag {
+    display: none !important;
+  }
+
+  .card-gallery__bars {
+    opacity: 0.72;
+  }
+
+  .catalog-header {
+    padding: 16px 16px 10px !important;
+  }
+
   .catalog-header__desc {
     display: none !important;
   }
+
+  .catalog-toolbar {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap;
+  }
+
+  .catalog-toolbar__left {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .catalog-count {
+    display: none;
+  }
+
+  .catalog-toolbar__right {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .card-mode-switch--toolbar {
+    display: none;
+  }
+
+  .filter-drawer-trigger {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .toolbar-select {
+    height: 32px;
+    font-size: 11px;
+    padding: 0 22px 0 8px;
+  }
+
+  .density-toggle__btn {
+    height: 30px;
+    padding: 0 8px;
+  }
+
+  .manifesto-fullscreen {
+    min-height: 620px;
+  }
+
+  .manifesto-fullscreen__img {
+    object-position: 50% 18%;
+  }
+
+  .manifesto-fullscreen__inner {
+    padding: 260px 20px 36px;
+  }
+
+  .manifesto-fullscreen__title {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
 }
+
