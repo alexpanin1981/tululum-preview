@@ -11,7 +11,7 @@
 (function (global) {
   'use strict';
 
-  var assetBase = global.TULULUM_ASSET_BASE || '../assets/photos/';
+  var assetBase = global.TULULUM_ASSET_BASE || '../../assets/photos/';
 
   function photo(name) {
     return assetBase + name;
@@ -1419,7 +1419,7 @@
 
   var EDITORIAL_PHOTOS = {
     heroA: photo('hero-editorial-atelier.jpg'),
-    heroB: photo('hero-mediterranean-minimal.jpg'),
+    heroB: photo('hero-mediterranean-minimal-v2.jpg'),
     atelierEditorialHero: photo('atelier-editorial-hero.jpg'),
     aboutDoorway: photo('about-story-doorway.jpg'),
     aboutBirdEmbroidery: photo('about-bird-embroidery.jpg'),

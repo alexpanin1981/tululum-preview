@@ -4458,3 +4458,10 @@ body.is-home-view .site-footer {
   padding: 10px 14px 4px;
 }
 
+@media (max-width: 767px) {
+  .hero-b__img {
+    object-position: 70% 25%;
+  }
+}
+
+
