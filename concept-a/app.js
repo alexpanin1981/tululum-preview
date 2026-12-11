@@ -384,9 +384,10 @@
   function updateHeaderState() {
     var header = document.getElementById('site-header');
     if (!header) return;
-    var isHomeTop = state.view === 'home' && window.scrollY < 48;
-    header.classList.toggle('is-transparent', isHomeTop);
-    document.body.classList.toggle('is-home', state.view === 'home');
+    var isHeroView = state.view === 'home' || state.view === 'about';
+    var isHeroTop = isHeroView && window.scrollY < 48;
+    header.classList.toggle('is-transparent', isHeroTop);
+    document.body.classList.toggle('is-home', isHeroView);
 
     var navLinks = document.querySelectorAll('.header-nav__link[data-nav]');
     for (var i = 0; i < navLinks.length; i++) {
@@ -499,6 +500,7 @@
 
     updateCountrySelects();
     syncCatalogControls();
+    renderTrustBars();
   }
 
   // ------------------------------------------------------------------------
@@ -1781,37 +1783,377 @@
   }
 
   // ------------------------------------------------------------------------
-  // View 8: #about (4-Color Bird Lockup + Dusty Slate Craft Grid)
+  // Trust Bar (Catalog & PDP — 3 Client Promises with Generous Air)
   // ------------------------------------------------------------------------
+  var TRUST_COPY = {
+    en: [
+      { id: 'returns', title: 'Easy Returns', sub: 'Return guarantee' },
+      { id: 'delivery', title: '24h Delivery', sub: 'Fast delivery within 24 hours' },
+      { id: 'shopping', title: 'Easy Shopping', sub: 'Simple and effortless checkout' }
+    ],
+    es: [
+      { id: 'returns', title: 'Devoluciones Fáciles', sub: 'Garantía de devolución' },
+      { id: 'delivery', title: 'Entrega en 24h', sub: 'Envío rápido en 24 horas' },
+      { id: 'shopping', title: 'Compra Sencilla', sub: 'Pago ágil y sin esfuerzo' }
+    ],
+    ru: [
+      { id: 'returns', title: 'Лёгкий возврат', sub: 'Гарантия бесплатного возврата' },
+      { id: 'delivery', title: 'Доставка 24 часа', sub: 'Быстрая отправка в течение 24 часов' },
+      { id: 'shopping', title: 'Удобная покупка', sub: 'Простое и быстрое оформление' }
+    ]
+  };
+
+  function trustIconSvg(id) {
+    if (id === 'returns') {
+      return (
+        '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M9 14L4 9l5-5"/>' +
+          '<path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>' +
+        '</svg>'
+      );
+    }
+    if (id === 'delivery') {
+      return (
+        '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="13" cy="12" r="8"/>' +
+          '<path d="M13 8v4l2.8 1.8"/>' +
+          '<path d="M2 10h3M1.5 14h3.5"/>' +
+        '</svg>'
+      );
+    }
+    return (
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M6 8h12l1 12H5L6 8z"/>' +
+        '<path d="M9 8V6a3 3 0 0 1 6 0v2"/>' +
+      '</svg>'
+    );
+  }
+
+  function renderTrustBars() {
+    var items = TRUST_COPY[state.lang] || TRUST_COPY.en;
+    var html = items.map(function (item) {
+      return (
+        '<div class="trust-bar__item">' +
+          '<span class="trust-bar__icon" aria-hidden="true">' + trustIconSvg(item.id) + '</span>' +
+          '<div class="trust-bar__copy">' +
+            '<span class="trust-bar__title">' + escapeHtml(item.title) + '</span>' +
+            '<span class="trust-bar__sub">' + escapeHtml(item.sub) + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+    document.querySelectorAll('.trust-bar').forEach(function (bar) {
+      bar.innerHTML = html;
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // View 8: #about (6-Chapter Editorial Journal + Interactive Material Ledger)
+  // ------------------------------------------------------------------------
+  var ABOUT_EDITORIAL = {
+    en: {
+      eyebrow: 'Our House · Modern Bohemian',
+      title: 'Born Between Places',
+      lead: 'A Modern Bohemian house shaped by movement, natural fibre, and unhurried craft.',
+      scrollLabel: 'Scroll to read',
+      quote: 'Not a woman in boho — a woman with bohemian spirit.',
+      prose: [
+        'TULULUM was built for the space between city mornings and coastal evenings. We left behind costume ethnicity, heavy ornament, and fleeting resort clichés to focus on proportion, breathability, and quiet poise.',
+        'Every silhouette is cut in small batches with our partner atelier in Istanbul — designed to pack lightly, drape freely without clinging, and age gracefully across seasons.'
+      ],
+      spreadCap1: 'Hand-embroidered bird emblem · Tonal threadwork',
+      spreadQuote: 'The bird is not a badge — it is a stitch, a silhouette, a direction of movement.',
+      spreadCap2: 'Istanbul Partner Atelier · Small-Batch Seamwork',
+      materialsEyebrow: 'Material Intelligence · Istanbul Atelier',
+      materialsTitle: 'Built From Natural Yarn & Honest Seamwork',
+      zoomLabel: 'Inspect Weave',
+      materials: [
+        {
+          num: '01',
+          name: 'European Stonewashed Flax',
+          meta: '155–185 gsm · OEKO-TEX® Certified Linen',
+          body: 'Enzyme-washed in small batches for an immediate soft handfeel and airy open weave. Designed to move through warm climates without demanding rigid pressing.',
+          img: 'macro-linen-embroidery.jpg'
+        },
+        {
+          num: '02',
+          name: 'Sandwashed Mulberry Silk & Chiffon',
+          meta: 'Matte Lustre · Fluid Wind Drape',
+          body: 'Fine sandwashed silk and breathable chiffon selected for weightless movement, subtle depth of colour, and natural cooling against the skin.',
+          img: 'macro-sandwashed-silk.jpg'
+        },
+        {
+          num: '03',
+          name: 'Hand-Knotted Cotton Crochet & Corozo',
+          meta: 'Artisan Edgework · Zero Plastic Hardware',
+          body: 'Tonal blanket whipstitching, hand-knotted fringe hems, and matte buttons carved from natural corozo nut — tactile details you recognise without a visible logo.',
+          img: 'card-crochet-fabric.jpg'
+        }
+      ],
+      filmLabel: 'Watch Atelier Film · Istanbul Workshop',
+      provenance: [
+        { label: 'Origin', value: 'Designed for Europe · Crafted in Istanbul' },
+        { label: 'Production', value: 'Small-batch atelier runs — zero overproduction' },
+        { label: 'Traceability', value: 'EU Digital Product Passport ready (2027)' },
+        { label: 'Client Care', value: 'Complimentary 30-day EU, UK & US returns' }
+      ],
+      exitEyebrow: 'Debut Collection · SS27',
+      exitTitle: 'Between Places — Ten Silhouettes',
+      exitDesc: 'A focused capsule of washed linen, mulberry silk, and hand-finished crochet designed to move effortlessly between city mornings and coastal evenings.',
+      exitCta: 'Explore the Collection'
+    },
+    es: {
+      eyebrow: 'Nuestra Casa · Modern Bohemian',
+      title: 'Nacida Entre Lugares',
+      lead: 'Una casa Modern Bohemian definida por el movimiento, las fibras naturales y el oficio sin prisas.',
+      scrollLabel: 'Desliza para leer',
+      quote: 'No una mujer vestida de boho — una mujer con espíritu bohemio.',
+      prose: [
+        'TULULUM nace para el espacio entre las mañanas de ciudad y las tardes junto al mar. Dejamos atrás el disfraz étnico y los clichés vacacionales para centrarnos en la proporción, la ligereza y la naturalidad.',
+        'Cada silueta se confecciona en series pequeñas junto a nuestro atelier asociado en Estambul — pensada para viajar ligero, caer con libertad y acompañarte temporada tras temporada.'
+      ],
+      spreadCap1: 'Emblema del pájaro bordado a mano · Hilo tonal',
+      spreadQuote: 'El pájaro no es un logotipo: es una puntada, una silueta, una dirección de movimiento.',
+      spreadCap2: 'Atelier Asociado en Estambul · Series Pequeñas',
+      materialsEyebrow: 'Inteligencia Material · Atelier de Estambul',
+      materialsTitle: 'Tejido con Fibras Naturales y Costura Honesta',
+      zoomLabel: 'Ver Tejido',
+      materials: [
+        {
+          num: '01',
+          name: 'Lino Europeo Lavado a la Piedra',
+          meta: '155–185 g/m² · Certificado OEKO-TEX®',
+          body: 'Lavado enzimático en lotes pequeños para un tacto suave desde el primer día y un tejido abierto que respira en climas cálidos.',
+          img: 'macro-linen-embroidery.jpg'
+        },
+        {
+          num: '02',
+          name: 'Seda Mulberry y Gasa Sandwashed',
+          meta: 'Brillo Mate · Caída Fluida',
+          body: 'Seda lavada a la arena y gasa ligera elegidas por su caída etérea, profundidad de color y frescura natural sobre la piel.',
+          img: 'macro-sandwashed-silk.jpg'
+        },
+        {
+          num: '03',
+          name: 'Crochet de Algodón y Botones de Corozo',
+          meta: 'Acabado Artesanal · Cero Plástico',
+          body: 'Puntadas festón tonales, flecos anudados a mano y botones mate tallados en nuez de corozo natural: detalles reconocibles sin necesidad de logo.',
+          img: 'card-crochet-fabric.jpg'
+        }
+      ],
+      filmLabel: 'Ver Película del Atelier · Taller de Estambul',
+      provenance: [
+        { label: 'Origen', value: 'Diseñado para Europa · Confeccionado en Estambul' },
+        { label: 'Producción', value: 'Series limitadas sin sobreproducción' },
+        { label: 'Trazabilidad', value: 'Preparado para EU Digital Product Passport (2027)' },
+        { label: 'Servicio', value: 'Devoluciones gratuitas en 30 días (UE, UK y EE. UU.)' }
+      ],
+      exitEyebrow: 'Colección Debut · SS27',
+      exitTitle: 'Between Places — Diez Siluetas',
+      exitDesc: 'Una cápsula precisa de lino lavado, seda mulberry y crochet artesanal diseñada para transitar sin esfuerzo entre la ciudad y la costa.',
+      exitCta: 'Explorar la Colección'
+    },
+    ru: {
+      eyebrow: 'Наш Дом · Modern Bohemian',
+      title: 'Рождённые между пространствами',
+      lead: 'Дом Modern Bohemian, в основе которого — свобода движения, натуральные волокна и неспешное ремесло.',
+      scrollLabel: 'Читать дальше',
+      quote: 'Не женщина в стиле бохо — женщина с богемным духом.',
+      prose: [
+        'TULULUM создан для ритма между утренним городом и вечерним побережьем. Мы отказались от буквальной этники, избыточного декора и курортных клише в пользу чистых пропорций, воздуха и тактильности.',
+        'Каждая модель отшивается малыми партиями в партнёрском ателье в Стамбуле — с расчётом на лёгкость в поездках, свободную посадку и долгую жизнь в гардеробе.'
+      ],
+      spreadCap1: 'Ручная вышивка птицы TULULUM · Тональная нить',
+      spreadQuote: 'Птица — это не просто логотип, а стежок, линия силуэта и направление движения.',
+      spreadCap2: 'Партнёрское ателье в Стамбуле · Малые партии',
+      materialsEyebrow: 'Материальный интеллект · Ателье в Стамбуле',
+      materialsTitle: 'Натуральная пряжа и честная архитектура шва',
+      zoomLabel: 'Увеличить ткань',
+      materials: [
+        {
+          num: '01',
+          name: 'Европейский варёный лён',
+          meta: '155–185 г/м² · Сертификация OEKO-TEX®',
+          body: 'Ферментная стирка в малых партиях даёт мягкость с первого прикосновения и дышащее плетение, которое красиво живёт в поездках без жёсткой глажки.',
+          img: 'macro-linen-embroidery.jpg'
+        },
+        {
+          num: '02',
+          name: 'Шёлк малбери и шифон Sandwashed',
+          meta: 'Матовый блеск · Живая пластика',
+          body: 'Шёлк деликатной обработки и невесомый шифон выбраны ради благородного матового оттенка, прохлады на коже и плавного движения при шаге.',
+          img: 'macro-sandwashed-silk.jpg'
+        },
+        {
+          num: '03',
+          name: 'Хлопковое кроше и фурнитура из корозо',
+          meta: 'Ручная отделка · Ноль пластика',
+          body: 'Тональные декоративные строчки, ручная бахрома и матовые пуговицы из натурального ореха корозо — детали, по которым марку узнают без логотипа.',
+          img: 'card-crochet-fabric.jpg'
+        }
+      ],
+      filmLabel: 'Смотреть фильм об ателье · Стамбул',
+      provenance: [
+        { label: 'Происхождение', value: 'Для европейского рынка · Отшито в Стамбуле' },
+        { label: 'Производство', value: 'Малые партии без перепроизводства' },
+        { label: 'Прозрачность', value: 'Готовность к EU Digital Product Passport (2027)' },
+        { label: 'Сервис', value: 'Бесплатный возврат 30 дней в ЕС, UK и США' }
+      ],
+      exitEyebrow: 'Дебютная коллекция · SS27',
+      exitTitle: 'Between Places — Десять силуэтов',
+      exitDesc: 'Собранная капсула из варёного льна, шёлка малбери и ручного кроше — для естественного перехода между городом и путешествием.',
+      exitCta: 'Смотреть коллекцию'
+    }
+  };
+
+  var aboutActiveMaterialIdx = 0;
+
   function renderAboutPage() {
+    var ed = ABOUT_EDITORIAL[state.lang] || ABOUT_EDITORIAL.en;
+
+    var heroImg = document.getElementById('about-hero-img');
+    if (heroImg) heroImg.src = DATA.photo('about-story-doorway.jpg');
+
     var storyImg = document.getElementById('about-story-img');
     if (storyImg) storyImg.src = DATA.photo('about-bird-embroidery.jpg');
+
+    var atelierDetailImg = document.getElementById('about-atelier-detail-img');
+    if (atelierDetailImg) atelierDetailImg.src = DATA.photo('editorial-craft-atelier.jpg');
 
     var videoPoster = document.getElementById('about-video-poster');
     if (videoPoster) videoPoster.src = DATA.photo('atelier-editorial-hero.jpg');
     var videoModalPoster = document.getElementById('about-video-modal-poster');
     if (videoModalPoster) videoModalPoster.src = DATA.photo('atelier-editorial-hero.jpg');
 
-    var grid = document.getElementById('about-craft-grid');
-    if (!grid) return;
-    var cards = getCopy('about.craftCards') || [];
-    var imgs = [
-      DATA.photo('macro-linen-embroidery.jpg'),
-      DATA.photo('macro-sandwashed-silk.jpg'),
-      DATA.photo('card-crochet-fabric.jpg')
-    ];
-    var html = '';
-    for (var i = 0; i < cards.length; i++) {
-      html +=
-        '<article class="about-craft-card">' +
-          '<img class="about-craft-card__img" src="' + (imgs[i] || imgs[0]) + '" alt="' + escapeHtml(cards[i].title) + '">' +
-          '<div class="about-craft-card__body">' +
-            '<h3 class="about-craft-card__title">' + escapeHtml(cards[i].title) + '</h3>' +
-            '<p class="about-craft-card__text">' + escapeHtml(cards[i].body) + '</p>' +
-          '</div>' +
-        '</article>';
+    var exitImg = document.getElementById('about-exit-img');
+    if (exitImg) exitImg.src = DATA.photo('campaign-sofa-duo.jpg');
+
+    var setText = function (id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText('about-hero-eyebrow', ed.eyebrow);
+    setText('about-hero-title', ed.title);
+    setText('about-hero-lead', ed.lead);
+    setText('about-scroll-label', ed.scrollLabel);
+    setText('about-letter-quote', ed.quote);
+    setText('about-spread-cap-1', ed.spreadCap1);
+    setText('about-spread-quote', ed.spreadQuote);
+    setText('about-spread-cap-2', ed.spreadCap2);
+    setText('about-materials-eyebrow', ed.materialsEyebrow);
+    setText('about-materials-title', ed.materialsTitle);
+    setText('about-material-zoom-label', ed.zoomLabel);
+    setText('about-film-label', ed.filmLabel);
+    setText('about-exit-eyebrow', ed.exitEyebrow);
+    setText('about-exit-title', ed.exitTitle);
+    setText('about-exit-desc', ed.exitDesc);
+    setText('about-exit-cta', ed.exitCta);
+
+    var proseEl = document.getElementById('about-letter-prose');
+    if (proseEl) {
+      proseEl.innerHTML = ed.prose.map(function (p) {
+        return '<p>' + escapeHtml(p) + '</p>';
+      }).join('');
     }
-    grid.innerHTML = html;
+
+    // Smooth scroll for Chapter 1 scroll cue
+    var scrollCue = document.getElementById('about-scroll-cue');
+    if (scrollCue && !scrollCue.dataset.bound) {
+      scrollCue.dataset.bound = '1';
+      scrollCue.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = document.getElementById('about-letter');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // Chapter 4: Interactive Material Ledger
+    var matList = document.getElementById('about-materials-list');
+    var matPreview = document.getElementById('about-material-preview-img');
+    var matMeta = document.getElementById('about-material-meta');
+    var matZoomBtn = document.getElementById('about-material-zoom-btn');
+
+    function activateMaterial(idx) {
+      aboutActiveMaterialIdx = idx;
+      var item = ed.materials[idx] || ed.materials[0];
+      if (matPreview) {
+        matPreview.src = DATA.photo(item.img);
+        matPreview.alt = item.name;
+      }
+      if (matMeta) matMeta.textContent = item.meta;
+      if (matList) {
+        matList.querySelectorAll('.about-material-row').forEach(function (row, rIdx) {
+          var isAct = rIdx === idx;
+          row.classList.toggle('is-active', isAct);
+          row.setAttribute('aria-selected', String(isAct));
+        });
+      }
+    }
+
+    if (matList) {
+      matList.innerHTML = ed.materials.map(function (m, idx) {
+        return (
+          '<button type="button" class="about-material-row' + (idx === aboutActiveMaterialIdx ? ' is-active' : '') + '" role="tab" aria-selected="' + (idx === aboutActiveMaterialIdx ? 'true' : 'false') + '" data-mat-idx="' + idx + '">' +
+            '<span class="about-material-row__head">' +
+              '<span class="about-material-row__num">' + escapeHtml(m.num) + '</span>' +
+              '<span class="about-material-row__name">' + escapeHtml(m.name) + '</span>' +
+              '<span class="about-material-row__arrow" aria-hidden="true">&rarr;</span>' +
+            '</span>' +
+            '<span class="about-material-row__body">' + escapeHtml(m.body) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      matList.querySelectorAll('.about-material-row').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateMaterial(parseInt(this.getAttribute('data-mat-idx'), 10) || 0);
+        });
+      });
+      activateMaterial(aboutActiveMaterialIdx);
+    }
+
+    if (matZoomBtn && !matZoomBtn.dataset.bound) {
+      matZoomBtn.dataset.bound = '1';
+      matZoomBtn.addEventListener('click', function () {
+        var curEd = ABOUT_EDITORIAL[state.lang] || ABOUT_EDITORIAL.en;
+        var activeMat = curEd.materials[aboutActiveMaterialIdx] || curEd.materials[0];
+        var frames = curEd.materials.map(function (m) {
+          return { src: DATA.photo(m.img), type: 'fabric', label: m.name };
+        });
+        openLightbox(
+          {
+            name: activeMat.name,
+            fabricComposition: activeMat.meta,
+            fabricWeight: 'Istanbul Atelier Proof'
+          },
+          frames,
+          aboutActiveMaterialIdx
+        );
+      });
+    }
+
+    // Chapter 5: Provenance Ledger
+    var provEl = document.getElementById('about-provenance-ledger');
+    if (provEl) {
+      provEl.innerHTML = ed.provenance.map(function (row) {
+        return (
+          '<div class="about-provenance-cell">' +
+            '<span class="about-provenance-cell__label">' + escapeHtml(row.label) + '</span>' +
+            '<span class="about-provenance-cell__value">' + escapeHtml(row.value) + '</span>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // Chapter 6: Category quick links
+    document.querySelectorAll('[data-about-cat]').forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        setView('collection', { tier: 'All', category: this.getAttribute('data-about-cat') });
+      });
+    });
   }
 
   // ------------------------------------------------------------------------

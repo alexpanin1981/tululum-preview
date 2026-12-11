@@ -5252,3 +5252,771 @@ h1, h2, h3,
   }
 }
 
+/* ==========================================================================
+   TRUST BAR (Catalog & PDP — 3 Client Promises with Generous Breathing Room)
+   ========================================================================== */
+.trust-bar-wrap {
+  margin-top: 84px;
+  background-color: #F7F4ED;
+  border-top: 1px solid rgba(120, 62, 55, 0.14);
+}
+
+.trust-bar {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.trust-bar__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 46px 36px;
+  text-align: left;
+  color: var(--tll-deep-clay);
+}
+
+.trust-bar__item + .trust-bar__item {
+  border-left: 1px solid rgba(120, 62, 55, 0.14);
+}
+
+.trust-bar__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--tll-deep-clay);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-bar__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trust-bar__title {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  color: var(--tll-deep-clay);
+}
+
+.trust-bar__sub {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  color: var(--tll-text-secondary);
+}
+
+/* ==========================================================================
+   VIEW 8: #about — 6-CHAPTER EDITORIAL JOURNAL (CONCEPT A)
+   ========================================================================== */
+
+/* Chapter 1: Full-Bleed Editorial Opening */
+.about-hero {
+  position: relative;
+  width: 100%;
+  height: 88vh;
+  min-height: 620px;
+  max-height: 920px;
+  overflow: hidden;
+  background-color: var(--tll-deep-clay);
+}
+
+.about-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.about-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(120, 62, 55, 0.24) 0%,
+    rgba(120, 62, 55, 0.10) 42%,
+    rgba(120, 62, 55, 0.68) 100%
+  );
+}
+
+.about-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1368px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 120px 44px 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.about-hero__content {
+  max-width: 680px;
+  color: #FFFFFF;
+}
+
+.about-hero__eyebrow {
+  color: rgba(241, 232, 217, 0.92);
+  margin-bottom: 14px;
+}
+
+.about-hero__title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.2vw, 72px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.about-hero__lead {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.90);
+  max-width: 520px;
+}
+
+.about-hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(241, 232, 217, 0.92);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(241, 232, 217, 0.45);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.about-hero__scroll:hover {
+  opacity: 0.78;
+  transform: translateY(2px);
+}
+
+/* Chapter 2: Manifesto Letter & 4-Color Bird Crest (#F1E8D9 Warm Cream) */
+.about-letter-band {
+  background-color: var(--tll-cream);
+  padding: 116px 36px;
+}
+
+.about-letter-inner {
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-letter-crest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.about-letter-crest .about-brand-lockup {
+  height: 116px;
+  width: auto;
+}
+
+.about-letter-quote {
+  margin: 0 0 32px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 400;
+  line-height: 1.24;
+  color: var(--tll-deep-clay);
+}
+
+.about-letter-prose {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-letter-prose p {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--tll-text-secondary);
+}
+
+/* Chapter 3: Asymmetric Editorial Spread (#FFFFFF) */
+.about-spread-band {
+  background-color: var(--tll-white);
+  padding: 116px 44px;
+}
+
+.about-spread-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.32fr 0.88fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-spread-primary,
+.about-spread-secondary {
+  margin: 0;
+}
+
+.about-spread-primary__frame {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--tll-cream);
+}
+
+.about-spread-primary__frame img,
+.about-spread-secondary__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-spread-secondary {
+  padding-top: 84px;
+}
+
+.about-spread-secondary__frame {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--tll-cream);
+}
+
+.about-spread-caption {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--tll-text-secondary);
+}
+
+.about-spread-note {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(120, 62, 55, 0.22);
+}
+
+.about-spread-note__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.38;
+  color: var(--tll-deep-clay);
+}
+
+/* Chapter 4: Interactive Material Ledger (Airy Dusty Slate #D6DCE6) */
+.about-materials-band {
+  background-color: #D6DCE6;
+  padding: 112px 44px;
+}
+
+.about-materials-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 68px;
+  align-items: center;
+}
+
+.about-materials-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.about-materials-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.about-materials-stage:hover .about-materials-stage__img {
+  transform: scale(1.03);
+}
+
+.about-materials-zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: rgba(247, 244, 237, 0.94);
+  color: var(--tll-deep-clay);
+  border: 1px solid rgba(120, 62, 55, 0.25);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.about-materials-zoom:hover {
+  background-color: var(--tll-deep-clay);
+  color: #FFFFFF;
+}
+
+.about-materials-meta {
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tll-deep-clay);
+}
+
+.about-materials-eyebrow {
+  color: var(--tll-deep-clay);
+  opacity: 0.78;
+  margin-bottom: 12px;
+}
+
+.about-materials-title {
+  margin: 0 0 36px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--tll-deep-clay);
+}
+
+.about-materials-list {
+  border-top: 1px solid rgba(120, 62, 55, 0.24);
+}
+
+.about-material-row {
+  width: 100%;
+  display: block;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(120, 62, 55, 0.24);
+  padding: 22px 0;
+  cursor: pointer;
+  color: var(--tll-deep-clay);
+  transition: opacity 0.2s ease;
+}
+
+.about-material-row:not(.is-active) {
+  opacity: 0.64;
+}
+
+.about-material-row:not(.is-active):hover {
+  opacity: 0.92;
+}
+
+.about-material-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.about-material-row__num {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--tll-terracotta);
+  flex-shrink: 0;
+}
+
+.about-material-row__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--tll-deep-clay);
+  flex: 1;
+}
+
+.about-material-row__arrow {
+  font-size: 15px;
+  color: var(--tll-deep-clay);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.about-material-row.is-active .about-material-row__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.about-material-row__body {
+  display: none;
+  margin-top: 12px;
+  padding-left: 34px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--tll-deep-clay);
+}
+
+.about-material-row.is-active .about-material-row__body {
+  display: block;
+}
+
+/* Chapter 5: Istanbul Atelier Film & EU Provenance Ledger (#FFFFFF) */
+.about-atelier-band {
+  background-color: var(--tll-white);
+  padding: 112px 44px;
+}
+
+.about-atelier-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.about-film-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 680px;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--tll-deep-clay);
+  text-align: left;
+}
+
+.about-film-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.about-film-frame:hover .about-film-frame__img {
+  transform: scale(1.025);
+}
+
+.about-film-frame__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(120, 62, 55, 0.06) 45%, rgba(120, 62, 55, 0.56) 100%);
+}
+
+.about-film-trigger {
+  position: absolute;
+  left: 36px;
+  bottom: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background-color: rgba(247, 244, 237, 0.94);
+  color: var(--tll-deep-clay);
+  border: 1px solid rgba(120, 62, 55, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.about-film-frame:hover .about-film-trigger {
+  background-color: var(--tll-deep-clay);
+  color: #FFFFFF;
+}
+
+.about-film-trigger__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-film-trigger__text {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.about-provenance-ledger {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(120, 62, 55, 0.2);
+  border-bottom: 1px solid rgba(120, 62, 55, 0.2);
+}
+
+.about-provenance-cell {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-provenance-cell + .about-provenance-cell {
+  border-left: 1px solid rgba(120, 62, 55, 0.16);
+}
+
+.about-provenance-cell__label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--tll-terracotta);
+}
+
+.about-provenance-cell__value {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tll-deep-clay);
+}
+
+/* Chapter 6: Visual Lookbook Exit (Warm Cream #F1E8D9) */
+.about-exit-band {
+  background-color: var(--tll-cream);
+}
+
+.about-exit-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.about-exit-media {
+  aspect-ratio: 5 / 4;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--tll-sand);
+}
+
+.about-exit-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.about-exit-content {
+  padding: 72px 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.about-exit-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--tll-deep-clay);
+}
+
+.about-exit-desc {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--tll-text-secondary);
+  max-width: 460px;
+}
+
+.about-exit-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 12px 0 8px;
+  border-top: 1px solid rgba(120, 62, 55, 0.16);
+  border-bottom: 1px solid rgba(120, 62, 55, 0.16);
+}
+
+.about-exit-cat {
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tll-deep-clay);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.about-exit-cat:hover {
+  opacity: 0.65;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .about-spread-grid,
+  .about-materials-inner,
+  .about-exit-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .about-spread-secondary {
+    padding-top: 0;
+  }
+
+  .about-provenance-ledger {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-provenance-cell:nth-child(3) {
+    border-left: none;
+  }
+
+  .about-provenance-cell:nth-child(n + 3) {
+    border-top: 1px solid rgba(120, 62, 55, 0.16);
+  }
+
+  .about-exit-content {
+    padding: 52px 36px 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  .trust-bar-wrap {
+    margin-top: 52px;
+  }
+
+  .trust-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-bar__item {
+    justify-content: flex-start;
+    padding: 30px 24px;
+  }
+
+  .trust-bar__item + .trust-bar__item {
+    border-left: none;
+    border-top: 1px solid rgba(120, 62, 55, 0.14);
+  }
+
+  .about-hero {
+    height: 78vh;
+    min-height: 520px;
+  }
+
+  .about-hero__inner {
+    padding: 96px 20px 36px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .about-hero__title {
+    font-size: 38px;
+  }
+
+  .about-hero__lead {
+    font-size: 14.5px;
+  }
+
+  .about-letter-band {
+    padding: 72px 20px;
+  }
+
+  .about-letter-crest .about-brand-lockup {
+    height: 92px;
+  }
+
+  .about-letter-quote {
+    font-size: 26px;
+  }
+
+  .about-spread-band,
+  .about-materials-band,
+  .about-atelier-band {
+    padding: 68px 20px;
+  }
+
+  .about-material-row__name {
+    font-size: 20px;
+  }
+
+  .about-material-row__body {
+    padding-left: 0;
+  }
+
+  .about-film-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-film-trigger {
+    left: 16px;
+    bottom: 16px;
+    right: 16px;
+    justify-content: center;
+    padding: 11px 14px;
+  }
+
+  .about-provenance-ledger {
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+
+  .about-provenance-cell {
+    padding: 22px 0;
+  }
+
+  .about-provenance-cell + .about-provenance-cell {
+    border-left: none;
+    border-top: 1px solid rgba(120, 62, 55, 0.16);
+  }
+
+  .about-exit-content {
+    padding: 44px 20px 56px;
+  }
+}
+
+

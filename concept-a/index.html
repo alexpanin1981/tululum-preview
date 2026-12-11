@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210-9">
+  <link rel="stylesheet" href="styles.css?v=20261211-1">
   <script>
     window.TULULUM_ASSET_BASE = window.TULULUM_ASSET_BASE || '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261210-9"></script>
+  <script src="../shared/catalog-data.js?v=20261211-1"></script>
 </head>
 <body class="is-home">
 
@@ -258,6 +258,9 @@
       </div>
 
       <div id="catalog-grid" class="catalog-grid"></div>
+      <section class="trust-bar-wrap" aria-label="Client Service Promises">
+        <div class="trust-bar" id="trust-bar-catalog"></div>
+      </section>
     </section>
 
     <!-- ==================================================================
@@ -295,6 +298,10 @@
           <button type="button" class="link-underlined" data-nav="collection" data-copy="showcase.viewAll">View Full Collection (10)</button>
         </div>
         <div id="pair-with-grid" class="pair-with-grid"></div>
+      </section>
+
+      <section class="trust-bar-wrap" aria-label="Client Service Promises">
+        <div class="trust-bar" id="trust-bar-pdp"></div>
       </section>
     </section>
 
@@ -357,70 +364,126 @@
     </section>
 
     <!-- ==================================================================
-         VIEW 8: #about (Editorial House Story + Textiles & Garment Craft + Atelier Film + Shop CTA)
+         VIEW 8: #about (6-Chapter Editorial Journal — Modern Bohemian House)
          ================================================================== -->
-    <section id="view-about" class="view-section view-offset-top" aria-label="About TULULUM">
-      <div class="about-story-band">
-        <div class="about-story-grid">
-          <div>
-            <nav class="breadcrumbs" aria-label="Breadcrumbs">
-              <button type="button" data-nav="home" data-ui="homeLabel">Home</button>
-              <span class="breadcrumbs__sep">/</span>
-              <span class="breadcrumbs__current" data-copy="nav.about">About TULULUM</span>
-            </nav>
-            <div id="about-lockup-mount" class="about-brand-seal"></div>
-            <div class="eyebrow" style="color:var(--tll-text-secondary);" data-copy="about.eyebrow">Our House &middot; Modern Bohemian</div>
-            <h1 class="page-title" data-copy="about.title">Born Between Places</h1>
-            <p class="about-lead-quote" data-copy="about.storyLead"></p>
-            <p class="page-subtitle" style="max-width:none;" data-copy="about.storyBody"></p>
-            <p class="about-provenance">Sofia &middot; Istanbul Atelier &middot; Small-Batch European Flax, Organic Cotton &amp; Mulberry Silk</p>
+    <section id="view-about" class="view-section" aria-label="About TULULUM">
+      <!-- Chapter 1: Full-Bleed Editorial Opening -->
+      <div class="about-hero">
+        <img id="about-hero-img" class="about-hero__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Modern Bohemian sunlit terracotta doorway">
+        <div class="about-hero__scrim"></div>
+        <div class="about-hero__inner">
+          <div class="about-hero__content">
+            <div class="eyebrow about-hero__eyebrow" id="about-hero-eyebrow">Our House &middot; Modern Bohemian</div>
+            <h1 class="about-hero__title" id="about-hero-title">Born Between Places</h1>
+            <p class="about-hero__lead" id="about-hero-lead">A Modern Bohemian house shaped by movement, natural fibre, and unhurried craft.</p>
           </div>
-          <div class="about-story-photo">
-            <img id="about-story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM hand-embroidered bird motif detail">
-          </div>
+          <a href="#about-letter" class="about-hero__scroll" id="about-scroll-cue" aria-label="Scroll to read story">
+            <span id="about-scroll-label">Scroll to read</span>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <path d="M1.5 1.5L7 7.5L12.5 1.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+            </svg>
+          </a>
         </div>
       </div>
 
-      <section class="craft-slate-band" aria-label="Craftsmanship & Natural Fabrics">
-        <div style="max-width:1280px; margin:0 auto;">
-          <div class="eyebrow craft-slate-band__eyebrow" data-copy="about.craftEyebrow">Material Honesty &middot; Istanbul Atelier</div>
-          <h2 class="craft-slate-band__title" data-copy="about.craftTitle">Built From Natural Yarn &amp; Honest Seamwork</h2>
+      <!-- Chapter 2: Manifesto Letter & 4-Color Bird Crest (Warm Cream #F1E8D9) -->
+      <div id="about-letter" class="about-letter-band">
+        <div class="about-letter-inner">
+          <div id="about-lockup-mount" class="about-letter-crest"></div>
+          <blockquote class="about-letter-quote" id="about-letter-quote">Not a woman in boho &mdash; a woman with bohemian spirit.</blockquote>
+          <div class="about-letter-prose" id="about-letter-prose"></div>
         </div>
-        <div id="about-craft-grid" class="about-craft-grid"></div>
+      </div>
+
+      <!-- Chapter 3: Asymmetric Editorial Spread — The Sign & The Hand (#FFFFFF) -->
+      <div class="about-spread-band">
+        <div class="about-spread-grid">
+          <figure class="about-spread-primary">
+            <div class="about-spread-primary__frame">
+              <img id="about-story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM hand-embroidered bird motif detail">
+            </div>
+            <figcaption class="about-spread-caption" id="about-spread-cap-1">Hand-embroidered bird emblem &middot; Tonal threadwork</figcaption>
+          </figure>
+          <figure class="about-spread-secondary">
+            <div class="about-spread-secondary__frame">
+              <img id="about-atelier-detail-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Istanbul atelier textile craft">
+            </div>
+            <figcaption class="about-spread-note">
+              <p class="about-spread-note__quote" id="about-spread-quote">The bird is not a badge &mdash; it is a stitch, a silhouette, a direction of movement.</p>
+              <span class="about-spread-caption" id="about-spread-cap-2">Istanbul Partner Atelier &middot; Small-Batch Seamwork</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Chapter 4: Interactive Material Ledger (Airy Dusty Slate #D6DCE6) -->
+      <section class="about-materials-band" aria-label="Material Intelligence & Natural Fabrics">
+        <div class="about-materials-inner">
+          <div class="about-materials-media">
+            <div class="about-materials-stage">
+              <img id="about-material-preview-img" class="about-materials-stage__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Macro natural fabric weave">
+              <button type="button" id="about-material-zoom-btn" class="about-materials-zoom" aria-label="Inspect fabric weave up close">
+                <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M12.2 12.2L16 16M8 5.5V10.5M5.5 8H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+                </svg>
+                <span id="about-material-zoom-label">Inspect Weave</span>
+              </button>
+            </div>
+            <div class="about-materials-meta" id="about-material-meta">155&ndash;185 gsm &middot; OEKO-TEX&reg; Certified</div>
+          </div>
+
+          <div class="about-materials-ledger">
+            <div class="eyebrow about-materials-eyebrow" id="about-materials-eyebrow">Material Intelligence &middot; Istanbul Atelier</div>
+            <h2 class="about-materials-title" id="about-materials-title">Built From Natural Yarn &amp; Honest Seamwork</h2>
+            <div id="about-materials-list" class="about-materials-list" role="tablist" aria-label="Signature Materials"></div>
+          </div>
+        </div>
       </section>
 
-      <!-- Atelier Process Video Block -->
-      <section class="about-video-section" aria-label="Atelier Making-Of Film">
-        <div class="about-video-shell">
-          <div class="about-video-head">
-            <div class="eyebrow" style="color:var(--tll-text-secondary);">Atelier Film &middot; Istanbul Workshop</div>
-            <h2 class="showcase-title" style="margin-top:8px;">Inside the Making of Between Places SS27</h2>
-            <p class="about-video-desc">From loom inspection and hand-drawn paper patterns to enzyme stone-washing and final crochet fringe knotting &mdash; a quiet look inside our partner atelier.</p>
-          </div>
-          <button type="button" id="about-video-trigger" class="about-video-frame" aria-label="Play Istanbul Atelier Making-Of Film">
-            <img id="about-video-poster" class="about-video-frame__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Istanbul atelier silhouettes and natural textiles">
-            <span class="about-video-frame__scrim"></span>
-            <span class="about-video-play">
-              <span class="about-video-play__circle" aria-hidden="true">
-                <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
-                  <path d="M4 2.5L17.5 11L4 19.5V2.5Z" fill="currentColor"/>
+      <!-- Chapter 5: Istanbul Atelier Film & EU Provenance Ledger (#FFFFFF) -->
+      <section class="about-atelier-band" aria-label="Istanbul Atelier & Provenance">
+        <div class="about-atelier-shell">
+          <button type="button" id="about-video-trigger" class="about-film-frame" aria-label="Play Istanbul Atelier Making-Of Film">
+            <img id="about-video-poster" class="about-film-frame__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Istanbul atelier silhouettes and natural textiles">
+            <span class="about-film-frame__scrim"></span>
+            <span class="about-film-trigger">
+              <span class="about-film-trigger__icon" aria-hidden="true">
+                <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+                  <path d="M1.5 1.5L10.5 7L1.5 12.5V1.5Z" fill="currentColor"/>
                 </svg>
               </span>
-              <span class="about-video-play__meta">
-                <strong>Watch the Atelier Process</strong>
-                <span>Loom, Pattern Cutting &amp; Hand Embroidery</span>
-              </span>
+              <span class="about-film-trigger__text" id="about-film-label">Watch Atelier Film &middot; Istanbul Workshop</span>
             </span>
           </button>
+
+          <div id="about-provenance-ledger" class="about-provenance-ledger"></div>
         </div>
       </section>
 
-      <!-- Direct Shop the Collection Transition before Footer -->
-      <div class="about-cta-band">
-        <div class="eyebrow" style="color:var(--tll-text-secondary); margin-bottom:10px;">Debut Collection</div>
-        <h2 class="showcase-title" style="margin-bottom:22px;" data-copy="about.ctaTitle">Explore Between Places SS27</h2>
-        <button type="button" class="btn-primary" data-nav="collection" data-copy="heroA.cta">Shop the Collection</button>
-      </div>
+      <!-- Chapter 6: Visual Lookbook Exit (Warm Cream #F1E8D9) -->
+      <section class="about-exit-band" aria-label="Explore Between Places SS27">
+        <div class="about-exit-grid">
+          <div class="about-exit-media">
+            <img id="about-exit-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TULULUM Between Places SS27 campaign lookbook">
+          </div>
+          <div class="about-exit-content">
+            <div class="eyebrow" style="color:var(--tll-text-secondary);" id="about-exit-eyebrow">Debut Collection &middot; SS27</div>
+            <h2 class="about-exit-title" id="about-exit-title">Between Places &mdash; Ten Silhouettes</h2>
+            <p class="about-exit-desc" id="about-exit-desc">A focused capsule of washed linen, mulberry silk, and hand-finished crochet designed to move effortlessly between city mornings and coastal evenings.</p>
+            <div class="about-exit-cats" id="about-exit-cats">
+              <button type="button" class="about-exit-cat" data-about-cat="Dresses">Dresses</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Trousers">Trousers</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Skirts">Skirts</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Shirts">Shirts</button>
+              <button type="button" class="about-exit-cat" data-about-cat="Tops">Tops</button>
+            </div>
+            <div>
+              <button type="button" class="btn-primary" data-nav="collection" id="about-exit-cta" data-copy="heroA.cta">Explore the Collection</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- ==================================================================
@@ -831,6 +894,6 @@
 
   <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261210-9"></script>
+  <script src="app.js?v=20261211-1"></script>
 </body>
 </html>
