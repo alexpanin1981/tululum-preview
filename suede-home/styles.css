@@ -865,6 +865,16 @@ button {
 .suede-dot--camel { background: #B9834D; }
 .suede-dot--terracotta { background: #9A523F; }
 
+.suede-switcher__link--mode {
+  border-left: 1px solid rgba(247, 239, 229, 0.24);
+  margin-left: 4px;
+  padding-left: 14px;
+}
+
+body.is-mobile-embed .suede-switcher {
+  display: none !important;
+}
+
 /* ==========================================================================
    MOBILE 390px ADAPTATION (Matches 390.png Faithfully)
    ========================================================================== */

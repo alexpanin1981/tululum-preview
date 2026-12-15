@@ -8,6 +8,10 @@
 (function () {
   'use strict';
 
+  if (window.location.search.indexOf('embed=mobile') !== -1) {
+    document.body.classList.add('is-mobile-embed');
+  }
+
   var shopTrigger = document.getElementById('shop-dropdown-trigger');
   var shopDropdown = document.getElementById('shop-dropdown');
   var closeTimer = null;
