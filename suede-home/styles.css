@@ -13,7 +13,7 @@
   --font-ui: 'Cygre', 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Default (Beige Suede) */
-  --suede-img: url('../../assets/photos/suede/suede-beige.jpg');
+  --suede-img: url('../assets/photos/suede/suede-beige.jpg');
   --suede-fallback: #DFC7A9;
   --ink: #522E25;
   --ink-muted: rgba(82, 46, 37, 0.72);
@@ -34,7 +34,7 @@
 
 /* Theme 2: Light Brown / Camel Suede */
 body.theme-camel {
-  --suede-img: url('../../assets/photos/suede/suede-camel.jpg');
+  --suede-img: url('../assets/photos/suede/suede-camel.jpg');
   --suede-fallback: #B9834D;
   --ink: #381E15;
   --ink-muted: rgba(56, 30, 21, 0.76);
@@ -51,7 +51,7 @@ body.theme-camel {
 
 /* Theme 3: Terracotta Suede */
 body.theme-terracotta {
-  --suede-img: url('../../assets/photos/suede/suede-terracotta.jpg');
+  --suede-img: url('../assets/photos/suede/suede-terracotta.jpg');
   --suede-fallback: #9A523F;
   --ink: #F7EFE5;
   --ink-muted: rgba(247, 239, 229, 0.80);
