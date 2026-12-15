@@ -410,11 +410,11 @@ button {
   z-index: 2;
 }
 
-/* Native TULULUM Tall Monoline Display Headline */
+/* Native TULULUM Tall Monoline Display Headline (Light 300) */
 .suede-hero__title {
   font-family: var(--font-brand);
   font-size: clamp(46px, 6.2vw, 88px);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.02;
   letter-spacing: 0.08em;
   color: #FFFFFF;
