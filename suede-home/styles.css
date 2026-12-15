@@ -10,7 +10,7 @@
 
 :root {
   --font-brand: 'Poiret One', 'Julius Sans One', Georgia, sans-serif;
-  --font-ui: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Cygre', 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Default (Beige Suede) */
   --suede-img: url('../../assets/photos/suede/suede-beige.jpg');
@@ -277,9 +277,10 @@ button {
 }
 
 .shop-dropdown__link {
-  font-family: var(--font-brand);
-  font-size: 22px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--ink);
   display: inline-block;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -291,7 +292,7 @@ button {
 }
 
 .shop-dropdown__link--all {
-  font-weight: 700;
+  font-weight: 500;
   border-bottom: 1.5px solid var(--ink);
   padding-bottom: 2px;
 }
@@ -306,9 +307,10 @@ button {
 }
 
 .shop-dropdown__future-title {
-  font-family: var(--font-brand);
-  font-size: 21px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-ui);
+  font-size: 15.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .shop-dropdown__future-sub {
@@ -526,13 +528,13 @@ button {
 }
 
 .footer-stay-title {
-  font-family: var(--font-brand);
-  font-size: clamp(32px, 3.1vw, 44px);
+  font-family: var(--font-ui);
+  font-size: clamp(24px, 2.3vw, 32px);
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0 0 28px;
-  line-height: 1.05;
+  line-height: 1.1;
   color: var(--ink);
 }
 
@@ -747,8 +749,9 @@ button {
 }
 
 .mob-nav-section-label {
-  font-family: var(--font-brand);
-  font-size: 24px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 500;
   letter-spacing: 0.04em;
   padding: 4px 0 14px;
   border-bottom: 1px solid var(--hairline);
@@ -765,13 +768,15 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 15px 0;
-  font-family: var(--font-brand);
-  font-size: 21px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-align: left;
 }
 
 .mob-acc__trigger--underlined span:first-child {
+  font-weight: 500;
   border-bottom: 1.5px solid var(--ink);
   padding-bottom: 2px;
 }
@@ -788,24 +793,24 @@ button {
 }
 
 .mob-acc__panel a {
-  font-family: var(--font-brand);
-  font-size: 19px;
-  letter-spacing: 0.03em;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.02em;
   color: var(--ink);
 }
 
 .mob-acc__future {
-  font-family: var(--font-brand);
-  font-size: 18px;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
   color: var(--ink-faint);
 }
 
 .mob-nav-single {
   display: block;
   padding: 16px 0;
-  font-family: var(--font-brand);
-  font-size: 21px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  letter-spacing: 0.02em;
 }
 
 .mobile-drawer__foot {
@@ -981,8 +986,8 @@ body.is-mobile-embed .suede-switcher {
   }
 
   .footer-stay-title {
-    font-size: 32px;
-    margin-bottom: 20px;
+    font-size: 24px;
+    margin-bottom: 18px;
   }
 
   .footer-email-form {
