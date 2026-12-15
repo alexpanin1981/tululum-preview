@@ -528,13 +528,13 @@ button {
 }
 
 .footer-stay-title {
-  font-family: var(--font-ui);
-  font-size: clamp(24px, 2.3vw, 32px);
+  font-family: var(--font-brand);
+  font-size: clamp(30px, 3vw, 42px);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin: 0 0 28px;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--ink);
 }
 
@@ -611,19 +611,24 @@ button {
   overflow: visible;
 }
 
-/* Right Column — 2 Clean Link Columns on Desktop */
+/* Right Column — Clean Single Client Care Column on Desktop */
 .footer-links-desktop {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-links-desktop > div {
+  min-width: 200px;
 }
 
 .footer-col__title {
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-family: var(--font-brand);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
+  line-height: 1.1;
   color: var(--ink);
 }
 
@@ -986,8 +991,8 @@ body.is-mobile-embed .suede-switcher {
   }
 
   .footer-stay-title {
-    font-size: 24px;
-    margin-bottom: 18px;
+    font-size: 30px;
+    margin-bottom: 20px;
   }
 
   .footer-email-form {
@@ -1013,8 +1018,10 @@ body.is-mobile-embed .suede-switcher {
     align-items: center;
     justify-content: space-between;
     padding: 15px 0;
-    font-size: 14px;
-    letter-spacing: 0.03em;
+    font-family: var(--font-brand);
+    font-size: 21px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .footer-acc__panel {
