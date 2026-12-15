@@ -947,6 +947,7 @@ body.is-mobile-embed .suede-switcher {
   .suede-header__frame {
     padding: 0 14px;
     grid-template-columns: 64px 1fr 64px;
+    border: none;
   }
 
   .suede-nav-left,
