@@ -77,7 +77,7 @@
   --deboss-shadow: rgba(48, 25, 14, 0.46);
   --deboss-highlight: rgba(255, 244, 228, 0.52);
 
-  --header-h: 102px;
+  --header-h: 114px;
   --frame-inset: 14px;
 }
 
@@ -218,7 +218,7 @@ button {
 }
 
 .suede-logo__img {
-  height: 82px;
+  height: 94px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -940,7 +940,7 @@ body.is-mobile-embed .suede-switcher {
    ========================================================================== */
 @media (max-width: 900px) {
   :root {
-    --header-h: 86px;
+    --header-h: 96px;
     --frame-inset: 8px;
   }
 
@@ -959,7 +959,7 @@ body.is-mobile-embed .suede-switcher {
   }
 
   .suede-logo__img {
-    height: 66px;
+    height: 76px;
   }
 
   .suede-nav-right {
