@@ -7,8 +7,14 @@
   'use strict';
 
   var CACHE_V = '?v=20261211-6';
+  var BEIGE_V = '?v=20261217-7';
 
   var ROUTES = {
+    beige: {
+      name: 'Beige Suede · Flagship',
+      site: './tululum-beige/index.html' + BEIGE_V,
+      ds: './tululum-beige/components.html' + BEIGE_V
+    },
     a: {
       name: 'Concept A · Editorial Atelier',
       site: './concept-a/index.html' + CACHE_V,
@@ -34,19 +40,23 @@
     '#collection/skirts',
     '#collection/shirts',
     '#collection/tops',
+    '#product/maris-draped-cupro-column-dress',
     '#product/talia-embroidered-silk-chiffon-midi-dress',
     '#cart',
+    '#bag',
     '#checkout',
     '#payment-failed',
     '#order-confirmed',
     '#about',
     '#shipping-returns',
+    '#shipping',
+    '#faq',
     '#contact',
     '#legal'
   ];
 
   var state = {
-    concept: 'c',
+    concept: 'beige',
     mode: 'site',         // 'site' | 'ds' | 'compare'
     viewport: 'desktop',  // 'wide' | 'desktop' | 'mobile' | 'dual'
     pageHash: '#home'
@@ -76,7 +86,7 @@
     var raw = (window.location.hash || '').replace('#', '');
     if (!raw) return;
     var parts = raw.split('/');
-    if (parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
+    if (parts[0] === 'beige' || parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
     if (parts[1] === 'site' || parts[1] === 'ds' || parts[1] === 'compare') state.mode = parts[1];
     if (parts[2] === 'wide' || parts[2] === 'desktop' || parts[2] === 'mobile' || parts[2] === 'dual') state.viewport = parts[2];
     if (parts[3]) {
@@ -131,10 +141,10 @@
         isMobile: isMobCmp
       });
     } else {
-      var route = ROUTES[state.concept];
+      var route = ROUTES[state.concept] || ROUTES.beige;
       var base = state.mode === 'ds' ? route.ds : route.site;
       var url = buildTargetUrl(base);
-      var labelPrefix = route.name + (state.mode === 'ds' ? ' — Design System' : ' · ' + state.pageHash);
+      var labelPrefix = route.name + (state.mode === 'ds' ? ' — Components & Design System' : ' · ' + state.pageHash);
       if (state.viewport === 'wide') {
         slots.push({ label: labelPrefix, badge: 'Desktop 1920×1080', src: url, width: 1920, height: 1080, isMobile: false });
       } else if (state.viewport === 'desktop') {
@@ -181,9 +191,9 @@
     });
 
     if (state.mode === 'compare') {
-      openNewTabEl.href = ROUTES[state.concept].site + state.pageHash;
+      openNewTabEl.href = (ROUTES[state.concept] || ROUTES.beige).site + state.pageHash;
     } else {
-      var activeRoute = ROUTES[state.concept];
+      var activeRoute = ROUTES[state.concept] || ROUTES.beige;
       openNewTabEl.href = state.mode === 'ds' ? activeRoute.ds : (activeRoute.site + state.pageHash);
     }
 
@@ -204,7 +214,8 @@
         labels[idx].textContent = slots[idx].label;
       }
       try {
-        if (fr.contentWindow && fr.contentWindow.location && fr.contentWindow.location.pathname.indexOf('/concept-') !== -1) {
+        var path = fr.contentWindow && fr.contentWindow.location && fr.contentWindow.location.pathname;
+        if (path && (path.indexOf('/concept-') !== -1 || path.indexOf('/tululum-beige') !== -1)) {
           fr.contentWindow.location.hash = state.pageHash;
           return;
         }
@@ -217,11 +228,7 @@
         updatedAll = false;
       }
     });
-    if (state.mode === 'compare') {
-      openNewTabEl.href = ROUTES[state.concept].site + state.pageHash;
-    } else {
-      openNewTabEl.href = ROUTES[state.concept].site + state.pageHash;
-    }
+    openNewTabEl.href = (ROUTES[state.concept] || ROUTES.beige).site + state.pageHash;
     if (!updatedAll) {
       renderStage();
     }

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TULULUM · UI Components Library &amp; Design Tokens (Beige Suede)</title>
+  <meta name="description" content="TULULUM Beige Suede — UI Components Refinement: design tokens, live component playground across all states, specifications, and Before vs After comparison." />
+  <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261217-7" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: var(--tll-ink);
+      font-family: var(--tll-font-ui);
+      font-size: var(--tll-text-base);
+      font-weight: var(--tll-weight-ui);
+      letter-spacing: var(--tll-tracking-ui);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--tll-suede-fallback);
+      background-image: var(--tll-suede-img);
+      background-size: 100% auto;
+      background-repeat: repeat-y;
+      background-position: top center;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { background: transparent; border: none; padding: 0; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    :root { --frame-inset: 14px; }
+
+    .ds-shell {
+      padding: var(--frame-inset);
+    }
+
+    .ds-frame {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      border: 1px dashed var(--tll-stitch);
+      padding: clamp(24px, 3.5vw, 52px) clamp(16px, 4vw, 56px);
+    }
+
+    .ds-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--tll-divider);
+      margin-bottom: 32px;
+    }
+
+    .ds-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ds-brand img {
+      height: 58px;
+      width: auto;
+      filter: var(--logo-shadow);
+    }
+
+    .ds-kicker {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tll-ink-secondary);
+      margin: 0 0 4px;
+    }
+
+    .ds-h1 {
+      font-family: var(--tll-font-heading);
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .ds-h2 {
+      font-family: var(--tll-font-heading);
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .ds-h3 {
+      font-family: var(--tll-font-ui);
+      font-size: 15px;
+      font-weight: var(--tll-weight-medium);
+      margin: 0 0 12px;
+      color: var(--tll-ink);
+    }
+
+    .ds-top-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ds-nav-anchor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      padding: 6px 0 14px;
+      border-bottom: 1px solid var(--tll-divider);
+      margin-bottom: 36px;
+    }
+
+    .ds-nav-anchor a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--tll-text-sm);
+      color: var(--tll-ink-secondary);
+      border-bottom: 1px solid transparent;
+      transition: color 200ms ease, border-color 200ms ease;
+    }
+
+    .ds-nav-anchor a:hover {
+      color: var(--tll-ink);
+      border-bottom-color: var(--tll-ink);
+    }
+
+    .ds-section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--tll-divider);
+    }
+
+    .ds-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .ds-lead {
+      max-width: 780px;
+      color: var(--tll-ink-secondary);
+      margin: 0 0 24px;
+      font-size: 15px;
+    }
+
+    .ds-tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .ds-token-card {
+      background: rgba(250, 246, 238, 0.72);
+      border: 1px solid var(--tll-divider);
+      padding: 16px;
+    }
+
+    .ds-swatch-box {
+      height: 42px;
+      border: 1px solid var(--tll-divider);
+      margin-bottom: 10px;
+    }
+
+    .ds-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--tll-ink-secondary);
+    }
+
+    .ds-icons-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ds-icon-cell {
+      background: rgba(250, 246, 238, 0.65);
+      border: 1px solid var(--tll-divider);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--tll-ink-secondary);
+    }
+
+    .ds-compare-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .ds-surface {
+      background: rgba(250, 246, 238, 0.68);
+      border: 1px solid var(--tll-divider);
+      padding: 20px;
+    }
+
+    .ds-surface--suede {
+      background: transparent;
+      border: 1px dashed var(--tll-stitch);
+      padding: 20px;
+    }
+
+    .ds-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tll-ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    /* Faithful Legacy Styles (Only inside isolated BEFORE mock cards) */
+    .old-acc-wrap { border-top: 1px solid rgba(49,23,17,0.32); }
+    .old-acc-row { border-bottom: 1px solid rgba(49,23,17,0.32); min-height: 58px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; padding: 14px 0; }
+    .old-toolbar-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .old-cols { display: inline-flex; border: 1px solid rgba(68,35,27,0.44); background: rgba(249,241,229,0.48); }
+    .old-cols span { min-width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+    .old-cols span.is-on { background: #311711; color: #FFF9ED; }
+    .old-select-box { height: 38px; padding: 0 12px; border: 1px solid rgba(68,35,27,0.44); background: rgba(249,241,229,0.48); display: inline-flex; align-items: center; font-size: 13.5px; }
+    .old-filter-box { height: 38px; padding: 0 14px; border: 1px solid #311711; background: rgba(248,242,231,0.84); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+    .old-badge { background: #311711; color: #FFF9ED; font-size: 11px; padding: 1px 6px; }
+    .old-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .old-tab { min-height: 38px; padding: 0 16px; border: 1px solid rgba(68,35,27,0.44); background: #FAF6EE; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .old-tab.is-on { background: #311711; border-color: #311711; color: #FFF9ED; }
+
+    .ds-shot-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+      align-items: start;
+    }
+
+    .ds-shot-card {
+      background: rgba(250, 246, 238, 0.72);
+      border: 1px solid var(--tll-divider);
+      padding: 12px;
+    }
+
+    .ds-shot-card img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--tll-divider);
+    }
+
+    .ds-comp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ds-state-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 22px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--tll-divider);
+    }
+
+    .ds-state-row:last-child {
+      border-bottom: none;
+    }
+
+    .ds-state-lbl {
+      min-width: 96px;
+      font-size: 13px;
+      color: var(--tll-ink-secondary);
+    }
+
+    .ds-spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: rgba(250, 246, 238, 0.65);
+    }
+
+    .ds-spec-table th,
+    .ds-spec-table td {
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--tll-divider);
+      overflow-wrap: anywhere;
+    }
+
+    .ds-spec-table th {
+      width: 170px;
+      color: var(--tll-ink-secondary);
+      font-weight: var(--tll-weight-medium);
+    }
+
+    .ds-approval-box {
+      margin-top: 28px;
+      padding: 24px;
+      background: var(--tll-surface-panel);
+      border: 1px solid var(--tll-border-hover);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .demo-gallery-box {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 3 / 4;
+      background: var(--tll-photo-mat);
+      overflow: hidden;
+    }
+
+    .demo-gallery-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+    }
+
+    .demo-gallery-box .pdp-gallery-arrow {
+      opacity: 1;
+    }
+
+    .demo-hover-trigger:hover,
+    .is-forced-hover {
+      opacity: 0.72;
+    }
+
+    @media (max-width: 960px) {
+      .ds-compare-cards,
+      .ds-shot-pair,
+      .ds-comp-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .ds-spec-table th {
+        width: 120px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .ds-spec-table,
+      .ds-spec-table tbody,
+      .ds-spec-table tr,
+      .ds-spec-table th,
+      .ds-spec-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .ds-spec-table th {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+
+      .ds-spec-table td {
+        padding-top: 2px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      :root { --frame-inset: 8px; }
+      .ds-frame { padding: 18px 12px; }
+      .ds-tokens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-shell">
+    <main class="ds-frame">
+      <!-- Top Bar -->
+      <header class="ds-topbar">
+        <div class="ds-brand">
+          <img src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
+          <div>
+            <p class="ds-kicker">TULULUM &middot; Beige Suede Design System</p>
+            <h1 class="ds-h1">UI Components Library &amp; Refinement</h1>
+          </div>
+        </div>
+        <div class="ds-top-links">
+          <a href="./index.html#collection" class="tll-btn tll-btn--primary">Открыть макет</a>
+          <a href="./mobile.html" class="tll-btn tll-btn--secondary">Mobile 390px</a>
+          <a href="../index.html" class="tll-btn tll-btn--tertiary">Design Hub</a>
+        </div>
+      </header>
+
+      <!-- Quick Navigation -->
+      <nav class="ds-nav-anchor" aria-label="Разделы библиотеки компонентов">
+        <a href="#tokens">Токены</a>
+        <a href="#before-after">Сравнение ДО / ПОСЛЕ</a>
+        <a href="#c-accordion">01 Accordion</a>
+        <a href="#c-grid">02 Grid switcher</a>
+        <a href="#c-sort">03 Sort selector</a>
+        <a href="#c-filter">04 Filter trigger</a>
+        <a href="#c-gallery">05 Gallery controls</a>
+        <a href="#c-icons">06 Icon buttons</a>
+        <a href="#c-tabs">07 Tabs &amp; nav</a>
+        <a href="#c-forms">08 Form controls</a>
+        <a href="#c-buttons">09 Buttons (3 tiers)</a>
+        <a href="#approval">Согласование</a>
+      </nav>
+
+      <!-- 1. Tokens -->
+      <section id="tokens" class="ds-section">
+        <p class="ds-kicker">Раздел 0 &middot; Единые параметры</p>
+        <h2 class="ds-h2">Токены интерфейса (ui-components.css)</h2>
+        <p class="ds-lead">
+          Все функциональные компоненты на замшевом фоне работают от единого набора переменных <code>--tll-*</code>: шрифт <code>Cygre Regular (400)</code> 14–15 px в Sentence case с трекингом <code>0.02em</code>, линии <code>1px</code> (17% прозрачности), иконки <code>16×16</code> / <code>12×12</code> со штрихом <code>1px</code>, радиус <code>0px</code> и полный отказ от чёрного цвета.
+        </p>
+
+        <div class="ds-tokens-grid">
+          <div class="ds-token-card">
+            <div class="ds-swatch-box" style="background: #311711;"></div>
+            <div><strong>Основной тон текста / CTA</strong></div>
+            <div class="ds-code">--tll-ink: #311711</div>
+          </div>
+          <div class="ds-token-card">
+            <div class="ds-swatch-box" style="background: rgba(49, 23, 17, 0.72);"></div>
+            <div><strong>Второстепенный текст (72%)</strong></div>
+            <div class="ds-code">--tll-ink-secondary</div>
+          </div>
+          <div class="ds-token-card">
+            <div class="ds-swatch-box" style="background: rgba(49, 23, 17, 0.17);"></div>
+            <div><strong>Разделители 1px (17%)</strong></div>
+            <div class="ds-code">--tll-divider</div>
+          </div>
+          <div class="ds-token-card">
+            <div class="ds-swatch-box" style="background: #9C4132;"></div>
+            <div><strong>Ошибка и индикатор</strong></div>
+            <div class="ds-code">--tll-error: #9C4132</div>
+          </div>
+          <div class="ds-token-card">
+            <div class="ds-swatch-box" style="background: #FAF6EE;"></div>
+            <div><strong>Поверхности форм / панелей</strong></div>
+            <div class="ds-code">--tll-surface-panel: #FAF6EE</div>
+          </div>
+          <div class="ds-token-card">
+            <div class="ds-swatch-box" style="background: var(--tll-suede-img) center / 180% auto;"></div>
+            <div><strong>Тактильный замшевый фон</strong></div>
+            <div class="ds-code">--tll-suede-img / #DFC7A9</div>
+          </div>
+        </div>
+
+        <h3 class="ds-h3" style="margin-top: 28px;">Единая графика иконок (16 &times; 16 px / 12 &times; 12 px &middot; 1 px штрих)</h3>
+        <div class="ds-icons-showcase">
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6L14.2 14.2"/></svg>
+            <span>Search 16px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.6 14C3.2 11.2 5.4 9.7 8 9.7C10.6 9.7 12.8 11.2 13.4 14"/></svg>
+            <span>Account 16px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2.8 5.8H13.2L12.4 14H3.6L2.8 5.8Z"/><path d="M5.6 5.8V4.4C5.6 3.0 6.6 2.0 8 2.0C9.4 2.0 10.4 3.0 10.4 4.4V5.8"/></svg>
+            <span>Bag 16px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4H14M4.5 8H11.5M6.5 12H9.5"/></svg>
+            <span>Filter 16px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5"/></svg>
+            <span>Close 16px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M10.5 3L5.5 8L10.5 13"/></svg>
+            <span>Prev / Next 16px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.2L6 7.8L9.5 4.2"/></svg>
+            <span>Chevron 12px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.8 9L10 3"/></svg>
+            <span>Check 12px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M6 2V10M2 6H10"/></svg>
+            <span>Plus / Minus 12px</span>
+          </div>
+          <div class="ds-icon-cell">
+            <svg class="tll-icon tll-icon--md" width="16" height="12" viewBox="0 0 16 12"><path d="M1 6H14.5M10 1.5L14.5 6L10 10.5"/></svg>
+            <span>Submit Arrow</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Before vs After Comparison -->
+      <section id="before-after" class="ds-section">
+        <p class="ds-kicker">Раздел 1 &middot; Визуальное сравнение</p>
+        <h2 class="ds-h2">Текущая версия (ДО) vs Предлагаемая (ПОСЛЕ)</h2>
+        <p class="ds-lead">
+          Снизу — прямое сравнение живых компонентов и реальных экранов сайта (до ревизии <code>?v=20261217-6</code> и после <code>?v=20261217-7</code>). Главная страница, логотип, кнопка <code>Shop the Collection</code>, палитра и замша не изменялись.
+        </p>
+
+        <div class="ds-compare-cards">
+          <div class="ds-surface">
+            <span class="ds-tag">ДО &middot; Аккордеон, тулбар, вкладки</span>
+            <div class="old-toolbar-box" style="margin-bottom: 18px;">
+              <div class="old-cols"><span class="is-on">3</span><span>4</span></div>
+              <div class="old-select-box">Featured &#9662;</div>
+              <div class="old-filter-box">FILTERS <span class="old-badge">2</span></div>
+            </div>
+            <div class="old-tabs" style="margin-bottom: 18px;">
+              <span class="old-tab is-on">Contact</span>
+              <span class="old-tab">Shipping</span>
+              <span class="old-tab">Returns</span>
+              <span class="old-tab">FAQ</span>
+            </div>
+            <div class="old-acc-wrap">
+              <div class="old-acc-row"><span>FABRIC &amp; CRAFTSMANSHIP</span><span>&mdash;</span></div>
+              <div class="old-acc-row"><span>FIT &amp; MEASUREMENTS (CM)</span><span>+</span></div>
+            </div>
+          </div>
+
+          <div class="ds-surface--suede">
+            <span class="ds-tag">ПОСЛЕ &middot; Лёгкость, 1px и Sentence case</span>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap: 18px; border-top: 1px solid var(--tll-divider); border-bottom: 1px solid var(--tll-divider); padding: 4px 0; margin-bottom: 18px;">
+              <div class="cols-switch">
+                <button type="button" class="cols-switch__btn is-active" aria-pressed="true">3</button>
+                <button type="button" class="cols-switch__btn" aria-pressed="false">4</button>
+              </div>
+              <div class="tll-sort">
+                <button type="button" class="tll-sort__trigger" onclick="this.parentElement.classList.toggle('is-open')">
+                  <span>Featured</span>
+                  <svg class="tll-icon tll-icon--sm tll-sort__chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.2L6 7.8L9.5 4.2"/></svg>
+                </button>
+              </div>
+              <button type="button" class="filter-open-btn">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4H14M4.5 8H11.5M6.5 12H9.5"/></svg>
+                <span>Filters</span>
+                <span class="filter-badge">(2)</span>
+              </button>
+            </div>
+            <div class="tab-strip" style="margin: 0 0 16px;">
+              <button type="button" class="tab-pill is-active">Contact</button>
+              <button type="button" class="tab-pill">Shipping</button>
+              <button type="button" class="tab-pill">Returns</button>
+              <button type="button" class="tab-pill">FAQ</button>
+            </div>
+            <div class="acc-group">
+              <div class="acc-item is-open" data-demo-acc>
+                <button type="button" class="acc-trigger" aria-expanded="true"><span>Fabric &amp; craftsmanship</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                <div class="acc-panel"><div class="acc-panel__inner">Без верхней линии, спокойный 15px Cygre 400 и 12px плюс 1px штрихом.</div></div>
+              </div>
+              <div class="acc-item" data-demo-acc>
+                <button type="button" class="acc-trigger" aria-expanded="false"><span>Fit &amp; measurements (cm)</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                <div class="acc-panel"><div class="acc-panel__inner">Плавное раскрытие по всей ширине строки.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="ds-h3">Сравнение реальных экранов сайта (1440 px и 390 px)</h3>
+
+        <div class="ds-shot-pair">
+          <div class="ds-shot-card">
+            <span class="ds-tag">ДО &middot; Collection Toolbar (1440 px)</span>
+            <img src="./assets-compare/before-collection-1440.png" alt="Collection Before" loading="lazy" />
+          </div>
+          <div class="ds-shot-card">
+            <span class="ds-tag">ПОСЛЕ &middot; Безрамочный Toolbar и 1px графика (1440 px)</span>
+            <img src="./assets-compare/after-collection-1440.png" alt="Collection After" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="ds-shot-pair">
+          <div class="ds-shot-card">
+            <span class="ds-tag">ДО &middot; Product Detail Page (1440 px)</span>
+            <img src="./assets-compare/before-pdp-1440.png" alt="PDP Before" loading="lazy" />
+          </div>
+          <div class="ds-shot-card">
+            <span class="ds-tag">ПОСЛЕ &middot; Плавные разделители, Sentence case, стрелки галереи (1440 px)</span>
+            <img src="./assets-compare/after-pdp-1440.png" alt="PDP After" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="ds-shot-pair">
+          <div class="ds-shot-card">
+            <span class="ds-tag">ДО &middot; Client Care &amp; Tabs (1440 px)</span>
+            <img src="./assets-compare/before-care-1440.png" alt="Client Care Before" loading="lazy" />
+          </div>
+          <div class="ds-shot-card">
+            <span class="ds-tag">ПОСЛЕ &middot; Вкладки с подчёркиванием и чистые инпуты (1440 px)</span>
+            <img src="./assets-compare/after-care-1440.png" alt="Client Care After" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="ds-shot-pair">
+          <div class="ds-shot-card">
+            <span class="ds-tag">ДО &middot; FAQ Accordions (1440 px)</span>
+            <img src="./assets-compare/before-faq-1440.png" alt="FAQ Before" loading="lazy" />
+          </div>
+          <div class="ds-shot-card">
+            <span class="ds-tag">ПОСЛЕ &middot; Без первой линии, 12px плюс 1px (1440 px)</span>
+            <img src="./assets-compare/after-faq-1440.png" alt="FAQ After" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="ds-shot-pair">
+          <div class="ds-shot-card">
+            <span class="ds-tag">ДО &middot; Checkout Controls (1440 px)</span>
+            <img src="./assets-compare/before-checkout-1440.png" alt="Checkout Before" loading="lazy" />
+          </div>
+          <div class="ds-shot-card">
+            <span class="ds-tag">ПОСЛЕ &middot; Чистые радио-строки и 0px чекбоксы (1440 px)</span>
+            <img src="./assets-compare/after-checkout-1440.png" alt="Checkout After" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="ds-shot-pair">
+          <div class="ds-shot-card" style="max-width: 390px;">
+            <span class="ds-tag">ДО &middot; PDP Mobile 390 px</span>
+            <img src="./assets-compare/before-pdp-390.png" alt="PDP Mobile Before" loading="lazy" />
+          </div>
+          <div class="ds-shot-card" style="max-width: 390px;">
+            <span class="ds-tag">ПОСЛЕ &middot; PDP Mobile 390 px</span>
+            <img src="./assets-compare/after-pdp-390.png" alt="PDP Mobile After" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 01: Accordion -->
+      <section id="c-accordion" class="ds-section">
+        <p class="ds-kicker">Компонент 01</p>
+        <h2 class="ds-h2">Accordion</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Живая демонстрация и состояния (Default / Hover / Expanded / Disabled)</span>
+            <div class="acc-group">
+              <div class="acc-item is-open" data-demo-acc>
+                <button type="button" class="acc-trigger" aria-expanded="true"><span>Expanded: Fabric &amp; craftsmanship</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                <div class="acc-panel"><div class="acc-panel__inner">100% европейский промытый лён · 155 gsm. Верхняя граница над первым пунктом убрана, плюс 12×12px плавно трансформируется в минус за 220мс.</div></div>
+              </div>
+              <div class="acc-item" data-demo-acc>
+                <button type="button" class="acc-trigger" aria-expanded="false"><span>Default: Fit &amp; measurements (cm)</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                <div class="acc-panel"><div class="acc-panel__inner">Вся строка высотой ≥ 52 px кликабельна. Нажмите в любом месте строки для проверки.</div></div>
+              </div>
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" disabled aria-expanded="false"><span>Disabled: Private archive notes</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                <div class="acc-panel"><div class="acc-panel__inner">Недоступно</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Раскрытие деталей ткани, размерных таблиц и FAQ без перегрузки экрана.</td></tr>
+              <tr><th>Анатомия</th><td><code>.acc-group</code> + <code>.acc-item</code> + кнопка <code>.acc-trigger</code> (текст + <code>.tll-acc-icon</code>) + панель <code>.acc-panel &gt; .acc-panel__inner</code>.</td></tr>
+              <tr><th>Размеры</th><td>Высота строки ≥ 52 px, шрифт 15 px Cygre 400 (Sentence case, 0.02em), иконка 12×12 px (штрих 1 px), разделитель 1 px 17%.</td></tr>
+              <tr><th>Варианты</th><td>PDP Spec Accordion (текст + таблица <code>.table-scroll</code>) и FAQ Accordion.</td></tr>
+              <tr><th>Состояния</th><td>Default, Hover (72% непрозрачности), Focus (контур 1px), Expanded (<code>.is-open</code>, трансформация <code>+</code> → <code>−</code>), Disabled (36%).</td></tr>
+              <tr><th>Правила</th><td>Без верхней линии у первого пункта, без верхнего регистра текста и без ручных символов <code>+/-</code>.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>На обеих ширинах растягивается на 100% колонки, сохраняя тач-зону от 52 px.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 02: Grid Switcher -->
+      <section id="c-grid" class="ds-section">
+        <p class="ds-kicker">Компонент 02</p>
+        <h2 class="ds-h2">Grid Switcher</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Живая демонстрация (Selected / Default / Disabled)</span>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Desktop 3 | 4</span>
+              <div class="cols-switch" role="group" aria-label="Grid demo">
+                <button type="button" class="cols-switch__btn is-active" aria-pressed="true" data-demo-seg>3</button>
+                <button type="button" class="cols-switch__btn" aria-pressed="false" data-demo-seg>4</button>
+                <button type="button" class="cols-switch__btn" disabled>5</button>
+              </div>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">View switch</span>
+              <div class="mode-switch" role="group" aria-label="Mode demo">
+                <button type="button" class="mode-switch__btn is-active" aria-pressed="true" data-demo-seg>On model</button>
+                <button type="button" class="mode-switch__btn" aria-pressed="false" data-demo-seg>Garment only</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Переключение числа колонок каталога (3 или 4 на desktop) и ракурса карточек (On model / Garment only).</td></tr>
+              <tr><th>Анатомия</th><td>Безрамочная группа <code>.cols-switch</code> / <code>.mode-switch</code> и кнопки с подчёркиванием <code>::after</code> (1px).</td></tr>
+              <tr><th>Размеры</th><td>Высота кнопки 44 px, шаг 18 px, текст 14 px Cygre 400 (Sentence case).</td></tr>
+              <tr><th>Варианты</th><td>Числовой переключатель <code>3 / 4</code> и текстовый <code>On model / Garment only</code>.</td></tr>
+              <tr><th>Состояния</th><td>Default (72%), Hover (100%), Focus (1px), Active / Selected (линия <code>1px</code> снизу), Disabled (36%).</td></tr>
+              <tr><th>Правила</th><td>Без прямоугольных рамок и заливочных боксов. Только взаимно исключающие режимы вида.</td></tr>
+              <tr><th>Desktop / Mobile</th><td><code>3 / 4</code> виден на <code>&gt;= 901px</code> и скрыт на mobile (фиксированная 2-col сетка). <code>On model / Garment only</code> доступен всегда.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 03: Sort Selector -->
+      <section id="c-sort" class="ds-section">
+        <p class="ds-kicker">Компонент 03</p>
+        <h2 class="ds-h2">Sort Selector</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede" style="min-height: 220px;">
+            <span class="ds-tag">Живая демонстрация (нажмите для открытия меню)</span>
+            <div class="tll-sort is-open" id="demo-sort">
+              <button type="button" class="tll-sort__trigger" aria-haspopup="listbox" aria-expanded="true" id="demo-sort-trig">
+                <span id="demo-sort-lbl">Featured</span>
+                <svg class="tll-icon tll-icon--sm tll-sort__chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.2L6 7.8L9.5 4.2"/></svg>
+              </button>
+              <div class="tll-sort__menu" role="listbox">
+                <button type="button" class="tll-sort__option is-selected" data-demo-sort="Featured"><span>Featured</span><svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.8 9L10 3"/></svg></button>
+                <button type="button" class="tll-sort__option" data-demo-sort="Price: low to high"><span>Price: low to high</span><svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.8 9L10 3"/></svg></button>
+                <button type="button" class="tll-sort__option" data-demo-sort="Price: high to low"><span>Price: high to low</span><svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.8 9L10 3"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Выбор сортировки коллекции без нативных браузерных рамок.</td></tr>
+              <tr><th>Анатомия</th><td>Триггер <code>.tll-sort__trigger</code> (лейбл + шеврон 12×12px) + выпадающее меню <code>.tll-sort__menu</code> с опциями и галочкой 12px.</td></tr>
+              <tr><th>Размеры</th><td>Высота триггера и опций 44 px, ширина меню от 224 px, текст 14 px Cygre 400 (Sentence case).</td></tr>
+              <tr><th>Варианты</th><td>Единый список сортировки тулбара.</td></tr>
+              <tr><th>Состояния</th><td>Default, Hover, Focus, Expanded (<code>.is-open</code> + поворот шеврона 180°), Selected (галочка 1px), Disabled.</td></tr>
+              <tr><th>Правила</th><td>Закрывать по клику вне меню и по клавише Escape; всегда синхронизировать со скрытым <code>&lt;select class="sr-only"&gt;</code>.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>На desktop открывается от правого края, на <code>&lt;= 900px</code> перестраивается к левому краю кнопки для экранов 320–390px.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 04: Filter Trigger -->
+      <section id="c-filter" class="ds-section">
+        <p class="ds-kicker">Компонент 04</p>
+        <h2 class="ds-h2">Filter Trigger &amp; Active Indicator</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Состояния (Idle / Active Filtered / Disabled / Чипсы)</span>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Default</span>
+              <button type="button" class="filter-open-btn">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4H14M4.5 8H11.5M6.5 12H9.5"/></svg>
+                <span>Filters</span>
+              </button>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Active (2)</span>
+              <button type="button" class="filter-open-btn">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4H14M4.5 8H11.5M6.5 12H9.5"/></svg>
+                <span>Filters</span>
+                <span class="filter-badge">(2)</span>
+              </button>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Disabled</span>
+              <button type="button" class="filter-open-btn" disabled>
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4H14M4.5 8H11.5M6.5 12H9.5"/></svg>
+                <span>Filters</span>
+              </button>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Active chips</span>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <button type="button" class="filter-chip"><span>Category: Dresses</span><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/></svg></button>
+                <button type="button" class="filter-chip"><span>Size: S</span><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/></svg></button>
+                <button type="button" class="tll-btn--tertiary">Clear all</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Вызов панели фильтрации справа и деликатная индикация применённых фильтров.</td></tr>
+              <tr><th>Анатомия</th><td>Иконка 16×16 (1px) + текст <code>Filters</code> + точка 5px + счётчик <code>(N)</code>; теги <code>.filter-chip</code> с крестиком 12×12px.</td></tr>
+              <tr><th>Размеры</th><td>Высота триггера 44 px; чипсы 36 px (desktop) / 44 px (mobile); текст 14 px Cygre 400.</td></tr>
+              <tr><th>Варианты</th><td>Триггер без фильтров, триггер с индикатором <code>.filter-badge</code>, чипсы сброса.</td></tr>
+              <tr><th>Состояния</th><td>Default, Hover (72%), Focus, Active (точка <code>--tll-error</code> + счётчик), Disabled.</td></tr>
+              <tr><th>Правила</th><td>Без рамок и заливки триггера. При переходе по <code>View All</code> фильтры всегда сбрасываются.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>Тулбар справа; на узких экранах выстраивается на одной строке с Sort.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 05: Gallery Controls -->
+      <section id="c-gallery" class="ds-section">
+        <p class="ds-kicker">Компонент 05</p>
+        <h2 class="ds-h2">Gallery Controls</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Прозрачные стрелки 44×44 px, штрих 1 px, счётчик и свайп</span>
+            <div class="demo-gallery-box" id="demo-gallery">
+              <img id="demo-gallery-img" src="../assets/photos/card-clay-crochet-model-front.jpg" alt="Gallery demo" />
+              <button type="button" class="pdp-gallery-arrow pdp-gallery-arrow--prev" id="demo-gal-prev" aria-label="Previous photo">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M10.5 3L5.5 8L10.5 13"/></svg>
+              </button>
+              <button type="button" class="pdp-gallery-arrow pdp-gallery-arrow--next" id="demo-gal-next" aria-label="Next photo">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M5.5 3L10.5 8L5.5 13"/></svg>
+              </button>
+              <span class="pdp-gallery-counter" id="demo-gal-cnt">1 / 2</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Перелистывание фотографий в карточках каталога и на главной фотографии PDP.</td></tr>
+              <tr><th>Анатомия</th><td>Прозрачная кнопка <code>.tll-gallery-arrow</code> со штрихом <code>1px</code> (16×16) и мягким светлым ореолом + счётчик <code>.pdp-gallery-counter</code>.</td></tr>
+              <tr><th>Размеры</th><td>Зона нажатия 44 × 44 px, вектор шеврона 16 × 16 px.</td></tr>
+              <tr><th>Варианты</th><td>Стрелки каталога (по hover/focus) и стрелки PDP + счётчик.</td></tr>
+              <tr><th>Состояния</th><td>Default (скрыты на hover-устройствах в покое), Hover / Focus-Within (<code>opacity: 1</code>, <code>scale(1.08)</code>), Disabled (28%).</td></tr>
+              <tr><th>Правила</th><td>Запрещены фоновые квадратные/круглые плашки.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>Desktop: появление по hover и клавиатурному фокусу; Mobile: свайп пальцем + на PDP стрелки 44×44px.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 06: Icon Buttons -->
+      <section id="c-icons" class="ds-section">
+        <p class="ds-kicker">Компонент 06</p>
+        <h2 class="ds-h2">Icon Buttons &amp; Quantity Stepper</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Единая 1 px графика (Default / Hover / Active / Disabled)</span>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Header &amp; Close</span>
+              <button type="button" class="tll-icon-btn" aria-label="Search"><svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6L14.2 14.2"/></svg></button>
+              <button type="button" class="tll-icon-btn" aria-label="Account"><svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.6 14C3.2 11.2 5.4 9.7 8 9.7C10.6 9.7 12.8 11.2 13.4 14"/></svg></button>
+              <button type="button" class="tll-icon-btn" aria-label="Bag"><svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2.8 5.8H13.2L12.4 14H3.6L2.8 5.8Z"/><path d="M5.6 5.8V4.4C5.6 3.0 6.6 2.0 8 2.0C9.4 2.0 10.4 3.0 10.4 4.4V5.8"/></svg></button>
+              <button type="button" class="drawer__close" aria-label="Close"><svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5"/></svg></button>
+              <button type="button" class="tll-icon-btn" disabled aria-label="Disabled icon"><svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5"/></svg></button>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">Qty stepper</span>
+              <div class="bag-qty">
+                <button type="button" id="demo-qty-dec" aria-label="Minus"><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6H10"/></svg></button>
+                <span id="demo-qty-val">1</span>
+                <button type="button" id="demo-qty-inc" aria-label="Plus"><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M6 2V10M2 6H10"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Поиск, аккаунт, корзина, закрытие оверлеев и управление количеством в заказе.</td></tr>
+              <tr><th>Анатомия</th><td>Прозрачный контейнер <code>.tll-icon-btn</code> / <code>.drawer__close</code> + SVG <code>.tll-icon</code> единого штриха <code>1px</code>.</td></tr>
+              <tr><th>Размеры</th><td>Зона нажатия ≥ 44×44 px, графика 16×16 px или 12×12 px.</td></tr>
+              <tr><th>Варианты</th><td>Кнопка-иконка, пара «иконка + подпись», степпер количества.</td></tr>
+              <tr><th>Состояния</th><td>Default, Hover (opacity 0.65), Focus (1px outline), Active (scale 0.95), Disabled (36%).</td></tr>
+              <tr><th>Правила</th><td>Обязателен атрибут <code>aria-label</code>; исключены круглые подложки вокруг крестиков.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>На mobile степпер расширяется до 44×44 px на каждую кнопку.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 07: Tabs & Secondary Navigation -->
+      <section id="c-tabs" class="ds-section">
+        <p class="ds-kicker">Компонент 07</p>
+        <h2 class="ds-h2">Tabs &amp; Secondary Navigation</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Подчёркивание активного состояния без тяжёлых заливок</span>
+            <div class="tab-strip" style="margin-top: 8px;">
+              <button type="button" class="tab-pill is-active" data-demo-tab>Contact</button>
+              <button type="button" class="tab-pill" data-demo-tab>Shipping</button>
+              <button type="button" class="tab-pill" data-demo-tab>Returns</button>
+              <button type="button" class="tab-pill" disabled>Archive (Disabled)</button>
+            </div>
+            <div style="max-width: 300px; margin-top: 12px;">
+              <button type="button" class="filter-cat-btn is-active">
+                <span>View All (direct collection)</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;"><span>(10)</span><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.8 9L10 3"/></svg></span>
+              </button>
+              <button type="button" class="filter-cat-btn">
+                <span>Dresses</span>
+                <span>(4)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Переключение подразделов (Client Care, Legal) и категорий фильтрации.</td></tr>
+              <tr><th>Анатомия</th><td>Контейнер <code>.tab-strip</code> (общая линия 1px) + элементы <code>.tab-pill</code> / строки <code>.filter-cat-btn</code>.</td></tr>
+              <tr><th>Размеры</th><td>Высота ≥ 44 px, текст 15 px Cygre 400 (Sentence case), шаг 28 px (desktop) / 20 px (mobile).</td></tr>
+              <tr><th>Варианты</th><td>Горизонтальные вкладки, строчный список категорий, лёгкие размеры <code>.filter-size-btn</code>.</td></tr>
+              <tr><th>Состояния</th><td>Default (72%), Hover (100%), Focus (1px), Selected (нижнее <code>1px</code> подчёркивание), Disabled (36%).</td></tr>
+              <tr><th>Правила</th><td><code>View All</code> ведёт прямо ко всем 10 изделиям со сбросом фильтров. Тяжёлые заливочные «таблетки» запрещены.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>Перенос строк через flex-wrap без обрезания с сохранением тач-высоты 44 px.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 08: Form Controls -->
+      <section id="c-forms" class="ds-section">
+        <p class="ds-kicker">Компонент 08</p>
+        <h2 class="ds-h2">Form Controls</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface">
+            <span class="ds-tag">Default / Focus / Filled / Error / Disabled / 0px Checkboxes &amp; Radios</span>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="ds-f-default">Default / Focus input</label>
+                <input id="ds-f-default" type="text" placeholder="Elena Petrova" />
+              </div>
+              <div class="field is-error">
+                <label for="ds-f-error">Error state</label>
+                <input id="ds-f-error" type="email" value="elena@invalid" aria-invalid="true" />
+                <span class="field__error">Please enter a valid email address.</span>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="ds-f-sel">Select (1px chevron)</label>
+                <select id="ds-f-sel">
+                  <option>Spain (EUR €)</option>
+                  <option>United Kingdom (GBP £)</option>
+                  <option>United States (USD $)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ds-f-dis">Disabled</label>
+                <input id="ds-f-dis" type="text" value="Locked studio address" disabled />
+              </div>
+            </div>
+            <label class="tll-check-label">
+              <input type="checkbox" class="tll-checkbox" checked />
+              <span>Checkbox 0px · Checked state</span>
+            </label>
+            <div style="margin-top: 8px; border-top: 1px solid var(--tll-divider);">
+              <label class="radio-card"><span><input type="radio" class="tll-radio" name="ds-rad" checked /><span>Tracked Courier (EU, UK &amp; US)</span></span><strong>€12</strong></label>
+              <label class="radio-card"><span><input type="radio" class="tll-radio" name="ds-rad" /><span>Priority Express Courier</span></span><strong>€24</strong></label>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Сбор контактов, адреса доставки, способа оплаты и сообщений в Client Care.</td></tr>
+              <tr><th>Анатомия</th><td>Контейнер <code>.field</code> (лейбл + контрол + <code>.field__error</code>), <code>0px</code> чекбоксы и радио-строки <code>.radio-card</code>.</td></tr>
+              <tr><th>Размеры</th><td>Высота инпута/селекта ≥ 44 px, textarea 112 px, чекбокс/радио 16×16 px в строке ≥ 44–52 px.</td></tr>
+              <tr><th>Варианты</th><td>Text/Email, Custom Select (12px 1px шеврон), Textarea, Checkbox, Radio row.</td></tr>
+              <tr><th>Состояния</th><td>Default, Hover, Focus (граница 100% без двойного аутлайна), Filled, Selected, Error (<code>#9C4132</code>), Disabled (40%).</td></tr>
+              <tr><th>Правила</th><td>Никаких вложенных рамок внутри радио-карточек. Ошибка сбрасывается при начале ввода.</td></tr>
+              <tr><th>Desktop / Mobile</th><td><code>.form-grid-2</code> переходит в 1 колонку на <code>&lt;= 900px</code>; читаемость сохранена до 320px.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component 09: Buttons -->
+      <section id="c-buttons" class="ds-section">
+        <p class="ds-kicker">Компонент 09</p>
+        <h2 class="ds-h2">Buttons — 3-Tier Hierarchy</h2>
+        <div class="ds-comp-layout">
+          <div class="ds-surface--suede">
+            <span class="ds-tag">Primary / Secondary / Tertiary + Disabled</span>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">1. Primary</span>
+              <button type="button" class="tll-btn tll-btn--primary">Add to bag &mdash; €180</button>
+              <button type="button" class="tll-btn tll-btn--primary" disabled>Out of stock</button>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">2. Secondary</span>
+              <button type="button" class="tll-btn tll-btn--secondary">Size guide (cm)</button>
+              <button type="button" class="tll-btn tll-btn--secondary" disabled>Disabled</button>
+            </div>
+            <div class="ds-state-row">
+              <span class="ds-state-lbl">3. Tertiary</span>
+              <button type="button" class="tll-btn--tertiary">Shipping &amp; returns</button>
+              <button type="button" class="tll-btn--tertiary">Remove</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ds-spec-table">
+              <tr><th>Назначение</th><td>Разделение коммерческих (Primary), вспомогательных (Secondary) и ссылочных (Tertiary) действий.</td></tr>
+              <tr><th>Анатомия</th><td><code>.tll-btn--primary</code> (<code>#311711</code>), <code>.tll-btn--secondary</code> (контур 1px), <code>.tll-btn--tertiary</code> (подчёркнутый текст).</td></tr>
+              <tr><th>Размеры</th><td>Primary: 52 px (56 px на PDP); Secondary: 44 px; Tertiary: ≥ 44 px зона касания; радиус 0 px.</td></tr>
+              <tr><th>Варианты</th><td>Full-width (<code>.tll-btn--full</code>) и Inline. Кнопка Hero не входит и остаётся заблокированной.</td></tr>
+              <tr><th>Состояния</th><td>Default, Hover (<code>#5D3024</code> / мягкий тинт 5% / усиление линии), Focus (1px), Active, Disabled (36%).</td></tr>
+              <tr><th>Правила</th><td>На экране строго один Primary; не использовать верхний регистр для вспомогательных кнопок.</td></tr>
+              <tr><th>Desktop / Mobile</th><td>На mobile все 3 уровня сохраняют тач-зону ≥ 44 px, кнопка покупки растянута на 100% ширины.</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Approval Callout -->
+      <section id="approval" class="ds-approval-box">
+        <div>
+          <p class="ds-kicker">Раздел 6 &amp; 8 &middot; Статус утверждения</p>
+          <h2 class="ds-h2" style="margin-bottom: 6px;">Готово к согласованию с Сашей</h2>
+          <p style="margin: 0; color: var(--tll-ink-secondary); max-width: 720px; font-size: 14.5px;">
+            После утверждения этого визуального языка спецификация из <code>references/ui-components-spec-v1.md</code> будет официально перенесена в <code>DESIGN.md</code>, а принятые решения зафиксированы в <code>DECISIONS.md</code>.
+          </p>
+        </div>
+        <a href="./index.html#collection" class="tll-btn tll-btn--primary">Перейти к проверке сайта</a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-demo-acc] .acc-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.acc-item');
+          var open = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+
+      document.querySelectorAll('[data-demo-seg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var group = btn.parentElement;
+          group.querySelectorAll('[data-demo-seg]').forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-demo-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var strip = btn.parentElement;
+          strip.querySelectorAll('[data-demo-tab]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+
+      var sortBox = document.getElementById('demo-sort');
+      var sortTrig = document.getElementById('demo-sort-trig');
+      var sortLbl = document.getElementById('demo-sort-lbl');
+      if (sortBox && sortTrig && sortLbl) {
+        sortTrig.addEventListener('click', function () {
+          var open = sortBox.classList.toggle('is-open');
+          sortTrig.setAttribute('aria-expanded', String(open));
+        });
+        sortBox.querySelectorAll('[data-demo-sort]').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            sortLbl.textContent = opt.getAttribute('data-demo-sort');
+            sortBox.querySelectorAll('[data-demo-sort]').forEach(function (o) {
+              o.classList.toggle('is-selected', o === opt);
+            });
+            sortBox.classList.remove('is-open');
+            sortTrig.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var photos = [
+        '../assets/photos/card-clay-crochet-model-front.jpg',
+        '../assets/photos/card-clay-crochet-model-side.jpg'
+      ];
+      var gIdx = 0;
+      var gImg = document.getElementById('demo-gallery-img');
+      var gCnt = document.getElementById('demo-gal-cnt');
+      document.getElementById('demo-gal-prev')?.addEventListener('click', function () {
+        gIdx = (gIdx + photos.length - 1) % photos.length;
+        if (gImg) gImg.src = photos[gIdx];
+        if (gCnt) gCnt.textContent = (gIdx + 1) + ' / ' + photos.length;
+      });
+      document.getElementById('demo-gal-next')?.addEventListener('click', function () {
+        gIdx = (gIdx + 1) % photos.length;
+        if (gImg) gImg.src = photos[gIdx];
+        if (gCnt) gCnt.textContent = (gIdx + 1) + ' / ' + photos.length;
+      });
+
+      var qty = 1;
+      var qVal = document.getElementById('demo-qty-val');
+      document.getElementById('demo-qty-dec')?.addEventListener('click', function () {
+        if (qty > 1) qty -= 1;
+        if (qVal) qVal.textContent = String(qty);
+      });
+      document.getElementById('demo-qty-inc')?.addEventListener('click', function () {
+        qty += 1;
+        if (qVal) qVal.textContent = String(qty);
+      });
+    })();
+  </script>
+</body>
+</html>

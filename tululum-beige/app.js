@@ -43,10 +43,10 @@
       'nav.shop': 'Shop',
       'nav.about': 'About Us',
       'nav.bag': 'Bag',
-      'nav.shopByCat': 'Shop by Category',
+      'nav.shopByCat': 'Shop by category',
       'nav.collections': 'Collections',
       'nav.viewAll': 'View All',
-      'nav.comingSoon': 'Coming Soon',
+      'nav.comingSoon': 'Coming soon',
       'nav.account': 'Account',
       'nav.search': 'Search',
       'cat.Dresses': 'Dresses',
@@ -54,48 +54,48 @@
       'cat.Tops': 'Tops',
       'cat.Skirts': 'Skirts',
       'hero.cta': 'Shop the Collection',
-      'col.onModel': 'On Model',
-      'col.garmentOnly': 'Garment Only',
+      'col.onModel': 'On model',
+      'col.garmentOnly': 'Garment only',
       'col.filters': 'Filters',
       'col.piece': 'piece',
       'col.pieces': 'pieces',
       'sort.featured': 'Featured',
-      'sort.asc': 'Price: Low to High',
-      'sort.desc': 'Price: High to Low',
+      'sort.asc': 'Price: low to high',
+      'sort.desc': 'Price: high to low',
       'filter.category': 'Category',
       'filter.size': 'Size',
-      'filter.clear': 'Clear All',
-      'filter.show': 'Show',
+      'filter.clear': 'Clear all',
+      'filter.show': 'Show pieces',
       'pdp.color': 'Color',
       'pdp.size': 'Size',
-      'pdp.sizeGuide': 'Size Guide (cm)',
-      'pdp.sizeGuideShort': 'Size Guide',
-      'pdp.addToBag': 'Add to Bag',
-      'pdp.notifyMe': 'Notify Me',
+      'pdp.sizeGuide': 'Size guide (cm)',
+      'pdp.sizeGuideShort': 'Size guide',
+      'pdp.addToBag': 'Add to bag',
+      'pdp.notifyMe': 'Notify me',
       'pdp.inspect': 'Zoom 1×/2×/3×',
       'pdp.deliveryNote': 'Tracked EU, UK & US dispatch · Complimentary 30-day returns covered by TULULUM',
-      'pdp.shippingLink': 'Shipping & Returns',
-      'pdp.fabricCraft': 'Fabric & Craftsmanship',
-      'pdp.fitMeas': 'Fit & Measurements (cm)',
-      'pdp.care': 'Care Instructions',
-      'pdp.pairWith': 'Pair With',
-      'pdp.pairSub': 'Complete the Silhouette',
+      'pdp.shippingLink': 'Shipping & returns',
+      'pdp.fabricCraft': 'Fabric & craftsmanship',
+      'pdp.fitMeas': 'Fit & measurements (cm)',
+      'pdp.care': 'Care instructions',
+      'pdp.pairWith': 'Pair with',
+      'pdp.pairSub': 'Complete the silhouette',
       'bag.title': 'Shopping Bag',
       'bag.empty': 'Your shopping bag is currently empty.',
       'bag.explore': 'Explore Between Places SS27',
       'bag.subtotal': 'Subtotal',
       'bag.shippingNote': 'Shipping confirmed at checkout · Complimentary 30-day returns',
-      'bag.checkout': 'Proceed to Checkout',
-      'bag.viewFull': 'View Full Bag',
-      'bag.continue': 'Continue Exploring',
+      'bag.checkout': 'Proceed to checkout',
+      'bag.viewFull': 'View full bag',
+      'bag.continue': 'Continue exploring',
       'bag.remove': 'Remove',
       'checkout.title': 'Order Checkout',
-      'checkout.backBag': 'Back to Bag',
-      'checkout.step1': '1. Contact & Shipping Address',
-      'checkout.step2': '2. Delivery Method',
+      'checkout.backBag': 'Back to bag',
+      'checkout.step1': '1. Contact & shipping address',
+      'checkout.step2': '2. Delivery method',
       'checkout.step3': '3. Payment',
-      'checkout.summary': 'Order Summary',
-      'checkout.complete': 'Complete Order',
+      'checkout.summary': 'Order summary',
+      'checkout.complete': 'Complete order',
       'checkout.simFail': 'Simulate payment decline',
       'about.title': 'Not a Woman in Boho — A Woman With Bohemian Spirit',
       'about.lead': 'Designed in Europe and crafted in small batches in Istanbul: washed European flax, silk chiffon, and tonal needlework built for calm everyday movement.',
@@ -108,13 +108,13 @@
       'care.faq': 'FAQ',
       'legal.title': 'Legal',
       'legal.heading': 'Legal Information',
-      'legal.privacy': 'Privacy Policy',
-      'legal.terms': 'Terms of Use',
-      'legal.cookies': 'Cookie Policy',
+      'legal.privacy': 'Privacy policy',
+      'legal.terms': 'Terms of use',
+      'legal.cookies': 'Cookie policy',
       'search.title': 'Search Between Places SS27',
       'search.label': 'Search dresses, trousers, tops, skirts, or fabrics',
       'locale.title': 'Country, Language & Currency',
-      'locale.countryLabel': 'Shipping Country / Region',
+      'locale.countryLabel': 'Shipping country / region',
       'locale.langLabel': 'Language',
       'locale.currLabel': 'Currency',
       'account.title': 'Customer Account'
@@ -122,61 +122,61 @@
     es: {
       'nav.home': 'Inicio',
       'nav.shop': 'Tienda',
-      'nav.about': 'Sobre Nosotros',
+      'nav.about': 'Sobre nosotros',
       'nav.bag': 'Bolsa',
-      'nav.shopByCat': 'Por Categoría',
+      'nav.shopByCat': 'Por categoría',
       'nav.collections': 'Colecciones',
-      'nav.viewAll': 'Ver Todo',
+      'nav.viewAll': 'View All',
       'nav.comingSoon': 'Próximamente',
       'nav.account': 'Cuenta',
       'nav.search': 'Buscar',
       'cat.Dresses': 'Vestidos',
       'cat.Pants': 'Pantalones',
-      'cat.Tops': 'Tops y Camisas',
+      'cat.Tops': 'Tops y camisas',
       'cat.Skirts': 'Faldas',
-      'hero.cta': 'Ver la Colección',
-      'col.onModel': 'En Modelo',
-      'col.garmentOnly': 'Solo Prenda',
+      'hero.cta': 'Shop the Collection',
+      'col.onModel': 'En modelo',
+      'col.garmentOnly': 'Solo prenda',
       'col.filters': 'Filtros',
       'col.piece': 'prenda',
       'col.pieces': 'prendas',
       'sort.featured': 'Destacados',
-      'sort.asc': 'Precio: Menor a Mayor',
-      'sort.desc': 'Precio: Mayor a Menor',
+      'sort.asc': 'Precio: menor a mayor',
+      'sort.desc': 'Precio: mayor a menor',
       'filter.category': 'Categoría',
       'filter.size': 'Talla',
-      'filter.clear': 'Limpiar Todo',
+      'filter.clear': 'Limpiar todo',
       'filter.show': 'Mostrar',
       'pdp.color': 'Color',
       'pdp.size': 'Talla',
-      'pdp.sizeGuide': 'Guía de Tallas (cm)',
-      'pdp.sizeGuideShort': 'Guía de Tallas',
-      'pdp.addToBag': 'Añadir a la Bolsa',
+      'pdp.sizeGuide': 'Guía de tallas (cm)',
+      'pdp.sizeGuideShort': 'Guía de tallas',
+      'pdp.addToBag': 'Añadir a la bolsa',
       'pdp.notifyMe': 'Avisarme',
-      'pdp.inspect': 'Ver Tejido 1×/2×/3×',
+      'pdp.inspect': 'Zoom 1×/2×/3×',
       'pdp.deliveryNote': 'Envío con seguimiento a UE, UK y EE. UU. · Devoluciones gratuitas 30 días',
-      'pdp.shippingLink': 'Envíos y Devoluciones',
-      'pdp.fabricCraft': 'Tejido y Confección',
-      'pdp.fitMeas': 'Medidas y Corte (cm)',
-      'pdp.care': 'Cuidado de la Prenda',
-      'pdp.pairWith': 'Combina Con',
-      'pdp.pairSub': 'Completa el Look',
-      'bag.title': 'Bolsa de Compra',
+      'pdp.shippingLink': 'Envíos y devoluciones',
+      'pdp.fabricCraft': 'Tejido y confección',
+      'pdp.fitMeas': 'Medidas y corte (cm)',
+      'pdp.care': 'Cuidado de la prenda',
+      'pdp.pairWith': 'Combina con',
+      'pdp.pairSub': 'Completa el look',
+      'bag.title': 'Bolsa de compra',
       'bag.empty': 'Tu bolsa está vacía en este momento.',
       'bag.explore': 'Explorar Between Places SS27',
       'bag.subtotal': 'Subtotal',
       'bag.shippingNote': 'Envío calculado al finalizar · Devoluciones gratuitas',
-      'bag.checkout': 'Finalizar Compra',
-      'bag.viewFull': 'Ver Bolsa Completa',
-      'bag.continue': 'Seguir Explorando',
+      'bag.checkout': 'Finalizar compra',
+      'bag.viewFull': 'Ver bolsa completa',
+      'bag.continue': 'Seguir explorando',
       'bag.remove': 'Eliminar',
-      'checkout.title': 'Finalizar Pedido',
-      'checkout.backBag': 'Volver a la Bolsa',
-      'checkout.step1': '1. Contacto y Dirección',
-      'checkout.step2': '2. Método de Envío',
+      'checkout.title': 'Finalizar pedido',
+      'checkout.backBag': 'Volver a la bolsa',
+      'checkout.step1': '1. Contacto y dirección',
+      'checkout.step2': '2. Método de envío',
       'checkout.step3': '3. Pago',
-      'checkout.summary': 'Resumen del Pedido',
-      'checkout.complete': 'Completar Pedido',
+      'checkout.summary': 'Resumen del pedido',
+      'checkout.complete': 'Completar pedido',
       'checkout.simFail': 'Simular rechazo de pago',
       'about.title': 'No Una Mujer en Boho — Una Mujer Con Espíritu Bohemio',
       'about.lead': 'Diseñado en Europa y confeccionado en pequeñas series en Estambul: lino europeo lavado, gasa de seda y bordado artesanal.',
@@ -186,19 +186,19 @@
       'care.contact': 'Contacto',
       'care.shipping': 'Envíos',
       'care.returns': 'Devoluciones',
-      'care.faq': 'Preguntas Frecuentes',
+      'care.faq': 'Preguntas frecuentes',
       'legal.title': 'Legal',
-      'legal.heading': 'Información Legal',
-      'legal.privacy': 'Política de Privacidad',
-      'legal.terms': 'Términos de Uso',
-      'legal.cookies': 'Política de Cookies',
+      'legal.heading': 'Información legal',
+      'legal.privacy': 'Política de privacidad',
+      'legal.terms': 'Términos de uso',
+      'legal.cookies': 'Política de cookies',
       'search.title': 'Buscar en Between Places SS27',
       'search.label': 'Buscar vestidos, pantalones, tops, faldas o tejidos',
       'locale.title': 'País, Idioma y Moneda',
-      'locale.countryLabel': 'País / Región de Envío',
+      'locale.countryLabel': 'País / región de envío',
       'locale.langLabel': 'Idioma',
       'locale.currLabel': 'Moneda',
-      'account.title': 'Cuenta de Cliente'
+      'account.title': 'Cuenta de cliente'
     },
     ru: {
       'nav.home': 'Главная',
@@ -234,7 +234,7 @@
       'pdp.sizeGuideShort': 'Размеры',
       'pdp.addToBag': 'Добавить в корзину',
       'pdp.notifyMe': 'Уведомить',
-      'pdp.inspect': 'Фактура ткани 1×/2×/3×',
+      'pdp.inspect': 'Фактура 1×/2×/3×',
       'pdp.deliveryNote': 'Доставка с отслеживанием ЕС, UK и США · Бесплатный возврат за счёт TULULUM',
       'pdp.shippingLink': 'Доставка и возврат',
       'pdp.fabricCraft': 'Ткань и отделка',
@@ -425,6 +425,8 @@
   var shopDropdown = document.getElementById('shop-dropdown');
   var closeTimer = null;
 
+  var shopHoverOpenedAt = 0;
+
   function openShopDropdown() {
     if (!shopDropdown || !shopTrigger) return;
     clearTimeout(closeTimer);
@@ -449,10 +451,13 @@
     shopTrigger.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      if (shopDropdown.classList.contains('is-open')) closeShopDropdown();
+      if (shopDropdown.classList.contains('is-open') && (Date.now() - shopHoverOpenedAt > 350)) closeShopDropdown();
       else openShopDropdown();
     });
-    shopTrigger.addEventListener('mouseenter', openShopDropdown);
+    shopTrigger.addEventListener('mouseenter', function () {
+      if (!shopDropdown.classList.contains('is-open')) shopHoverOpenedAt = Date.now();
+      openShopDropdown();
+    });
     shopTrigger.addEventListener('mouseleave', scheduleCloseShop);
     shopDropdown.addEventListener('mouseenter', openShopDropdown);
     shopDropdown.addEventListener('mouseleave', scheduleCloseShop);
@@ -617,6 +622,7 @@
       countrySel.value = state.country;
     }
     applyI18nToDom();
+    if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
   }
 
   function refreshActiveViewsAfterLocale() {
@@ -787,9 +793,9 @@
             '<a href="#product/' + esc(sku.id) + '" class="bag-item__title" data-close-bag-nav>' + esc(sku.name) + '</a>' +
             '<div class="bag-item__meta">' + esc(item.colorName) + ' &middot; ' + esc(t('pdp.size')) + ' ' + esc(item.size) + '</div>' +
             '<div class="bag-qty">' +
-              '<button type="button" data-bag-dec="' + idx + '" aria-label="Decrease quantity">&minus;</button>' +
+              '<button type="button" data-bag-dec="' + idx + '" aria-label="Decrease quantity"><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10" stroke="currentColor" stroke-width="1"/></svg></button>' +
               '<span>' + item.qty + '</span>' +
-              '<button type="button" data-bag-inc="' + idx + '" aria-label="Increase quantity">+</button>' +
+              '<button type="button" data-bag-inc="' + idx + '" aria-label="Increase quantity"><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1"/></svg></button>' +
             '</div>' +
           '</div>' +
           '<div class="bag-item__right">' +
@@ -844,7 +850,7 @@
         '<span>' + esc(t('bag.subtotal')) + '</span>' +
         '<strong>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</strong>' +
       '</div>' +
-      '<p style="margin:4px 0 16px; font-size:13px; color:var(--ink-muted);">' + esc(t('bag.shippingNote')) + '</p>' +
+      '<p style="margin:4px 0 16px; font-size:13.5px; color:var(--ink-muted);">' + esc(t('bag.shippingNote')) + '</p>' +
       '<div style="display:flex; flex-direction:column; gap:10px;">' +
         '<a href="#checkout" class="btn-square btn-buy-primary btn-square--full" data-close-bag-nav>' + esc(t('bag.checkout')) + '</a>' +
         '<a href="#bag" class="btn-square btn-square--outline btn-square--full" data-close-bag-nav>' + esc(t('bag.viewFull')) + '</a>' +
@@ -864,10 +870,13 @@
     catWrap.innerHTML = CATEGORY_DEFS.map(function (c) {
       var cnt = getFilteredSkus(c.key, state.filters.sizes).length;
       var active = state.filters.category === c.key ? ' is-active' : '';
+      var check = active
+        ? '<svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1"/></svg>'
+        : '';
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
           '<span>' + esc(t(c.labelKey)) + '</span>' +
-          '<span>(' + cnt + ')</span>' +
+          '<span style="display:inline-flex;align-items:center;gap:8px;"><span>(' + cnt + ')</span>' + check + '</span>' +
         '</button>'
       );
     }).join('');
@@ -950,8 +959,12 @@
         '<div class="product-card__media" data-open-pdp="' + esc(sku.id) + '">' +
           '<img class="product-card__img" src="' + esc(currentSlide.src) + '" alt="' + esc(sku.name) + '" loading="lazy" />' +
           (gallery.length > 1
-            ? '<button type="button" class="product-card__arrow product-card__arrow--prev" data-slide-step="-1" data-sku="' + esc(sku.id) + '" aria-label="Previous photo">&lsaquo;</button>' +
-              '<button type="button" class="product-card__arrow product-card__arrow--next" data-slide-step="1" data-sku="' + esc(sku.id) + '" aria-label="Next photo">&rsaquo;</button>'
+            ? '<button type="button" class="product-card__arrow product-card__arrow--prev" data-slide-step="-1" data-sku="' + esc(sku.id) + '" aria-label="Previous photo">' +
+                '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 3L5.5 8L10.5 13" stroke="currentColor" stroke-width="1"/></svg>' +
+              '</button>' +
+              '<button type="button" class="product-card__arrow product-card__arrow--next" data-slide-step="1" data-sku="' + esc(sku.id) + '" aria-label="Next photo">' +
+                '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3L10.5 8L5.5 13" stroke="currentColor" stroke-width="1"/></svg>' +
+              '</button>'
             : '') +
           '<div class="product-card__quickbar" aria-label="Quick Add Size">' + quickSizesHtml + '</div>' +
         '</div>' +
@@ -965,12 +978,44 @@
     );
   }
 
+  function stepCardSlide(gridEl, skuId, step) {
+    var sku = getSkuById(skuId);
+    if (!sku) return;
+    var gal = DATA.getCardGalleryForColor(sku, cardColors[skuId] || sku.colorway);
+    if (gal.length < 2) return;
+    var cur = cardSlideIdx[skuId] || 0;
+    cardSlideIdx[skuId] = (cur + step + gal.length) % gal.length;
+    var img = gridEl.querySelector('[data-sku-card="' + skuId + '"] .product-card__img');
+    if (img) img.src = gal[cardSlideIdx[skuId]].src;
+  }
+
   function wireCardGridEvents(gridEl) {
     if (!gridEl) return;
 
     gridEl.querySelectorAll('[data-open-pdp]').forEach(function (media) {
+      var startX = 0;
+      var startY = 0;
+      var swiped = false;
+      media.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        swiped = false;
+      }, { passive: true });
+      media.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+          swiped = true;
+          stepCardSlide(gridEl, media.getAttribute('data-open-pdp'), dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
       media.addEventListener('click', function (e) {
-        if (e.target.closest('[data-slide-step]') || e.target.closest('[data-quick-add]')) return;
+        if (swiped || e.target.closest('[data-slide-step]') || e.target.closest('[data-quick-add]')) {
+          swiped = false;
+          return;
+        }
         window.location.hash = '#product/' + media.getAttribute('data-open-pdp');
       });
     });
@@ -978,16 +1023,7 @@
     gridEl.querySelectorAll('[data-slide-step]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
-        var id = btn.getAttribute('data-sku');
-        var step = Number(btn.getAttribute('data-slide-step'));
-        var sku = getSkuById(id);
-        if (!sku) return;
-        var gal = DATA.getCardGalleryForColor(sku, cardColors[id] || sku.colorway);
-        if (gal.length < 2) return;
-        var cur = cardSlideIdx[id] || 0;
-        cardSlideIdx[id] = (cur + step + gal.length) % gal.length;
-        var img = gridEl.querySelector('[data-sku-card="' + id + '"] .product-card__img');
-        if (img) img.src = gal[cardSlideIdx[id]].src;
+        stepCardSlide(gridEl, btn.getAttribute('data-sku'), Number(btn.getAttribute('data-slide-step')));
       });
     });
 
@@ -997,6 +1033,26 @@
         addToBag(btn.getAttribute('data-quick-add'), btn.getAttribute('data-size'), cardColors[btn.getAttribute('data-quick-add')]);
       });
     });
+  }
+
+  function syncSortDropdownUi() {
+    var wrap = document.getElementById('sort-dropdown');
+    var labelEl = document.getElementById('sort-dropdown-label');
+    var hiddenSel = document.getElementById('collection-sort');
+    var keyMap = { featured: 'sort.featured', 'price-asc': 'sort.asc', 'price-desc': 'sort.desc' };
+    var activeKey = keyMap[state.sort] || 'sort.featured';
+    if (labelEl) {
+      labelEl.setAttribute('data-i18n', activeKey);
+      labelEl.textContent = t(activeKey);
+    }
+    if (hiddenSel) hiddenSel.value = state.sort;
+    if (wrap) {
+      wrap.querySelectorAll('[data-sort-value]').forEach(function (opt) {
+        var sel = opt.getAttribute('data-sort-value') === state.sort;
+        opt.classList.toggle('is-selected', sel);
+        opt.setAttribute('aria-selected', String(sel));
+      });
+    }
   }
 
   function renderCollection() {
@@ -1021,7 +1077,7 @@
     var activeCount = (cat !== 'all' ? 1 : 0) + state.filters.sizes.length;
     if (badgeEl) {
       badgeEl.hidden = activeCount === 0;
-      badgeEl.textContent = String(activeCount);
+      badgeEl.textContent = '(' + activeCount + ')';
     }
 
     if (chipsEl) {
@@ -1030,14 +1086,15 @@
         chipsEl.innerHTML = '';
       } else {
         chipsEl.hidden = false;
+        var closeSvg = '<svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1"/></svg>';
         var chips = '';
         if (cat !== 'all') {
-          chips += '<button type="button" class="filter-chip" data-clear-cat>' + esc(t('filter.category')) + ': ' + esc(catLabel) + ' &times;</button>';
+          chips += '<button type="button" class="filter-chip" data-clear-cat><span>' + esc(t('filter.category')) + ': ' + esc(catLabel) + '</span>' + closeSvg + '</button>';
         }
         state.filters.sizes.forEach(function (sz) {
-          chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '">' + esc(t('filter.size')) + ': ' + esc(sz) + ' &times;</button>';
+          chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '"><span>' + esc(t('filter.size')) + ': ' + esc(sz) + '</span>' + closeSvg + '</button>';
         });
-        chips += '<button type="button" class="link-underlined" id="chips-reset-all" style="font-size:12px;">' + esc(t('filter.clear')) + '</button>';
+        chips += '<button type="button" class="link-underlined" id="chips-reset-all">' + esc(t('filter.clear')) + '</button>';
         chipsEl.innerHTML = chips;
 
         var clearCat = chipsEl.querySelector('[data-clear-cat]');
@@ -1082,8 +1139,7 @@
       b.setAttribute('aria-pressed', String(act));
     });
 
-    var sortSel = document.getElementById('collection-sort');
-    if (sortSel) sortSel.value = state.sort;
+    syncSortDropdownUi();
 
     if (!items.length) {
       grid.innerHTML =
@@ -1124,7 +1180,38 @@
     });
   });
 
+  var sortWrap = document.getElementById('sort-dropdown');
+  var sortTrigger = document.getElementById('sort-dropdown-trigger');
   var sortSelect = document.getElementById('collection-sort');
+  function closeSortDropdown() {
+    if (!sortWrap || !sortTrigger) return;
+    sortWrap.classList.remove('is-open');
+    sortTrigger.setAttribute('aria-expanded', 'false');
+  }
+  if (sortWrap && sortTrigger) {
+    sortTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = sortWrap.classList.toggle('is-open');
+      sortTrigger.setAttribute('aria-expanded', String(open));
+    });
+    sortWrap.querySelectorAll('[data-sort-value]').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        state.sort = opt.getAttribute('data-sort-value') || 'featured';
+        saveState();
+        closeSortDropdown();
+        renderCollection();
+      });
+    });
+    sortWrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeSortDropdown();
+        sortTrigger.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#sort-dropdown')) closeSortDropdown();
+    });
+  }
   if (sortSelect) {
     sortSelect.addEventListener('change', function () {
       state.sort = sortSelect.value;
@@ -1134,7 +1221,7 @@
   }
 
   /* ========================================================================
-     VIEW 3: PRODUCT DETAIL PAGE (Photo-Dominant 65% + Strong Buy Button)
+     VIEW 3: PRODUCT DETAIL PAGE (Direct on Suede + Refined UI Components)
      ======================================================================== */
   function renderProductPage(skuId) {
     var wrap = document.getElementById('pdp-container');
@@ -1212,6 +1299,16 @@
         '</div>'
       : '';
 
+    var pdpNavArrows = gallery.length > 1
+      ? '<button type="button" id="pdp-prev-btn" class="pdp-gallery-arrow pdp-gallery-arrow--prev" data-pdp-step="-1" aria-label="Previous photo">' +
+          '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 3L5.5 8L10.5 13" stroke="currentColor" stroke-width="1"/></svg>' +
+        '</button>' +
+        '<button type="button" id="pdp-next-btn" class="pdp-gallery-arrow pdp-gallery-arrow--next" data-pdp-step="1" aria-label="Next photo">' +
+          '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3L10.5 8L5.5 13" stroke="currentColor" stroke-width="1"/></svg>' +
+        '</button>' +
+        '<span class="pdp-gallery-counter" aria-live="polite">' + (pdpState.slideIdx + 1) + ' / ' + gallery.length + '</span>'
+      : '';
+
     wrap.innerHTML =
       '<nav class="breadcrumbs" aria-label="Breadcrumbs">' +
         '<a href="#home">' + esc(t('nav.home')) + '</a><span>/</span>' +
@@ -1222,10 +1319,11 @@
 
       '<div class="pdp-layout">' +
         '<div class="pdp-gallery">' +
-          '<div class="pdp-main-frame">' +
+          '<div class="pdp-main-frame" id="pdp-main-frame">' +
             '<img id="pdp-main-img" class="pdp-main-img" src="' + esc(mainSlide.src) + '" alt="' + esc(sku.name) + '" />' +
+            pdpNavArrows +
             '<button type="button" id="pdp-zoom-btn" class="pdp-zoom-trigger">' +
-              '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.25"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.25"/></svg>' +
+              '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1"/><path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1"/></svg>' +
               '<span>' + esc(t('pdp.inspect')) + '</span>' +
             '</button>' +
           '</div>' +
@@ -1258,7 +1356,7 @@
           (isOutSelected
             ? '<form id="pdp-notify-form" class="pdp-notify-box">' +
                 '<input id="pdp-notify-email" type="email" required placeholder="Email (' + esc(pdpState.size) + ')" />' +
-                '<button type="submit" class="btn-square btn-buy-primary" style="min-height:48px;padding:0 18px;">' + esc(t('pdp.notifyMe')) + '</button>' +
+                '<button type="submit" class="btn-square btn-buy-primary" style="min-height:44px;padding:0 18px;">' + esc(t('pdp.notifyMe')) + '</button>' +
               '</form>'
             : '<button type="button" id="pdp-add-btn" class="btn-square btn-buy-primary btn-square--full">' + esc(t('pdp.addToBag')) + ' &mdash; ' + esc(DATA.formatPrice(sku, state.currency)) + '</button>') +
 
@@ -1269,23 +1367,23 @@
 
           '<div class="acc-group">' +
             '<div class="acc-item is-open" data-acc>' +
-              '<button type="button" class="acc-trigger" aria-expanded="true"><span>' + esc(t('pdp.fabricCraft')) + '</span><span>&minus;</span></button>' +
-              '<div class="acc-panel">' +
+              '<button type="button" class="acc-trigger" aria-expanded="true"><span>' + esc(t('pdp.fabricCraft')) + '</span><span class="tll-acc-icon" aria-hidden="true"></span></button>' +
+              '<div class="acc-panel"><div class="acc-panel__inner">' +
                 '<p style="margin:0 0 6px;"><strong>' + esc(sku.fabricComposition) + '</strong></p>' +
                 '<p class="pdp-fabric-weight">' + esc(sku.fabricWeight) + '</p>' +
                 '<ul>' + (sku.craftDetails || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
-              '</div>' +
+              '</div></div>' +
             '</div>' +
             '<div class="acc-item" data-acc>' +
-              '<button type="button" class="acc-trigger" aria-expanded="false"><span>' + esc(t('pdp.fitMeas')) + '</span><span>+</span></button>' +
-              '<div class="acc-panel">' +
+              '<button type="button" class="acc-trigger" aria-expanded="false"><span>' + esc(t('pdp.fitMeas')) + '</span><span class="tll-acc-icon" aria-hidden="true"></span></button>' +
+              '<div class="acc-panel"><div class="acc-panel__inner">' +
                 '<p style="margin:0 0 10px;">' + esc(sku.modelInfo) + '</p>' +
-                '<table class="data-table"><tbody>' + measRows + '</tbody></table>' +
-              '</div>' +
+                '<div class="table-scroll"><table class="data-table"><tbody>' + measRows + '</tbody></table></div>' +
+              '</div></div>' +
             '</div>' +
             '<div class="acc-item" data-acc>' +
-              '<button type="button" class="acc-trigger" aria-expanded="false"><span>' + esc(t('pdp.care')) + '</span><span>+</span></button>' +
-              '<div class="acc-panel">' + esc(sku.careInstructions) + '</div>' +
+              '<button type="button" class="acc-trigger" aria-expanded="false"><span>' + esc(t('pdp.care')) + '</span><span class="tll-acc-icon" aria-hidden="true"></span></button>' +
+              '<div class="acc-panel"><div class="acc-panel__inner">' + esc(sku.careInstructions) + '</div></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1298,6 +1396,35 @@
         state.filters.category = catCrumb.getAttribute('data-pdp-cat-crumb');
         saveState();
       });
+    }
+
+    wrap.querySelectorAll('[data-pdp-step]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var step = Number(btn.getAttribute('data-pdp-step'));
+        pdpState.slideIdx = (pdpState.slideIdx + step + gallery.length) % gallery.length;
+        renderProductPage(sku.id);
+      });
+    });
+
+    var mainFrameEl = document.getElementById('pdp-main-frame');
+    if (mainFrameEl && gallery.length > 1) {
+      var pTouchX = 0;
+      var pTouchY = 0;
+      mainFrameEl.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        pTouchX = e.touches[0].clientX;
+        pTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      mainFrameEl.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - pTouchX;
+        var dy = e.changedTouches[0].clientY - pTouchY;
+        if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+          var step = dx < 0 ? 1 : -1;
+          pdpState.slideIdx = (pdpState.slideIdx + step + gallery.length) % gallery.length;
+          renderProductPage(sku.id);
+        }
+      }, { passive: true });
     }
 
     wrap.querySelectorAll('[data-pdp-thumb], [data-pdp-shot]').forEach(function (btn) {
@@ -1393,6 +1520,18 @@
     wireBagItemEvents(wrap);
   }
 
+  function setFieldError(inputEl, message) {
+    if (!inputEl) return;
+    var field = inputEl.closest('.field');
+    if (field) {
+      field.classList.toggle('is-error', Boolean(message));
+      var errEl = field.querySelector('.field__error');
+      if (errEl) errEl.textContent = message || '';
+    }
+    if (message) inputEl.setAttribute('aria-invalid', 'true');
+    else inputEl.removeAttribute('aria-invalid');
+  }
+
   function renderCheckout() {
     var wrap = document.getElementById('checkout-container');
     if (!wrap) return;
@@ -1430,38 +1569,39 @@
           '<div class="checkout-step">' +
             '<h2 class="checkout-step__title">' + esc(t('checkout.step1')) + '</h2>' +
             '<div class="form-grid-2">' +
-              '<div class="field"><label for="co-email">Email</label><input id="co-email" type="email" required value="' + esc(state.account.email) + '" /></div>' +
-              '<div class="field"><label for="co-name">Full Name</label><input id="co-name" type="text" required value="' + esc(state.account.name) + '" /></div>' +
+              '<div class="field"><label for="co-email">Email</label><input id="co-email" type="email" required value="' + esc(state.account.email) + '" /><span class="field__error" aria-live="polite"></span></div>' +
+              '<div class="field"><label for="co-name">Full name</label><input id="co-name" type="text" required value="' + esc(state.account.name) + '" /><span class="field__error" aria-live="polite"></span></div>' +
             '</div>' +
             '<div class="form-grid-2">' +
-              '<div class="field"><label for="co-country">Country / Region</label><select id="co-country">' + countryOptions + '</select></div>' +
-              '<div class="field"><label for="co-city">City</label><input id="co-city" type="text" required value="Madrid" /></div>' +
+              '<div class="field"><label for="co-country">Country / region</label><select id="co-country">' + countryOptions + '</select></div>' +
+              '<div class="field"><label for="co-city">City</label><input id="co-city" type="text" required value="Madrid" /><span class="field__error" aria-live="polite"></span></div>' +
             '</div>' +
-            '<div class="field" style="margin-bottom:0;"><label for="co-address">Street Address &amp; Postal Code</label><input id="co-address" type="text" required value="Calle de Claudio Coello 48, 28001" /></div>' +
+            '<div class="field" style="margin-bottom:8px;"><label for="co-address">Street address &amp; postal code</label><input id="co-address" type="text" required value="Calle de Claudio Coello 48, 28001" /><span class="field__error" aria-live="polite"></span></div>' +
+            '<label class="tll-check-label"><input type="checkbox" class="tll-checkbox" id="co-dispatch-optin" checked /><span>Send tracked dispatch notifications &amp; seasonal atelier notes</span></label>' +
           '</div>' +
 
           '<div class="checkout-step">' +
             '<h2 class="checkout-step__title">' + esc(t('checkout.step2')) + '</h2>' +
-            '<label class="radio-card"><span><input type="radio" name="co-delivery" value="standard" checked /> Tracked Courier (EU, UK &amp; US)</span><strong>' + esc(DATA.formatAmount(12, state.currency)) + '</strong></label>' +
-            '<label class="radio-card" style="margin-bottom:0;"><span><input type="radio" name="co-delivery" value="express" /> Priority Express Courier</span><strong>' + esc(DATA.formatAmount(24, state.currency)) + '</strong></label>' +
+            '<label class="radio-card"><span><input type="radio" class="tll-radio" name="co-delivery" value="standard" checked /><span>Tracked Courier (EU, UK &amp; US)</span></span><strong>' + esc(DATA.formatAmount(12, state.currency)) + '</strong></label>' +
+            '<label class="radio-card"><span><input type="radio" class="tll-radio" name="co-delivery" value="express" /><span>Priority Express Courier</span></span><strong>' + esc(DATA.formatAmount(24, state.currency)) + '</strong></label>' +
           '</div>' +
 
           '<div class="checkout-step">' +
             '<h2 class="checkout-step__title">' + esc(t('checkout.step3')) + '</h2>' +
-            '<label class="radio-card"><span><input type="radio" name="co-payment" value="card" checked /> Card / Apple Pay / Shop Pay</span><span>Encrypted</span></label>' +
-            '<label class="radio-card" style="margin-bottom:0;"><span><input type="radio" name="co-payment" value="klarna" /> EU Instant Transfer / Klarna</span><span>Available</span></label>' +
+            '<label class="radio-card"><span><input type="radio" class="tll-radio" name="co-payment" value="card" checked /><span>Card / Apple Pay / Shop Pay</span></span><span>Encrypted</span></label>' +
+            '<label class="radio-card"><span><input type="radio" class="tll-radio" name="co-payment" value="klarna" /><span>EU Instant Transfer / Klarna</span></span><span>Available</span></label>' +
           '</div>' +
         '</div>' +
 
         '<aside class="summary-box">' +
           '<h2 class="checkout-step__title">' + esc(t('checkout.summary')) + '</h2>' +
           summaryItems +
-          '<div class="summary-row" style="border-top:1px solid var(--hairline);margin-top:8px;padding-top:12px;"><span>' + esc(t('bag.subtotal')) + '</span><span>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</span></div>' +
+          '<div class="summary-row" style="border-top:1px solid var(--tll-divider);margin-top:8px;padding-top:12px;"><span>' + esc(t('bag.subtotal')) + '</span><span>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</span></div>' +
           '<div class="summary-row"><span>' + esc(t('care.shipping')) + '</span><span id="co-ship-label">' + esc(DATA.formatAmount(12, state.currency)) + '</span></div>' +
           '<div class="summary-row summary-row--total"><span>Total</span><span id="co-total-label">' + esc(DATA.formatAmount(subtotalEur + 12, state.currency)) + '</span></div>' +
           '<button type="submit" class="btn-square btn-buy-primary btn-square--full" style="margin-top:20px;">' + esc(t('checkout.complete')) + '</button>' +
-          '<button type="button" id="co-sim-fail" class="checkout-sim-link">' + esc(t('checkout.simFail')) + '</button>' +
-          '<p style="margin:16px 0 0;font-size:13px;color:var(--ink-muted);">Complimentary 30-day returns covered by TULULUM.</p>' +
+          '<div style="text-align:center;"><button type="button" id="co-sim-fail" class="checkout-sim-link">' + esc(t('checkout.simFail')) + '</button></div>' +
+          '<p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-muted);">Complimentary 30-day returns covered by TULULUM.</p>' +
         '</aside>' +
       '</form>';
 
@@ -1481,6 +1621,11 @@
       });
     }
 
+    ['co-email', 'co-name', 'co-city', 'co-address'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', function () { setFieldError(el, ''); });
+    });
+
     function getShippingEur() {
       var checked = form.querySelector('input[name="co-delivery"]:checked');
       return checked && checked.value === 'express' ? 24 : 12;
@@ -1496,13 +1641,35 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var email = (document.getElementById('co-email').value || '').trim();
-      var name = (document.getElementById('co-name').value || '').trim();
+      var emailEl = document.getElementById('co-email');
+      var nameEl = document.getElementById('co-name');
+      var cityEl = document.getElementById('co-city');
+      var addrEl = document.getElementById('co-address');
+      var email = (emailEl.value || '').trim();
+      var name = (nameEl.value || '').trim();
       var country = document.getElementById('co-country').value;
-      var city = (document.getElementById('co-city').value || '').trim();
-      var address = (document.getElementById('co-address').value || '').trim();
-      if (email.indexOf('@') === -1 || name.length < 2) {
-        showToast('Please enter valid email and full name.');
+      var city = (cityEl.value || '').trim();
+      var address = (addrEl.value || '').trim();
+      var hasError = false;
+      if (email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+        setFieldError(emailEl, 'Please enter a valid email address.');
+        hasError = true;
+      } else setFieldError(emailEl, '');
+      if (name.length < 2) {
+        setFieldError(nameEl, 'Please enter your full name.');
+        hasError = true;
+      } else setFieldError(nameEl, '');
+      if (city.length < 2) {
+        setFieldError(cityEl, 'Please enter a city.');
+        hasError = true;
+      } else setFieldError(cityEl, '');
+      if (address.length < 4) {
+        setFieldError(addrEl, 'Please enter your street address.');
+        hasError = true;
+      } else setFieldError(addrEl, '');
+
+      if (hasError) {
+        showToast('Please check highlighted checkout fields.');
         return;
       }
       var shipEur = getShippingEur();
@@ -1714,8 +1881,6 @@
       btn.addEventListener('click', function () {
         var open = acc.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', String(open));
-        var icon = btn.querySelectorAll('span')[1];
-        if (icon) icon.textContent = open ? '−' : '+';
       });
     });
   }
@@ -1739,9 +1904,36 @@
   var contactForm = document.getElementById('contact-care-form');
   var contactFeedback = document.getElementById('contact-care-feedback');
   if (contactForm && contactFeedback) {
+    ['care-name', 'care-email', 'care-msg'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', function () { setFieldError(el, ''); });
+    });
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      contactFeedback.textContent = 'Message received — our concierge team replies within 1 business day.';
+      var nameEl = document.getElementById('care-name');
+      var emailEl = document.getElementById('care-email');
+      var msgEl = document.getElementById('care-msg');
+      var nameVal = (nameEl && nameEl.value ? nameEl.value : '').trim();
+      var emailVal = (emailEl && emailEl.value ? emailEl.value : '').trim();
+      var msgVal = (msgEl && msgEl.value ? msgEl.value : '').trim();
+      var err = false;
+      if (nameVal.length < 2) {
+        setFieldError(nameEl, 'Please enter your name.');
+        err = true;
+      } else setFieldError(nameEl, '');
+      if (emailVal.indexOf('@') === -1 || emailVal.indexOf('.') === -1) {
+        setFieldError(emailEl, 'Please enter a valid email address.');
+        err = true;
+      } else setFieldError(emailEl, '');
+      if (msgVal.length < 5) {
+        setFieldError(msgEl, 'Please write a short message.');
+        err = true;
+      } else setFieldError(msgEl, '');
+      if (err) {
+        contactFeedback.textContent = '';
+        return;
+      }
+      contactFeedback.textContent = 'Message received — our client care team will reply to ' + emailVal + '.';
       contactForm.reset();
     });
   }
@@ -1769,7 +1961,9 @@
 
   function setCareTab(tabKey) {
     document.querySelectorAll('[data-care-tab]').forEach(function (tEl) {
-      tEl.classList.toggle('is-active', tEl.getAttribute('data-care-tab') === tabKey);
+      var act = tEl.getAttribute('data-care-tab') === tabKey;
+      tEl.classList.toggle('is-active', act);
+      tEl.setAttribute('aria-selected', String(act));
     });
     document.querySelectorAll('[data-care-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-care-panel') !== tabKey;
@@ -1778,7 +1972,9 @@
 
   function setLegalTab(tabKey) {
     document.querySelectorAll('[data-legal-tab]').forEach(function (tEl) {
-      tEl.classList.toggle('is-active', tEl.getAttribute('data-legal-tab') === tabKey);
+      var act = tEl.getAttribute('data-legal-tab') === tabKey;
+      tEl.classList.toggle('is-active', act);
+      tEl.setAttribute('aria-selected', String(act));
     });
     document.querySelectorAll('[data-legal-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-legal-panel') !== tabKey;
@@ -1805,7 +2001,7 @@
     } else if (base === 'product') {
       renderProductPage(parts[1] || DATA.skus[0].id);
       showView('view-product');
-    } else if (base === 'bag') {
+    } else if (base === 'bag' || base === 'cart') {
       renderBagPage();
       showView('view-bag');
     } else if (base === 'checkout') {
@@ -1818,6 +2014,9 @@
       showView('view-payment-failed');
     } else if (base === 'about') {
       showView('view-about');
+    } else if (base === 'shipping-returns') {
+      setCareTab('shipping');
+      showView('view-client-care');
     } else if (base === 'contact' || base === 'shipping' || base === 'returns' || base === 'faq') {
       setCareTab(base);
       showView('view-client-care');

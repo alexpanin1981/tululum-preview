@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   TULULUM — Reusable UI Components & Unified Design Tokens (Beige Suede)
+   - Brand Display Font: TULULUM Display (Hero Title & Footer Titles ONLY)
+   - In-Page Headings Font: Futura PT (300/400/500/600)
+   - Functional UI Font: Cygre Regular (400), 14–15px, 0.02em, Sentence case
+   - Zero pure black (#000 / #000000), zero corner rounding (0px), 1px hairlines
+   ========================================================================== */
+
+@font-face {
+  font-family: 'TULULUM Display';
+  src: url('./fonts/TULULUM-Display-V2-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TULULUM Display';
+  src: url('./fonts/TULULUM-Display-V2-Regular.woff2') format('woff2'),
+       url('./fonts/TULULUM-Display-V2-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Futura PT';
+  src: url('./fonts/FuturaCyrillicLight.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Futura PT';
+  src: url('./fonts/FuturaCyrillicBook.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Futura PT';
+  src: url('./fonts/FuturaCyrillicMedium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Futura PT';
+  src: url('./fonts/FuturaCyrillicDemi.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cygre';
+  src: url('./fonts/Cygre-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cygre';
+  src: url('./fonts/Cygre-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cygre';
+  src: url('./fonts/Cygre-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cygre';
+  src: url('./fonts/Cygre-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Typography Tokens */
+  --tll-font-ui: 'Cygre', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tll-font-heading: 'Futura PT', 'Cygre', -apple-system, sans-serif;
+  --tll-font-brand: 'TULULUM Display', Georgia, sans-serif;
+  --tll-weight-ui: 400;
+  --tll-weight-medium: 500;
+  --tll-text-sm: 14px;
+  --tll-text-base: 15px;
+  --tll-tracking-ui: 0.02em;
+
+  /* Color Tokens (Zero Pure Black) */
+  --tll-ink: #311711;
+  --tll-ink-soft: #44231B;
+  --tll-ink-secondary: rgba(49, 23, 17, 0.72);
+  --tll-ink-muted: rgba(49, 23, 17, 0.62);
+  --tll-ink-disabled: rgba(49, 23, 17, 0.36);
+  --tll-cta-bg: #311711;
+  --tll-cta-hover: #5D3024;
+  --tll-cta-text: #FFF9ED;
+  --tll-error: #9C4132;
+  --tll-suede-img: url('../assets/photos/suede/suede-beige.jpg');
+  --tll-suede-fallback: #DFC7A9;
+  --tll-surface-panel: #FAF6EE;
+  --tll-surface-bag: #F8F4EC;
+  --tll-surface-legal: #FAF8F5;
+  --tll-surface-dropdown: rgba(248, 241, 230, 0.98);
+  --tll-photo-mat: #F3ECE0;
+
+  /* Dividers & Hairlines (1px, 15-20% divider opacity) */
+  --tll-border-w: 1px;
+  --tll-divider: rgba(49, 23, 17, 0.17);
+  --tll-border-subtle: rgba(49, 23, 17, 0.20);
+  --tll-border-hover: rgba(49, 23, 17, 0.45);
+  --tll-border-strong: rgba(49, 23, 17, 0.60);
+  --tll-stitch: rgba(68, 35, 27, 0.34);
+
+  /* Component Sizing & Iconography */
+  --tll-icon-md: 16px;
+  --tll-icon-sm: 12px;
+  --tll-control-h: 44px;
+  --tll-accordion-h: 52px;
+  --tll-touch-min: 44px;
+
+  /* Spacing & Rhythm */
+  --tll-space-xs: 8px;
+  --tll-space-sm: 12px;
+  --tll-space-md: 16px;
+  --tll-space-component: 24px;
+  --tll-space-xl: 32px;
+
+  /* Geometry & Motion */
+  --tll-radius: 0px;
+  --tll-duration-fast: 200ms;
+  --tll-duration-base: 240ms;
+  --tll-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Backwards-Compatible Token Aliases for Page Shell */
+  --font-brand: var(--tll-font-brand);
+  --font-heading: var(--tll-font-heading);
+  --font-ui: var(--tll-font-ui);
+  --suede-img: var(--tll-suede-img);
+  --suede-fallback: var(--tll-suede-fallback);
+  --menu-bg: var(--tll-surface-dropdown);
+  --ink: var(--tll-ink-soft);
+  --ink-strong: var(--tll-ink);
+  --ink-muted: var(--tll-ink-secondary);
+  --ink-faint: var(--tll-ink-muted);
+  --stitch: var(--tll-stitch);
+  --hairline: var(--tll-divider);
+  --hairline-strong: var(--tll-border-hover);
+  --surface-veil: rgba(249, 241, 229, 0.42);
+  --surface-veil-strong: rgba(248, 242, 231, 0.86);
+  --surface-clean: var(--tll-surface-panel);
+  --surface-bag: var(--tll-surface-bag);
+  --surface-legal: var(--tll-surface-legal);
+  --photo-mat: var(--tll-photo-mat);
+  --cta-bg: var(--tll-cta-bg);
+  --cta-mid: #4A281F;
+  --cta-text: var(--tll-cta-text);
+  --cta-hover: var(--tll-cta-hover);
+  --danger-clay: var(--tll-error);
+  --logo-shadow: drop-shadow(0 2px 3px rgba(58, 30, 20, 0.28)) drop-shadow(0 1px 0 rgba(255, 245, 232, 0.38));
+  --deboss-groove: rgba(74, 42, 26, 0.36);
+  --deboss-shadow: rgba(48, 25, 14, 0.46);
+  --deboss-highlight: rgba(255, 244, 228, 0.52);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--tll-ink);
+  outline-offset: 2px;
+}
+
+/* Uniform 1px SVG Stroke Defaults */
+.tll-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.tll-icon--md {
+  width: var(--tll-icon-md);
+  height: var(--tll-icon-md);
+}
+
+.tll-icon--sm {
+  width: var(--tll-icon-sm);
+  height: var(--tll-icon-sm);
+}
+
+/* ==========================================================================
+   1. ACCORDION (.acc-group, .acc-item, .acc-trigger, .acc-panel)
+   - Zero top line on first item, 1px 17% bottom dividers, 52px clickable row,
+     12x12 1px plus->minus transform, smooth CSS grid height animation
+   ========================================================================== */
+.acc-group {
+  border-top: none;
+}
+
+.acc-item {
+  border-bottom: var(--tll-border-w) solid var(--tll-divider);
+}
+
+.acc-trigger {
+  width: 100%;
+  min-height: var(--tll-accordion-h);
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tll-space-md);
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-base);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink);
+  text-align: left;
+  background: transparent;
+  border: none;
+  transition: opacity var(--tll-duration-fast) var(--tll-ease);
+}
+
+.acc-trigger:hover:not(:disabled) {
+  opacity: 0.72;
+}
+
+.acc-trigger:disabled {
+  color: var(--tll-ink-disabled);
+  cursor: not-allowed;
+}
+
+.acc-trigger > span:last-child,
+.tll-acc-icon {
+  font-size: 0;
+  color: transparent;
+  position: relative;
+  display: inline-block;
+  width: var(--tll-icon-sm);
+  height: var(--tll-icon-sm);
+  flex-shrink: 0;
+}
+
+.acc-trigger > span:last-child::before,
+.acc-trigger > span:last-child::after,
+.tll-acc-icon::before,
+.tll-acc-icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--tll-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 220ms var(--tll-ease), opacity 200ms var(--tll-ease);
+}
+
+.acc-trigger:disabled > span:last-child::before,
+.acc-trigger:disabled > span:last-child::after,
+.acc-trigger:disabled .tll-acc-icon::before,
+.acc-trigger:disabled .tll-acc-icon::after {
+  background: var(--tll-ink-disabled);
+}
+
+.acc-trigger > span:last-child::before,
+.tll-acc-icon::before {
+  width: 12px;
+  height: 1px;
+}
+
+.acc-trigger > span:last-child::after,
+.tll-acc-icon::after {
+  width: 1px;
+  height: 12px;
+}
+
+.acc-item.is-open .acc-trigger > span:last-child::after,
+.acc-item.is-open .tll-acc-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+  opacity: 0;
+}
+
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--tll-duration-base) var(--tll-ease),
+              opacity var(--tll-duration-fast) ease;
+}
+
+.acc-item.is-open .acc-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.acc-panel__inner {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  line-height: 1.68;
+  color: var(--tll-ink);
+  transition: padding var(--tll-duration-base) var(--tll-ease);
+}
+
+.acc-item.is-open .acc-panel__inner {
+  padding: 2px 0 20px;
+}
+
+.acc-panel__inner ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.acc-panel__inner li + li {
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   2. GRID SWITCHER & LIGHT SEGMENT SWITCH (.cols-switch, .mode-switch)
+   - Borderless, zero background fills, Sentence case, active 1px underline
+   ========================================================================== */
+.cols-switch,
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  border: none;
+  background: transparent;
+}
+
+.cols-switch__btn,
+.mode-switch__btn {
+  position: relative;
+  min-height: var(--tll-control-h);
+  min-width: 24px;
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink-secondary);
+  background: transparent;
+  border: none;
+  transition: color 220ms var(--tll-ease);
+}
+
+.cols-switch__btn::after,
+.mode-switch__btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1px;
+  background: var(--tll-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--tll-ease);
+}
+
+.cols-switch__btn:hover:not(:disabled),
+.mode-switch__btn:hover:not(:disabled) {
+  color: var(--tll-ink);
+}
+
+.cols-switch__btn.is-active,
+.cols-switch__btn[aria-pressed="true"],
+.mode-switch__btn.is-active,
+.mode-switch__btn[aria-pressed="true"] {
+  color: var(--tll-ink);
+}
+
+.cols-switch__btn.is-active::after,
+.cols-switch__btn[aria-pressed="true"]::after,
+.mode-switch__btn.is-active::after,
+.mode-switch__btn[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.cols-switch__btn:disabled,
+.mode-switch__btn:disabled {
+  color: var(--tll-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   3. SORT SELECTOR (.tll-sort)
+   - Borderless trigger (current label + 12px 1px chevron), refined dropdown
+   ========================================================================== */
+.tll-sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tll-sort__trigger {
+  min-height: var(--tll-control-h);
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink);
+  transition: opacity var(--tll-duration-fast) var(--tll-ease);
+}
+
+.tll-sort__trigger:hover:not(:disabled) {
+  opacity: 0.72;
+}
+
+.tll-sort__trigger:disabled {
+  color: var(--tll-ink-disabled);
+  cursor: not-allowed;
+}
+
+.tll-sort__chevron {
+  transition: transform 220ms var(--tll-ease);
+}
+
+.tll-sort.is-open .tll-sort__chevron {
+  transform: rotate(180deg);
+}
+
+.tll-sort__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 224px;
+  max-width: calc(100vw - 32px);
+  background: var(--tll-surface-dropdown);
+  border: var(--tll-border-w) solid var(--tll-divider);
+  border-radius: var(--tll-radius);
+  box-shadow: 0 12px 28px rgba(49, 23, 17, 0.10);
+  padding: 6px 0;
+  z-index: 65;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--tll-duration-fast) var(--tll-ease),
+              transform var(--tll-duration-fast) var(--tll-ease),
+              visibility var(--tll-duration-fast);
+}
+
+.tll-sort.is-open .tll-sort__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tll-sort__option {
+  width: 100%;
+  min-height: var(--tll-control-h);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  text-align: left;
+  color: var(--tll-ink-secondary);
+  transition: background-color var(--tll-duration-fast) ease, color var(--tll-duration-fast) ease;
+}
+
+.tll-sort__option:hover:not(:disabled) {
+  background: rgba(49, 23, 17, 0.04);
+  color: var(--tll-ink);
+}
+
+.tll-sort__option.is-selected,
+.tll-sort__option[aria-selected="true"] {
+  color: var(--tll-ink);
+}
+
+.tll-sort__check {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.tll-sort__option.is-selected .tll-sort__check,
+.tll-sort__option[aria-selected="true"] .tll-sort__check {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   4. FILTER TRIGGER & ACTIVE INDICATOR (.filter-open-btn, .filter-badge)
+   - Borderless trigger: label + 16x16 1px icon + delicate dot/count indicator
+   ========================================================================== */
+.filter-open-btn {
+  min-height: var(--tll-control-h);
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink);
+  transition: opacity var(--tll-duration-fast) var(--tll-ease);
+}
+
+.filter-open-btn:hover:not(:disabled) {
+  opacity: 0.72;
+}
+
+.filter-open-btn:disabled {
+  color: var(--tll-ink-disabled);
+  cursor: not-allowed;
+}
+
+.filter-badge,
+.filter-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: var(--tll-weight-ui);
+  color: var(--tll-ink-secondary);
+}
+
+.filter-badge::before,
+.filter-indicator::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--tll-error);
+  display: inline-block;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  background: transparent;
+  border: var(--tll-border-w) solid var(--tll-divider);
+  border-radius: var(--tll-radius);
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink);
+  transition: border-color var(--tll-duration-fast) ease, opacity var(--tll-duration-fast) ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--tll-ink);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   5. GALLERY CONTROLS (.tll-gallery-arrow, .product-card__arrow, .pdp-gallery-arrow)
+   - Transparent arrows, 16x16 1px chevrons, desktop hover/focus, mobile always accessible
+   ========================================================================== */
+.tll-gallery-arrow,
+.product-card__arrow,
+.pdp-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--tll-touch-min);
+  height: var(--tll-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--tll-ink);
+  filter: drop-shadow(0 0 3px rgba(255, 249, 237, 0.90));
+  z-index: 4;
+  transition: opacity 220ms var(--tll-ease), transform 220ms var(--tll-ease);
+}
+
+.product-card__arrow--prev,
+.pdp-gallery-arrow--prev {
+  left: 4px;
+}
+
+.product-card__arrow--next,
+.pdp-gallery-arrow--next {
+  right: 4px;
+}
+
+@media (hover: hover) {
+  .product-card__arrow,
+  .pdp-gallery-arrow {
+    opacity: 0;
+  }
+
+  .product-card__media:hover .product-card__arrow,
+  .product-card__media:focus-within .product-card__arrow,
+  .pdp-main-frame:hover .pdp-gallery-arrow,
+  .pdp-main-frame:focus-within .pdp-gallery-arrow,
+  .tll-gallery-arrow:focus-visible {
+    opacity: 1;
+  }
+}
+
+.tll-gallery-arrow:hover:not(:disabled),
+.product-card__arrow:hover:not(:disabled),
+.pdp-gallery-arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.tll-gallery-arrow:disabled,
+.product-card__arrow:disabled,
+.pdp-gallery-arrow:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.pdp-gallery-counter {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 4px 10px;
+  background: rgba(250, 246, 238, 0.86);
+  font-size: 13px;
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  color: var(--tll-ink);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   6. ICON BUTTONS (.tll-icon-btn, .drawer__close, .suede-util-btn)
+   - Uniform 44x44 minimum hit zone for standalone icon buttons, 16x16 / 12x12 1px stroke
+   ========================================================================== */
+.tll-icon-btn,
+.drawer__close {
+  min-width: var(--tll-touch-min);
+  min-height: var(--tll-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--tll-radius);
+  color: var(--tll-ink);
+  transition: opacity var(--tll-duration-fast) var(--tll-ease),
+              transform var(--tll-duration-fast) var(--tll-ease);
+}
+
+.tll-icon-btn:hover:not(:disabled),
+.drawer__close:hover:not(:disabled) {
+  opacity: 0.65;
+}
+
+.tll-icon-btn:active:not(:disabled),
+.drawer__close:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.tll-icon-btn:disabled,
+.drawer__close:disabled {
+  color: var(--tll-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   7. TABS & SECONDARY NAVIGATION (.tab-strip, .tab-pill, drawer option rows)
+   - Underlined active state, zero heavy background fills on secondary nav
+   ========================================================================== */
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  border-bottom: var(--tll-border-w) solid var(--tll-divider);
+  padding-bottom: 0;
+  margin: var(--tll-space-component) 0 var(--tll-space-xl);
+}
+
+.tab-pill {
+  position: relative;
+  min-height: var(--tll-control-h);
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-base);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink-secondary);
+  transition: color 220ms var(--tll-ease), border-color 220ms var(--tll-ease);
+}
+
+.tab-pill:hover:not(:disabled) {
+  color: var(--tll-ink);
+}
+
+.tab-pill.is-active,
+.tab-pill[aria-selected="true"] {
+  color: var(--tll-ink);
+  border-bottom-color: var(--tll-ink);
+}
+
+.tab-pill:disabled {
+  color: var(--tll-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* Light Drawer / Locale Options */
+.filter-cat-btn {
+  width: 100%;
+  min-height: var(--tll-control-h);
+  padding: 0 2px;
+  border: none;
+  border-bottom: var(--tll-border-w) solid var(--tll-divider);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-base);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  color: var(--tll-ink-secondary);
+  text-align: left;
+  transition: color 200ms var(--tll-ease), border-color 200ms var(--tll-ease);
+}
+
+.filter-cat-btn:hover {
+  color: var(--tll-ink);
+  border-bottom-color: var(--tll-border-hover);
+}
+
+.filter-cat-btn.is-active {
+  color: var(--tll-ink);
+  border-bottom-color: var(--tll-ink);
+}
+
+.filter-size-btn,
+.locale-pill-btn {
+  min-height: var(--tll-control-h);
+  padding: 0 10px;
+  border: var(--tll-border-w) solid var(--tll-divider);
+  border-radius: var(--tll-radius);
+  background: transparent;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  color: var(--tll-ink-secondary);
+  transition: border-color 200ms var(--tll-ease),
+              background-color 200ms var(--tll-ease),
+              color 200ms var(--tll-ease);
+}
+
+.filter-size-btn:hover,
+.locale-pill-btn:hover {
+  border-color: var(--tll-border-hover);
+  color: var(--tll-ink);
+}
+
+.filter-size-btn.is-active,
+.locale-pill-btn.is-active {
+  border-color: var(--tll-ink);
+  background: rgba(49, 23, 17, 0.06);
+  color: var(--tll-ink);
+}
+
+/* ==========================================================================
+   8. FORM CONTROLS (.field, inputs, select, checkboxes, radios, errors)
+   - Unified single 1px border, 44px height, 0px corners, no double frames
+   ========================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--tll-space-md);
+}
+
+.field label {
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink-secondary);
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]),
+.field select,
+.field textarea,
+.tll-input,
+.tll-select {
+  width: 100%;
+  min-height: var(--tll-control-h);
+  padding: 10px 12px;
+  background: rgba(255, 249, 237, 0.56);
+  border: var(--tll-border-w) solid var(--tll-border-subtle);
+  border-radius: var(--tll-radius);
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-base);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  color: var(--tll-ink);
+  transition: border-color var(--tll-duration-fast) var(--tll-ease),
+              background-color var(--tll-duration-fast) ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+.tll-input::placeholder {
+  color: var(--tll-ink-muted);
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]):hover:not(:disabled),
+.field select:hover:not(:disabled),
+.field textarea:hover:not(:disabled),
+.tll-input:hover:not(:disabled),
+.tll-select:hover:not(:disabled) {
+  border-color: var(--tll-border-hover);
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]):focus,
+.field select:focus,
+.field textarea:focus,
+.tll-input:focus,
+.tll-select:focus {
+  outline: none;
+  border-color: var(--tll-ink);
+  background: rgba(255, 249, 237, 0.88);
+}
+
+.field select,
+.tll-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.2L6 8.2L10 4.2' stroke='%23311711' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled,
+.tll-input:disabled,
+.tll-select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.field.is-error input,
+.field.is-error select,
+.field.is-error textarea,
+[aria-invalid="true"] {
+  border-color: var(--tll-error) !important;
+}
+
+.field__error {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--tll-error);
+  min-height: 0;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+/* Checkboxes & Radios (0px Architectural Fashion Geometry) */
+.tll-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tll-control-h);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  color: var(--tll-ink);
+  cursor: pointer;
+}
+
+.tll-checkbox,
+.tll-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border: var(--tll-border-w) solid var(--tll-border-hover);
+  border-radius: var(--tll-radius);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: border-color var(--tll-duration-fast) ease,
+              background-color var(--tll-duration-fast) ease;
+}
+
+.tll-checkbox:hover:not(:disabled),
+.tll-radio:hover:not(:disabled) {
+  border-color: var(--tll-ink);
+}
+
+.tll-checkbox:checked {
+  border-color: var(--tll-ink);
+  background: var(--tll-ink);
+}
+
+.tll-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border-right: 1px solid var(--tll-cta-text);
+  border-bottom: 1px solid var(--tll-cta-text);
+  transform: rotate(42deg);
+}
+
+.tll-radio:checked {
+  border-color: var(--tll-ink);
+}
+
+.tll-radio:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 8px;
+  height: 8px;
+  background: var(--tll-ink);
+}
+
+.tll-checkbox:disabled,
+.tll-radio:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* Calm Checkout Radio Rows (Divider-only, zero heavy nested boxes) */
+.radio-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 2px;
+  border: none;
+  border-bottom: var(--tll-border-w) solid var(--tll-divider);
+  background: transparent;
+  margin-bottom: 0;
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  color: var(--tll-ink);
+  cursor: pointer;
+}
+
+.radio-card:last-of-type {
+  border-bottom: none;
+}
+
+.radio-card > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Quantity Stepper */
+.bag-qty {
+  display: inline-flex;
+  align-items: center;
+  border: var(--tll-border-w) solid var(--tll-divider);
+  background: transparent;
+}
+
+.bag-qty button {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tll-ink);
+  transition: background-color 180ms ease;
+}
+
+.bag-qty button:hover:not(:disabled) {
+  background: rgba(49, 23, 17, 0.05);
+}
+
+.bag-qty span {
+  min-width: 32px;
+  text-align: center;
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+}
+
+/* ==========================================================================
+   9. THREE-TIER BUTTON SYSTEM (.tll-btn / .btn-square)
+   - Primary (commercial core), Secondary (outline subtle), Tertiary (text link)
+   ========================================================================== */
+.btn-square,
+.tll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tll-control-h);
+  padding: 0 24px;
+  border-radius: var(--tll-radius);
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 220ms var(--tll-ease),
+              color 220ms var(--tll-ease),
+              border-color 220ms var(--tll-ease),
+              opacity 200ms ease;
+}
+
+/* Tier 1 — Primary Commercial Action */
+.btn-buy-primary,
+.btn-square--primary,
+.tll-btn--primary {
+  min-height: 52px;
+  padding: 0 28px;
+  background: var(--tll-cta-bg);
+  color: var(--tll-cta-text);
+  border: var(--tll-border-w) solid var(--tll-cta-bg);
+  font-size: var(--tll-text-base);
+  font-weight: var(--tll-weight-medium);
+  letter-spacing: 0.03em;
+  box-shadow: none;
+}
+
+.btn-buy-primary:hover:not(:disabled),
+.btn-square--primary:hover:not(:disabled),
+.tll-btn--primary:hover:not(:disabled) {
+  background: var(--tll-cta-hover);
+  border-color: var(--tll-cta-hover);
+}
+
+.btn-buy-primary:active:not(:disabled),
+.btn-square--primary:active:not(:disabled),
+.tll-btn--primary:active:not(:disabled) {
+  opacity: 0.92;
+}
+
+.btn-buy-primary:disabled,
+.btn-square--primary:disabled,
+.tll-btn--primary:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* Tier 2 — Secondary Action */
+.btn-square--outline,
+.tll-btn--secondary {
+  min-height: var(--tll-control-h);
+  padding: 0 22px;
+  background: transparent;
+  color: var(--tll-ink);
+  border: var(--tll-border-w) solid var(--tll-border-hover);
+}
+
+.btn-square--outline:hover:not(:disabled),
+.tll-btn--secondary:hover:not(:disabled) {
+  border-color: var(--tll-ink);
+  background: rgba(49, 23, 17, 0.05);
+}
+
+.btn-square--outline:disabled,
+.tll-btn--secondary:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.btn-square--full,
+.tll-btn--full {
+  width: 100%;
+}
+
+/* Tier 3 — Tertiary Minimal Action */
+.link-underlined,
+.tll-btn--tertiary,
+.bag-remove,
+.checkout-sim-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tll-control-h);
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-sm);
+  font-weight: var(--tll-weight-ui);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  color: var(--tll-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--tll-border-hover);
+  cursor: pointer;
+  transition: color 200ms var(--tll-ease),
+              text-decoration-color 200ms var(--tll-ease),
+              opacity 200ms ease;
+}
+
+.link-underlined:hover:not(:disabled),
+.tll-btn--tertiary:hover:not(:disabled),
+.bag-remove:hover:not(:disabled),
+.checkout-sim-link:hover:not(:disabled) {
+  text-decoration-color: var(--tll-ink);
+  opacity: 0.78;
+}
+
+.checkout-sim-link {
+  display: inline-flex;
+  margin: 12px auto 0;
+  color: var(--tll-ink-secondary);
+}
+
+.bag-remove {
+  color: var(--tll-ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .filter-chip {
+    min-height: var(--tll-touch-min);
+  }
+
+  .bag-qty button {
+    width: var(--tll-touch-min);
+    height: var(--tll-touch-min);
+  }
+
+  .tab-strip {
+    gap: 2px 20px;
+  }
+}

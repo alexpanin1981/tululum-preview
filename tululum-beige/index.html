@@ -6,7 +6,8 @@
   <title>TULULUM — Between Places SS27 | Beige Suede Storefront</title>
   <meta name="description" content="TULULUM Between Places SS27 — Modern bohemian luxury crafted in washed European linen, silk, and artisanal Istanbul embroidery on tactile beige suede." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./styles.css?v=20261217-6" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261217-7" />
+  <link rel="stylesheet" href="./styles.css?v=20261217-7" />
 </head>
 <body class="theme-beige">
 
@@ -18,16 +19,16 @@
       <nav class="suede-nav-left" aria-label="Primary Navigation">
         <button type="button" id="shop-dropdown-trigger" class="suede-nav-link" aria-haspopup="true" aria-expanded="false" aria-controls="shop-dropdown">
           <span data-i18n="nav.shop">Shop</span>
-          <svg class="suede-nav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" />
+          <svg class="tll-icon tll-icon--sm suede-nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
         <a href="#about" class="suede-nav-link" data-route="about" data-i18n="nav.about">About Us</a>
       </nav>
 
-      <button type="button" id="mobile-menu-open" class="suede-mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
-          <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="currentColor" stroke-width="1.3" />
+      <button type="button" id="mobile-menu-open" class="suede-mobile-toggle tll-icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M1.5 3.5H14.5M1.5 8H14.5M1.5 12.5H14.5" stroke="currentColor" stroke-width="1" />
         </svg>
       </button>
 
@@ -36,30 +37,30 @@
       </a>
 
       <div class="suede-nav-right">
-        <button type="button" id="header-search-btn" class="suede-util-btn suede-util-desktop" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.25" />
-            <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.25" />
+        <button type="button" id="header-search-btn" class="suede-util-btn suede-util-desktop tll-icon-btn" aria-label="Search">
+          <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1" />
+            <path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
         <button type="button" id="header-locale-btn" class="suede-util-btn suede-util-desktop" aria-label="Country, Language and Currency">
-          <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="6.8" stroke="currentColor" stroke-width="1.15" />
-            <ellipse cx="9" cy="9" rx="3.2" ry="6.8" stroke="currentColor" stroke-width="1.1" />
-            <path d="M2.5 9H15.5" stroke="currentColor" stroke-width="1.1" />
+          <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1" />
+            <ellipse cx="6" cy="6" rx="2.2" ry="4.8" stroke="currentColor" stroke-width="1" />
+            <path d="M1.4 6H10.6" stroke="currentColor" stroke-width="1" />
           </svg>
           <span data-locale-label>EU &euro; &middot; EN</span>
         </button>
-        <button type="button" id="header-account-btn" class="suede-util-btn" aria-label="Customer Account">
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="9" cy="5.8" r="3.1" stroke="currentColor" stroke-width="1.25" />
-            <path d="M3 15.5C3.6 12.4 6 10.8 9 10.8C12 10.8 14.4 12.4 15 15.5" stroke="currentColor" stroke-width="1.25" />
+        <button type="button" id="header-account-btn" class="suede-util-btn tll-icon-btn" aria-label="Customer Account">
+          <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="5.2" r="2.7" stroke="currentColor" stroke-width="1" />
+            <path d="M2.6 14C3.2 11.2 5.4 9.7 8 9.7C10.6 9.7 12.8 11.2 13.4 14" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
         <button type="button" id="header-bag-btn" class="suede-util-btn" aria-label="Shopping Bag">
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M3.2 6.5H14.8L13.9 15.5H4.1L3.2 6.5Z" stroke="currentColor" stroke-width="1.25" />
-            <path d="M6.4 6.5V5C6.4 3.4 7.5 2.3 9 2.3C10.5 2.3 11.6 3.4 11.6 5V6.5" stroke="currentColor" stroke-width="1.25" />
+          <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.8 5.8H13.2L12.4 14H3.6L2.8 5.8Z" stroke="currentColor" stroke-width="1" />
+            <path d="M5.6 5.8V4.4C5.6 3.0 6.6 2.0 8 2.0C9.4 2.0 10.4 3.0 10.4 4.4V5.8" stroke="currentColor" stroke-width="1" />
           </svg>
           <span class="mob-bag-badge" data-bag-badge hidden>0</span>
           <span class="suede-util-desktop"><span data-i18n="nav.bag">Bag</span> (<span data-bag-count>0</span>)</span>
@@ -151,8 +152,8 @@
             <div class="collection-toolbar__left">
               <span id="collection-count" class="collection-count">10 pieces</span>
               <div class="mode-switch" role="group" aria-label="Image Display Mode">
-                <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true" data-i18n="col.onModel">On Model</button>
-                <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false" data-i18n="col.garmentOnly">Garment Only</button>
+                <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true" data-i18n="col.onModel">On model</button>
+                <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false" data-i18n="col.garmentOnly">Garment only</button>
               </div>
             </div>
 
@@ -162,15 +163,37 @@
                 <button type="button" class="cols-switch__btn" data-grid-cols="4" aria-pressed="false" aria-label="4 Columns">4</button>
               </div>
 
-              <select id="collection-sort" class="toolbar-select" aria-label="Sort Collection">
-                <option value="featured" data-i18n="sort.featured">Featured</option>
-                <option value="price-asc" data-i18n="sort.asc">Price: Low to High</option>
-                <option value="price-desc" data-i18n="sort.desc">Price: High to Low</option>
-              </select>
+              <div id="sort-dropdown" class="tll-sort">
+                <button type="button" id="sort-dropdown-trigger" class="tll-sort__trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-dropdown-menu">
+                  <span id="sort-dropdown-label" data-i18n="sort.featured">Featured</span>
+                  <svg class="tll-icon tll-icon--sm tll-sort__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1" />
+                  </svg>
+                </button>
+                <div id="sort-dropdown-menu" class="tll-sort__menu" role="listbox" aria-label="Sort collection">
+                  <button type="button" class="tll-sort__option is-selected" role="option" aria-selected="true" data-sort-value="featured">
+                    <span data-i18n="sort.featured">Featured</span>
+                    <svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1" /></svg>
+                  </button>
+                  <button type="button" class="tll-sort__option" role="option" aria-selected="false" data-sort-value="price-asc">
+                    <span data-i18n="sort.asc">Price: low to high</span>
+                    <svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1" /></svg>
+                  </button>
+                  <button type="button" class="tll-sort__option" role="option" aria-selected="false" data-sort-value="price-desc">
+                    <span data-i18n="sort.desc">Price: high to low</span>
+                    <svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1" /></svg>
+                  </button>
+                </div>
+                <select id="collection-sort" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                </select>
+              </div>
 
               <button type="button" id="open-filter-drawer" class="filter-open-btn" aria-haspopup="dialog" aria-controls="filter-drawer">
-                <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <path d="M2 4.5H16M4.5 9H13.5M7 13.5H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 4H14M4.5 8H11.5M6.5 12H9.5" stroke="currentColor" stroke-width="1" />
                 </svg>
                 <span data-i18n="col.filters">Filters</span>
                 <span id="filter-count-badge" class="filter-badge" hidden>0</span>
@@ -371,28 +394,31 @@
                 <p class="section-eyebrow">Send a Message</p>
                 <div class="form-grid-2">
                   <div class="field">
-                    <label for="care-name">Your Name</label>
+                    <label for="care-name">Your name</label>
                     <input id="care-name" type="text" required placeholder="Elena Petrova" />
+                    <span class="field__error" aria-live="polite"></span>
                   </div>
                   <div class="field">
-                    <label for="care-email">Email Address</label>
+                    <label for="care-email">Email address</label>
                     <input id="care-email" type="email" required placeholder="elena@example.com" />
+                    <span class="field__error" aria-live="polite"></span>
                   </div>
                 </div>
                 <div class="field">
                   <label for="care-topic">Topic</label>
                   <select id="care-topic">
-                    <option value="sizing">Sizing &amp; Fit (cm)</option>
-                    <option value="order">Order &amp; Delivery</option>
-                    <option value="returns">Complimentary Returns</option>
-                    <option value="press">Press &amp; Atelier</option>
+                    <option value="sizing">Sizing &amp; fit (cm)</option>
+                    <option value="order">Order &amp; delivery</option>
+                    <option value="returns">Complimentary returns</option>
+                    <option value="press">Press &amp; atelier</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="care-msg">Message</label>
                   <textarea id="care-msg" required placeholder="Tell us which piece or question we can assist with..."></textarea>
+                  <span class="field__error" aria-live="polite"></span>
                 </div>
-                <button type="submit" class="btn-square btn-buy-primary">Send Message</button>
+                <button type="submit" class="btn-square btn-buy-primary">Send message</button>
                 <div id="contact-care-feedback" class="footer-feedback" aria-live="polite"></div>
               </form>
             </div>
@@ -403,32 +429,34 @@
             <div class="care-sheet" style="max-width: 920px;">
               <p class="section-eyebrow">International Coverage &middot; EU, UK &amp; US</p>
               <h2 class="care-heading">Shipping &amp; Dispatch</h2>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Shipping Zone</th>
-                    <th>Delivery Coverage</th>
-                    <th>Tracking &amp; Calculation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>European Union</strong> (All EU member states)</td>
-                    <td>Tracked courier delivery</td>
-                    <td>Carrier rate confirmed at checkout by destination address</td>
-                  </tr>
-                  <tr>
-                    <td><strong>United Kingdom</strong></td>
-                    <td>Tracked international courier</td>
-                    <td>Shown automatically in GBP (&pound;) at checkout</td>
-                  </tr>
-                  <tr>
-                    <td><strong>United States</strong></td>
-                    <td>Tracked international courier</td>
-                    <td>Shown automatically in USD ($) at checkout</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Shipping Zone</th>
+                      <th>Delivery Coverage</th>
+                      <th>Tracking &amp; Calculation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>European Union</strong> (All EU member states)</td>
+                      <td>Tracked courier delivery</td>
+                      <td>Carrier rate confirmed at checkout by destination address</td>
+                    </tr>
+                    <tr>
+                      <td><strong>United Kingdom</strong></td>
+                      <td>Tracked international courier</td>
+                      <td>Shown automatically in GBP (&pound;) at checkout</td>
+                    </tr>
+                    <tr>
+                      <td><strong>United States</strong></td>
+                      <td>Tracked international courier</td>
+                      <td>Shown automatically in USD ($) at checkout</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <p style="margin: 20px 0 0; color: var(--ink-muted);">
                 Order confirmation and live courier tracking links are sent automatically via email upon dispatch from our European fulfillment hub.
               </p>
@@ -467,20 +495,20 @@
               <h2 class="care-heading">Help &amp; Care</h2>
               <div class="acc-group" style="margin-top: 12px;">
                 <div class="acc-item is-open" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="true"><span>How do TULULUM silhouettes fit?</span><span>&minus;</span></button>
-                  <div class="acc-panel">Silhouettes are cut with calm, breathable ease. Every Product Page includes garment measurements in centimeters (bust, waist, length) alongside the XS&ndash;XL Size Guide.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="true"><span>How do TULULUM silhouettes fit?</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                  <div class="acc-panel"><div class="acc-panel__inner">Silhouettes are cut with calm, breathable ease. Every Product Page includes garment measurements in centimeters (bust, waist, length) alongside the XS&ndash;XL Size Guide.</div></div>
                 </div>
                 <div class="acc-item" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Where are TULULUM pieces crafted?</span><span>+</span></button>
-                  <div class="acc-panel">TULULUM operates from Bulgaria (EU) with small-batch atelier tailoring and artisanal embroidery produced in Istanbul, Turkey.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Where are TULULUM pieces crafted?</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                  <div class="acc-panel"><div class="acc-panel__inner">TULULUM operates from Bulgaria (EU) with small-batch atelier tailoring and artisanal embroidery produced in Istanbul, Turkey.</div></div>
                 </div>
                 <div class="acc-item" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Who covers return postage?</span><span>+</span></button>
-                  <div class="acc-panel">Return shipping is paid completely by TULULUM for every EU, UK, and US order.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Who covers return postage?</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                  <div class="acc-panel"><div class="acc-panel__inner">Return shipping is paid completely by TULULUM for every EU, UK, and US order.</div></div>
                 </div>
                 <div class="acc-item" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="false"><span>When does Beyond Horizon Fall 27 launch?</span><span>+</span></button>
-                  <div class="acc-panel">Our next seasonal capsule arrives in Fall 2027. Join STAY IN TOUCH in the footer for early-access invitations.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="false"><span>When does Beyond Horizon Fall 27 launch?</span><span class="tll-acc-icon" aria-hidden="true"></span></button>
+                  <div class="acc-panel"><div class="acc-panel__inner">Our next seasonal capsule arrives in Fall 2027. Join STAY IN TOUCH in the footer for early-access invitations.</div></div>
                 </div>
               </div>
             </div>
@@ -553,9 +581,9 @@
           <h2 class="footer-stay-title">STAY IN TOUCH</h2>
           <form id="stay-in-touch-form" class="footer-email-form" novalidate>
             <input id="stay-in-touch-email" type="email" class="footer-email-input" placeholder="Email address" aria-label="Email address" required />
-            <button type="submit" class="footer-email-submit" aria-label="Subscribe">
-              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
-                <path d="M1 6H16.5M11.5 1L16.5 6L11.5 11" stroke="currentColor" stroke-width="1.2" />
+            <button type="submit" class="footer-email-submit tll-icon-btn" aria-label="Subscribe">
+              <svg class="tll-icon tll-icon--md" width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                <path d="M1 6H14.5M10 1.5L14.5 6L10 10.5" stroke="currentColor" stroke-width="1" />
               </svg>
             </button>
           </form>
@@ -658,7 +686,7 @@
       <img class="mobile-drawer__logo" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
       <button type="button" id="mobile-menu-close" class="drawer__close" aria-label="Close menu">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
         </svg>
       </button>
     </div>
@@ -702,7 +730,7 @@
       <h2 class="drawer__title" data-i18n="col.filters">Filters</h2>
       <button type="button" id="close-filter-drawer" class="drawer__close" aria-label="Close Filters">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
         </svg>
       </button>
     </div>
@@ -731,7 +759,7 @@
       <h2 class="drawer__title"><span data-i18n="bag.title">Shopping Bag</span> (<span data-bag-count>0</span>)</h2>
       <button type="button" id="close-bag-drawer" class="drawer__close" aria-label="Close Bag">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
         </svg>
       </button>
     </div>
@@ -746,7 +774,7 @@
         <h2 class="drawer__title" data-i18n="search.title">Search Between Places SS27</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close Search">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
       </div>
@@ -765,7 +793,7 @@
         <h2 class="drawer__title" data-i18n="locale.title">Country, Language &amp; Currency</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
       </div>
@@ -802,7 +830,7 @@
         <h2 class="drawer__title" data-i18n="account.title">Customer Account</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
       </div>
@@ -817,29 +845,31 @@
         <h2 class="drawer__title" data-i18n="pdp.sizeGuide">Size Guide (cm)</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close Size Guide">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
       </div>
       <p style="margin: 0 0 16px; color: var(--ink-muted); font-size: 14.5px;">Standard body measurements in centimeters for Between Places SS27:</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Size</th>
-            <th>EU Equivalent</th>
-            <th>Bust (cm)</th>
-            <th>Waist (cm)</th>
-            <th>Hip (cm)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>XS</strong></td><td>34</td><td>82&ndash;85</td><td>64&ndash;67</td><td>90&ndash;93</td></tr>
-          <tr><td><strong>S</strong></td><td>36</td><td>86&ndash;89</td><td>68&ndash;71</td><td>94&ndash;97</td></tr>
-          <tr><td><strong>M</strong></td><td>38</td><td>90&ndash;94</td><td>72&ndash;76</td><td>98&ndash;102</td></tr>
-          <tr><td><strong>L</strong></td><td>40&ndash;42</td><td>95&ndash;100</td><td>77&ndash;82</td><td>103&ndash;108</td></tr>
-          <tr><td><strong>XL</strong></td><td>44</td><td>101&ndash;106</td><td>83&ndash;88</td><td>109&ndash;114</td></tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>EU Equivalent</th>
+              <th>Bust (cm)</th>
+              <th>Waist (cm)</th>
+              <th>Hip (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>XS</strong></td><td>34</td><td>82&ndash;85</td><td>64&ndash;67</td><td>90&ndash;93</td></tr>
+            <tr><td><strong>S</strong></td><td>36</td><td>86&ndash;89</td><td>68&ndash;71</td><td>94&ndash;97</td></tr>
+            <tr><td><strong>M</strong></td><td>38</td><td>90&ndash;94</td><td>72&ndash;76</td><td>98&ndash;102</td></tr>
+            <tr><td><strong>L</strong></td><td>40&ndash;42</td><td>95&ndash;100</td><td>77&ndash;82</td><td>103&ndash;108</td></tr>
+            <tr><td><strong>XL</strong></td><td>44</td><td>101&ndash;106</td><td>83&ndash;88</td><td>109&ndash;114</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p style="margin: 16px 0 0; font-size: 14px; color: var(--ink-muted);">
         Need exact garment-level flat measurements? Open any piece or contact <a href="#contact" style="text-decoration:underline;" data-close-modal>Client Care</a>.
       </p>
@@ -853,7 +883,7 @@
         <h2 id="zoom-modal-title" class="drawer__title">Fabric Inspection</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close Zoom">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
+            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
       </div>
@@ -876,7 +906,7 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261217-6"></script>
-  <script src="./app.js?v=20261217-6"></script>
+  <script src="../shared/catalog-data.js?v=20261217-7"></script>
+  <script src="./app.js?v=20261217-7"></script>
 </body>
 </html>

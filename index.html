@@ -20,20 +20,21 @@
         <span id="hub-brand-mark" class="hub-brand__mark" aria-hidden="true"></span>
         <div class="hub-brand__title">
           <span class="hub-brand__name">TULULUM · Between Places SS27</span>
-          <span class="hub-brand__sub">SangBleu Kingdom × Cygre · 7-Color System</span>
+          <span class="hub-brand__sub">Beige Suede Flagship · Futura PT × Cygre · UI Components</span>
         </div>
       </div>
 
       <div class="hub-controls">
         <div class="hub-group" role="group" aria-label="Concept selection">
-          <button type="button" class="hub-btn" data-concept="a">Concept A · Editorial Atelier</button>
-          <button type="button" class="hub-btn" data-concept="b">Concept B · Mediterranean Minimal</button>
-          <button type="button" class="hub-btn is-active" data-concept="c">Concept C · Embroidered Atelier</button>
+          <button type="button" class="hub-btn is-active" data-concept="beige">Beige Suede &middot; Active</button>
+          <button type="button" class="hub-btn" data-concept="a">Concept A &middot; Editorial Atelier</button>
+          <button type="button" class="hub-btn" data-concept="b">Concept B &middot; Mediterranean Minimal</button>
+          <button type="button" class="hub-btn" data-concept="c">Concept C &middot; Embroidered Atelier</button>
         </div>
 
         <div class="hub-group" role="group" aria-label="View mode">
           <button type="button" class="hub-btn is-active" data-mode="site">Website</button>
-          <button type="button" class="hub-btn" data-mode="ds">Design System</button>
+          <button type="button" class="hub-btn" data-mode="ds">Components / DS</button>
           <button type="button" class="hub-btn" data-mode="compare">A vs C</button>
         </div>
 
@@ -47,7 +48,7 @@
 
       <div class="hub-actions">
         <button type="button" id="hub-notes-btn" class="hub-action-btn">Brief &amp; Specs</button>
-        <a id="hub-open-tab" class="hub-action-btn" href="./concept-c/index.html#home" target="_blank" rel="noopener">Open Tab ↗</a>
+        <a id="hub-open-tab" class="hub-action-btn" href="./tululum-beige/index.html#home" target="_blank" rel="noopener">Open Tab &#8599;</a>
       </div>
     </header>
 
@@ -56,13 +57,14 @@
         <span class="hub-pages__label">Pages:</span>
         <button type="button" class="hub-page-chip is-active" data-page-hash="#home">Home</button>
         <button type="button" class="hub-page-chip" data-page-hash="#collection">Collection</button>
-        <button type="button" class="hub-page-chip" data-page-hash="#product/talia-embroidered-silk-chiffon-midi-dress">PDP</button>
-        <button type="button" class="hub-page-chip" data-page-hash="#cart">Cart</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#product/maris-draped-cupro-column-dress">PDP</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#cart">Bag / Cart</button>
         <button type="button" class="hub-page-chip" data-page-hash="#checkout">Checkout</button>
         <button type="button" class="hub-page-chip" data-page-hash="#payment-failed">Pay Failed</button>
         <button type="button" class="hub-page-chip" data-page-hash="#order-confirmed">Confirmed</button>
-        <button type="button" class="hub-page-chip" data-page-hash="#about">Discovery / About</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#about">About Us</button>
         <button type="button" class="hub-page-chip" data-page-hash="#shipping-returns">Shipping</button>
+        <button type="button" class="hub-page-chip" data-page-hash="#faq">FAQ</button>
         <button type="button" class="hub-page-chip" data-page-hash="#contact">Contact</button>
         <button type="button" class="hub-page-chip" data-page-hash="#legal">Legal</button>
       </div>
@@ -75,42 +77,32 @@
   <div id="notes-backdrop" class="notes-backdrop"></div>
   <aside id="notes-drawer" class="notes-drawer" aria-hidden="true" aria-label="Client presentation notes">
     <div class="notes-drawer__head">
-      <h2 class="notes-drawer__title">TULULUM · Between Places SS27</h2>
-      <button type="button" id="notes-close" class="notes-drawer__close" aria-label="Close notes">×</button>
+      <h2 class="notes-drawer__title">TULULUM &middot; Between Places SS27</h2>
+      <button type="button" id="notes-close" class="notes-drawer__close" aria-label="Close notes">&times;</button>
     </div>
     <div class="notes-drawer__body">
       <div class="notes-card">
-        <h3>Концепция C (на основе Концепции A)</h3>
+        <h3>Beige Suede Flagship + UI Components</h3>
         <ul>
-          <li><strong>Первый экран (Hero):</strong> полноэкранный кадр с реалистичной вышивкой оригинального логотипа (птица + слово <code>TULULUM</code> под ней) на натуральном льне.</li>
-          <li><strong>Навигация:</strong> выделенные кнопки страниц слева — <code>Home</code>, <code>Collection</code> (с выпадающим меню 5 групп изделий прямо по клику), <code>Discovery</code> (о нас); справа сохранены настройки навбара.</li>
-          <li><strong>Главная страница (3 блока):</strong> Hero с вышитым логотипом → Большое имиджевое фото вайба коллекции → Футер (без витрины/слайдера моделей).</li>
-          <li><strong>Страница группы изделий:</strong> чистая сетка выбранной группы без упоминаний коллекции и лишнего текста + кнопка <code>Filters</code> справа (выезжающая панель справа: только <code>Color</code> и <code>Size</code>).</li>
-        </ul>
-      </div>
-
-      <div class="notes-card">
-        <h3>Единые стандарты бренда (A, B, C)</h3>
-        <ul>
-          <li><strong>Типографика:</strong> <code>SangBleu Kingdom</code> (акцентный) + <code>Cygre</code> (основной UI, каталог, PDP).</li>
-          <li><strong>7-цветная палитра + нейтралы:</strong> Warm Cream <code>#F1E8D9</code>, Warm Sand <code>#DCC1A1</code>, Caramel <code>#C49B73</code>, Ochre <code>#A78246</code>, Terracotta <code>#A14C3C</code>, Airy Dusty Slate <code>#D6DCE6</code>, Deep Clay <code>#783E37</code>.</li>
+          <li><strong>Активный макет:</strong> <code>tululum-beige/</code> (1920 / 1440 / 1024 / 768 / 390 / 320 px), непрерывная замша, вышитый логотип, <code>Futura PT</code> заголовки и <code>Cygre 400</code> 14&ndash;15 px UI.</li>
+          <li><strong>Библиотека компонентов:</strong> единые токены <code>ui-components.css</code> + сравнение ДО / ПОСЛЕ + 9 интерактивных компонентов со спецификациями (<code>tululum-beige/components.html</code>).</li>
         </ul>
       </div>
 
       <div class="notes-card">
         <h3>Прямые ссылки</h3>
         <div class="notes-links">
-          <a class="notes-link" href="./concept-c/index.html?v=20261211-6#home" target="_blank" rel="noopener">Сайт C</a>
-          <a class="notes-link" href="./concept-c/design-system.html?v=20261211-6" target="_blank" rel="noopener">Дизайн-система C</a>
-          <a class="notes-link" href="./concept-a/index.html?v=20261211-6#home" target="_blank" rel="noopener">Сайт A</a>
-          <a class="notes-link" href="./concept-a/design-system.html?v=20261211-6" target="_blank" rel="noopener">Дизайн-система A</a>
-          <a class="notes-link" href="./concept-b/index.html?v=20261211-6#home" target="_blank" rel="noopener">Сайт B</a>
-          <a class="notes-link" href="./concept-b/design-system.html?v=20261211-6" target="_blank" rel="noopener">Дизайн-система B</a>
+          <a class="notes-link" href="./tululum-beige/index.html?v=20261217-7#home" target="_blank" rel="noopener">Beige Suede Сайт</a>
+          <a class="notes-link" href="./tululum-beige/components.html?v=20261217-7" target="_blank" rel="noopener">Библиотека компонентов (ДО / ПОСЛЕ)</a>
+          <a class="notes-link" href="./tululum-beige/mobile.html?v=20261217-7" target="_blank" rel="noopener">Beige Mobile 390px</a>
+          <a class="notes-link" href="./concept-a/index.html?v=20261211-6#home" target="_blank" rel="noopener">Concept A</a>
+          <a class="notes-link" href="./concept-b/index.html?v=20261211-6#home" target="_blank" rel="noopener">Concept B</a>
+          <a class="notes-link" href="./concept-c/index.html?v=20261211-6#home" target="_blank" rel="noopener">Concept C</a>
         </div>
       </div>
     </div>
   </aside>
 
-  <script src="./presenter.js?v=20261211-6"></script>
+  <script src="./presenter.js?v=20261217-7"></script>
 </body>
 </html>
