@@ -1358,7 +1358,7 @@
                 '<input id="pdp-notify-email" type="email" required placeholder="Email (' + esc(pdpState.size) + ')" />' +
                 '<button type="submit" class="btn-square btn-buy-primary" style="min-height:44px;padding:0 18px;">' + esc(t('pdp.notifyMe')) + '</button>' +
               '</form>'
-            : '<button type="button" id="pdp-add-btn" class="btn-square btn-buy-primary btn-square--full">' + esc(t('pdp.addToBag')) + ' &mdash; ' + esc(DATA.formatPrice(sku, state.currency)) + '</button>') +
+            : '<button type="button" id="pdp-add-btn" class="btn-square btn-buy-primary btn-square--full">' + esc(t('pdp.addToBag')) + '</button>') +
 
           '<div class="pdp-delivery-note">' +
             '<span>' + esc(t('pdp.deliveryNote')) + '</span>' +
