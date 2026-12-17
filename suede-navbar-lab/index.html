@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TULULUM — Tactile Beige Suede Navbar (WebGL Lab)</title>
+  <meta name="description" content="Экспериментальный прототип интерактивного навбара TULULUM на бежевой замше с анизотропной вышивкой и переключением ВКЛ / ВЫКЛ для демонстрации клиенту." />
+  <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
+  <link rel="stylesheet" href="../tululum-beige/ui-components.css?v=20261217-7" />
+  <link rel="stylesheet" href="./lab.css?v=20261217-7" />
+</head>
+<body>
+  <div class="lab-page">
+    <!-- ======================================================================
+         1. TULULUM BEIGE SUEDE NAVBAR (WebGL Suede + Anisotropic Logo + HTML)
+         ====================================================================== -->
+    <div class="lab-stage-shell">
+      <div id="lab-stage-wrap" class="lab-stage-wrap" data-preview-width="1440">
+        <header id="suede-lab-header" class="suede-lab-header" aria-label="TULULUM Tactile Suede Navbar">
+          <canvas id="suede-canvas" class="suede-lab-canvas" aria-hidden="true"></canvas>
+
+          <div class="suede-lab-frame">
+            <nav class="suede-nav-left" aria-label="Primary Navigation">
+              <button type="button" id="shop-dropdown-trigger" class="suede-nav-link" aria-haspopup="true" aria-expanded="false" aria-controls="shop-dropdown">
+                <span>Shop</span>
+                <svg class="tll-icon tll-icon--sm suede-nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </button>
+              <a href="../tululum-beige/index.html#about" class="suede-nav-link" data-nav-msg="Нажата ссылка About Us — HTML-слой кликается поверх WebGL без задержки.">About Us</a>
+            </nav>
+
+            <button type="button" class="suede-mobile-toggle tll-icon-btn" aria-label="Open menu" data-nav-msg="Нажато мобильное меню — скролл и касания работают естественно.">
+              <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M1.5 3.5H14.5M1.5 8H14.5M1.5 12.5H14.5" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </button>
+
+            <a href="../tululum-beige/index.html#home" class="suede-logo" aria-label="TULULUM Home" data-nav-msg="Нажат вышитый логотип TULULUM — 0px смещения между статикой и WebGL.">
+              <img id="suede-logo-img" class="suede-logo__img" src="./maps/logo-albedo.png" alt="TULULUM embroidered logo" />
+            </a>
+
+            <div class="suede-nav-right">
+              <button type="button" class="suede-util-btn suede-util-desktop tll-icon-btn" aria-label="Search" data-nav-msg="Поиск по коллекции — иконка 16×16px, штрих 1px.">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1" />
+                  <path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </button>
+              <button type="button" class="suede-util-btn suede-util-desktop" aria-label="Currency and language" data-nav-msg="Регион EU € · EN — выпадающее окно выбора страны и валюты.">
+                <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1" />
+                  <ellipse cx="6" cy="6" rx="2.2" ry="4.8" stroke="currentColor" stroke-width="1" />
+                  <path d="M1.4 6H10.6" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <span>EU € · EN</span>
+              </button>
+              <button type="button" class="suede-util-btn tll-icon-btn" aria-label="Customer Account" data-nav-msg="Аккаунт покупателя — кликабельно поверх живой замши.">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="5.2" r="2.7" stroke="currentColor" stroke-width="1" />
+                  <path d="M2.6 14C3.2 11.2 5.4 9.7 8 9.7C10.6 9.7 12.8 11.2 13.4 14" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </button>
+              <button type="button" class="suede-util-btn" aria-label="Shopping Bag" data-nav-msg="Корзина (0) — готова к открытию дровера.">
+                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.8 5.8H13.2L12.4 14H3.6L2.8 5.8Z" stroke="currentColor" stroke-width="1" />
+                  <path d="M5.6 5.8V4.4C5.6 3.0 6.6 2.0 8 2.0C9.4 2.0 10.4 3.0 10.4 4.4V5.8" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <span class="suede-util-desktop">Bag (0)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="shop-dropdown" class="shop-dropdown" role="region" aria-label="Shop Navigation">
+            <div class="shop-dropdown__inner">
+              <div>
+                <h3 class="shop-dropdown__heading">Shop by Category</h3>
+                <ul class="shop-dropdown__list">
+                  <li><a href="../tululum-beige/index.html#collection" class="shop-dropdown__link" data-nav-msg="Открыта категория View All — ссылки меню работают поверх WebGL.">View All</a></li>
+                  <li><a href="../tululum-beige/index.html#collection/dresses" class="shop-dropdown__link" data-nav-msg="Выбрана категория Dresses.">Dresses</a></li>
+                  <li><a href="../tululum-beige/index.html#collection/pants" class="shop-dropdown__link" data-nav-msg="Выбрана категория Pants.">Pants</a></li>
+                  <li><a href="../tululum-beige/index.html#collection/tops" class="shop-dropdown__link" data-nav-msg="Выбрана категория Tops.">Tops</a></li>
+                  <li><a href="../tululum-beige/index.html#collection/skirts" class="shop-dropdown__link" data-nav-msg="Выбрана категория Skirts.">Skirts</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="shop-dropdown__heading">Collections</h3>
+                <ul class="shop-dropdown__list">
+                  <li><a href="../tululum-beige/index.html#collection" class="shop-dropdown__link" data-nav-msg="Between Places SS27">Between Places SS27</a></li>
+                  <li class="shop-dropdown__future">Beyond Horizon Fall 27 · Coming Soon</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         2. CLIENT PRESENTATION & TUNING PANEL
+         ====================================================================== -->
+    <main class="lab-workspace">
+      <div class="lab-hero-hint">
+        <div>
+          <p class="lab-kicker">TULULUM &middot; WebGL GLSL Prototype (Beige Suede Only)</p>
+          <h1 class="lab-title">Тактильная замша и анизотропная вышивка</h1>
+        </div>
+        <span id="lab-interaction-toast" class="lab-interaction-toast" aria-live="polite">
+          Проведите курсором по навбару выше: вправо приглаживает ворс, влево — приподнимает.
+        </span>
+      </div>
+
+      <section class="lab-panel" aria-label="Управление эффектом для показа клиенту">
+        <!-- Master Presentation Bar -->
+        <div class="lab-presentation-row">
+          <div class="lab-master-wrap">
+            <button type="button" id="master-effect-toggle" class="lab-master-btn" aria-pressed="true">
+              <span class="lab-status-dot" aria-hidden="true"></span>
+              <span id="master-effect-label">Эффект: ВКЛ (Интерактив)</span>
+              <span class="lab-kbd" aria-hidden="true">E</span>
+            </button>
+            <span id="gpu-status-pill" class="lab-gpu-pill">Инициализация WebGL…</span>
+          </div>
+
+          <div class="lab-quick-actions">
+            <button type="button" id="btn-demo-stroke" class="tll-btn tll-btn--secondary">Показать тест-жест</button>
+            <button type="button" id="btn-reset-nap" class="tll-btn tll-btn--tertiary">Сбросить след</button>
+          </div>
+        </div>
+
+        <!-- Independent Layers & Viewport Widths -->
+        <div class="lab-switch-group">
+          <div class="lab-chip-group" role="group" aria-label="Независимые слои">
+            <span class="lab-group-label">Слои:</span>
+            <button type="button" id="toggle-suede" class="lab-layer-btn" aria-pressed="true">Ворс замши</button>
+            <button type="button" id="toggle-embroidery" class="lab-layer-btn" aria-pressed="true">Блик вышивки (Anisotropic)</button>
+          </div>
+
+          <div class="lab-chip-group lab-viewport-picker" role="group" aria-label="Ширина макета">
+            <span class="lab-group-label">Ширина:</span>
+            <div class="cols-switch">
+              <button type="button" class="cols-switch__btn is-active" data-preview-btn="1440" aria-pressed="true">1440 px</button>
+              <button type="button" class="cols-switch__btn" data-preview-btn="1920" aria-pressed="false">1920 px</button>
+              <button type="button" class="cols-switch__btn" data-preview-btn="390" aria-pressed="false">390 px (Mobile)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Presets & Debug Shader Modes -->
+        <div class="lab-presets-bar">
+          <div class="lab-chip-group" role="group" aria-label="Пресеты чувствительности">
+            <span class="lab-group-label">Характер эффекта:</span>
+            <button type="button" class="filter-size-btn" data-preset="subtle" aria-pressed="false">Quiet Luxury (5%)</button>
+            <button type="button" class="filter-size-btn is-selected" data-preset="balanced" aria-pressed="true">TULULUM Базовый (6.5%)</button>
+            <button type="button" class="filter-size-btn" data-preset="strong" aria-pressed="false">Выраженный (Демо 13%)</button>
+          </div>
+
+          <div class="lab-chip-group" role="group" aria-label="Режим просмотра шейдера">
+            <span class="lab-group-label">Слой шейдера:</span>
+            <div class="mode-switch">
+              <button type="button" class="mode-switch__btn is-active" data-view-mode="0" aria-pressed="true">Финал</button>
+              <button type="button" class="mode-switch__btn" data-view-mode="1" aria-pressed="false">След ворса</button>
+              <button type="button" class="mode-switch__btn" data-view-mode="2" aria-pressed="false">Normal Map</button>
+              <button type="button" class="mode-switch__btn" data-view-mode="3" aria-pressed="false">Roughness</button>
+              <button type="button" class="mode-switch__btn" data-view-mode="4" aria-pressed="false">Direction</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Sliders & Material Maps Inspection -->
+        <div class="acc-group" style="margin-top: 8px;">
+          <div id="tuning-acc-item" class="acc-item is-open">
+            <button type="button" id="tuning-acc-trigger" class="acc-trigger" aria-expanded="true" aria-controls="tuning-acc-panel">
+              <span>Настройки физики замши, освещения и 4 карты материала</span>
+              <span class="tll-acc-icon" aria-hidden="true"></span>
+            </button>
+            <div id="tuning-acc-panel" class="acc-panel">
+              <div class="acc-panel__inner">
+                <div class="lab-sliders-grid">
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Радиус воздействия кисти</span>
+                      <span class="lab-slider-val" data-val="radiusPx">48 px</span>
+                    </span>
+                    <input class="lab-range" type="range" min="25" max="90" step="1" value="48" data-slider="radiusPx" />
+                    <span class="lab-slider-sub">Рекомендация TULULUM: 35–60 px</span>
+                  </label>
+
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Изменение яркости / тона ворса</span>
+                      <span class="lab-slider-val" data-val="brightnessShift">6.5%</span>
+                    </span>
+                    <input class="lab-range" type="range" min="2" max="16" step="0.5" value="6.5" data-slider="brightnessShift" />
+                    <span class="lab-slider-sub">Рекомендация: 4–8% (для показа можно выше)</span>
+                  </label>
+
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Удержание следа (Hold)</span>
+                      <span class="lab-slider-val" data-val="holdSec">4.0 сек</span>
+                    </span>
+                    <input class="lab-range" type="range" min="1" max="8" step="0.5" value="4.0" data-slider="holdSec" />
+                    <span class="lab-slider-sub">Пауза до возврата ворса: 3–5 сек</span>
+                  </label>
+
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Восстановление ворса (Recovery)</span>
+                      <span class="lab-slider-val" data-val="recoverSec">8.0 сек</span>
+                    </span>
+                    <input class="lab-range" type="range" min="2" max="14" step="0.5" value="8.0" data-slider="recoverSec" />
+                    <span class="lab-slider-sub">Плавное возвращение: 6–10 сек</span>
+                  </label>
+
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Сдвиг источника света</span>
+                      <span class="lab-slider-val" data-val="lightAngleDeg">±8°</span>
+                    </span>
+                    <input class="lab-range" type="range" min="0" max="18" step="1" value="8" data-slider="lightAngleDeg" />
+                    <span class="lab-slider-sub">Старт: ±8° (смещает блик и микротень)</span>
+                  </label>
+
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Анизотропия стежков вышивки</span>
+                      <span class="lab-slider-val" data-val="anisoStrength">58%</span>
+                    </span>
+                    <input class="lab-range" type="range" min="0" max="100" step="2" value="58" data-slider="anisoStrength" />
+                    <span class="lab-slider-sub">Kajiya-Kay перелив вдоль нитей логотипа</span>
+                  </label>
+
+                  <label class="lab-slider-field">
+                    <span class="lab-slider-head">
+                      <span>Микротень под вышивкой</span>
+                      <span class="lab-slider-val" data-val="shadowStrength">45%</span>
+                    </span>
+                    <input class="lab-range" type="range" min="0" max="100" step="5" value="45" data-slider="shadowStrength" />
+                    <span class="lab-slider-sub">Тёплая контактная тень на замше</span>
+                  </label>
+                </div>
+
+                <!-- 4 Material Maps -->
+                <div class="lab-maps-grid" aria-label="4 карты материала замши">
+                  <div class="lab-map-card">
+                    <img src="./maps/suede-albedo.jpg" alt="Suede Albedo Map" loading="lazy" />
+                    <p class="lab-map-title">1. Suede Albedo (1440×256)</p>
+                    <p class="lab-map-desc">Бесшовный натуральный цвет бежевой замши</p>
+                  </div>
+                  <div class="lab-map-card">
+                    <img src="./maps/suede-normal.png" alt="Suede Normal Map" loading="lazy" />
+                    <p class="lab-map-title">2. Suede Normal Map</p>
+                    <p class="lab-map-desc">Микрорельеф пор и волокон ворса</p>
+                  </div>
+                  <div class="lab-map-card">
+                    <img src="./maps/suede-roughness.png" alt="Suede Roughness Map" loading="lazy" />
+                    <p class="lab-map-title">3. Suede Roughness Map</p>
+                    <p class="lab-map-desc">Локальное матовое рассеивание (0.76–0.94)</p>
+                  </div>
+                  <div class="lab-map-card">
+                    <img src="./maps/suede-direction.png" alt="Suede Direction Map" loading="lazy" />
+                    <p class="lab-map-title">4. Suede Direction Map</p>
+                    <p class="lab-map-desc">Исходное направление ворса (2×2 тензор)</p>
+                  </div>
+                </div>
+
+                <div class="lab-maps-grid" aria-label="4 карты материала вышивки">
+                  <div class="lab-map-card lab-map-card--logo">
+                    <img src="./maps/logo-albedo.png" alt="Logo Albedo Map" loading="lazy" />
+                    <p class="lab-map-title">1. Logo Albedo (RGBA)</p>
+                    <p class="lab-map-desc">Вышитые нити без смещения</p>
+                  </div>
+                  <div class="lab-map-card lab-map-card--logo">
+                    <img src="./maps/logo-normal.png" alt="Logo Normal Map" loading="lazy" />
+                    <p class="lab-map-title">2. Logo Normal Map</p>
+                    <p class="lab-map-desc">3D объём крыльев, нитей и букв</p>
+                  </div>
+                  <div class="lab-map-card lab-map-card--logo">
+                    <img src="./maps/logo-roughness.png" alt="Logo Roughness Map" loading="lazy" />
+                    <p class="lab-map-title">3. Logo Roughness Map</p>
+                    <p class="lab-map-desc">Шёлковый гребень стежка / матовая канва</p>
+                  </div>
+                  <div class="lab-map-card lab-map-card--logo">
+                    <img src="./maps/logo-tangent.png" alt="Logo Stitch Tangent Map" loading="lazy" />
+                    <p class="lab-map-title">4. Stitch Tangent Map</p>
+                    <p class="lab-map-desc">Вектор каждого стежка для Kajiya-Kay</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-footer-note">
+          <span>Архитектура готова к прямой подмене карт на 4-стороннюю студийную фотосъёмку замши (Photometric Stereo) без переписывания шейдера.</span>
+          <div>
+            <a class="link-underlined" href="../tululum-beige/index.html" target="_blank" rel="noopener">Текущий макет Beige Suede</a>
+            &nbsp;&middot;&nbsp;
+            <a class="link-underlined" href="../tululum-beige/components.html" target="_blank" rel="noopener">Библиотека компонентов</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./suede-webgl.js?v=20261217-7"></script>
+  <script src="./lab.js?v=20261217-7"></script>
+</body>
+</html>
