@@ -13,6 +13,13 @@
       font-display: swap;
     }
     @font-face {
+      font-family: 'Futura PT';
+      src: url('./fonts/FuturaCyrillicBook.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
       font-family: 'Cygre';
       src: url('./fonts/Cygre-Regular.ttf') format('truetype');
       font-weight: 400;
@@ -60,17 +67,17 @@
     }
 
     .topbar__title {
-      font-family: 'TULULUM Display', sans-serif;
-      font-weight: 300;
-      font-size: 24px;
+      font-family: 'Futura PT', 'Cygre', sans-serif;
+      font-weight: 400;
+      font-size: 22px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       margin: 0;
     }
 
     .topbar__sub {
-      font-size: 12px;
-      color: rgba(247, 239, 229, 0.64);
+      font-size: 13px;
+      color: rgba(247, 239, 229, 0.72);
     }
 
     .topbar__controls {
@@ -86,12 +93,12 @@
       gap: 6px;
       padding: 8px 12px;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(247, 239, 229, 0.84);
+      color: rgba(247, 239, 229, 0.88);
       background: rgba(247, 239, 229, 0.06);
-      border: 1px solid rgba(247, 239, 229, 0.18);
+      border: 1px solid rgba(247, 239, 229, 0.22);
       cursor: pointer;
       text-decoration: none;
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -142,8 +149,8 @@
     }
 
     .hint {
-      font-size: 12px;
-      color: rgba(247, 239, 229, 0.56);
+      font-size: 13px;
+      color: rgba(247, 239, 229, 0.65);
       text-align: center;
       max-width: 520px;
     }
@@ -175,7 +182,7 @@
   <main class="stage">
     <div class="phone-shell">
       <div class="phone-screen">
-        <iframe id="mob-frame" src="./index.html?embed=mobile#home" title="TULULUM Beige Suede Mobile 390px"></iframe>
+        <iframe id="mob-frame" src="./index.html?v=20261217-4&embed=mobile#home" title="TULULUM Beige Suede Mobile 390px"></iframe>
       </div>
     </div>
     <p class="hint">

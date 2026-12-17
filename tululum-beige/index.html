@@ -6,7 +6,7 @@
   <title>TULULUM — Between Places SS27 | Beige Suede Storefront</title>
   <meta name="description" content="TULULUM Between Places SS27 — Modern bohemian luxury crafted in washed European linen, silk, and artisanal Istanbul embroidery on tactile beige suede." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./styles.css?v=20261217-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261217-4" />
 </head>
 <body class="theme-beige">
 
@@ -15,30 +15,26 @@
        ======================================================================== -->
   <header class="suede-header">
     <div class="suede-header__frame">
-      <!-- Desktop Left Navigation -->
       <nav class="suede-nav-left" aria-label="Primary Navigation">
         <button type="button" id="shop-dropdown-trigger" class="suede-nav-link" aria-haspopup="true" aria-expanded="false" aria-controls="shop-dropdown">
-          <span>Shop</span>
+          <span data-i18n="nav.shop">Shop</span>
           <svg class="suede-nav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
             <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" />
           </svg>
         </button>
-        <a href="#about" class="suede-nav-link" data-route="about">About Us</a>
+        <a href="#about" class="suede-nav-link" data-route="about" data-i18n="nav.about">About Us</a>
       </nav>
 
-      <!-- Mobile Hamburger -->
       <button type="button" id="mobile-menu-open" class="suede-mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
           <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="currentColor" stroke-width="1.3" />
         </svg>
       </button>
 
-      <!-- Center: Volume Embroidered Thread Logo -->
       <a href="#home" class="suede-logo" aria-label="TULULUM Home" data-route="home">
         <img class="suede-logo__img" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM embroidered logo" />
       </a>
 
-      <!-- Right Utilities (Search, Country & Currency, Account, Bag) -->
       <div class="suede-nav-right">
         <button type="button" id="header-search-btn" class="suede-util-btn suede-util-desktop" aria-label="Search">
           <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -46,13 +42,13 @@
             <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.25" />
           </svg>
         </button>
-        <button type="button" id="header-currency-btn" class="suede-util-btn suede-util-desktop" aria-label="Country and Currency">
+        <button type="button" id="header-locale-btn" class="suede-util-btn suede-util-desktop" aria-label="Country, Language and Currency">
           <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <circle cx="9" cy="9" r="6.8" stroke="currentColor" stroke-width="1.15" />
             <ellipse cx="9" cy="9" rx="3.2" ry="6.8" stroke="currentColor" stroke-width="1.1" />
             <path d="M2.5 9H15.5" stroke="currentColor" stroke-width="1.1" />
           </svg>
-          <span data-currency-label>EU &euro;</span>
+          <span data-locale-label>EU &euro; &middot; EN</span>
         </button>
         <button type="button" id="header-account-btn" class="suede-util-btn" aria-label="Customer Account">
           <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -66,7 +62,7 @@
             <path d="M6.4 6.5V5C6.4 3.4 7.5 2.3 9 2.3C10.5 2.3 11.6 3.4 11.6 5V6.5" stroke="currentColor" stroke-width="1.25" />
           </svg>
           <span class="mob-bag-badge" data-bag-badge hidden>0</span>
-          <span class="suede-util-desktop">Bag (<span data-bag-count>0</span>)</span>
+          <span class="suede-util-desktop"><span data-i18n="nav.bag">Bag</span> (<span data-bag-count>0</span>)</span>
         </button>
       </div>
     </div>
@@ -75,22 +71,22 @@
     <div id="shop-dropdown" class="shop-dropdown" role="region" aria-label="Shop Navigation">
       <div class="shop-dropdown__inner">
         <div class="shop-dropdown__col shop-dropdown__col--left">
-          <h3 class="shop-dropdown__heading">Shop by Category</h3>
+          <h3 class="shop-dropdown__heading" data-i18n="nav.shopByCat">Shop by Category</h3>
           <ul class="shop-dropdown__list">
-            <li><a href="#collection" class="shop-dropdown__link shop-dropdown__link--all" data-cat-link="all">View All</a></li>
-            <li><a href="#collection/dresses" class="shop-dropdown__link" data-cat-link="Dresses">Dresses</a></li>
-            <li><a href="#collection/pants" class="shop-dropdown__link" data-cat-link="Pants">Pants</a></li>
-            <li><a href="#collection/tops" class="shop-dropdown__link" data-cat-link="Tops">Tops</a></li>
-            <li><a href="#collection/skirts" class="shop-dropdown__link" data-cat-link="Skirts">Skirts</a></li>
+            <li><a href="#collection" class="shop-dropdown__link shop-dropdown__link--all" data-cat-link="all" data-i18n="nav.viewAll">View All</a></li>
+            <li><a href="#collection/dresses" class="shop-dropdown__link" data-cat-link="Dresses" data-i18n="cat.Dresses">Dresses</a></li>
+            <li><a href="#collection/pants" class="shop-dropdown__link" data-cat-link="Pants" data-i18n="cat.Pants">Pants</a></li>
+            <li><a href="#collection/tops" class="shop-dropdown__link" data-cat-link="Tops" data-i18n="cat.Tops">Tops</a></li>
+            <li><a href="#collection/skirts" class="shop-dropdown__link" data-cat-link="Skirts" data-i18n="cat.Skirts">Skirts</a></li>
           </ul>
         </div>
         <div class="shop-dropdown__col shop-dropdown__col--right">
-          <h3 class="shop-dropdown__heading">Collections</h3>
+          <h3 class="shop-dropdown__heading" data-i18n="nav.collections">Collections</h3>
           <ul class="shop-dropdown__list">
             <li><a href="#collection" class="shop-dropdown__link" data-cat-link="all">Between Places SS27</a></li>
             <li class="shop-dropdown__future">
               <span class="shop-dropdown__future-title">Beyond Horizon Fall 27</span>
-              <span class="shop-dropdown__future-sub">Coming Soon</span>
+              <span class="shop-dropdown__future-sub" data-i18n="nav.comingSoon">Coming Soon</span>
             </li>
           </ul>
         </div>
@@ -108,7 +104,7 @@
         <div class="suede-hero__scrim"></div>
         <div class="suede-hero__content">
           <h1 class="suede-hero__title">Between Places</h1>
-          <a href="#collection" class="suede-hero__cta">Shop the Collection</a>
+          <a href="#collection" class="suede-hero__cta" data-cat-link="all" data-i18n="hero.cta">Shop the Collection</a>
         </div>
       </div>
 
@@ -116,12 +112,12 @@
         <div class="suede-editorial__frame">
           <div class="collage-grid">
             <div class="collage-left">
-              <a href="#collection" class="collage-figure collage-figure--bw" aria-label="Explore Between Places Silhouettes">
+              <a href="#collection" class="collage-figure collage-figure--bw" data-cat-link="all" aria-label="Explore Between Places Silhouettes">
                 <img src="../assets/photos/suede/suede-collage-bw.jpg" alt="TULULUM artisanal fringe silhouette monochrome study" />
               </a>
             </div>
             <div class="collage-right">
-              <a href="#collection" class="collage-figure collage-figure--motion" aria-label="Explore Between Places Movement">
+              <a href="#collection" class="collage-figure collage-figure--motion" data-cat-link="all" aria-label="Explore Between Places Movement">
                 <img src="../assets/photos/suede/suede-collage-silk.jpg" alt="TULULUM sunlit linen and terracotta crochet editorial" />
               </a>
               <div class="collage-craft-row">
@@ -136,13 +132,13 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 2: SHOP / COLLECTION (Zero Intro Copy, Right-Side Filters Trigger)
+         VIEW 2: SHOP / COLLECTION (Futura PT Heading, 3|4 Cols, Right Filters)
          ====================================================================== -->
     <section id="view-collection" class="view-section suede-page" aria-label="Between Places SS27 Collection">
       <div class="suede-page__frame">
         <div class="suede-page__inner">
           <nav class="breadcrumbs" aria-label="Breadcrumbs">
-            <a href="#home">Home</a>
+            <a href="#home" data-i18n="nav.home">Home</a>
             <span>/</span>
             <span id="collection-breadcrumb">Between Places SS27</span>
           </nav>
@@ -155,23 +151,28 @@
             <div class="collection-toolbar__left">
               <span id="collection-count" class="collection-count">10 pieces</span>
               <div class="mode-switch" role="group" aria-label="Image Display Mode">
-                <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true">On Model</button>
-                <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false">Garment Only</button>
+                <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true" data-i18n="col.onModel">On Model</button>
+                <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false" data-i18n="col.garmentOnly">Garment Only</button>
               </div>
             </div>
 
             <div class="collection-toolbar__right">
+              <div class="cols-switch" role="group" aria-label="Desktop Grid Columns">
+                <button type="button" class="cols-switch__btn is-active" data-grid-cols="3" aria-pressed="true" aria-label="3 Columns">3</button>
+                <button type="button" class="cols-switch__btn" data-grid-cols="4" aria-pressed="false" aria-label="4 Columns">4</button>
+              </div>
+
               <select id="collection-sort" class="toolbar-select" aria-label="Sort Collection">
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
+                <option value="featured" data-i18n="sort.featured">Featured</option>
+                <option value="price-asc" data-i18n="sort.asc">Price: Low to High</option>
+                <option value="price-desc" data-i18n="sort.desc">Price: High to Low</option>
               </select>
 
               <button type="button" id="open-filter-drawer" class="filter-open-btn" aria-haspopup="dialog" aria-controls="filter-drawer">
                 <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="M2 4.5H16M4.5 9H13.5M7 13.5H11" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
                 </svg>
-                <span>Filters</span>
+                <span data-i18n="col.filters">Filters</span>
                 <span id="filter-count-badge" class="filter-badge" hidden>0</span>
               </button>
             </div>
@@ -193,7 +194,7 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 4: SHOPPING BAG (Dedicated Mobile & Direct Route Screen)
+         VIEW 4: SHOPPING BAG
          ====================================================================== -->
     <section id="view-bag" class="view-section suede-page" aria-label="Shopping Bag">
       <div class="suede-page__frame">
@@ -228,11 +229,11 @@
           <div class="order-status-card">
             <p class="section-eyebrow">Payment Verification &middot; Action Required</p>
             <h1 class="display-heading">Payment Could Not Be Processed</h1>
-            <p style="margin: 18px auto 26px; max-width: 500px; color: var(--ink-muted);">
+            <p style="margin: 18px auto 26px; max-width: 500px; color: var(--ink-muted); font-size: 15.5px;">
               Your card authorization was declined during simulation &mdash; no funds were captured and every garment in your bag remains reserved.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
-              <a href="#checkout" class="btn-square btn-square--primary">Return to Checkout &amp; Retry</a>
+              <a href="#checkout" class="btn-square btn-buy-primary">Return to Checkout &amp; Retry</a>
               <a href="#bag" class="btn-square btn-square--outline">Review Bag</a>
             </div>
           </div>
@@ -241,53 +242,47 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 8: ABOUT US (Tactile Beige Suede Editorial Story)
+         VIEW 8: ABOUT US (Crisp Concise Editorial Rhythm — Item 8)
          ====================================================================== -->
     <section id="view-about" class="view-section suede-page" aria-label="About TULULUM">
       <div class="suede-page__frame">
         <div class="suede-page__inner">
           <nav class="breadcrumbs" aria-label="Breadcrumbs">
-            <a href="#home">Home</a>
+            <a href="#home" data-i18n="nav.home">Home</a>
             <span>/</span>
-            <span>About Us</span>
+            <span data-i18n="nav.about">About Us</span>
           </nav>
 
           <div class="about-hero-split">
-            <div class="about-media" style="aspect-ratio: 4 / 4.4;">
+            <div class="about-media" style="aspect-ratio: 4 / 4.2;">
               <img src="../assets/photos/about-story-doorway.jpg" alt="TULULUM architectural doorway silhouette" style="object-position: center 20%;" />
             </div>
             <div>
               <p class="section-eyebrow">About TULULUM &middot; Modern Bohemian</p>
-              <h1 class="display-heading">Not a Woman in Boho &mdash; A Woman With Bohemian Spirit</h1>
-              <p style="margin: 22px 0 14px; font-size: 14px; line-height: 1.72;">
-                TULULUM bridges European architectural restraint with tactile Mediterranean ease. Every piece is sculpted to move effortlessly from sunlit stone courtyards to city evenings without costumey excess.
+              <h1 class="display-heading" data-i18n="about.title">Not a Woman in Boho &mdash; A Woman With Bohemian Spirit</h1>
+              <p class="about-lead" data-i18n="about.lead">
+                Designed in Europe and crafted in small batches in Istanbul: washed European flax, silk chiffon, and tonal needlework built for calm everyday movement.
               </p>
-              <p style="margin: 0 0 26px; font-size: 13.5px; line-height: 1.72; color: var(--ink-muted);">
-                Developed between Sofia and our partner craft atelier in Istanbul, the debut <strong>Between Places SS27</strong> collection concentrates on washed European flax, crinkled mulberry silk chiffon, sandwashed cupro, and hand-worked whipstitch detail.
-              </p>
-              <a href="#collection" class="btn-square btn-square--primary">Shop Between Places SS27</a>
+              <a href="#collection" class="btn-square btn-buy-primary" data-cat-link="all" data-i18n="about.cta">Shop Between Places SS27</a>
             </div>
           </div>
 
           <div class="about-manifesto">
             <img class="about-manifesto__crest" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM Embroidered Crest" />
-            <p class="about-manifesto__quote">&ldquo;Between places, form becomes memory &mdash; thread, natural fiber, and light held in quiet balance.&rdquo;</p>
-            <p class="section-eyebrow" style="margin: 0;">Sofia &middot; Istanbul Atelier &middot; Spring&ndash;Summer 2027</p>
+            <p class="about-manifesto__quote" data-i18n="about.quote">&ldquo;Between places, form becomes memory &mdash; thread, natural fiber, and light held in quiet balance.&rdquo;</p>
+            <p class="section-eyebrow" style="margin: 0;">Sofia &middot; Istanbul Atelier &middot; Between Places SS27</p>
           </div>
 
           <div class="about-diptych">
             <div class="about-media" style="aspect-ratio: 16 / 10;">
               <img src="../assets/photos/about-bird-embroidery.jpg" alt="Hand embroidery of the TULULUM bird on suede" />
             </div>
-            <div class="info-panel">
-              <p class="section-eyebrow">Handwork &amp; Signature Stitch</p>
-              <h2 class="display-heading" style="font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 14px;">The TULULUM Thread Emblem</h2>
-              <p style="margin: 0 0 14px; line-height: 1.7;">
-                Our emblem is born from real needlework on suede &mdash; directional herringbone wings and layered chevron stitch lines repeated subtly inside interior French seams, corozo-nut closures, and signature necklines.
+            <div class="clean-panel">
+              <p class="section-eyebrow">Signature Stitch</p>
+              <h2 class="care-heading">The Thread Emblem</h2>
+              <p style="margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink-muted);">
+                Born from physical embroidery on suede &mdash; directional stitch geometry echoed across French seams and corozo closures.
               </p>
-              <div class="about-media" style="aspect-ratio: 16 / 10; margin-top: 18px;">
-                <img src="../assets/photos/editorial-craft-atelier.jpg" alt="TULULUM Istanbul atelier seamwork" />
-              </div>
             </div>
           </div>
 
@@ -298,9 +293,7 @@
               </div>
               <div class="material-card__body">
                 <h3 class="material-card__title">Washed Flax Linen</h3>
-                <p style="margin: 0; color: var(--ink-muted); font-size: 12.5px; line-height: 1.6;">
-                  155&ndash;210 gsm breathable OEKO-TEX European flax stonewashed for crisp sculptural drape and dry Mediterranean texture.
-                </p>
+                <p style="margin: 0; color: var(--ink-muted); font-size: 14.5px;">Breathable European flax stonewashed for fluid natural drape.</p>
               </div>
             </article>
             <article class="material-card">
@@ -309,20 +302,16 @@
               </div>
               <div class="material-card__body">
                 <h3 class="material-card__title">Mulberry Silk &amp; Cupro</h3>
-                <p style="margin: 0; color: var(--ink-muted); font-size: 12.5px; line-height: 1.6;">
-                  95&ndash;165 gsm liquid weaves lined with organic cotton voile, balancing matte softness with effortless movement.
-                </p>
+                <p style="margin: 0; color: var(--ink-muted); font-size: 14.5px;">Liquid weaves lined with organic cotton voile.</p>
               </div>
             </article>
             <article class="material-card">
               <div class="material-card__img">
-                <img src="../assets/photos/macro-olive-weave.jpg" alt="Natural Organic Weaves" />
+                <img src="../assets/photos/macro-olive-weave.jpg" alt="Small-Batch Atelier Craft" />
               </div>
               <div class="material-card__body">
-                <h3 class="material-card__title">Small-Batch Atelier</h3>
-                <p style="margin: 0; color: var(--ink-muted); font-size: 12.5px; line-height: 1.6;">
-                  French interior seams, carved corozo-nut hardware, and numbered production runs crafted by partner artisans in Istanbul.
-                </p>
+                <h3 class="material-card__title">Istanbul Atelier</h3>
+                <p style="margin: 0; color: var(--ink-muted); font-size: 14.5px;">Small-batch construction with carved corozo-nut hardware.</p>
               </div>
             </article>
           </div>
@@ -330,9 +319,9 @@
           <div class="about-closing-banner">
             <img src="../assets/photos/atelier-editorial-hero.jpg" alt="Between Places SS27 Collection Story" />
             <div class="about-closing-banner__scrim">
-              <p class="section-eyebrow" style="color: rgba(255, 249, 237, 0.8);">Debut Collection &middot; 10 Pieces</p>
+              <p class="section-eyebrow" style="color: rgba(255, 249, 237, 0.85);">Debut Collection &middot; 10 Pieces</p>
               <h2 class="display-heading" style="color: #FFF9ED; margin-bottom: 22px;">Explore Between Places SS27</h2>
-              <a href="#collection" class="suede-hero__cta">Shop the Collection</a>
+              <a href="#collection" class="suede-hero__cta" data-cat-link="all" data-i18n="hero.cta">Shop the Collection</a>
             </div>
           </div>
         </div>
@@ -340,45 +329,45 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 9: CLIENT CARE (Contact / Shipping / Returns / FAQ)
+         VIEW 9: CLIENT CARE (Calm Sheets + Brief-Verified Terms — Items 11 & 17)
          ====================================================================== -->
     <section id="view-client-care" class="view-section suede-page" aria-label="Client Care">
       <div class="suede-page__frame">
         <div class="suede-page__inner">
           <nav class="breadcrumbs" aria-label="Breadcrumbs">
-            <a href="#home">Home</a>
+            <a href="#home" data-i18n="nav.home">Home</a>
             <span>/</span>
-            <span>Client Care</span>
+            <span data-i18n="care.title">Client Care</span>
           </nav>
 
           <div class="collection-head">
-            <h1 class="display-heading">Client Care</h1>
-            <button type="button" class="btn-square btn-square--outline" data-open-size-guide>Size Guide (cm)</button>
+            <h1 class="display-heading" data-i18n="care.title">Client Care</h1>
+            <button type="button" class="btn-square btn-square--outline" data-open-size-guide data-i18n="pdp.sizeGuide">Size Guide (cm)</button>
           </div>
 
           <div class="tab-strip" role="tablist" aria-label="Client Care Sections">
-            <a href="#contact" class="tab-pill" data-care-tab="contact">Contact</a>
-            <a href="#shipping" class="tab-pill" data-care-tab="shipping">Shipping</a>
-            <a href="#returns" class="tab-pill" data-care-tab="returns">Returns</a>
-            <a href="#faq" class="tab-pill" data-care-tab="faq">FAQ</a>
+            <a href="#contact" class="tab-pill" data-care-tab="contact" data-i18n="care.contact">Contact</a>
+            <a href="#shipping" class="tab-pill" data-care-tab="shipping" data-i18n="care.shipping">Shipping</a>
+            <a href="#returns" class="tab-pill" data-care-tab="returns" data-i18n="care.returns">Returns</a>
+            <a href="#faq" class="tab-pill" data-care-tab="faq" data-i18n="care.faq">FAQ</a>
           </div>
 
           <!-- Contact Panel -->
           <div id="care-panel-contact" data-care-panel="contact">
             <div class="care-two-col">
-              <div class="info-panel">
+              <div class="care-sheet">
                 <p class="section-eyebrow">Atelier Concierge</p>
-                <h2 class="display-heading" style="font-size: 24px; margin-bottom: 18px;">Direct Assistance</h2>
-                <p style="margin: 0 0 18px; color: var(--ink-muted); line-height: 1.65;">
-                  Questions on garment measurements in centimeters, natural fabric care, or an active EU/UK/US parcel? Our concierge team answers every inquiry within one business day.
+                <h2 class="care-heading">Direct Assistance</h2>
+                <p style="margin: 0 0 18px; color: var(--ink-muted);">
+                  Questions on sizing in centimeters, natural fabrics, or delivery to the EU, UK, or US? Write directly to our brand team.
                 </p>
-                <div style="display:flex; flex-direction:column; gap:12px; font-size:13px;">
-                  <div><strong>Orders &amp; Sizing:</strong> <a href="mailto:customercare@tululum.eu" style="text-decoration:underline;">customercare@tululum.eu</a></div>
-                  <div><strong>Atelier &amp; Press:</strong> <a href="mailto:info@tululum.eu" style="text-decoration:underline;">info@tululum.eu</a></div>
+                <div style="display:flex; flex-direction:column; gap:12px; font-size:15px;">
+                  <div><strong>Client Care:</strong> <a href="mailto:customercare@tululum.eu" style="text-decoration:underline;">customercare@tululum.eu</a></div>
+                  <div><strong>General &amp; Press:</strong> <a href="mailto:info@tululum.eu" style="text-decoration:underline;">info@tululum.eu</a></div>
                   <div><strong>Hours:</strong> Mon&ndash;Fri, 09:00&ndash;18:00 CET</div>
                 </div>
               </div>
-              <form id="contact-care-form" class="info-panel" novalidate>
+              <form id="contact-care-form" class="care-sheet" novalidate>
                 <p class="section-eyebrow">Send a Message</p>
                 <div class="form-grid-2">
                   <div class="field">
@@ -401,68 +390,71 @@
                 </div>
                 <div class="field">
                   <label for="care-msg">Message</label>
-                  <textarea id="care-msg" required placeholder="Tell us which piece or order we can assist with..."></textarea>
+                  <textarea id="care-msg" required placeholder="Tell us which piece or question we can assist with..."></textarea>
                 </div>
-                <button type="submit" class="btn-square btn-square--primary">Send Message</button>
+                <button type="submit" class="btn-square btn-buy-primary">Send Message</button>
                 <div id="contact-care-feedback" class="footer-feedback" aria-live="polite"></div>
               </form>
             </div>
           </div>
 
-          <!-- Shipping Panel -->
+          <!-- Shipping Panel (Honest Brief-Aligned Status — Item 17) -->
           <div id="care-panel-shipping" data-care-panel="shipping" hidden>
-            <div class="info-panel">
-              <p class="section-eyebrow">Tracked Dispatch &middot; EU, UK &amp; US</p>
-              <h2 class="display-heading" style="font-size: 24px; margin-bottom: 18px;">International Delivery</h2>
+            <div class="care-sheet" style="max-width: 920px;">
+              <p class="section-eyebrow">International Coverage &middot; EU, UK &amp; US</p>
+              <h2 class="care-heading">Shipping &amp; Dispatch</h2>
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Destination</th>
-                    <th>Standard Courier</th>
-                    <th>Express Priority (DHL)</th>
+                    <th>Shipping Zone</th>
+                    <th>Delivery Coverage</th>
+                    <th>Tracking &amp; Calculation</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>European Union (ES, IT, FR, DE, BG, NL)</td>
-                    <td>&euro;12 / Complimentary over &euro;200 &middot; 2&ndash;5 business days</td>
-                    <td>&euro;24 &middot; 1&ndash;2 business days</td>
+                    <td><strong>European Union</strong> (All EU member states)</td>
+                    <td>Tracked courier delivery</td>
+                    <td>Carrier rate confirmed at checkout by destination address</td>
                   </tr>
                   <tr>
-                    <td>United Kingdom</td>
-                    <td>&pound;15 / Complimentary over &pound;220 &middot; 3&ndash;6 business days</td>
-                    <td>&pound;28 &middot; 2&ndash;3 business days</td>
+                    <td><strong>United Kingdom</strong></td>
+                    <td>Tracked international courier</td>
+                    <td>Shown automatically in GBP (&pound;) at checkout</td>
                   </tr>
                   <tr>
-                    <td>United States</td>
-                    <td>$20 / Complimentary over $260 &middot; 4&ndash;7 business days</td>
-                    <td>$35 &middot; 2&ndash;3 business days</td>
+                    <td><strong>United States</strong></td>
+                    <td>Tracked international courier</td>
+                    <td>Shown automatically in USD ($) at checkout</td>
                   </tr>
                 </tbody>
               </table>
-              <p style="margin: 18px 0 0; color: var(--ink-muted); font-size: 12.5px;">
-                Every order is steam-finished, folded in unbleached organic cotton dust cloth, and dispatched with full courier tracking.
+              <p style="margin: 20px 0 0; color: var(--ink-muted);">
+                Order confirmation and live courier tracking links are sent automatically via email upon dispatch from our European fulfillment hub.
               </p>
             </div>
           </div>
 
           <!-- Returns Panel -->
           <div id="care-panel-returns" data-care-panel="returns" hidden>
-            <div class="info-panel">
-              <p class="section-eyebrow">Complimentary 30-Day Returns</p>
-              <h2 class="display-heading" style="font-size: 24px; margin-bottom: 18px;">Returns Covered by TULULUM</h2>
+            <div class="care-sheet" style="max-width: 920px;">
+              <p class="section-eyebrow">Client Guarantee</p>
+              <h2 class="care-heading">Complimentary Returns Covered by TULULUM</h2>
+              <p style="margin: 0 0 22px; color: var(--ink-muted);">
+                Return shipping costs are paid in full by TULULUM. Unworn pieces with original tags may be returned within 30 days of delivery.
+              </p>
               <div class="about-materials-grid" style="margin-bottom: 0;">
-                <div class="info-panel" style="background: rgba(255,249,237,0.4);">
-                  <p class="section-eyebrow">01 &middot; 30-Day Window</p>
-                  <p style="margin:0; font-size:13px; line-height:1.6;">Try pieces comfortably at home. Unworn garments with original cotton tags may be returned within 30 days of delivery.</p>
+                <div class="info-panel">
+                  <p class="section-eyebrow">01 &middot; Request</p>
+                  <p style="margin:0; font-size:14.5px; line-height:1.65;">Email <strong>customercare@tululum.eu</strong> with your order reference to receive your return label.</p>
                 </div>
-                <div class="info-panel" style="background: rgba(255,249,237,0.4);">
+                <div class="info-panel">
                   <p class="section-eyebrow">02 &middot; Zero Return Fee</p>
-                  <p style="margin:0; font-size:13px; line-height:1.6;">Every parcel includes a prepaid courier return procedure paid in full by TULULUM across the EU, UK, and US.</p>
+                  <p style="margin:0; font-size:14.5px; line-height:1.65;">Courier return pickup is arranged at zero cost to the customer across all EU, UK &amp; US destinations.</p>
                 </div>
-                <div class="info-panel" style="background: rgba(255,249,237,0.4);">
-                  <p class="section-eyebrow">03 &middot; Prompt Refund</p>
-                  <p style="margin:0; font-size:13px; line-height:1.6;">Refunds or size exchanges are processed within 3 business days of atelier inspection back to your original payment method.</p>
+                <div class="info-panel">
+                  <p class="section-eyebrow">03 &middot; Refund or Exchange</p>
+                  <p style="margin:0; font-size:14.5px; line-height:1.65;">Refunds return to your original payment method once the garment completes inspection.</p>
                 </div>
               </div>
             </div>
@@ -470,24 +462,25 @@
 
           <!-- FAQ Panel -->
           <div id="care-panel-faq" data-care-panel="faq" hidden>
-            <div class="info-panel">
+            <div class="care-sheet" style="max-width: 920px;">
               <p class="section-eyebrow">Frequently Asked Questions</p>
+              <h2 class="care-heading">Help &amp; Care</h2>
               <div class="acc-group" style="margin-top: 12px;">
                 <div class="acc-item is-open" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="true"><span>How do TULULUM garments fit?</span><span>&minus;</span></button>
-                  <div class="acc-panel">Silhouettes are cut with calm, breathable ease. Every Product Page shows exact flat garment measurements in centimeters (bust, waist, length) and a quick Size Guide comparison from XS to XL.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="true"><span>How do TULULUM silhouettes fit?</span><span>&minus;</span></button>
+                  <div class="acc-panel">Silhouettes are cut with calm, breathable ease. Every Product Page includes garment measurements in centimeters (bust, waist, length) alongside the XS&ndash;XL Size Guide.</div>
                 </div>
                 <div class="acc-item" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="false"><span>How should I care for washed European flax and mulberry silk?</span><span>+</span></button>
-                  <div class="acc-panel">Linen pieces respond best to cold gentle washing and drying flat in shade; silk chiffon and hand-knotted crochet pieces should be cold hand-washed or specialist dry-cleaned to protect artisanal trim.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Where are TULULUM pieces crafted?</span><span>+</span></button>
+                  <div class="acc-panel">TULULUM operates from Bulgaria (EU) with small-batch atelier tailoring and artisanal embroidery produced in Istanbul, Turkey.</div>
                 </div>
                 <div class="acc-item" data-acc>
-                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Are EU VAT and duties included at checkout?</span><span>+</span></button>
-                  <div class="acc-panel">Yes. All European Union orders include applicable VAT with zero unexpected import fees upon courier arrival.</div>
+                  <button type="button" class="acc-trigger" aria-expanded="false"><span>Who covers return postage?</span><span>+</span></button>
+                  <div class="acc-panel">Return shipping is paid completely by TULULUM for every EU, UK, and US order.</div>
                 </div>
                 <div class="acc-item" data-acc>
                   <button type="button" class="acc-trigger" aria-expanded="false"><span>When does Beyond Horizon Fall 27 launch?</span><span>+</span></button>
-                  <div class="acc-panel">Our second capsule collection arrives in Autumn 2027. Subscribe via STAY IN TOUCH below for private early-access invitations.</div>
+                  <div class="acc-panel">Our next seasonal capsule arrives in Fall 2027. Join STAY IN TOUCH in the footer for early-access invitations.</div>
                 </div>
               </div>
             </div>
@@ -497,52 +490,52 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 10: LEGAL (Privacy Policy / Terms of Use / Cookie Policy)
+         VIEW 10: LEGAL (Neutral Paper Sheet Surface — Item 12)
          ====================================================================== -->
     <section id="view-legal" class="view-section suede-page" aria-label="Legal Information">
       <div class="suede-page__frame">
         <div class="suede-page__inner">
           <nav class="breadcrumbs" aria-label="Breadcrumbs">
-            <a href="#home">Home</a>
+            <a href="#home" data-i18n="nav.home">Home</a>
             <span>/</span>
-            <span>Legal</span>
+            <span data-i18n="legal.title">Legal</span>
           </nav>
 
-          <h1 class="display-heading">Legal Information</h1>
+          <h1 class="display-heading" data-i18n="legal.heading">Legal Information</h1>
 
           <div class="tab-strip" role="tablist" aria-label="Legal Documents">
-            <a href="#legal/privacy" class="tab-pill" data-legal-tab="privacy">Privacy Policy</a>
-            <a href="#legal/terms" class="tab-pill" data-legal-tab="terms">Terms of Use</a>
-            <a href="#legal/cookies" class="tab-pill" data-legal-tab="cookies">Cookie Policy</a>
+            <a href="#legal/privacy" class="tab-pill" data-legal-tab="privacy" data-i18n="legal.privacy">Privacy Policy</a>
+            <a href="#legal/terms" class="tab-pill" data-legal-tab="terms" data-i18n="legal.terms">Terms of Use</a>
+            <a href="#legal/cookies" class="tab-pill" data-legal-tab="cookies" data-i18n="legal.cookies">Cookie Policy</a>
           </div>
 
-          <div id="legal-panel-privacy" class="info-panel" data-legal-panel="privacy">
+          <div id="legal-panel-privacy" class="legal-sheet" data-legal-panel="privacy">
             <p class="section-eyebrow">GDPR Privacy &amp; Data Protection</p>
-            <h2 class="display-heading" style="font-size: 24px; margin-bottom: 14px;">Privacy Policy</h2>
-            <p style="line-height: 1.75; margin: 0 0 12px;">
-              TULULUM processes personal contact, sizing inquiry, and delivery information strictly to fulfill orders, arrange tracked courier delivery, and support complimentary 30-day returns under European Union GDPR standards.
+            <h2 class="legal-heading">Privacy Policy</h2>
+            <p style="margin: 0 0 14px;">
+              TULULUM (registered entity in Bulgaria, European Union) processes personal contact, order, and shipping details solely to fulfill orders, coordinate courier tracking, and facilitate complimentary returns.
             </p>
-            <p style="line-height: 1.75; margin: 0; color: var(--ink-muted);">
-              Newsletter subscriptions (<em>STAY IN TOUCH</em>) are opt-in only and never shared with third-party advertisers. You may request access or deletion of your data anytime at <strong>customercare@tululum.eu</strong>.
+            <p style="margin: 0;">
+              Newsletter updates (<em>STAY IN TOUCH</em>) are strictly opt-in and never sold to third-party advertisers. To review or erase your data under GDPR, write to <strong>customercare@tululum.eu</strong>.
             </p>
           </div>
 
-          <div id="legal-panel-terms" class="info-panel" data-legal-panel="terms" hidden>
+          <div id="legal-panel-terms" class="legal-sheet" data-legal-panel="terms" hidden>
             <p class="section-eyebrow">Conditions of Use &amp; Sale</p>
-            <h2 class="display-heading" style="font-size: 24px; margin-bottom: 14px;">Terms of Use</h2>
-            <p style="line-height: 1.75; margin: 0 0 12px;">
-              All garments in <em>Between Places SS27</em> are crafted in small batches and presented in EUR (&euro;), GBP (&pound;), or USD ($) based on your selected shipping region.
+            <h2 class="legal-heading">Terms of Use</h2>
+            <p style="margin: 0 0 14px;">
+              All garments in <em>Between Places SS27</em> are crafted in small batches in Istanbul and displayed automatically in EUR (&euro;), GBP (&pound;), or USD ($) based on your selected destination.
             </p>
-            <p style="line-height: 1.75; margin: 0; color: var(--ink-muted);">
-              Orders placed on TULULUM are protected by EU consumer directives including a complimentary 30-day right of withdrawal and return covered by the house.
+            <p style="margin: 0;">
+              All orders are governed by European Union consumer protection laws, including a complimentary 30-day return right with return shipping covered by TULULUM.
             </p>
           </div>
 
-          <div id="legal-panel-cookies" class="info-panel" data-legal-panel="cookies" hidden>
-            <p class="section-eyebrow">Cookie Policy (Site Settings)</p>
-            <h2 class="display-heading" style="font-size: 24px; margin-bottom: 14px;">Cookie Policy</h2>
-            <p style="line-height: 1.75; margin: 0;">
-              Essential browser storage preserves your Shopping Bag items and chosen currency preference (EU &euro; / UK &pound; / US $) across pages. No intrusive third-party advertising trackers run without explicit user consent.
+          <div id="legal-panel-cookies" class="legal-sheet" data-legal-panel="cookies" hidden>
+            <p class="section-eyebrow">Essential Browser Storage</p>
+            <h2 class="legal-heading">Cookie Policy</h2>
+            <p style="margin: 0;">
+              Essential cookies preserve your Shopping Bag items, chosen language (EN / ES / RU), shipping country, and currency across sessions. No non-essential advertising trackers operate without explicit consent.
             </p>
           </div>
         </div>
@@ -551,7 +544,7 @@
   </main>
 
   <!-- ========================================================================
-       LOCKED FOOTER — Stitched Beige Suede + Debossed Engraving + Client Care Only
+       LOCKED FOOTER — Stitched Beige Suede + Debossed Engraving + Single Client Care
        ======================================================================== -->
   <footer class="suede-footer">
     <div class="suede-footer__frame">
@@ -568,18 +561,17 @@
           </form>
           <div id="stay-in-touch-feedback" class="footer-feedback" aria-live="polite"></div>
 
-          <!-- Mobile Client Care Accordion -->
           <div class="footer-accordions-mobile">
             <div class="footer-acc" data-footer-acc>
               <button type="button" class="footer-acc__trigger" aria-expanded="false">
                 <span>Client Care</span><span class="footer-acc__sym">+</span>
               </button>
               <div class="footer-acc__panel">
-                <a href="#contact">Contact</a>
-                <a href="#shipping">Shipping</a>
-                <a href="#returns">Returns</a>
-                <button type="button" data-open-size-guide>Size Guide</button>
-                <a href="#faq">FAQ</a>
+                <a href="#contact" data-i18n="care.contact">Contact</a>
+                <a href="#shipping" data-i18n="care.shipping">Shipping</a>
+                <a href="#returns" data-i18n="care.returns">Returns</a>
+                <button type="button" data-open-size-guide data-i18n="pdp.sizeGuideShort">Size Guide</button>
+                <a href="#faq" data-i18n="care.faq">FAQ</a>
               </div>
             </div>
           </div>
@@ -590,7 +582,6 @@
           </div>
         </div>
 
-        <!-- Center: Debossed Bird Spine Engraving -->
         <div class="footer-engraving-col" aria-hidden="true">
           <svg class="footer-engraving-svg" viewBox="0 0 80 164" xmlns="http://www.w3.org/2000/svg">
             <g transform="translate(1.3, 1.5)" stroke="var(--deboss-highlight)">
@@ -629,16 +620,15 @@
           </svg>
         </div>
 
-        <!-- Right: Single Client Care Column -->
         <div class="footer-links-desktop">
           <div>
             <h3 class="footer-col__title">Client Care</h3>
             <ul class="footer-col__list">
-              <li><a href="#contact">Contact</a></li>
-              <li><a href="#shipping">Shipping</a></li>
-              <li><a href="#returns">Returns</a></li>
-              <li><button type="button" data-open-size-guide>Size Guide</button></li>
-              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact" data-i18n="care.contact">Contact</a></li>
+              <li><a href="#shipping" data-i18n="care.shipping">Shipping</a></li>
+              <li><a href="#returns" data-i18n="care.returns">Returns</a></li>
+              <li><button type="button" data-open-size-guide data-i18n="pdp.sizeGuideShort">Size Guide</button></li>
+              <li><a href="#faq" data-i18n="care.faq">FAQ</a></li>
             </ul>
           </div>
         </div>
@@ -647,22 +637,22 @@
       <div class="footer-bottom">
         <div>&copy; TULULUM 2027</div>
         <div class="footer-bottom__legal">
-          <a href="#legal/privacy">Privacy Policy</a>
-          <a href="#legal/terms">Terms of Use</a>
+          <a href="#legal/privacy" data-i18n="legal.privacy">Privacy Policy</a>
+          <a href="#legal/terms" data-i18n="legal.terms">Terms of Use</a>
         </div>
         <div class="footer-bottom__region">
-          <button type="button" id="footer-currency-btn" aria-label="Change Country and Currency" data-currency-label>EU &euro;</button>
+          <button type="button" id="footer-locale-btn" aria-label="Change Country, Language and Currency" data-locale-label>EU &euro; &middot; EN</button>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       SHARED OVERLAY BACKDROP & DRAWERS / MODALS (Beige Suede Surface)
+       SHARED OVERLAY BACKDROP, DRAWERS & MODALS
        ======================================================================== -->
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
 
-  <!-- Left Mobile Drawer -->
+  <!-- Left Mobile Drawer (Direct View All link + Separate Accordion Toggle) -->
   <aside id="mobile-drawer" class="side-drawer side-drawer--left" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer__head">
       <img class="mobile-drawer__logo" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
@@ -673,41 +663,43 @@
       </button>
     </div>
     <div class="mobile-drawer__body">
-      <div class="mob-nav-section-label">Shop</div>
+      <div class="mob-nav-section-label" data-i18n="nav.shop">Shop</div>
       <div class="mob-acc is-open" data-mob-acc>
-        <button type="button" class="mob-acc__trigger mob-acc__trigger--underlined" aria-expanded="true">
-          <span>View All</span><span class="mob-acc__sym">&minus;</span>
-        </button>
+        <div class="mob-acc__head">
+          <a href="#collection" class="mob-acc__link mob-acc__link--underlined" data-cat-link="all" data-i18n="nav.viewAll">View All</a>
+          <button type="button" class="mob-acc__toggle" aria-expanded="true" aria-label="Toggle categories">
+            <span class="mob-acc__sym">&minus;</span>
+          </button>
+        </div>
         <div class="mob-acc__panel">
-          <a href="#collection" data-cat-link="all">All Between Places SS27</a>
-          <a href="#collection/dresses" data-cat-link="Dresses">Dresses</a>
-          <a href="#collection/pants" data-cat-link="Pants">Pants</a>
-          <a href="#collection/tops" data-cat-link="Tops">Tops</a>
-          <a href="#collection/skirts" data-cat-link="Skirts">Skirts</a>
+          <a href="#collection/dresses" data-cat-link="Dresses" data-i18n="cat.Dresses">Dresses</a>
+          <a href="#collection/pants" data-cat-link="Pants" data-i18n="cat.Pants">Pants</a>
+          <a href="#collection/tops" data-cat-link="Tops" data-i18n="cat.Tops">Tops</a>
+          <a href="#collection/skirts" data-cat-link="Skirts" data-i18n="cat.Skirts">Skirts</a>
         </div>
       </div>
       <div class="mob-acc" data-mob-acc>
         <button type="button" class="mob-acc__trigger" aria-expanded="false">
-          <span>Collections</span><span class="mob-acc__sym">+</span>
+          <span data-i18n="nav.collections">Collections</span><span class="mob-acc__sym">+</span>
         </button>
         <div class="mob-acc__panel">
           <a href="#collection" data-cat-link="all">Between Places SS27</a>
           <span class="mob-acc__future">Beyond Horizon Fall 27</span>
         </div>
       </div>
-      <a href="#about" class="mob-nav-single" data-mob-close-link>About Us</a>
+      <a href="#about" class="mob-nav-single" data-mob-close-link data-i18n="nav.about">About Us</a>
     </div>
     <div class="mobile-drawer__foot">
-      <button type="button" id="mob-account-btn">Account</button>
-      <button type="button" id="mob-currency-btn" data-currency-label>EU &euro;</button>
-      <button type="button" id="mob-search-btn">Search</button>
+      <button type="button" id="mob-account-btn" data-i18n="nav.account">Account</button>
+      <button type="button" id="mob-locale-btn" data-locale-label>EU &euro; &middot; EN</button>
+      <button type="button" id="mob-search-btn" data-i18n="nav.search">Search</button>
     </div>
   </aside>
 
   <!-- Right-Side Filter Drawer (Strictly Categories & Sizes) -->
   <aside id="filter-drawer" class="side-drawer side-drawer--right" role="dialog" aria-modal="true" aria-label="Filter Collection">
     <div class="drawer__head">
-      <h2 class="drawer__title">Filters</h2>
+      <h2 class="drawer__title" data-i18n="col.filters">Filters</h2>
       <button type="button" id="close-filter-drawer" class="drawer__close" aria-label="Close Filters">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
@@ -716,27 +708,27 @@
     </div>
     <div class="drawer__body">
       <div class="filter-group">
-        <h3 class="filter-group__label">Category</h3>
+        <h3 class="filter-group__label" data-i18n="filter.category">Category</h3>
         <div id="filter-categories-list" class="filter-cat-list"></div>
       </div>
 
       <div class="filter-group">
-        <h3 class="filter-group__label">Size</h3>
+        <h3 class="filter-group__label" data-i18n="filter.size">Size</h3>
         <div id="filter-sizes-list" class="filter-size-grid"></div>
       </div>
     </div>
     <div class="drawer__foot">
       <div class="drawer-actions-row">
-        <button type="button" id="filter-clear-btn" class="btn-square btn-square--outline">Clear All</button>
-        <button type="button" id="filter-apply-btn" class="btn-square btn-square--primary">Show Pieces</button>
+        <button type="button" id="filter-clear-btn" class="btn-square btn-square--outline" data-i18n="filter.clear">Clear All</button>
+        <button type="button" id="filter-apply-btn" class="btn-square btn-buy-primary">Show Pieces</button>
       </div>
     </div>
   </aside>
 
-  <!-- Right-Side Bag Drawer -->
-  <aside id="bag-drawer" class="side-drawer side-drawer--right" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+  <!-- Right-Side Bag Drawer (Calm Warm Alabaster — Item 9) -->
+  <aside id="bag-drawer" class="side-drawer side-drawer--right side-drawer--bag" role="dialog" aria-modal="true" aria-label="Shopping Bag">
     <div class="drawer__head">
-      <h2 class="drawer__title">Shopping Bag (<span data-bag-count>0</span>)</h2>
+      <h2 class="drawer__title"><span data-i18n="bag.title">Shopping Bag</span> (<span data-bag-count>0</span>)</h2>
       <button type="button" id="close-bag-drawer" class="drawer__close" aria-label="Close Bag">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
@@ -751,7 +743,7 @@
   <div id="search-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Search TULULUM">
     <div class="suede-modal__card suede-modal__card--wide">
       <div class="suede-modal__head">
-        <h2 class="drawer__title">Search Between Places SS27</h2>
+        <h2 class="drawer__title" data-i18n="search.title">Search Between Places SS27</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close Search">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
@@ -759,29 +751,46 @@
         </button>
       </div>
       <div class="field" style="margin-bottom: 10px;">
-        <label for="search-input">Search dresses, linen trousers, tops, skirts, or fabrics</label>
-        <input id="search-input" type="search" placeholder="Type piece name or fabric (e.g. silk, linen, Maris, Paloma)..." autocomplete="off" />
+        <label for="search-input" data-i18n="search.label">Search dresses, trousers, tops, skirts, or fabrics</label>
+        <input id="search-input" type="search" placeholder="Type piece name or fabric (silk, linen, Maris, Paloma)..." autocomplete="off" />
       </div>
       <div id="search-results" class="search-results-grid"></div>
     </div>
   </div>
 
-  <!-- Currency / Region Modal -->
-  <div id="currency-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Country and Currency">
-    <div class="suede-modal__card" style="width: min(460px, 100%);">
+  <!-- Country, Language & Currency Modal (Item 3) -->
+  <div id="locale-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Country, Language and Currency">
+    <div class="suede-modal__card" style="width: min(500px, 100%);">
       <div class="suede-modal__head">
-        <h2 class="drawer__title">Country &amp; Currency</h2>
+        <h2 class="drawer__title" data-i18n="locale.title">Country, Language &amp; Currency</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
           </svg>
         </button>
       </div>
-      <p style="margin: 0 0 16px; color: var(--ink-muted); font-size: 12.5px;">Select your shipping region to view live pricing and delivery estimates:</p>
-      <div style="display:flex; flex-direction:column; gap:10px;" id="currency-options">
-        <button type="button" class="filter-cat-btn" data-set-currency="EUR"><span>European Union &middot; Euro</span><span>EU &euro;</span></button>
-        <button type="button" class="filter-cat-btn" data-set-currency="GBP"><span>United Kingdom &middot; Pound Sterling</span><span>UK &pound;</span></button>
-        <button type="button" class="filter-cat-btn" data-set-currency="USD"><span>United States &middot; US Dollar</span><span>US $</span></button>
+
+      <div class="field">
+        <label for="locale-country-select" data-i18n="locale.countryLabel">Shipping Country / Region</label>
+        <select id="locale-country-select"></select>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <div class="filter-group__label" style="margin-bottom: 10px;" data-i18n="locale.langLabel">Language</div>
+        <div class="locale-pill-row">
+          <button type="button" class="locale-pill-btn" data-set-lang="en">English (EN)</button>
+          <button type="button" class="locale-pill-btn" data-set-lang="es">Espa&ntilde;ol (ES)</button>
+          <button type="button" class="locale-pill-btn" data-set-lang="ru">&Rcy;&ucy;&scy;&scy;&kcy;&icy;&jcy; (RU)</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-group__label" style="margin-bottom: 10px;" data-i18n="locale.currLabel">Currency</div>
+        <div class="locale-pill-row">
+          <button type="button" class="locale-pill-btn" data-set-currency="EUR">EUR &euro;</button>
+          <button type="button" class="locale-pill-btn" data-set-currency="GBP">GBP &pound;</button>
+          <button type="button" class="locale-pill-btn" data-set-currency="USD">USD $</button>
+        </div>
       </div>
     </div>
   </div>
@@ -790,7 +799,7 @@
   <div id="account-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Customer Account">
     <div class="suede-modal__card" style="width: min(480px, 100%);">
       <div class="suede-modal__head">
-        <h2 class="drawer__title">Customer Account</h2>
+        <h2 class="drawer__title" data-i18n="account.title">Customer Account</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
@@ -805,14 +814,14 @@
   <div id="size-guide-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Size Guide in Centimeters">
     <div class="suede-modal__card">
       <div class="suede-modal__head">
-        <h2 class="drawer__title">Size Guide (cm)</h2>
+        <h2 class="drawer__title" data-i18n="pdp.sizeGuide">Size Guide (cm)</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close Size Guide">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.25" />
           </svg>
         </button>
       </div>
-      <p style="margin: 0 0 16px; color: var(--ink-muted); font-size: 12.5px;">Standard body measurements in centimeters for Between Places SS27:</p>
+      <p style="margin: 0 0 16px; color: var(--ink-muted); font-size: 14.5px;">Standard body measurements in centimeters for Between Places SS27:</p>
       <table class="data-table">
         <thead>
           <tr>
@@ -831,8 +840,8 @@
           <tr><td><strong>XL</strong></td><td>44</td><td>101&ndash;106</td><td>83&ndash;88</td><td>109&ndash;114</td></tr>
         </tbody>
       </table>
-      <p style="margin: 16px 0 0; font-size: 12px; color: var(--ink-muted);">
-        Need exact garment-level flat measurements? Open any product or contact <a href="#contact" style="text-decoration:underline;" data-close-modal>Client Care</a>.
+      <p style="margin: 16px 0 0; font-size: 14px; color: var(--ink-muted);">
+        Need exact garment-level flat measurements? Open any piece or contact <a href="#contact" style="text-decoration:underline;" data-close-modal>Client Care</a>.
       </p>
     </div>
   </div>
@@ -857,7 +866,7 @@
           <button type="button" class="mode-switch__btn" data-zoom-scale="1.8">2&times;</button>
           <button type="button" class="mode-switch__btn" data-zoom-scale="2.6">3&times;</button>
         </div>
-        <span id="zoom-modal-meta" style="font-size: 12px; color: var(--ink-muted);"></span>
+        <span id="zoom-modal-meta" style="font-size: 14px; color: var(--ink-muted);"></span>
       </div>
     </div>
   </div>
@@ -867,7 +876,7 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261217-3"></script>
-  <script src="./app.js?v=20261217-3"></script>
+  <script src="../shared/catalog-data.js?v=20261217-4"></script>
+  <script src="./app.js?v=20261217-4"></script>
 </body>
 </html>

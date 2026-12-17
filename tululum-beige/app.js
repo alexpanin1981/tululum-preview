@@ -1,6 +1,7 @@
 /* ==========================================================================
-   TULULUM — Flagship Beige Suede Storefront Interactive Application
-   Approved Sitemap v2 · All 11 Views + Right-Side Filters + Full Shopping Flow
+   TULULUM — Flagship Beige Suede Storefront Application
+   Futura PT Text Headings + TULULUM Display Hero/Footer + Cygre 14-16px UI
+   Items 1-4, 6-15 & Brief-Aligned 16-17
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,20 +13,286 @@
     document.body.classList.add('is-mobile-embed');
   }
 
-  var STORAGE_KEY = 'tululum_beige_storefront_v1';
+  var STORAGE_KEY = 'tululum_beige_storefront_v2';
 
   var CATEGORY_DEFS = [
-    { key: 'all', label: 'View All', slug: '' },
-    { key: 'Dresses', label: 'Dresses', slug: 'dresses' },
-    { key: 'Pants', label: 'Pants', slug: 'pants' },
-    { key: 'Tops', label: 'Tops', slug: 'tops' },
-    { key: 'Skirts', label: 'Skirts', slug: 'skirts' }
+    { key: 'all', labelKey: 'nav.viewAll', slug: '' },
+    { key: 'Dresses', labelKey: 'cat.Dresses', slug: 'dresses' },
+    { key: 'Pants', labelKey: 'cat.Pants', slug: 'pants' },
+    { key: 'Tops', labelKey: 'cat.Tops', slug: 'tops' },
+    { key: 'Skirts', labelKey: 'cat.Skirts', slug: 'skirts' }
   ];
 
   var SIZE_LIST = ['XS', 'S', 'M', 'L', 'XL'];
 
+  var COUNTRY_DEFS = [
+    { name: 'Spain', currency: 'EUR' },
+    { name: 'Italy', currency: 'EUR' },
+    { name: 'France', currency: 'EUR' },
+    { name: 'Germany', currency: 'EUR' },
+    { name: 'Bulgaria', currency: 'EUR' },
+    { name: 'Netherlands', currency: 'EUR' },
+    { name: 'Portugal', currency: 'EUR' },
+    { name: 'United Kingdom', currency: 'GBP' },
+    { name: 'United States', currency: 'USD' }
+  ];
+
+  var UI_I18N = {
+    en: {
+      'nav.home': 'Home',
+      'nav.shop': 'Shop',
+      'nav.about': 'About Us',
+      'nav.bag': 'Bag',
+      'nav.shopByCat': 'Shop by Category',
+      'nav.collections': 'Collections',
+      'nav.viewAll': 'View All',
+      'nav.comingSoon': 'Coming Soon',
+      'nav.account': 'Account',
+      'nav.search': 'Search',
+      'cat.Dresses': 'Dresses',
+      'cat.Pants': 'Pants',
+      'cat.Tops': 'Tops',
+      'cat.Skirts': 'Skirts',
+      'hero.cta': 'Shop the Collection',
+      'col.onModel': 'On Model',
+      'col.garmentOnly': 'Garment Only',
+      'col.filters': 'Filters',
+      'col.piece': 'piece',
+      'col.pieces': 'pieces',
+      'sort.featured': 'Featured',
+      'sort.asc': 'Price: Low to High',
+      'sort.desc': 'Price: High to Low',
+      'filter.category': 'Category',
+      'filter.size': 'Size',
+      'filter.clear': 'Clear All',
+      'filter.show': 'Show',
+      'pdp.color': 'Color',
+      'pdp.size': 'Size',
+      'pdp.sizeGuide': 'Size Guide (cm)',
+      'pdp.sizeGuideShort': 'Size Guide',
+      'pdp.addToBag': 'Add to Bag',
+      'pdp.notifyMe': 'Notify Me',
+      'pdp.inspect': 'Zoom 1×/2×/3×',
+      'pdp.deliveryNote': 'Tracked EU, UK & US dispatch · Complimentary 30-day returns covered by TULULUM',
+      'pdp.shippingLink': 'Shipping & Returns',
+      'pdp.fabricCraft': 'Fabric & Craftsmanship',
+      'pdp.fitMeas': 'Fit & Measurements (cm)',
+      'pdp.care': 'Care Instructions',
+      'pdp.pairWith': 'Pair With',
+      'pdp.pairSub': 'Complete the Silhouette',
+      'bag.title': 'Shopping Bag',
+      'bag.empty': 'Your shopping bag is currently empty.',
+      'bag.explore': 'Explore Between Places SS27',
+      'bag.subtotal': 'Subtotal',
+      'bag.shippingNote': 'Shipping confirmed at checkout · Complimentary 30-day returns',
+      'bag.checkout': 'Proceed to Checkout',
+      'bag.viewFull': 'View Full Bag',
+      'bag.continue': 'Continue Exploring',
+      'bag.remove': 'Remove',
+      'checkout.title': 'Order Checkout',
+      'checkout.backBag': 'Back to Bag',
+      'checkout.step1': '1. Contact & Shipping Address',
+      'checkout.step2': '2. Delivery Method',
+      'checkout.step3': '3. Payment',
+      'checkout.summary': 'Order Summary',
+      'checkout.complete': 'Complete Order',
+      'checkout.simFail': 'Simulate payment decline',
+      'about.title': 'Not a Woman in Boho — A Woman With Bohemian Spirit',
+      'about.lead': 'Designed in Europe and crafted in small batches in Istanbul: washed European flax, silk chiffon, and tonal needlework built for calm everyday movement.',
+      'about.cta': 'Shop Between Places SS27',
+      'about.quote': '“Between places, form becomes memory — thread, natural fiber, and light held in quiet balance.”',
+      'care.title': 'Client Care',
+      'care.contact': 'Contact',
+      'care.shipping': 'Shipping',
+      'care.returns': 'Returns',
+      'care.faq': 'FAQ',
+      'legal.title': 'Legal',
+      'legal.heading': 'Legal Information',
+      'legal.privacy': 'Privacy Policy',
+      'legal.terms': 'Terms of Use',
+      'legal.cookies': 'Cookie Policy',
+      'search.title': 'Search Between Places SS27',
+      'search.label': 'Search dresses, trousers, tops, skirts, or fabrics',
+      'locale.title': 'Country, Language & Currency',
+      'locale.countryLabel': 'Shipping Country / Region',
+      'locale.langLabel': 'Language',
+      'locale.currLabel': 'Currency',
+      'account.title': 'Customer Account'
+    },
+    es: {
+      'nav.home': 'Inicio',
+      'nav.shop': 'Tienda',
+      'nav.about': 'Sobre Nosotros',
+      'nav.bag': 'Bolsa',
+      'nav.shopByCat': 'Por Categoría',
+      'nav.collections': 'Colecciones',
+      'nav.viewAll': 'Ver Todo',
+      'nav.comingSoon': 'Próximamente',
+      'nav.account': 'Cuenta',
+      'nav.search': 'Buscar',
+      'cat.Dresses': 'Vestidos',
+      'cat.Pants': 'Pantalones',
+      'cat.Tops': 'Tops y Camisas',
+      'cat.Skirts': 'Faldas',
+      'hero.cta': 'Ver la Colección',
+      'col.onModel': 'En Modelo',
+      'col.garmentOnly': 'Solo Prenda',
+      'col.filters': 'Filtros',
+      'col.piece': 'prenda',
+      'col.pieces': 'prendas',
+      'sort.featured': 'Destacados',
+      'sort.asc': 'Precio: Menor a Mayor',
+      'sort.desc': 'Precio: Mayor a Menor',
+      'filter.category': 'Categoría',
+      'filter.size': 'Talla',
+      'filter.clear': 'Limpiar Todo',
+      'filter.show': 'Mostrar',
+      'pdp.color': 'Color',
+      'pdp.size': 'Talla',
+      'pdp.sizeGuide': 'Guía de Tallas (cm)',
+      'pdp.sizeGuideShort': 'Guía de Tallas',
+      'pdp.addToBag': 'Añadir a la Bolsa',
+      'pdp.notifyMe': 'Avisarme',
+      'pdp.inspect': 'Ver Tejido 1×/2×/3×',
+      'pdp.deliveryNote': 'Envío con seguimiento a UE, UK y EE. UU. · Devoluciones gratuitas 30 días',
+      'pdp.shippingLink': 'Envíos y Devoluciones',
+      'pdp.fabricCraft': 'Tejido y Confección',
+      'pdp.fitMeas': 'Medidas y Corte (cm)',
+      'pdp.care': 'Cuidado de la Prenda',
+      'pdp.pairWith': 'Combina Con',
+      'pdp.pairSub': 'Completa el Look',
+      'bag.title': 'Bolsa de Compra',
+      'bag.empty': 'Tu bolsa está vacía en este momento.',
+      'bag.explore': 'Explorar Between Places SS27',
+      'bag.subtotal': 'Subtotal',
+      'bag.shippingNote': 'Envío calculado al finalizar · Devoluciones gratuitas',
+      'bag.checkout': 'Finalizar Compra',
+      'bag.viewFull': 'Ver Bolsa Completa',
+      'bag.continue': 'Seguir Explorando',
+      'bag.remove': 'Eliminar',
+      'checkout.title': 'Finalizar Pedido',
+      'checkout.backBag': 'Volver a la Bolsa',
+      'checkout.step1': '1. Contacto y Dirección',
+      'checkout.step2': '2. Método de Envío',
+      'checkout.step3': '3. Pago',
+      'checkout.summary': 'Resumen del Pedido',
+      'checkout.complete': 'Completar Pedido',
+      'checkout.simFail': 'Simular rechazo de pago',
+      'about.title': 'No Una Mujer en Boho — Una Mujer Con Espíritu Bohemio',
+      'about.lead': 'Diseñado en Europa y confeccionado en pequeñas series en Estambul: lino europeo lavado, gasa de seda y bordado artesanal.',
+      'about.cta': 'Comprar Between Places SS27',
+      'about.quote': '“Entre lugares, la forma se vuelve memoria: hilo, fibra natural y luz en calma.”',
+      'care.title': 'Atención al Cliente',
+      'care.contact': 'Contacto',
+      'care.shipping': 'Envíos',
+      'care.returns': 'Devoluciones',
+      'care.faq': 'Preguntas Frecuentes',
+      'legal.title': 'Legal',
+      'legal.heading': 'Información Legal',
+      'legal.privacy': 'Política de Privacidad',
+      'legal.terms': 'Términos de Uso',
+      'legal.cookies': 'Política de Cookies',
+      'search.title': 'Buscar en Between Places SS27',
+      'search.label': 'Buscar vestidos, pantalones, tops, faldas o tejidos',
+      'locale.title': 'País, Idioma y Moneda',
+      'locale.countryLabel': 'País / Región de Envío',
+      'locale.langLabel': 'Idioma',
+      'locale.currLabel': 'Moneda',
+      'account.title': 'Cuenta de Cliente'
+    },
+    ru: {
+      'nav.home': 'Главная',
+      'nav.shop': 'Каталог',
+      'nav.about': 'О бренде',
+      'nav.bag': 'Корзина',
+      'nav.shopByCat': 'Категории',
+      'nav.collections': 'Коллекции',
+      'nav.viewAll': 'Смотреть все',
+      'nav.comingSoon': 'Скоро',
+      'nav.account': 'Аккаунт',
+      'nav.search': 'Поиск',
+      'cat.Dresses': 'Платья',
+      'cat.Pants': 'Брюки',
+      'cat.Tops': 'Топы и рубашки',
+      'cat.Skirts': 'Юбки',
+      'hero.cta': 'Смотреть коллекцию',
+      'col.onModel': 'На модели',
+      'col.garmentOnly': 'Только изделие',
+      'col.filters': 'Фильтры',
+      'col.piece': 'модель',
+      'col.pieces': 'моделей',
+      'sort.featured': 'Рекомендуемые',
+      'sort.asc': 'Цена: по возрастанию',
+      'sort.desc': 'Цена: по убыванию',
+      'filter.category': 'Категория',
+      'filter.size': 'Размер',
+      'filter.clear': 'Сбросить',
+      'filter.show': 'Показать',
+      'pdp.color': 'Цвет',
+      'pdp.size': 'Размер',
+      'pdp.sizeGuide': 'Размерная сетка (см)',
+      'pdp.sizeGuideShort': 'Размеры',
+      'pdp.addToBag': 'Добавить в корзину',
+      'pdp.notifyMe': 'Уведомить',
+      'pdp.inspect': 'Фактура ткани 1×/2×/3×',
+      'pdp.deliveryNote': 'Доставка с отслеживанием ЕС, UK и США · Бесплатный возврат за счёт TULULUM',
+      'pdp.shippingLink': 'Доставка и возврат',
+      'pdp.fabricCraft': 'Ткань и отделка',
+      'pdp.fitMeas': 'Посадка и замеры (см)',
+      'pdp.care': 'Уход за изделием',
+      'pdp.pairWith': 'С чем носить',
+      'pdp.pairSub': 'Дополните образ',
+      'bag.title': 'Корзина',
+      'bag.empty': 'Ваша корзина пока пуста.',
+      'bag.explore': 'Перейти к Between Places SS27',
+      'bag.subtotal': 'Подытог',
+      'bag.shippingNote': 'Доставка рассчитывается при оформлении · Бесплатный возврат',
+      'bag.checkout': 'Оформить заказ',
+      'bag.viewFull': 'Открыть корзину',
+      'bag.continue': 'Продолжить покупки',
+      'bag.remove': 'Удалить',
+      'checkout.title': 'Оформление заказа',
+      'checkout.backBag': 'Назад в корзину',
+      'checkout.step1': '1. Контакты и адрес доставки',
+      'checkout.step2': '2. Способ доставки',
+      'checkout.step3': '3. Оплата',
+      'checkout.summary': 'Ваш заказ',
+      'checkout.complete': 'Подтвердить заказ',
+      'checkout.simFail': 'Симулировать ошибку оплаты',
+      'about.title': 'Не женщина в стиле бохо — женщина со свободным духом',
+      'about.lead': 'Создаётся в Европе и отшивается малыми партиями в Стамбуле: промытый европейский лён, шёлковый шифон и тактильная вышивка.',
+      'about.cta': 'Смотреть Between Places SS27',
+      'about.quote': '«Между местами форма становится памятью — нить, натуральное волокно и свет в спокойном равновесии».',
+      'care.title': 'Забота о клиентах',
+      'care.contact': 'Контакты',
+      'care.shipping': 'Доставка',
+      'care.returns': 'Возврат',
+      'care.faq': 'Вопросы и ответы',
+      'legal.title': 'Правовая информация',
+      'legal.heading': 'Правовая информация',
+      'legal.privacy': 'Политика конфиденциальности',
+      'legal.terms': 'Условия использования',
+      'legal.cookies': 'Политика Cookie',
+      'search.title': 'Поиск по Between Places SS27',
+      'search.label': 'Поиск платьев, брюк, топов, юбок и тканей',
+      'locale.title': 'Страна, язык и валюта',
+      'locale.countryLabel': 'Страна / регион доставки',
+      'locale.langLabel': 'Язык сайта',
+      'locale.currLabel': 'Валюта',
+      'account.title': 'Личный кабинет'
+    }
+  };
+
+  function t(key) {
+    var dict = UI_I18N[state.lang] || UI_I18N.en;
+    return dict[key] || UI_I18N.en[key] || key;
+  }
+
   var DEFAULT_STATE = {
+    country: 'Spain',
+    lang: 'en',
     currency: 'EUR',
+    gridCols: 3,
     bag: [],
     account: { signedIn: false, name: 'Elena Petrova', email: 'elena@tululum-client.eu' },
     filters: { category: 'all', sizes: [] },
@@ -40,7 +307,10 @@
       if (!raw) return cloneDefault();
       var parsed = JSON.parse(raw);
       return {
+        country: parsed.country || 'Spain',
+        lang: UI_I18N[parsed.lang] ? parsed.lang : 'en',
         currency: DATA.currencies[parsed.currency] ? parsed.currency : 'EUR',
+        gridCols: parsed.gridCols === 4 ? 4 : 3,
         bag: Array.isArray(parsed.bag) ? parsed.bag : [],
         account: parsed.account || cloneDefault().account,
         filters: parsed.filters || { category: 'all', sizes: [] },
@@ -58,8 +328,8 @@
   }
 
   var state = loadState();
-  var cardColors = {}; // skuId -> active colorName
-  var cardSlideIdx = {}; // skuId -> active gallery index
+  var cardColors = {};
+  var cardSlideIdx = {};
   var pdpState = { skuId: DATA.skus[0].id, colorName: DATA.skus[0].colorway, size: null, slideIdx: 0 };
 
   function saveState() {
@@ -86,19 +356,19 @@
     return null;
   }
 
-  function getDisplayCategoryLabel(catKey) {
-    for (var i = 0; i < CATEGORY_DEFS.length; i++) {
-      if (CATEGORY_DEFS[i].key === catKey) return CATEGORY_DEFS[i].label;
-    }
-    return 'View All';
-  }
-
   function getCategoryFromSku(sku) {
     if (!sku) return 'Dresses';
     if (sku.category === 'Trousers') return 'Pants';
     if (sku.category === 'Shirts' || sku.category === 'Tops') return 'Tops';
     if (sku.category === 'Skirts') return 'Skirts';
     return 'Dresses';
+  }
+
+  function getDisplayCategoryLabel(catKey) {
+    for (var i = 0; i < CATEGORY_DEFS.length; i++) {
+      if (CATEGORY_DEFS[i].key === catKey) return t(CATEGORY_DEFS[i].labelKey);
+    }
+    return t('nav.viewAll');
   }
 
   function matchesCategory(sku, catKey) {
@@ -149,7 +419,7 @@
   }
 
   /* ========================================================================
-     HEADER & GLOBAL OVERLAY CONTROLLERS
+     HEADER, DROPDOWN & GLOBAL OVERLAYS
      ======================================================================== */
   var shopTrigger = document.getElementById('shop-dropdown-trigger');
   var shopDropdown = document.getElementById('shop-dropdown');
@@ -264,14 +534,17 @@
   if (mobCloseBtn) mobCloseBtn.addEventListener('click', closeAllOverlays);
 
   document.querySelectorAll('[data-mob-close-link]').forEach(function (a) {
-    a.addEventListener('click', function () { closeAllOverlays(); });
+    a.addEventListener('click', closeAllOverlays);
   });
 
-  // Category links inside Desktop Dropdown & Mobile Drawer
+  // Direct category & View All navigation (Item 1)
   document.querySelectorAll('[data-cat-link]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var cat = link.getAttribute('data-cat-link') || 'all';
       state.filters.category = cat;
+      if (cat === 'all') {
+        state.filters.sizes = [];
+      }
       saveState();
       closeAllOverlays();
       var def = CATEGORY_DEFS.filter(function (c) { return c.key === cat; })[0];
@@ -284,14 +557,16 @@
     });
   });
 
-  // Mobile Drawer Accordions
+  // Mobile Drawer Accordions (Handles separate toggle button next to View All + trigger for Collections)
   document.querySelectorAll('[data-mob-acc]').forEach(function (acc) {
-    var btn = acc.querySelector('.mob-acc__trigger');
+    var toggle = acc.querySelector('.mob-acc__toggle, .mob-acc__trigger');
     var sym = acc.querySelector('.mob-acc__sym');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
+    if (!toggle) return;
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
       var isOpen = acc.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-expanded', String(isOpen));
       if (sym) sym.textContent = isOpen ? '−' : '+';
     });
   });
@@ -309,19 +584,102 @@
   });
 
   /* ========================================================================
-     CURRENCY & BAG HEADER UPDATES
+     COUNTRY, LANGUAGE & CURRENCY LOCALIZATION (Item 3)
      ======================================================================== */
-  function syncCurrencyUi() {
+  function applyI18nToDom() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      el.textContent = t(key);
+    });
+  }
+
+  function syncLocaleUi() {
     var cur = DATA.currencies[state.currency] || DATA.currencies.EUR;
-    var shortLabel = cur.regionLabel + ' ' + cur.symbol;
-    document.querySelectorAll('[data-currency-label]').forEach(function (el) {
-      el.textContent = shortLabel;
+    var label = cur.regionLabel + ' ' + cur.symbol + ' · ' + state.lang.toUpperCase();
+    document.querySelectorAll('[data-locale-label]').forEach(function (el) {
+      el.textContent = label;
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === state.lang);
     });
     document.querySelectorAll('[data-set-currency]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-set-currency') === state.currency);
     });
+    var countrySel = document.getElementById('locale-country-select');
+    if (countrySel) {
+      if (!countrySel.options.length) {
+        countrySel.innerHTML = COUNTRY_DEFS.map(function (c) {
+          var sym = DATA.currencies[c.currency].symbol;
+          return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + esc(c.currency + ' ' + sym) + ')</option>';
+        }).join('');
+      }
+      countrySel.value = state.country;
+    }
+    applyI18nToDom();
   }
 
+  function refreshActiveViewsAfterLocale() {
+    syncLocaleUi();
+    renderBagDrawer();
+    if (isViewActive('view-collection')) renderCollection();
+    if (isViewActive('view-product')) renderProductPage(pdpState.skuId);
+    if (isViewActive('view-bag')) renderBagPage();
+    if (isViewActive('view-checkout')) renderCheckout();
+    if (isViewActive('view-order-confirmed')) renderOrderConfirmed();
+  }
+
+  var countrySelect = document.getElementById('locale-country-select');
+  if (countrySelect) {
+    countrySelect.addEventListener('change', function () {
+      var chosen = countrySelect.value;
+      state.country = chosen;
+      var def = COUNTRY_DEFS.filter(function (c) { return c.name === chosen; })[0];
+      if (def && DATA.currencies[def.currency]) {
+        state.currency = def.currency;
+      }
+      saveState();
+      refreshActiveViewsAfterLocale();
+      showToast(chosen + ' · ' + state.currency);
+    });
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var lang = btn.getAttribute('data-set-lang');
+      if (!UI_I18N[lang]) return;
+      state.lang = lang;
+      saveState();
+      refreshActiveViewsAfterLocale();
+    });
+  });
+
+  document.querySelectorAll('[data-set-currency]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cur = btn.getAttribute('data-set-currency');
+      if (!DATA.currencies[cur]) return;
+      state.currency = cur;
+      saveState();
+      refreshActiveViewsAfterLocale();
+    });
+  });
+
+  document.getElementById('header-locale-btn')?.addEventListener('click', function () {
+    syncLocaleUi();
+    openModal('locale-modal');
+  });
+  document.getElementById('footer-locale-btn')?.addEventListener('click', function () {
+    syncLocaleUi();
+    openModal('locale-modal');
+  });
+  document.getElementById('mob-locale-btn')?.addEventListener('click', function () {
+    syncLocaleUi();
+    openModal('locale-modal');
+  });
+
+  /* ========================================================================
+     BAG & CHECKOUT STATE HELPERS
+     ======================================================================== */
   function getBagCount() {
     return state.bag.reduce(function (sum, item) { return sum + (item.qty || 1); }, 0);
   }
@@ -380,7 +738,7 @@
     if (openBagAfter !== false) {
       openDrawer(bagDrawer);
     } else {
-      showToast('Added to Bag: ' + sku.name + ' (' + sz + ')');
+      showToast(sku.name + ' (' + sz + ')');
     }
   }
 
@@ -409,9 +767,9 @@
   function buildBagItemsMarkup() {
     if (!state.bag.length) {
       return (
-        '<div class="empty-catalog" style="padding: 40px 18px;">' +
-          '<p style="margin:0 0 18px; color: var(--ink-muted);">Your shopping bag is currently empty.</p>' +
-          '<a href="#collection" class="btn-square btn-square--primary" data-close-bag-nav>Explore Between Places SS27</a>' +
+        '<div class="clean-panel" style="text-align:center; padding: 36px 20px;">' +
+          '<p style="margin:0 0 18px; color: var(--ink-muted); font-size: 15px;">' + esc(t('bag.empty')) + '</p>' +
+          '<a href="#collection" class="btn-square btn-buy-primary" data-close-bag-nav data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
         '</div>'
       );
     }
@@ -427,7 +785,7 @@
           '<a href="#product/' + esc(sku.id) + '" data-close-bag-nav><img class="bag-item__img" src="' + esc(thumb) + '" alt="' + esc(sku.name) + '" /></a>' +
           '<div>' +
             '<a href="#product/' + esc(sku.id) + '" class="bag-item__title" data-close-bag-nav>' + esc(sku.name) + '</a>' +
-            '<div class="bag-item__meta">' + esc(item.colorName) + ' &middot; Size ' + esc(item.size) + '</div>' +
+            '<div class="bag-item__meta">' + esc(item.colorName) + ' &middot; ' + esc(t('pdp.size')) + ' ' + esc(item.size) + '</div>' +
             '<div class="bag-qty">' +
               '<button type="button" data-bag-dec="' + idx + '" aria-label="Decrease quantity">&minus;</button>' +
               '<span>' + item.qty + '</span>' +
@@ -436,7 +794,7 @@
           '</div>' +
           '<div class="bag-item__right">' +
             '<strong>' + esc(DATA.formatAmount(lineEur, state.currency)) + '</strong>' +
-            '<button type="button" class="bag-remove" data-bag-remove="' + idx + '">Remove</button>' +
+            '<button type="button" class="bag-remove" data-bag-remove="' + idx + '">' + esc(t('bag.remove')) + '</button>' +
           '</div>' +
         '</div>';
     });
@@ -458,6 +816,13 @@
     rootEl.querySelectorAll('[data-close-bag-nav]').forEach(function (el) {
       el.addEventListener('click', closeAllOverlays);
     });
+    rootEl.querySelectorAll('[data-cat-link="all"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        state.filters.category = 'all';
+        state.filters.sizes = [];
+        saveState();
+      });
+    });
   }
 
   function renderBagDrawer() {
@@ -476,13 +841,13 @@
     var subtotalEur = getBagSubtotalEur();
     foot.innerHTML =
       '<div class="summary-row" style="padding-top:0;">' +
-        '<span>Subtotal</span>' +
+        '<span>' + esc(t('bag.subtotal')) + '</span>' +
         '<strong>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</strong>' +
       '</div>' +
-      '<p style="margin:2px 0 14px; font-size:11.5px; color:var(--ink-muted);">Shipping calculated at checkout &middot; Free 30-day returns</p>' +
-      '<div style="display:flex; flex-direction:column; gap:8px;">' +
-        '<a href="#checkout" class="btn-square btn-square--primary btn-square--full" data-close-bag-nav>Proceed to Checkout</a>' +
-        '<a href="#bag" class="btn-square btn-square--outline btn-square--full" data-close-bag-nav>View Full Bag</a>' +
+      '<p style="margin:4px 0 16px; font-size:13px; color:var(--ink-muted);">' + esc(t('bag.shippingNote')) + '</p>' +
+      '<div style="display:flex; flex-direction:column; gap:10px;">' +
+        '<a href="#checkout" class="btn-square btn-buy-primary btn-square--full" data-close-bag-nav>' + esc(t('bag.checkout')) + '</a>' +
+        '<a href="#bag" class="btn-square btn-square--outline btn-square--full" data-close-bag-nav>' + esc(t('bag.viewFull')) + '</a>' +
       '</div>';
     wireBagItemEvents(foot);
   }
@@ -501,7 +866,7 @@
       var active = state.filters.category === c.key ? ' is-active' : '';
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
-          '<span>' + esc(c.label) + '</span>' +
+          '<span>' + esc(t(c.labelKey)) + '</span>' +
           '<span>(' + cnt + ')</span>' +
         '</button>'
       );
@@ -514,7 +879,7 @@
 
     var matching = getFilteredSkus().length;
     if (applyBtn) {
-      applyBtn.textContent = 'Show ' + matching + (matching === 1 ? ' Piece' : ' Pieces');
+      applyBtn.textContent = t('filter.show') + ' (' + matching + ')';
     }
 
     catWrap.querySelectorAll('[data-filter-cat]').forEach(function (btn) {
@@ -563,7 +928,7 @@
   }
 
   /* ========================================================================
-     VIEW 2: SHOP / COLLECTION RENDERER
+     VIEW 2: SHOP / COLLECTION RENDERER (With 3 | 4 Col Desktop Switch)
      ======================================================================== */
   function buildProductCardHtml(sku) {
     var activeColor = cardColors[sku.id] || sku.colorway;
@@ -612,8 +977,7 @@
     gridEl.querySelectorAll('[data-open-pdp]').forEach(function (media) {
       media.addEventListener('click', function (e) {
         if (e.target.closest('[data-slide-step]') || e.target.closest('[data-quick-add]')) return;
-        var id = media.getAttribute('data-open-pdp');
-        window.location.hash = '#product/' + id;
+        window.location.hash = '#product/' + media.getAttribute('data-open-pdp');
       });
     });
 
@@ -657,9 +1021,7 @@
     gridEl.querySelectorAll('[data-quick-add]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
-        var id = btn.getAttribute('data-quick-add');
-        var sz = btn.getAttribute('data-size');
-        addToBag(id, sz, cardColors[id]);
+        addToBag(btn.getAttribute('data-quick-add'), btn.getAttribute('data-size'), cardColors[btn.getAttribute('data-quick-add')]);
       });
     });
   }
@@ -680,7 +1042,7 @@
 
     var items = getFilteredSkus();
     if (countEl) {
-      countEl.textContent = items.length + (items.length === 1 ? ' piece' : ' pieces');
+      countEl.textContent = items.length + ' ' + (items.length === 1 ? t('col.piece') : t('col.pieces'));
     }
 
     var activeCount = (cat !== 'all' ? 1 : 0) + state.filters.sizes.length;
@@ -697,12 +1059,12 @@
         chipsEl.hidden = false;
         var chips = '';
         if (cat !== 'all') {
-          chips += '<button type="button" class="filter-chip" data-clear-cat>Category: ' + esc(catLabel) + ' &times;</button>';
+          chips += '<button type="button" class="filter-chip" data-clear-cat>' + esc(t('filter.category')) + ': ' + esc(catLabel) + ' &times;</button>';
         }
         state.filters.sizes.forEach(function (sz) {
-          chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '">Size: ' + esc(sz) + ' &times;</button>';
+          chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '">' + esc(t('filter.size')) + ': ' + esc(sz) + ' &times;</button>';
         });
-        chips += '<button type="button" class="link-underlined" id="chips-reset-all" style="font-size:10.5px;">Clear All</button>';
+        chips += '<button type="button" class="link-underlined" id="chips-reset-all" style="font-size:12px;">' + esc(t('filter.clear')) + '</button>';
         chipsEl.innerHTML = chips;
 
         var clearCat = chipsEl.querySelector('[data-clear-cat]');
@@ -739,14 +1101,22 @@
       b.setAttribute('aria-pressed', String(act));
     });
 
+    grid.classList.toggle('catalog-grid--4', state.gridCols === 4);
+    document.querySelectorAll('[data-grid-cols]').forEach(function (b) {
+      var cols = Number(b.getAttribute('data-grid-cols'));
+      var act = cols === state.gridCols;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-pressed', String(act));
+    });
+
     var sortSel = document.getElementById('collection-sort');
     if (sortSel) sortSel.value = state.sort;
 
     if (!items.length) {
       grid.innerHTML =
         '<div class="empty-catalog">' +
-          '<p style="margin:0 0 18px; color: var(--ink-muted);">No pieces match the selected category and size combination.</p>' +
-          '<button type="button" id="empty-reset-btn" class="btn-square btn-square--primary">Reset Filters</button>' +
+          '<p style="margin:0 0 18px; color: var(--ink-muted); font-size:15px;">No pieces match the selected filters.</p>' +
+          '<button type="button" id="empty-reset-btn" class="btn-square btn-buy-primary">' + esc(t('filter.clear')) + '</button>' +
         '</div>';
       var emptyBtn = document.getElementById('empty-reset-btn');
       if (emptyBtn) {
@@ -773,6 +1143,14 @@
     });
   });
 
+  document.querySelectorAll('[data-grid-cols]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.gridCols = Number(btn.getAttribute('data-grid-cols')) === 4 ? 4 : 3;
+      saveState();
+      renderCollection();
+    });
+  });
+
   var sortSelect = document.getElementById('collection-sort');
   if (sortSelect) {
     sortSelect.addEventListener('change', function () {
@@ -783,7 +1161,7 @@
   }
 
   /* ========================================================================
-     VIEW 3: PRODUCT DETAIL PAGE (PDP)
+     VIEW 3: PRODUCT DETAIL PAGE (Photo-Dominant 65% + Strong Buy Button)
      ======================================================================== */
   function renderProductPage(skuId) {
     var wrap = document.getElementById('pdp-container');
@@ -799,12 +1177,21 @@
       };
     }
 
-    var catLabel = getCategoryFromSku(sku);
-    var catDef = CATEGORY_DEFS.filter(function (c) { return c.key === catLabel; })[0];
+    var catKey = getCategoryFromSku(sku);
+    var catLabel = getDisplayCategoryLabel(catKey);
+    var catDef = CATEGORY_DEFS.filter(function (c) { return c.key === catKey; })[0];
     var catHref = catDef && catDef.slug ? '#collection/' + catDef.slug : '#collection';
     var gallery = DATA.getCardGalleryForColor(sku, pdpState.colorName);
     if (pdpState.slideIdx >= gallery.length) pdpState.slideIdx = 0;
     var mainSlide = gallery[pdpState.slideIdx] || gallery[0];
+
+    var editorialShotsHtml = gallery.map(function (g, i) {
+      return (
+        '<button type="button" class="pdp-editorial-shot' + (i === pdpState.slideIdx ? ' is-active' : '') + '" data-pdp-shot="' + i + '" aria-label="' + esc(g.label || ('Photo ' + (i + 1))) + '">' +
+          '<img src="' + esc(g.src) + '" alt="' + esc(sku.name) + ' angle ' + (i + 1) + '" loading="lazy" />' +
+        '</button>'
+      );
+    }).join('');
 
     var thumbsHtml = gallery.map(function (g, i) {
       return '<button type="button" class="pdp-thumb' + (i === pdpState.slideIdx ? ' is-active' : '') + '" data-pdp-thumb="' + i + '" aria-label="' + esc(g.label || ('Photo ' + (i + 1))) + '"><img src="' + esc(g.src) + '" alt="' + esc(sku.name) + ' view ' + (i + 1) + '" /></button>';
@@ -812,7 +1199,7 @@
 
     var swatchesHtml = (sku.colors || []).map(function (c) {
       var act = c.name === pdpState.colorName ? ' is-active' : '';
-      return '<button type="button" class="pdp-swatch' + act + '" data-pdp-color="' + esc(c.name) + '" title="' + esc(c.name) + '" aria-label="Color ' + esc(c.name) + '"><span style="background:' + esc(c.hex) + ';"></span></button>';
+      return '<button type="button" class="pdp-swatch' + act + '" data-pdp-color="' + esc(c.name) + '" title="' + esc(c.name) + '" aria-label="Color ' + esc(c.name) + '"><span class="pdp-swatch__chip" style="background:' + esc(c.hex) + ';"></span></button>';
     }).join('');
 
     var sizesHtml = (sku.sizes || []).map(function (sz) {
@@ -830,11 +1217,11 @@
     var isOutSelected = selectedSizeObj && selectedSizeObj.status === 'out-of-stock';
     var stockHint = '';
     if (selectedSizeObj) {
-      if (selectedSizeObj.status === 'low-stock') stockHint = selectedSizeObj.note + ' in ' + pdpState.size + ' · Istanbul small-batch piece';
-      else if (selectedSizeObj.status === 'out-of-stock') stockHint = pdpState.size + ' is currently sold out — enter your email below to be notified on restock.';
-      else stockHint = 'Size ' + pdpState.size + ' in stock · Dispatches within 24 business hours';
+      if (selectedSizeObj.status === 'low-stock') stockHint = selectedSizeObj.note + ' in ' + pdpState.size + ' · Small-batch Istanbul atelier piece';
+      else if (selectedSizeObj.status === 'out-of-stock') stockHint = pdpState.size + ' is currently sold out — enter your email for restock notification.';
+      else stockHint = t('pdp.size') + ' ' + pdpState.size + ' · In stock · Tracked EU / UK / US dispatch';
     } else {
-      stockHint = 'Select a size above to add to your bag.';
+      stockHint = 'Select a size to add to bag.';
     }
 
     var meas = sku.measurementsCm || {};
@@ -846,17 +1233,17 @@
     var pairSkus = (sku.pairWith || []).map(getSkuById).filter(Boolean);
     var pairHtml = pairSkus.length
       ? '<div class="pair-section">' +
-          '<p class="section-eyebrow">Complete the Silhouette</p>' +
-          '<h2 class="display-heading" style="font-size: clamp(22px, 2.2vw, 30px);">Pair With</h2>' +
+          '<p class="section-eyebrow">' + esc(t('pdp.pairSub')) + '</p>' +
+          '<h2 class="display-heading" style="font-size: clamp(22px, 2.2vw, 30px);">' + esc(t('pdp.pairWith')) + '</h2>' +
           '<div class="catalog-grid" id="pdp-pair-grid">' + pairSkus.map(buildProductCardHtml).join('') + '</div>' +
         '</div>'
       : '';
 
     wrap.innerHTML =
       '<nav class="breadcrumbs" aria-label="Breadcrumbs">' +
-        '<a href="#home">Home</a><span>/</span>' +
+        '<a href="#home">' + esc(t('nav.home')) + '</a><span>/</span>' +
         '<a href="#collection">Between Places SS27</a><span>/</span>' +
-        '<a href="' + esc(catHref) + '" data-pdp-cat-crumb="' + esc(catLabel) + '">' + esc(catLabel) + '</a><span>/</span>' +
+        '<a href="' + esc(catHref) + '" data-pdp-cat-crumb="' + esc(catKey) + '">' + esc(catLabel) + '</a><span>/</span>' +
         '<span>' + esc(sku.name) + '</span>' +
       '</nav>' +
 
@@ -866,10 +1253,11 @@
             '<img id="pdp-main-img" class="pdp-main-img" src="' + esc(mainSlide.src) + '" alt="' + esc(sku.name) + '" />' +
             '<button type="button" id="pdp-zoom-btn" class="pdp-zoom-trigger">' +
               '<svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.25"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.25"/></svg>' +
-              '<span>Inspect Fabric 1&times;/2&times;/3&times;</span>' +
+              '<span>' + esc(t('pdp.inspect')) + '</span>' +
             '</button>' +
           '</div>' +
           '<div class="pdp-thumbs">' + thumbsHtml + '</div>' +
+          (gallery.length > 1 ? '<div class="pdp-editorial-grid">' + editorialShotsHtml + '</div>' : '') +
         '</div>' +
 
         '<div class="pdp-info">' +
@@ -881,14 +1269,14 @@
           '</div>' +
 
           '<div class="pdp-block">' +
-            '<div class="pdp-label-row"><span>Color: <strong>' + esc(pdpState.colorName) + '</strong></span></div>' +
+            '<div class="pdp-label-row"><span>' + esc(t('pdp.color')) + ': <strong>' + esc(pdpState.colorName) + '</strong></span></div>' +
             '<div class="pdp-swatches">' + swatchesHtml + '</div>' +
           '</div>' +
 
           '<div class="pdp-block">' +
             '<div class="pdp-label-row">' +
-              '<span>Size' + (pdpState.size ? ': <strong>' + esc(pdpState.size) + '</strong>' : '') + '</span>' +
-              '<button type="button" class="link-underlined" data-open-size-guide>Size Guide (cm)</button>' +
+              '<span>' + esc(t('pdp.size')) + (pdpState.size ? ': <strong>' + esc(pdpState.size) + '</strong>' : '') + '</span>' +
+              '<button type="button" class="link-underlined" data-open-size-guide>' + esc(t('pdp.sizeGuide')) + '</button>' +
             '</div>' +
             '<div class="pdp-sizes">' + sizesHtml + '</div>' +
             '<div class="pdp-stock-hint">' + esc(stockHint) + '</div>' +
@@ -896,19 +1284,19 @@
 
           (isOutSelected
             ? '<form id="pdp-notify-form" class="pdp-notify-box">' +
-                '<input id="pdp-notify-email" type="email" required placeholder="Email for ' + esc(pdpState.size) + ' restock alert" />' +
-                '<button type="submit" class="btn-square btn-square--primary" style="height:40px;padding:0 16px;">Notify Me</button>' +
+                '<input id="pdp-notify-email" type="email" required placeholder="Email (' + esc(pdpState.size) + ')" />' +
+                '<button type="submit" class="btn-square btn-buy-primary" style="min-height:46px;padding:0 18px;">' + esc(t('pdp.notifyMe')) + '</button>' +
               '</form>'
-            : '<button type="button" id="pdp-add-btn" class="btn-square btn-square--primary btn-square--full" style="height:50px;">Add to Bag &mdash; ' + esc(DATA.formatPrice(sku, state.currency)) + '</button>') +
+            : '<button type="button" id="pdp-add-btn" class="btn-square btn-buy-primary btn-square--full">' + esc(t('pdp.addToBag')) + ' &mdash; ' + esc(DATA.formatPrice(sku, state.currency)) + '</button>') +
 
           '<div class="pdp-delivery-note">' +
-            '<span>Tracked EU, UK &amp; US delivery &middot; Complimentary 30-day returns</span>' +
-            '<a href="#shipping" class="link-underlined" style="font-size:10.5px;">Shipping &amp; Returns</a>' +
+            '<span>' + esc(t('pdp.deliveryNote')) + '</span>' +
+            '<a href="#shipping" class="link-underlined">' + esc(t('pdp.shippingLink')) + '</a>' +
           '</div>' +
 
           '<div class="acc-group">' +
             '<div class="acc-item is-open" data-acc>' +
-              '<button type="button" class="acc-trigger" aria-expanded="true"><span>Fabric &amp; Craftsmanship</span><span>&minus;</span></button>' +
+              '<button type="button" class="acc-trigger" aria-expanded="true"><span>' + esc(t('pdp.fabricCraft')) + '</span><span>&minus;</span></button>' +
               '<div class="acc-panel">' +
                 '<p style="margin:0 0 6px;"><strong>' + esc(sku.fabricComposition) + '</strong></p>' +
                 '<p style="margin:0;color:var(--ink-muted);">' + esc(sku.fabricWeight) + '</p>' +
@@ -916,14 +1304,14 @@
               '</div>' +
             '</div>' +
             '<div class="acc-item" data-acc>' +
-              '<button type="button" class="acc-trigger" aria-expanded="false"><span>Fit &amp; Measurements (cm)</span><span>+</span></button>' +
+              '<button type="button" class="acc-trigger" aria-expanded="false"><span>' + esc(t('pdp.fitMeas')) + '</span><span>+</span></button>' +
               '<div class="acc-panel">' +
                 '<p style="margin:0 0 10px;">' + esc(sku.modelInfo) + '</p>' +
                 '<table class="data-table"><tbody>' + measRows + '</tbody></table>' +
               '</div>' +
             '</div>' +
             '<div class="acc-item" data-acc>' +
-              '<button type="button" class="acc-trigger" aria-expanded="false"><span>Care Instructions</span><span>+</span></button>' +
+              '<button type="button" class="acc-trigger" aria-expanded="false"><span>' + esc(t('pdp.care')) + '</span><span>+</span></button>' +
               '<div class="acc-panel">' + esc(sku.careInstructions) + '</div>' +
             '</div>' +
           '</div>' +
@@ -931,7 +1319,6 @@
       '</div>' +
       pairHtml;
 
-    // Bind PDP events
     var catCrumb = wrap.querySelector('[data-pdp-cat-crumb]');
     if (catCrumb) {
       catCrumb.addEventListener('click', function () {
@@ -940,10 +1327,15 @@
       });
     }
 
-    wrap.querySelectorAll('[data-pdp-thumb]').forEach(function (btn) {
+    wrap.querySelectorAll('[data-pdp-thumb], [data-pdp-shot]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        pdpState.slideIdx = Number(btn.getAttribute('data-pdp-thumb'));
+        var idx = Number(btn.getAttribute('data-pdp-thumb') || btn.getAttribute('data-pdp-shot'));
+        pdpState.slideIdx = idx;
         renderProductPage(sku.id);
+        var mainFrame = document.querySelector('.pdp-main-frame');
+        if (mainFrame && btn.hasAttribute('data-pdp-shot')) {
+          mainFrame.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       });
     });
 
@@ -967,7 +1359,7 @@
     if (addBtn) {
       addBtn.addEventListener('click', function () {
         if (!pdpState.size) {
-          showToast('Please choose a size first');
+          showToast('Please select a size first');
           var sizeWrap = wrap.querySelector('.pdp-sizes');
           if (sizeWrap) sizeWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
@@ -999,7 +1391,7 @@
   }
 
   /* ========================================================================
-     VIEW 4, 5, 6: BAG PAGE, CHECKOUT & ORDER CONFIRMATION
+     VIEWS 4, 5, 6: CALM BAG, CHECKOUT & ORDER CONFIRMATION (Items 9-10)
      ======================================================================== */
   function renderBagPage() {
     var wrap = document.getElementById('bag-page-container');
@@ -1008,20 +1400,20 @@
     var subtotalEur = getBagSubtotalEur();
 
     wrap.innerHTML =
-      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">Home</a><span>/</span><span>Shopping Bag</span></nav>' +
-      '<div class="collection-head"><h1 class="display-heading">Shopping Bag (' + count + ')</h1></div>' +
+      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><span>' + esc(t('bag.title')) + '</span></nav>' +
+      '<div class="collection-head"><h1 class="display-heading">' + esc(t('bag.title')) + ' (' + count + ')</h1></div>' +
       (!state.bag.length
         ? buildBagItemsMarkup()
         : '<div class="bag-page-grid">' +
-            '<div>' + buildBagItemsMarkup() + '</div>' +
+            '<div class="clean-bag-sheet">' + buildBagItemsMarkup() + '</div>' +
             '<aside class="summary-box">' +
-              '<h2 class="checkout-step__title">Order Summary</h2>' +
-              '<div class="summary-row"><span>Subtotal</span><strong>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</strong></div>' +
-              '<div class="summary-row"><span>Shipping</span><span>' + (subtotalEur >= 200 ? 'Complimentary' : esc(DATA.formatAmount(12, state.currency))) + '</span></div>' +
-              '<div class="summary-row summary-row--total"><span>Estimated Total</span><span>' + esc(DATA.formatAmount(subtotalEur >= 200 ? subtotalEur : subtotalEur + 12, state.currency)) + '</span></div>' +
-              '<p style="margin:12px 0 18px;font-size:12px;color:var(--ink-muted);">Complimentary 30-day returns covered by TULULUM.</p>' +
-              '<a href="#checkout" class="btn-square btn-square--primary btn-square--full" style="margin-bottom:10px;">Proceed to Checkout</a>' +
-              '<a href="#collection" class="btn-square btn-square--outline btn-square--full">Continue Exploring</a>' +
+              '<h2 class="checkout-step__title">' + esc(t('checkout.summary')) + '</h2>' +
+              '<div class="summary-row"><span>' + esc(t('bag.subtotal')) + '</span><strong>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</strong></div>' +
+              '<div class="summary-row"><span>' + esc(t('care.shipping')) + '</span><span>Confirmed at checkout</span></div>' +
+              '<div class="summary-row summary-row--total"><span>' + esc(t('bag.subtotal')) + '</span><span>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</span></div>' +
+              '<p style="margin:12px 0 20px;font-size:13.5px;color:var(--ink-muted);">' + esc(t('bag.shippingNote')) + '</p>' +
+              '<a href="#checkout" class="btn-square btn-buy-primary btn-square--full" style="margin-bottom:10px;">' + esc(t('bag.checkout')) + '</a>' +
+              '<a href="#collection" class="btn-square btn-square--outline btn-square--full" data-cat-link="all">' + esc(t('bag.continue')) + '</a>' +
             '</aside>' +
           '</div>');
 
@@ -1034,37 +1426,36 @@
 
     if (!state.bag.length) {
       wrap.innerHTML =
-        '<nav class="breadcrumbs"><a href="#home">Home</a><span>/</span><span>Checkout</span></nav>' +
+        '<nav class="breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><span>' + esc(t('checkout.title')) + '</span></nav>' +
         '<div class="order-status-card">' +
-          '<h1 class="display-heading" style="font-size:28px;">Your Bag Is Empty</h1>' +
-          '<p style="margin:16px 0 24px;color:var(--ink-muted);">Select a piece from Between Places SS27 to preview checkout.</p>' +
-          '<a href="#collection" class="btn-square btn-square--primary">Explore Between Places SS27</a>' +
+          '<h1 class="display-heading">' + esc(t('bag.empty')) + '</h1>' +
+          '<p style="margin:16px 0 24px;color:var(--ink-muted);font-size:15.5px;">Select a garment from Between Places SS27 to preview checkout.</p>' +
+          '<a href="#collection" class="btn-square btn-buy-primary" data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
         '</div>';
+      wireBagItemEvents(wrap);
       return;
     }
 
     var subtotalEur = getBagSubtotalEur();
-    var defaultShip = subtotalEur >= 200 ? 0 : 12;
-
-    var countryOptions = DATA.countries.map(function (c) {
-      var selected = (c.currency === state.currency && c.name === (state.currency === 'GBP' ? 'United Kingdom' : state.currency === 'USD' ? 'United States' : 'Spain')) ? ' selected' : '';
+    var countryOptions = COUNTRY_DEFS.map(function (c) {
+      var selected = c.name === state.country ? ' selected' : '';
       return '<option value="' + esc(c.name) + '"' + selected + '>' + esc(c.name) + '</option>';
     }).join('');
 
     var summaryItems = state.bag.map(function (it) {
       var sku = getSkuById(it.skuId);
       if (!sku) return '';
-      return '<div class="summary-row" style="font-size:12.5px;"><span>' + esc(sku.name) + ' &times;' + it.qty + ' (' + esc(it.size) + ')</span><span>' + esc(DATA.formatAmount(sku.priceEur * it.qty, state.currency)) + '</span></div>';
+      return '<div class="summary-row" style="font-size:14.5px;"><span>' + esc(sku.name) + ' &times;' + it.qty + ' (' + esc(it.size) + ')</span><span>' + esc(DATA.formatAmount(sku.priceEur * it.qty, state.currency)) + '</span></div>';
     }).join('');
 
     wrap.innerHTML =
-      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">Home</a><span>/</span><a href="#bag">Bag</a><span>/</span><span>Checkout</span></nav>' +
-      '<div class="collection-head"><h1 class="display-heading">Order Checkout</h1><a href="#bag" class="link-underlined">Back to Bag</a></div>' +
+      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><a href="#bag">' + esc(t('nav.bag')) + '</a><span>/</span><span>' + esc(t('checkout.title')) + '</span></nav>' +
+      '<div class="collection-head"><h1 class="display-heading">' + esc(t('checkout.title')) + '</h1><a href="#bag" class="link-underlined">' + esc(t('checkout.backBag')) + '</a></div>' +
 
       '<form id="checkout-form" class="checkout-grid" novalidate>' +
         '<div>' +
           '<div class="checkout-step">' +
-            '<h2 class="checkout-step__title">1. Contact &amp; Shipping Address</h2>' +
+            '<h2 class="checkout-step__title">' + esc(t('checkout.step1')) + '</h2>' +
             '<div class="form-grid-2">' +
               '<div class="field"><label for="co-email">Email</label><input id="co-email" type="email" required value="' + esc(state.account.email) + '" /></div>' +
               '<div class="field"><label for="co-name">Full Name</label><input id="co-name" type="text" required value="' + esc(state.account.name) + '" /></div>' +
@@ -1077,44 +1468,55 @@
           '</div>' +
 
           '<div class="checkout-step">' +
-            '<h2 class="checkout-step__title">2. Delivery Method</h2>' +
-            '<label class="radio-card"><span><input type="radio" name="co-delivery" value="standard" checked /> Tracked European Courier (2&ndash;5 days)</span><strong>' + (subtotalEur >= 200 ? 'Complimentary' : esc(DATA.formatAmount(12, state.currency))) + '</strong></label>' +
-            '<label class="radio-card" style="margin-bottom:0;"><span><input type="radio" name="co-delivery" value="express" /> Express Priority DHL (1&ndash;2 days)</span><strong>' + esc(DATA.formatAmount(24, state.currency)) + '</strong></label>' +
+            '<h2 class="checkout-step__title">' + esc(t('checkout.step2')) + '</h2>' +
+            '<label class="radio-card"><span><input type="radio" name="co-delivery" value="standard" checked /> Tracked Courier (EU, UK &amp; US)</span><strong>' + esc(DATA.formatAmount(12, state.currency)) + '</strong></label>' +
+            '<label class="radio-card" style="margin-bottom:0;"><span><input type="radio" name="co-delivery" value="express" /> Priority Express Courier</span><strong>' + esc(DATA.formatAmount(24, state.currency)) + '</strong></label>' +
           '</div>' +
 
           '<div class="checkout-step">' +
-            '<h2 class="checkout-step__title">3. Payment</h2>' +
+            '<h2 class="checkout-step__title">' + esc(t('checkout.step3')) + '</h2>' +
             '<label class="radio-card"><span><input type="radio" name="co-payment" value="card" checked /> Card / Apple Pay / Shop Pay</span><span>Encrypted</span></label>' +
-            '<label class="radio-card" style="margin-bottom:0;"><span><input type="radio" name="co-payment" value="klarna" /> Pay in 3 (Klarna EU)</span><span>0% APR</span></label>' +
+            '<label class="radio-card" style="margin-bottom:0;"><span><input type="radio" name="co-payment" value="klarna" /> EU Instant Transfer / Klarna</span><span>Available</span></label>' +
           '</div>' +
         '</div>' +
 
         '<aside class="summary-box">' +
-          '<h2 class="checkout-step__title">Order Summary</h2>' +
+          '<h2 class="checkout-step__title">' + esc(t('checkout.summary')) + '</h2>' +
           summaryItems +
-          '<div class="summary-row" style="border-top:1px solid var(--hairline);margin-top:8px;padding-top:12px;"><span>Subtotal</span><span id="co-subtotal">' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</span></div>' +
-          '<div class="summary-row"><span>Delivery</span><span id="co-ship-label">' + (defaultShip === 0 ? 'Complimentary' : esc(DATA.formatAmount(defaultShip, state.currency))) + '</span></div>' +
-          '<div class="summary-row summary-row--total"><span>Total</span><span id="co-total-label">' + esc(DATA.formatAmount(subtotalEur + defaultShip, state.currency)) + '</span></div>' +
-          '<button type="submit" class="btn-square btn-square--primary btn-square--full" style="margin-top:18px;height:50px;">Complete Order</button>' +
-          '<button type="button" id="co-sim-fail" class="btn-square btn-square--outline btn-square--full" style="margin-top:10px;height:40px;font-size:10.5px;">Simulate Payment Decline</button>' +
-          '<p style="margin:14px 0 0;font-size:11.5px;color:var(--ink-muted);">Complimentary 30-day return label enclosed with every Between Places SS27 order.</p>' +
+          '<div class="summary-row" style="border-top:1px solid var(--hairline);margin-top:8px;padding-top:12px;"><span>' + esc(t('bag.subtotal')) + '</span><span>' + esc(DATA.formatAmount(subtotalEur, state.currency)) + '</span></div>' +
+          '<div class="summary-row"><span>' + esc(t('care.shipping')) + '</span><span id="co-ship-label">' + esc(DATA.formatAmount(12, state.currency)) + '</span></div>' +
+          '<div class="summary-row summary-row--total"><span>Total</span><span id="co-total-label">' + esc(DATA.formatAmount(subtotalEur + 12, state.currency)) + '</span></div>' +
+          '<button type="submit" class="btn-square btn-buy-primary btn-square--full" style="margin-top:20px;">' + esc(t('checkout.complete')) + '</button>' +
+          '<button type="button" id="co-sim-fail" class="checkout-sim-link">' + esc(t('checkout.simFail')) + '</button>' +
+          '<p style="margin:16px 0 0;font-size:13px;color:var(--ink-muted);">Complimentary 30-day returns covered by TULULUM.</p>' +
         '</aside>' +
       '</form>';
 
     var form = document.getElementById('checkout-form');
     var shipLabel = document.getElementById('co-ship-label');
     var totalLabel = document.getElementById('co-total-label');
+    var coCountry = document.getElementById('co-country');
+
+    if (coCountry) {
+      coCountry.addEventListener('change', function () {
+        state.country = coCountry.value;
+        var def = COUNTRY_DEFS.filter(function (c) { return c.name === coCountry.value; })[0];
+        if (def) state.currency = def.currency;
+        saveState();
+        syncLocaleUi();
+        renderCheckout();
+      });
+    }
 
     function getShippingEur() {
       var checked = form.querySelector('input[name="co-delivery"]:checked');
-      if (checked && checked.value === 'express') return 24;
-      return subtotalEur >= 200 ? 0 : 12;
+      return checked && checked.value === 'express' ? 24 : 12;
     }
 
     form.querySelectorAll('input[name="co-delivery"]').forEach(function (r) {
       r.addEventListener('change', function () {
         var s = getShippingEur();
-        if (shipLabel) shipLabel.textContent = s === 0 ? 'Complimentary' : DATA.formatAmount(s, state.currency);
+        if (shipLabel) shipLabel.textContent = DATA.formatAmount(s, state.currency);
         if (totalLabel) totalLabel.textContent = DATA.formatAmount(subtotalEur + s, state.currency);
       });
     });
@@ -1127,7 +1529,7 @@
       var city = (document.getElementById('co-city').value || '').trim();
       var address = (document.getElementById('co-address').value || '').trim();
       if (email.indexOf('@') === -1 || name.length < 2) {
-        showToast('Please check your email and full name.');
+        showToast('Please enter valid email and full name.');
         return;
       }
       var shipEur = getShippingEur();
@@ -1149,12 +1551,9 @@
       window.location.hash = '#order-confirmed';
     });
 
-    var failBtn = document.getElementById('co-sim-fail');
-    if (failBtn) {
-      failBtn.addEventListener('click', function () {
-        window.location.hash = '#payment-failed';
-      });
-    }
+    document.getElementById('co-sim-fail')?.addEventListener('click', function () {
+      window.location.hash = '#payment-failed';
+    });
   }
 
   function renderOrderConfirmed() {
@@ -1173,7 +1572,7 @@
     var lines = (order.items || []).map(function (it) {
       var sku = getSkuById(it.skuId);
       if (!sku) return '';
-      return '<div class="summary-row"><span>' + esc(sku.name) + ' &middot; ' + esc(it.colorName) + ' &middot; Size ' + esc(it.size) + ' &times;' + it.qty + '</span><strong>' + esc(DATA.formatAmount(sku.priceEur * it.qty, order.currency)) + '</strong></div>';
+      return '<div class="summary-row"><span>' + esc(sku.name) + ' &middot; ' + esc(it.colorName) + ' &middot; ' + esc(t('pdp.size')) + ' ' + esc(it.size) + ' &times;' + it.qty + '</span><strong>' + esc(DATA.formatAmount(sku.priceEur * it.qty, order.currency)) + '</strong></div>';
     }).join('');
 
     wrap.innerHTML =
@@ -1181,22 +1580,24 @@
         '<p class="section-eyebrow">Order Confirmed &middot; Thank You</p>' +
         '<h1 class="display-heading">Between Places SS27 Is On Its Way</h1>' +
         '<div class="order-ref-pill">Order #' + esc(order.ref) + '</div>' +
-        '<p style="margin:0 auto 22px;max-width:520px;color:var(--ink-muted);line-height:1.65;">' +
-          'Confirmation and tracked dispatch details have been sent to <strong>' + esc(order.email) + '</strong>. Each piece is steam-pressed and folded in unbleached organic cotton dust cloth.' +
+        '<p style="margin:0 auto 22px;max-width:520px;color:var(--ink-muted);font-size:15.5px;line-height:1.68;">' +
+          'Confirmation and courier tracking details have been sent to <strong>' + esc(order.email) + '</strong>.' +
         '</p>' +
         (lines
           ? '<div class="info-panel" style="text-align:left;margin-bottom:24px;">' +
               lines +
               '<div class="summary-row summary-row--total"><span>Total Paid</span><span>' + esc(DATA.formatAmount(order.totalEur, order.currency)) + '</span></div>' +
-              '<div style="font-size:12px;color:var(--ink-muted);margin-top:8px;">Destination: ' + esc(order.name) + ' &middot; ' + esc(order.address) + '</div>' +
+              '<div style="font-size:13.5px;color:var(--ink-muted);margin-top:8px;">Destination: ' + esc(order.name) + ' &middot; ' + esc(order.address) + '</div>' +
             '</div>'
           : '') +
-        '<a href="#collection" class="btn-square btn-square--primary">Back to Between Places SS27</a>' +
+        '<a href="#collection" class="btn-square btn-buy-primary" data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
       '</div>';
+
+    wireBagItemEvents(wrap);
   }
 
   /* ========================================================================
-     SHARED MODALS (Search, Currency, Account, Size Guide, Zoom, Accordions)
+     SHARED MODALS (Search, Account, Size Guide, Zoom, Accordions)
      ======================================================================== */
   function renderSearchResults(query) {
     var box = document.getElementById('search-results');
@@ -1212,15 +1613,15 @@
       );
     });
     if (!matches.length) {
-      box.innerHTML = '<p style="color:var(--ink-muted);grid-column:1/-1;">No matching garments found for "' + esc(query) + '".</p>';
+      box.innerHTML = '<p style="color:var(--ink-muted);grid-column:1/-1;font-size:15px;">No matching garments found.</p>';
       return;
     }
     box.innerHTML = matches.map(function (s) {
       return (
         '<a href="#product/' + esc(s.id) + '" class="search-result-card" data-search-pick>' +
           '<img src="' + esc(s.image) + '" alt="' + esc(s.name) + '" />' +
-          '<div style="font-size:12px;font-weight:500;color:var(--ink-strong);">' + esc(s.name) + '</div>' +
-          '<div style="font-size:11.5px;color:var(--ink-muted);margin-top:3px;">' + esc(DATA.formatPrice(s, state.currency)) + '</div>' +
+          '<div style="font-size:14px;font-weight:500;color:var(--ink-strong);">' + esc(s.name) + '</div>' +
+          '<div style="font-size:13.5px;color:var(--ink-muted);margin-top:3px;">' + esc(DATA.formatPrice(s, state.currency)) + '</div>' +
         '</a>'
       );
     }).join('');
@@ -1245,36 +1646,17 @@
   document.getElementById('header-search-btn')?.addEventListener('click', openSearch);
   document.getElementById('mob-search-btn')?.addEventListener('click', openSearch);
 
-  document.getElementById('header-currency-btn')?.addEventListener('click', function () { openModal('currency-modal'); });
-  document.getElementById('footer-currency-btn')?.addEventListener('click', function () { openModal('currency-modal'); });
-  document.getElementById('mob-currency-btn')?.addEventListener('click', function () { openModal('currency-modal'); });
-
-  document.querySelectorAll('[data-set-currency]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.currency = btn.getAttribute('data-set-currency');
-      saveState();
-      syncCurrencyUi();
-      renderBagDrawer();
-      if (isViewActive('view-collection')) renderCollection();
-      if (isViewActive('view-product')) renderProductPage(pdpState.skuId);
-      if (isViewActive('view-bag')) renderBagPage();
-      if (isViewActive('view-checkout')) renderCheckout();
-      closeAllOverlays();
-      showToast('Currency updated to ' + state.currency);
-    });
-  });
-
   function renderAccountModal() {
     var body = document.getElementById('account-modal-body');
     if (!body) return;
     if (state.account.signedIn) {
       body.innerHTML =
         '<p class="section-eyebrow">Atelier Member</p>' +
-        '<p style="margin:0 0 6px;font-size:16px;font-weight:500;">' + esc(state.account.name) + '</p>' +
-        '<p style="margin:0 0 20px;color:var(--ink-muted);">' + esc(state.account.email) + '</p>' +
+        '<p style="margin:0 0 6px;font-size:17px;font-weight:500;">' + esc(state.account.name) + '</p>' +
+        '<p style="margin:0 0 20px;color:var(--ink-muted);font-size:14.5px;">' + esc(state.account.email) + '</p>' +
         (state.lastOrder
-          ? '<div class="info-panel" style="margin-bottom:18px;">Recent Order: <strong>#' + esc(state.lastOrder.ref) + '</strong> &middot; ' + esc(DATA.formatAmount(state.lastOrder.totalEur, state.lastOrder.currency)) + '</div>'
-          : '<div class="info-panel" style="margin-bottom:18px;">Saved Shipping Region: ' + esc(state.currency) + '</div>') +
+          ? '<div class="info-panel" style="margin-bottom:18px;font-size:14.5px;">Recent Order: <strong>#' + esc(state.lastOrder.ref) + '</strong> &middot; ' + esc(DATA.formatAmount(state.lastOrder.totalEur, state.lastOrder.currency)) + '</div>'
+          : '<div class="info-panel" style="margin-bottom:18px;font-size:14.5px;">Saved Region: ' + esc(state.country) + ' (' + esc(state.currency) + ')</div>') +
         '<button type="button" id="account-signout-btn" class="btn-square btn-square--outline btn-square--full">Sign Out</button>';
       document.getElementById('account-signout-btn').addEventListener('click', function () {
         state.account.signedIn = false;
@@ -1289,7 +1671,7 @@
         '<div class="field"><label for="acc-email">Email</label><input id="acc-email" type="email" required value="' + esc(state.account.email) + '" /></div>' +
         '<div class="field"><label for="acc-name">Full Name</label><input id="acc-name" type="text" required value="' + esc(state.account.name) + '" /></div>' +
         '<div class="field"><label for="acc-pass">Password</label><input id="acc-pass" type="password" required value="••••••••" /></div>' +
-        '<button type="submit" class="btn-square btn-square--primary btn-square--full">Sign In</button>' +
+        '<button type="submit" class="btn-square btn-buy-primary btn-square--full">Sign In</button>' +
       '</form>';
 
     document.getElementById('account-signin-form').addEventListener('submit', function (e) {
@@ -1365,7 +1747,6 @@
     });
   }
 
-  // Newsletter & Contact forms
   var stayForm = document.getElementById('stay-in-touch-form');
   var stayEmail = document.getElementById('stay-in-touch-email');
   var stayFeedback = document.getElementById('stay-in-touch-feedback');
@@ -1387,7 +1768,7 @@
   if (contactForm && contactFeedback) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      contactFeedback.textContent = 'Message received — our Istanbul / EU concierge replies within 1 business day.';
+      contactFeedback.textContent = 'Message received — our concierge team replies within 1 business day.';
       contactForm.reset();
     });
   }
@@ -1414,8 +1795,8 @@
   }
 
   function setCareTab(tabKey) {
-    document.querySelectorAll('[data-care-tab]').forEach(function (t) {
-      t.classList.toggle('is-active', t.getAttribute('data-care-tab') === tabKey);
+    document.querySelectorAll('[data-care-tab]').forEach(function (tEl) {
+      tEl.classList.toggle('is-active', tEl.getAttribute('data-care-tab') === tabKey);
     });
     document.querySelectorAll('[data-care-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-care-panel') !== tabKey;
@@ -1423,8 +1804,8 @@
   }
 
   function setLegalTab(tabKey) {
-    document.querySelectorAll('[data-legal-tab]').forEach(function (t) {
-      t.classList.toggle('is-active', t.getAttribute('data-legal-tab') === tabKey);
+    document.querySelectorAll('[data-legal-tab]').forEach(function (tEl) {
+      tEl.classList.toggle('is-active', tEl.getAttribute('data-legal-tab') === tabKey);
     });
     document.querySelectorAll('[data-legal-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-legal-panel') !== tabKey;
@@ -1480,7 +1861,7 @@
   window.addEventListener('hashchange', handleRoute);
 
   // Initial Boot
-  syncCurrencyUi();
+  syncLocaleUi();
   syncBagCountUi();
   renderBagDrawer();
   wireSizeGuideButtons(document);
