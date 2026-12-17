@@ -472,12 +472,12 @@ img {
 
 /* Strengthened Buy / Primary Checkout Action Button (Item 6) */
 .btn-buy-primary {
-  min-height: 56px;
+  min-height: 60px;
   padding: 0 30px;
   background: var(--cta-bg);
   color: var(--cta-text);
   border: 1px solid var(--cta-bg);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1039,12 +1039,12 @@ img {
 }
 
 /* ==========================================================================
-   PRODUCT DETAIL PAGE (Photo-Dominant 65% Layout + Dominant Buy Button)
+   PRODUCT DETAIL PAGE (Photo-Dominant + Direct on Beige Suede + Upscaled UI)
    ========================================================================== */
 .pdp-layout {
   display: grid;
-  grid-template-columns: 1.48fr 0.78fr;
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: 1.42fr 0.84fr;
+  gap: clamp(32px, 4.4vw, 60px);
   align-items: start;
 }
 
@@ -1074,18 +1074,18 @@ img {
   position: absolute;
   right: 14px;
   bottom: 14px;
-  height: 38px;
-  padding: 0 14px;
+  height: 44px;
+  padding: 0 16px;
   background: rgba(250, 246, 238, 0.94);
   border: 1px solid var(--hairline-strong);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-strong);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .pdp-zoom-trigger:hover {
@@ -1161,77 +1161,93 @@ img {
 .pdp-info {
   position: sticky;
   top: 24px;
-  padding: clamp(22px, 2.6vw, 32px);
-  background: var(--surface-clean);
-  border: 1px solid var(--hairline);
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+}
+
+.pdp-info .section-eyebrow {
+  font-size: 13px;
+  color: rgba(49, 23, 17, 0.86);
+  margin-bottom: 12px;
 }
 
 .pdp-title {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(24px, 2.2vw, 34px);
-  line-height: 1.15;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.14;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-strong);
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .pdp-price-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-bottom: 18px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--hairline);
+  gap: 6px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(49, 23, 17, 0.32);
 }
 
 .pdp-price {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--ink-strong);
 }
 
 .pdp-subtitle {
-  font-size: 14px;
-  color: var(--ink-muted);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: rgba(49, 23, 17, 0.88);
 }
 
 .pdp-block {
-  margin-bottom: 22px;
+  margin-bottom: 26px;
 }
 
 .pdp-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--ink-strong);
+}
+
+.pdp-info .link-underlined {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-strong);
 }
 
 .pdp-swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 10px;
 }
 
 .pdp-swatch {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
+  padding: 4px;
   background: transparent;
 }
 
 .pdp-swatch__chip {
   display: block;
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--hairline-strong);
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(49, 23, 17, 0.52);
 }
 
 .pdp-swatch.is-active {
@@ -1241,24 +1257,26 @@ img {
 .pdp-sizes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .pdp-size-btn {
-  min-height: 48px;
-  border: 1px solid var(--hairline-strong);
-  background: #FFFFFF;
+  min-height: 54px;
+  padding: 6px 4px;
+  border: 1px solid rgba(49, 23, 17, 0.50);
+  background: rgba(255, 249, 237, 0.24);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 500;
   color: var(--ink-strong);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .pdp-size-btn:hover {
+  background: rgba(255, 249, 237, 0.48);
   border-color: var(--ink-strong);
 }
 
@@ -1269,7 +1287,9 @@ img {
 }
 
 .pdp-size-btn.is-out {
-  opacity: 0.62;
+  opacity: 0.70;
+  background: rgba(49, 23, 17, 0.05);
+  border-style: dashed;
 }
 
 .pdp-size-btn.is-out > span:first-child {
@@ -1277,24 +1297,27 @@ img {
 }
 
 .pdp-size-note {
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 3px;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .pdp-stock-hint {
-  margin-top: 8px;
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  min-height: 20px;
+  margin-top: 10px;
+  font-size: 15px;
+  color: rgba(49, 23, 17, 0.88);
+  min-height: 22px;
 }
 
 .pdp-notify-box {
   margin-top: 12px;
   padding: 14px;
-  background: #F4EDE2;
-  border: 1px solid var(--hairline);
+  background: rgba(255, 249, 237, 0.34);
+  border: 1px solid rgba(49, 23, 17, 0.38);
   display: flex;
   gap: 8px;
 }
@@ -1302,52 +1325,90 @@ img {
 .pdp-notify-box input {
   flex: 1;
   min-width: 0;
-  height: 46px;
+  height: 48px;
   padding: 0 12px;
-  background: #FFFFFF;
+  background: rgba(255, 249, 237, 0.78);
   border: 1px solid var(--hairline-strong);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 .pdp-delivery-note {
-  margin: 16px 0 22px;
-  font-size: 14px;
-  color: var(--ink-muted);
+  margin: 18px 0 26px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(49, 23, 17, 0.88);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* PDP & FAQ Accordions */
 .acc-group {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid rgba(49, 23, 17, 0.32);
 }
 
 .acc-item {
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid rgba(49, 23, 17, 0.32);
 }
 
 .acc-trigger {
   width: 100%;
-  min-height: 50px;
-  padding: 12px 0;
+  min-height: 58px;
+  padding: 16px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13.5px;
+  gap: 16px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-strong);
   text-align: left;
 }
 
+.acc-trigger > span:last-child {
+  font-size: 0;
+  color: transparent;
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.acc-trigger > span:last-child::before,
+.acc-trigger > span:last-child::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--ink-strong);
+  transform: translate(-50%, -50%);
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.acc-trigger > span:last-child::before {
+  width: 18px;
+  height: 1.6px;
+}
+
+.acc-trigger > span:last-child::after {
+  width: 1.6px;
+  height: 18px;
+}
+
+.acc-item.is-open .acc-trigger > span:last-child::after {
+  transform: translate(-50%, -50%) scaleY(0);
+  opacity: 0;
+}
+
 .acc-panel {
   display: none;
-  padding: 0 0 18px;
-  font-size: 14.5px;
-  line-height: 1.68;
+  padding: 2px 0 22px;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--ink-strong);
 }
 
@@ -1362,6 +1423,21 @@ img {
 
 .acc-panel li + li {
   margin-top: 6px;
+}
+
+.pdp-fabric-weight {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: rgba(49, 23, 17, 0.86);
+}
+
+.pdp-info .data-table {
+  font-size: 15px;
+}
+
+.pdp-info .data-table td {
+  border-bottom-color: rgba(49, 23, 17, 0.28);
+  padding: 12px 8px;
 }
 
 .pair-section {
@@ -2625,21 +2701,30 @@ body.is-mobile-embed .suede-header__frame {
 
   .pdp-info {
     position: static;
-    padding: 20px 16px;
+    padding: 14px 0 6px;
   }
 
   .pdp-zoom-trigger {
     top: auto;
     right: 10px;
     bottom: 10px;
-    height: 36px;
-    padding: 0 11px;
-    font-size: 11px;
+    height: 40px;
+    padding: 0 13px;
+    font-size: 12px;
   }
 
   .pdp-sizes {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
+  }
+
+  .pdp-size-btn {
+    min-height: 52px;
+    font-size: 14.5px;
+  }
+
+  .pdp-size-note {
+    font-size: 10.5px;
   }
 
   .bag-qty button {

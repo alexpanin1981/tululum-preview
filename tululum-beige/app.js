@@ -1225,7 +1225,7 @@
           '<div class="pdp-main-frame">' +
             '<img id="pdp-main-img" class="pdp-main-img" src="' + esc(mainSlide.src) + '" alt="' + esc(sku.name) + '" />' +
             '<button type="button" id="pdp-zoom-btn" class="pdp-zoom-trigger">' +
-              '<svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.25"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.25"/></svg>' +
+              '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.25"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.25"/></svg>' +
               '<span>' + esc(t('pdp.inspect')) + '</span>' +
             '</button>' +
           '</div>' +
@@ -1258,7 +1258,7 @@
           (isOutSelected
             ? '<form id="pdp-notify-form" class="pdp-notify-box">' +
                 '<input id="pdp-notify-email" type="email" required placeholder="Email (' + esc(pdpState.size) + ')" />' +
-                '<button type="submit" class="btn-square btn-buy-primary" style="min-height:46px;padding:0 18px;">' + esc(t('pdp.notifyMe')) + '</button>' +
+                '<button type="submit" class="btn-square btn-buy-primary" style="min-height:48px;padding:0 18px;">' + esc(t('pdp.notifyMe')) + '</button>' +
               '</form>'
             : '<button type="button" id="pdp-add-btn" class="btn-square btn-buy-primary btn-square--full">' + esc(t('pdp.addToBag')) + ' &mdash; ' + esc(DATA.formatPrice(sku, state.currency)) + '</button>') +
 
@@ -1272,7 +1272,7 @@
               '<button type="button" class="acc-trigger" aria-expanded="true"><span>' + esc(t('pdp.fabricCraft')) + '</span><span>&minus;</span></button>' +
               '<div class="acc-panel">' +
                 '<p style="margin:0 0 6px;"><strong>' + esc(sku.fabricComposition) + '</strong></p>' +
-                '<p style="margin:0;color:var(--ink-muted);">' + esc(sku.fabricWeight) + '</p>' +
+                '<p class="pdp-fabric-weight">' + esc(sku.fabricWeight) + '</p>' +
                 '<ul>' + (sku.craftDetails || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
               '</div>' +
             '</div>' +
