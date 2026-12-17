@@ -939,10 +939,6 @@
       cardSlideIdx[sku.id] = slideIdx;
     }
     var currentSlide = gallery[slideIdx] || gallery[0];
-    var swatchesHtml = (sku.colors || []).map(function (c) {
-      var act = c.name === activeColor ? ' is-active' : '';
-      return '<button type="button" class="swatch-dot' + act + '" data-card-swatch="' + esc(sku.id) + '" data-color="' + esc(c.name) + '" title="' + esc(c.name) + '" aria-label="Color ' + esc(c.name) + '"><span style="display:block;width:100%;height:100%;background:' + esc(c.hex) + ';"></span></button>';
-    }).join('');
 
     var quickSizesHtml = (sku.sizes || []).map(function (sz) {
       var dis = sz.status === 'out-of-stock' ? ' disabled' : '';
@@ -964,8 +960,6 @@
             '<a href="#product/' + esc(sku.id) + '" class="product-card__title">' + esc(sku.name) + '</a>' +
             '<span class="product-card__price">' + esc(DATA.formatPrice(sku, state.currency)) + '</span>' +
           '</div>' +
-          '<div class="product-card__sub">' + esc(sku.subtitle) + '</div>' +
-          '<div class="product-card__swatches">' + swatchesHtml + '</div>' +
         '</div>' +
       '</article>'
     );
@@ -994,27 +988,6 @@
         cardSlideIdx[id] = (cur + step + gal.length) % gal.length;
         var img = gridEl.querySelector('[data-sku-card="' + id + '"] .product-card__img');
         if (img) img.src = gal[cardSlideIdx[id]].src;
-      });
-    });
-
-    gridEl.querySelectorAll('[data-card-swatch]').forEach(function (sw) {
-      sw.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var id = sw.getAttribute('data-card-swatch');
-        var col = sw.getAttribute('data-color');
-        cardColors[id] = col;
-        var sku = getSkuById(id);
-        if (!sku) return;
-        var gal = DATA.getCardGalleryForColor(sku, col);
-        cardSlideIdx[id] = DATA.getDefaultSlideIdx(sku, state.cardMode, gal);
-        var card = gridEl.querySelector('[data-sku-card="' + id + '"]');
-        if (card) {
-          var img = card.querySelector('.product-card__img');
-          if (img && gal[cardSlideIdx[id]]) img.src = gal[cardSlideIdx[id]].src;
-          card.querySelectorAll('.swatch-dot').forEach(function (d) {
-            d.classList.toggle('is-active', d.getAttribute('data-color') === col);
-          });
-        }
       });
     });
 
