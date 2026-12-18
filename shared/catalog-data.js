@@ -117,20 +117,33 @@
   };
 
   var CURRENCIES = {
-    EUR: { code: 'EUR', symbol: '€', rate: 1.0, regionLabel: 'EU', label: 'European Union (EUR €)', countries: ['Spain', 'Italy', 'France', 'Germany', 'Bulgaria', 'Netherlands', 'Portugal'] },
-    GBP: { code: 'GBP', symbol: '£', rate: 0.86, regionLabel: 'UK', label: 'United Kingdom (GBP £)', countries: ['United Kingdom'] },
-    USD: { code: 'USD', symbol: '$', rate: 1.09, regionLabel: 'US', label: 'United States (USD $)', countries: ['United States'] }
+    EUR: { code: 'EUR', symbol: '€', rate: 1.0, regionLabel: 'EU', decimals: 2, label: 'European Union (EUR €)', countries: ['Spain', 'Italy', 'France', 'Germany', 'Bulgaria', 'Netherlands', 'Portugal'] },
+    GBP: { code: 'GBP', symbol: '£', rate: 0.86, regionLabel: 'UK', decimals: 2, label: 'United Kingdom (GBP £)', countries: ['United Kingdom'] },
+    USD: { code: 'USD', symbol: '$', rate: 1.09, regionLabel: 'US', decimals: 2, label: 'United States (USD $)', countries: ['United States'] },
+    UYU: { code: 'UYU', symbol: '$U ', rate: 45.5, regionLabel: 'UY', decimals: 0, label: 'Uruguay (UYU $U)', countries: ['Uruguay'] },
+    CHF: { code: 'CHF', symbol: 'CHF ', rate: 0.95, regionLabel: 'CH', decimals: 2, label: 'Switzerland (CHF)', countries: ['Switzerland'] },
+    CAD: { code: 'CAD', symbol: 'CA$', rate: 1.50, regionLabel: 'CA', decimals: 2, label: 'Canada (CAD CA$)', countries: ['Canada'] },
+    BRL: { code: 'BRL', symbol: 'R$', rate: 6.15, regionLabel: 'BR', decimals: 2, label: 'Brazil (BRL R$)', countries: ['Brazil'] },
+    ARS: { code: 'ARS', symbol: 'AR$', rate: 1120, regionLabel: 'AR', decimals: 0, label: 'Argentina (ARS AR$)', countries: ['Argentina'] },
+    AED: { code: 'AED', symbol: 'AED ', rate: 4.00, regionLabel: 'AE', decimals: 2, label: 'United Arab Emirates (AED)', countries: ['United Arab Emirates'] }
   };
 
   var COUNTRIES = [
+    { name: 'Uruguay', currency: 'UYU' },
+    { name: 'Argentina', currency: 'ARS' },
+    { name: 'Brazil', currency: 'BRL' },
     { name: 'Spain', currency: 'EUR' },
     { name: 'Italy', currency: 'EUR' },
     { name: 'France', currency: 'EUR' },
     { name: 'Germany', currency: 'EUR' },
     { name: 'Bulgaria', currency: 'EUR' },
     { name: 'Netherlands', currency: 'EUR' },
+    { name: 'Portugal', currency: 'EUR' },
+    { name: 'Switzerland', currency: 'CHF' },
     { name: 'United Kingdom', currency: 'GBP' },
-    { name: 'United States', currency: 'USD' }
+    { name: 'United States', currency: 'USD' },
+    { name: 'Canada', currency: 'CAD' },
+    { name: 'United Arab Emirates', currency: 'AED' }
   ];
 
   var SKUS = [
@@ -1465,17 +1478,26 @@
     ]
   };
 
+  function formatCurrencyNumber(val, decimals) {
+    var fixed = decimals === 0 ? Math.round(val) : Math.round(val * 100) / 100;
+    var parts = (decimals === 0 || Number.isInteger(fixed))
+      ? [String(Math.round(fixed))]
+      : fixed.toFixed(decimals || 2).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
   function formatPrice(sku, currencyCode) {
     var cur = CURRENCIES[currencyCode] || CURRENCIES.EUR;
-    var val = (sku.prices && sku.prices[cur.code]) ? sku.prices[cur.code] : Math.round(sku.priceEur * cur.rate);
-    return cur.symbol + val;
+    var raw = (sku.prices && sku.prices[cur.code]) ? sku.prices[cur.code] : Math.round(sku.priceEur * cur.rate);
+    return cur.symbol + formatCurrencyNumber(raw, 0);
   }
 
   function formatAmount(amountEur, currencyCode) {
     var cur = CURRENCIES[currencyCode] || CURRENCIES.EUR;
-    var val = Math.round(amountEur * cur.rate * 100) / 100;
-    var formatted = Number.isInteger(val) ? String(val) : val.toFixed(2);
-    return cur.symbol + formatted;
+    var dec = cur.decimals === 0 ? 0 : 2;
+    var val = amountEur * cur.rate;
+    return cur.symbol + formatCurrencyNumber(val, dec);
   }
 
   var CARD_UI_COPY = {
@@ -1511,20 +1533,26 @@
     }
   };
 
+  function normalizeGallerySlides(slides) {
+    return slides.map(function (g) {
+      return g.hiresSrc ? g : { src: g.src, hiresSrc: g.src, type: g.type, label: g.label };
+    });
+  }
+
   function getCardGallery(sku) {
     if (sku && Array.isArray(sku.gallery) && sku.gallery.length) {
-      return sku.gallery;
+      return normalizeGallerySlides(sku.gallery);
     }
     var list = [];
-    if (sku.image) list.push({ src: sku.image, type: 'model', label: 'On Model' });
-    if (sku.altImage && sku.altImage !== sku.image) list.push({ src: sku.altImage, type: 'product', label: 'Garment Only' });
-    if (sku.macroImage) list.push({ src: sku.macroImage, type: 'fabric', label: 'Fabric Close-Up' });
+    if (sku.image) list.push({ src: sku.image, hiresSrc: sku.image, type: 'model', label: 'On Model' });
+    if (sku.altImage && sku.altImage !== sku.image) list.push({ src: sku.altImage, hiresSrc: sku.altImage, type: 'product', label: 'Garment Only' });
+    if (sku.macroImage) list.push({ src: sku.macroImage, hiresSrc: sku.macroImage, type: 'fabric', label: 'Fabric Close-Up' });
     return list;
   }
 
   function getCardGalleryForColor(sku, colorName) {
     if (sku && sku.colorGalleries && colorName && Array.isArray(sku.colorGalleries[colorName]) && sku.colorGalleries[colorName].length) {
-      return sku.colorGalleries[colorName];
+      return normalizeGallerySlides(sku.colorGalleries[colorName]);
     }
     return getCardGallery(sku);
   }

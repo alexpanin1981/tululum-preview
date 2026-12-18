@@ -13,7 +13,7 @@
     document.body.classList.add('is-mobile-embed');
   }
 
-  var STORAGE_KEY = 'tululum_beige_storefront_v2';
+  var STORAGE_KEY = 'tululum_beige_storefront_v3';
 
   var CATEGORY_DEFS = [
     { key: 'all', labelKey: 'nav.viewAll', slug: '' },
@@ -25,14 +25,11 @@
 
   var SIZE_LIST = ['XS', 'S', 'M', 'L', 'XL'];
 
-  var COUNTRY_DEFS = [
+  var PRICE_RANGES = ['all', 'under-120', '120-180', '180-plus'];
+
+  var COUNTRY_DEFS = Array.isArray(DATA.countries) ? DATA.countries : [
+    { name: 'Uruguay', currency: 'UYU' },
     { name: 'Spain', currency: 'EUR' },
-    { name: 'Italy', currency: 'EUR' },
-    { name: 'France', currency: 'EUR' },
-    { name: 'Germany', currency: 'EUR' },
-    { name: 'Bulgaria', currency: 'EUR' },
-    { name: 'Netherlands', currency: 'EUR' },
-    { name: 'Portugal', currency: 'EUR' },
     { name: 'United Kingdom', currency: 'GBP' },
     { name: 'United States', currency: 'USD' }
   ];
@@ -43,6 +40,7 @@
       'nav.shop': 'Shop',
       'nav.about': 'About Us',
       'nav.bag': 'Bag',
+      'nav.wishlist': 'Wishlist',
       'nav.shopByCat': 'Shop by category',
       'nav.collections': 'Collections',
       'nav.viewAll': 'View All',
@@ -57,12 +55,12 @@
       'col.onModel': 'On model',
       'col.garmentOnly': 'Garment only',
       'col.filters': 'Filters',
-      'col.piece': 'piece',
-      'col.pieces': 'pieces',
       'sort.featured': 'Featured',
       'sort.asc': 'Price: low to high',
       'sort.desc': 'Price: high to low',
+      'filter.sortBy': 'Sort by',
       'filter.category': 'Category',
+      'filter.price': 'Price',
       'filter.size': 'Size',
       'filter.clear': 'Clear all',
       'filter.show': 'Show pieces',
@@ -72,8 +70,8 @@
       'pdp.sizeGuideShort': 'Size guide',
       'pdp.addToBag': 'Add to bag',
       'pdp.notifyMe': 'Notify me',
-      'pdp.inspect': 'Zoom 1×/2×/3×',
-      'pdp.deliveryNote': 'Tracked EU, UK & US dispatch · Complimentary 30-day returns covered by TULULUM',
+      'pdp.inspect': 'Zoom 100%–300%',
+      'pdp.deliveryNote': 'Tracked international dispatch · Complimentary 30-day returns covered by TULULUM',
       'pdp.shippingLink': 'Shipping & returns',
       'pdp.fabricCraft': 'Fabric & craftsmanship',
       'pdp.fitMeas': 'Fit & measurements (cm)',
@@ -102,10 +100,15 @@
       'about.cta': 'Shop Between Places SS27',
       'about.quote': '“Between places, form becomes memory — thread, natural fiber, and light held in quiet balance.”',
       'care.title': 'Client Care',
-      'care.contact': 'Contact',
-      'care.shipping': 'Shipping',
-      'care.returns': 'Returns',
+      'care.customerCare': 'Customer Care',
+      'care.contact': 'Contact Us',
+      'care.shipping': 'Shipping & Delivery',
+      'care.returns': 'Returns & Exchanges',
+      'care.startReturn': 'Start a Return',
       'care.faq': 'FAQ',
+      'wishlist.title': 'Wishlist',
+      'wishlist.empty': 'No pieces saved yet.',
+      'return.title': 'Start a Return',
       'legal.title': 'Legal',
       'legal.heading': 'Legal Information',
       'legal.privacy': 'Privacy policy',
@@ -124,6 +127,7 @@
       'nav.shop': 'Tienda',
       'nav.about': 'Sobre nosotros',
       'nav.bag': 'Bolsa',
+      'nav.wishlist': 'Favoritos',
       'nav.shopByCat': 'Por categoría',
       'nav.collections': 'Colecciones',
       'nav.viewAll': 'View All',
@@ -138,12 +142,12 @@
       'col.onModel': 'En modelo',
       'col.garmentOnly': 'Solo prenda',
       'col.filters': 'Filtros',
-      'col.piece': 'prenda',
-      'col.pieces': 'prendas',
       'sort.featured': 'Destacados',
       'sort.asc': 'Precio: menor a mayor',
       'sort.desc': 'Precio: mayor a menor',
+      'filter.sortBy': 'Ordenar',
       'filter.category': 'Categoría',
+      'filter.price': 'Precio',
       'filter.size': 'Talla',
       'filter.clear': 'Limpiar todo',
       'filter.show': 'Mostrar',
@@ -153,8 +157,8 @@
       'pdp.sizeGuideShort': 'Guía de tallas',
       'pdp.addToBag': 'Añadir a la bolsa',
       'pdp.notifyMe': 'Avisarme',
-      'pdp.inspect': 'Zoom 1×/2×/3×',
-      'pdp.deliveryNote': 'Envío con seguimiento a UE, UK y EE. UU. · Devoluciones gratuitas 30 días',
+      'pdp.inspect': 'Zoom 100%–300%',
+      'pdp.deliveryNote': 'Envío con seguimiento internacional · Devoluciones gratuitas 30 días',
       'pdp.shippingLink': 'Envíos y devoluciones',
       'pdp.fabricCraft': 'Tejido y confección',
       'pdp.fitMeas': 'Medidas y corte (cm)',
@@ -183,10 +187,15 @@
       'about.cta': 'Comprar Between Places SS27',
       'about.quote': '“Entre lugares, la forma se vuelve memoria: hilo, fibra natural y luz en calma.”',
       'care.title': 'Atención al Cliente',
+      'care.customerCare': 'Atención al Cliente',
       'care.contact': 'Contacto',
-      'care.shipping': 'Envíos',
-      'care.returns': 'Devoluciones',
+      'care.shipping': 'Envíos y Entrega',
+      'care.returns': 'Devoluciones y Cambios',
+      'care.startReturn': 'Iniciar Devolución',
       'care.faq': 'Preguntas frecuentes',
+      'wishlist.title': 'Favoritos',
+      'wishlist.empty': 'Aún no hay prendas guardadas.',
+      'return.title': 'Iniciar Devolución',
       'legal.title': 'Legal',
       'legal.heading': 'Información legal',
       'legal.privacy': 'Política de privacidad',
@@ -205,6 +214,7 @@
       'nav.shop': 'Каталог',
       'nav.about': 'О бренде',
       'nav.bag': 'Корзина',
+      'nav.wishlist': 'Вишлист',
       'nav.shopByCat': 'Категории',
       'nav.collections': 'Коллекции',
       'nav.viewAll': 'Смотреть все',
@@ -219,12 +229,12 @@
       'col.onModel': 'На модели',
       'col.garmentOnly': 'Только изделие',
       'col.filters': 'Фильтры',
-      'col.piece': 'модель',
-      'col.pieces': 'моделей',
       'sort.featured': 'Рекомендуемые',
       'sort.asc': 'Цена: по возрастанию',
       'sort.desc': 'Цена: по убыванию',
+      'filter.sortBy': 'Сортировка',
       'filter.category': 'Категория',
+      'filter.price': 'Цена',
       'filter.size': 'Размер',
       'filter.clear': 'Сбросить',
       'filter.show': 'Показать',
@@ -234,8 +244,8 @@
       'pdp.sizeGuideShort': 'Размеры',
       'pdp.addToBag': 'Добавить в корзину',
       'pdp.notifyMe': 'Уведомить',
-      'pdp.inspect': 'Фактура 1×/2×/3×',
-      'pdp.deliveryNote': 'Доставка с отслеживанием ЕС, UK и США · Бесплатный возврат за счёт TULULUM',
+      'pdp.inspect': 'Увеличить 100–300%',
+      'pdp.deliveryNote': 'Международная доставка с отслеживанием · Бесплатный возврат 30 дней',
       'pdp.shippingLink': 'Доставка и возврат',
       'pdp.fabricCraft': 'Ткань и отделка',
       'pdp.fitMeas': 'Посадка и замеры (см)',
@@ -264,10 +274,15 @@
       'about.cta': 'Смотреть Between Places SS27',
       'about.quote': '«Между местами форма становится памятью — нить, натуральное волокно и свет в спокойном равновесии».',
       'care.title': 'Забота о клиентах',
-      'care.contact': 'Контакты',
+      'care.customerCare': 'Забота о клиентах',
+      'care.contact': 'Связаться с нами',
       'care.shipping': 'Доставка',
-      'care.returns': 'Возврат',
+      'care.returns': 'Возврат и обмен',
+      'care.startReturn': 'Оформить возврат',
       'care.faq': 'Вопросы и ответы',
+      'wishlist.title': 'Вишлист',
+      'wishlist.empty': 'В избранном пока нет изделий.',
+      'return.title': 'Оформить возврат',
       'legal.title': 'Правовая информация',
       'legal.heading': 'Правовая информация',
       'legal.privacy': 'Политика конфиденциальности',
@@ -288,43 +303,136 @@
     return dict[key] || UI_I18N.en[key] || key;
   }
 
+  function detectVisitorLocale() {
+    var country = 'Spain';
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+      if (tz.indexOf('montevideo') !== -1) country = 'Uruguay';
+      else if (tz.indexOf('argentina') !== -1 || tz.indexOf('buenos_aires') !== -1) country = 'Argentina';
+      else if (tz.indexOf('sao_paulo') !== -1 || tz.indexOf('fortaleza') !== -1 || tz.indexOf('recife') !== -1) country = 'Brazil';
+      else if (tz.indexOf('london') !== -1) country = 'United Kingdom';
+      else if (tz.indexOf('zurich') !== -1) country = 'Switzerland';
+      else if (tz.indexOf('toronto') !== -1 || tz.indexOf('vancouver') !== -1 || tz.indexOf('montreal') !== -1) country = 'Canada';
+      else if (tz.indexOf('dubai') !== -1) country = 'United Arab Emirates';
+      else if (tz.indexOf('rome') !== -1) country = 'Italy';
+      else if (tz.indexOf('paris') !== -1) country = 'France';
+      else if (tz.indexOf('berlin') !== -1) country = 'Germany';
+      else if (tz.indexOf('sofia') !== -1) country = 'Bulgaria';
+      else if (tz.indexOf('amsterdam') !== -1) country = 'Netherlands';
+      else if (tz.indexOf('lisbon') !== -1) country = 'Portugal';
+      else if (tz.indexOf('new_york') !== -1 || tz.indexOf('chicago') !== -1 || tz.indexOf('los_angeles') !== -1 || tz.indexOf('denver') !== -1) country = 'United States';
+      else {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        var regionMap = {
+          UY: 'Uruguay', AR: 'Argentina', BR: 'Brazil', GB: 'United Kingdom', CH: 'Switzerland',
+          CA: 'Canada', AE: 'United Arab Emirates', US: 'United States', ES: 'Spain',
+          IT: 'Italy', FR: 'France', DE: 'Germany', BG: 'Bulgaria', NL: 'Netherlands', PT: 'Portugal'
+        };
+        for (var i = 0; i < langs.length; i++) {
+          var parts = String(langs[i]).split('-');
+          var reg = (parts[1] || '').toUpperCase();
+          if (regionMap[reg]) {
+            country = regionMap[reg];
+            break;
+          }
+        }
+      }
+    } catch (e) { /* fallback Spain EUR */ }
+    var def = COUNTRY_DEFS.filter(function (c) { return c.name === country; })[0];
+    return {
+      country: def ? def.name : 'Spain',
+      currency: def && DATA.currencies[def.currency] ? def.currency : 'EUR'
+    };
+  }
+
+  var DEFAULT_SAMPLE_ORDER = {
+    ref: 'TUL-2027-0418',
+    date: '2027-05-14',
+    status: 'Delivered',
+    email: 'elena@tululum-client.eu',
+    name: 'Elena Petrova',
+    address: 'Calle de Claudio Coello 48, Madrid, Spain',
+    items: [
+      { skuId: 'nysa-whipstitch-linen-tank', size: 'M', colorName: 'Warm Cream', qty: 1 },
+      { skuId: 'maris-draped-cupro-column-dress', size: 'S', colorName: 'Terracotta', qty: 1 }
+    ],
+    subtotalEur: 335,
+    shippingEur: 0,
+    totalEur: 335,
+    currency: 'EUR'
+  };
+
   var DEFAULT_STATE = {
     country: 'Spain',
     lang: 'en',
     currency: 'EUR',
+    localeChosen: false,
     gridCols: 3,
+    mobileCols: 2,
+    wishlist: [],
     bag: [],
-    account: { signedIn: false, name: 'Elena Petrova', email: 'elena@tululum-client.eu' },
-    filters: { category: 'all', sizes: [] },
+    account: {
+      signedIn: false,
+      name: 'Elena Petrova',
+      email: 'elena@tululum-client.eu',
+      savedWishlist: []
+    },
+    orders: [DEFAULT_SAMPLE_ORDER],
+    returns: [],
+    filters: { category: 'all', sizes: [], priceRange: 'all' },
     sort: 'featured',
     cardMode: 'model',
     lastOrder: null
   };
 
+  function cloneDefault() {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+
   function loadState() {
+    var base = cloneDefault();
+    var detected = detectVisitorLocale();
+    base.country = detected.country;
+    base.currency = detected.currency;
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return cloneDefault();
+      var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tululum_beige_storefront_v2');
+      if (!raw) return base;
       var parsed = JSON.parse(raw);
+      var localeChosen = Boolean(parsed.localeChosen);
+      var savedCountry = localeChosen && parsed.country ? parsed.country : detected.country;
+      var savedCurrency = localeChosen && DATA.currencies[parsed.currency] ? parsed.currency : detected.currency;
+      var acc = parsed.account || {};
+      var orders = Array.isArray(parsed.orders) && parsed.orders.length ? parsed.orders : base.orders;
+      var fil = parsed.filters || {};
       return {
-        country: parsed.country || 'Spain',
+        country: savedCountry,
         lang: UI_I18N[parsed.lang] ? parsed.lang : 'en',
-        currency: DATA.currencies[parsed.currency] ? parsed.currency : 'EUR',
+        currency: savedCurrency,
+        localeChosen: localeChosen,
         gridCols: parsed.gridCols === 4 ? 4 : 3,
+        mobileCols: parsed.mobileCols === 1 ? 1 : 2,
+        wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
         bag: Array.isArray(parsed.bag) ? parsed.bag : [],
-        account: parsed.account || cloneDefault().account,
-        filters: parsed.filters || { category: 'all', sizes: [] },
+        account: {
+          signedIn: Boolean(acc.signedIn),
+          name: acc.name || base.account.name,
+          email: acc.email || base.account.email,
+          savedWishlist: Array.isArray(acc.savedWishlist) ? acc.savedWishlist : []
+        },
+        orders: orders,
+        returns: Array.isArray(parsed.returns) ? parsed.returns : [],
+        filters: {
+          category: fil.category || 'all',
+          sizes: Array.isArray(fil.sizes) ? fil.sizes : [],
+          priceRange: PRICE_RANGES.indexOf(fil.priceRange) !== -1 ? fil.priceRange : 'all'
+        },
         sort: parsed.sort || 'featured',
         cardMode: parsed.cardMode === 'product' ? 'product' : 'model',
         lastOrder: parsed.lastOrder || null
       };
     } catch (e) {
-      return cloneDefault();
+      return base;
     }
-  }
-
-  function cloneDefault() {
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
 
   var state = loadState();
@@ -393,11 +501,28 @@
     return false;
   }
 
-  function getFilteredSkus(catOverride, sizesOverride) {
+  function matchesPriceRange(sku, rangeKey) {
+    if (!rangeKey || rangeKey === 'all') return true;
+    var p = sku.priceEur || 0;
+    if (rangeKey === 'under-120') return p < 120;
+    if (rangeKey === '120-180') return p >= 120 && p <= 180;
+    if (rangeKey === '180-plus') return p > 180;
+    return true;
+  }
+
+  function getPriceRangeLabel(rangeKey) {
+    if (rangeKey === 'under-120') return 'Under ' + DATA.formatAmount(120, state.currency);
+    if (rangeKey === '120-180') return DATA.formatAmount(120, state.currency) + ' – ' + DATA.formatAmount(180, state.currency);
+    if (rangeKey === '180-plus') return DATA.formatAmount(180, state.currency) + '+';
+    return state.lang === 'ru' ? 'Все цены' : (state.lang === 'es' ? 'Todos los precios' : 'All prices');
+  }
+
+  function getFilteredSkus(catOverride, sizesOverride, priceOverride) {
     var cat = catOverride !== undefined ? catOverride : state.filters.category;
     var sizes = sizesOverride !== undefined ? sizesOverride : state.filters.sizes;
+    var priceRange = priceOverride !== undefined ? priceOverride : state.filters.priceRange;
     var list = DATA.skus.filter(function (sku) {
-      return matchesCategory(sku, cat) && matchesSizeList(sku, sizes);
+      return matchesCategory(sku, cat) && matchesSizeList(sku, sizes) && matchesPriceRange(sku, priceRange);
     });
     if (state.sort === 'price-asc') {
       list.sort(function (a, b) { return a.priceEur - b.priceEur; });
@@ -473,24 +598,36 @@
   var filterDrawer = document.getElementById('filter-drawer');
   var bagDrawer = document.getElementById('bag-drawer');
 
+  function closeSizeHelpMenu() {
+    var helpWrap = document.getElementById('size-guide-help');
+    var helpTrig = document.getElementById('size-help-trigger');
+    if (helpWrap) helpWrap.classList.remove('is-open');
+    if (helpTrig) helpTrig.setAttribute('aria-expanded', 'false');
+  }
+
   function syncBackdropLock() {
+    var zoomOpen = document.getElementById('zoom-modal')?.classList.contains('is-open');
     var anyOpen =
       (mobDrawer && mobDrawer.classList.contains('is-open')) ||
       (filterDrawer && filterDrawer.classList.contains('is-open')) ||
       (bagDrawer && bagDrawer.classList.contains('is-open')) ||
       document.querySelector('.suede-modal.is-open');
     if (backdrop) backdrop.classList.toggle('is-open', Boolean(anyOpen));
-    document.body.style.overflow = anyOpen ? 'hidden' : '';
+    document.body.style.overflow = (anyOpen || zoomOpen) ? 'hidden' : '';
   }
 
   function closeAllOverlays() {
     closeShopDropdown();
+    closeSizeHelpMenu();
     if (mobDrawer) mobDrawer.classList.remove('is-open');
     if (filterDrawer) filterDrawer.classList.remove('is-open');
     if (bagDrawer) bagDrawer.classList.remove('is-open');
     document.querySelectorAll('.suede-modal.is-open').forEach(function (m) {
       m.classList.remove('is-open');
     });
+    if (typeof closeZoomLightbox === 'function' && document.getElementById('zoom-modal')?.classList.contains('is-open')) {
+      closeZoomLightbox(true);
+    }
     var mobOpenBtn = document.getElementById('mobile-menu-open');
     if (mobOpenBtn) mobOpenBtn.setAttribute('aria-expanded', 'false');
     syncBackdropLock();
@@ -524,7 +661,13 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeAllOverlays();
+    if (e.key === 'Escape') {
+      if (document.getElementById('zoom-modal')?.classList.contains('is-open')) {
+        if (typeof closeZoomLightbox === 'function') closeZoomLightbox();
+        return;
+      }
+      closeAllOverlays();
+    }
   });
 
   // Mobile Menu Drawer triggers
@@ -551,6 +694,7 @@
       state.filters.category = cat;
       if (cat === 'all') {
         state.filters.sizes = [];
+        state.filters.priceRange = 'all';
       }
       saveState();
       closeAllOverlays();
@@ -564,7 +708,7 @@
     });
   });
 
-  // Mobile Drawer Accordions (Handles separate toggle button next to View All + trigger for Collections)
+  // Mobile Drawer Accordions
   document.querySelectorAll('[data-mob-acc]').forEach(function (acc) {
     var toggle = acc.querySelector('.mob-acc__toggle, .mob-acc__trigger');
     var sym = acc.querySelector('.mob-acc__sym');
@@ -591,7 +735,7 @@
   });
 
   /* ========================================================================
-     COUNTRY, LANGUAGE & CURRENCY LOCALIZATION (Item 3)
+     COUNTRY, LANGUAGE & CURRENCY LOCALIZATION (Shopify Markets Zero-Redirect)
      ======================================================================== */
   function applyI18nToDom() {
     document.documentElement.lang = state.lang;
@@ -601,24 +745,50 @@
     });
   }
 
+  function renderCurrencyPills() {
+    var curListEl = document.getElementById('locale-currency-list');
+    if (!curListEl) return;
+    if (!curListEl.children.length) {
+      curListEl.innerHTML = Object.keys(DATA.currencies).map(function (code) {
+        var c = DATA.currencies[code];
+        return '<button type="button" class="locale-pill-btn" data-set-currency="' + esc(c.code) + '">' + esc(c.code + ' ' + c.symbol.trim()) + '</button>';
+      }).join('');
+      curListEl.querySelectorAll('[data-set-currency]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cur = btn.getAttribute('data-set-currency');
+          if (!DATA.currencies[cur]) return;
+          state.currency = cur;
+          state.localeChosen = true;
+          saveState();
+          refreshActiveViewsAfterLocale();
+          showToast(state.country + ' · ' + state.currency);
+        });
+      });
+    }
+    curListEl.querySelectorAll('[data-set-currency]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-set-currency') === state.currency);
+    });
+  }
+
   function syncLocaleUi() {
     var cur = DATA.currencies[state.currency] || DATA.currencies.EUR;
-    var label = cur.regionLabel + ' ' + cur.symbol + ' · ' + state.lang.toUpperCase();
+    var label = cur.regionLabel + ' ' + cur.symbol.trim() + ' · ' + state.lang.toUpperCase();
     document.querySelectorAll('[data-locale-label]').forEach(function (el) {
       el.textContent = label;
+    });
+    document.querySelectorAll('[data-mob-locale-label]').forEach(function (el) {
+      el.textContent = state.country + ' / ' + state.currency;
     });
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === state.lang);
     });
-    document.querySelectorAll('[data-set-currency]').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-set-currency') === state.currency);
-    });
+    renderCurrencyPills();
     var countrySel = document.getElementById('locale-country-select');
     if (countrySel) {
       if (!countrySel.options.length) {
         countrySel.innerHTML = COUNTRY_DEFS.map(function (c) {
-          var sym = DATA.currencies[c.currency].symbol;
-          return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + esc(c.currency + ' ' + sym) + ')</option>';
+          var curDef = DATA.currencies[c.currency] || DATA.currencies.EUR;
+          return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + esc(curDef.code + ' ' + curDef.symbol.trim()) + ')</option>';
         }).join('');
       }
       countrySel.value = state.country;
@@ -631,8 +801,11 @@
   function refreshActiveViewsAfterLocale() {
     syncLocaleUi();
     renderBagDrawer();
+    if (filterDrawer && filterDrawer.classList.contains('is-open')) renderFilterDrawer();
     if (isViewActive('view-collection')) renderCollection();
     if (isViewActive('view-product')) renderProductPage(pdpState.skuId);
+    if (isViewActive('view-wishlist')) renderWishlistPage();
+    if (isViewActive('view-start-return')) renderStartReturnPage(activeReturnOrderRef);
     if (isViewActive('view-bag')) renderBagPage();
     if (isViewActive('view-checkout')) renderCheckout();
     if (isViewActive('view-order-confirmed')) renderOrderConfirmed();
@@ -643,13 +816,14 @@
     countrySelect.addEventListener('change', function () {
       var chosen = countrySelect.value;
       state.country = chosen;
+      state.localeChosen = true;
       var def = COUNTRY_DEFS.filter(function (c) { return c.name === chosen; })[0];
       if (def && DATA.currencies[def.currency]) {
         state.currency = def.currency;
       }
       saveState();
       refreshActiveViewsAfterLocale();
-      showToast(chosen + ' · ' + state.currency);
+      showToast(chosen + ' / ' + state.currency);
     });
   }
 
@@ -658,16 +832,6 @@
       var lang = btn.getAttribute('data-set-lang');
       if (!UI_I18N[lang]) return;
       state.lang = lang;
-      saveState();
-      refreshActiveViewsAfterLocale();
-    });
-  });
-
-  document.querySelectorAll('[data-set-currency]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var cur = btn.getAttribute('data-set-currency');
-      if (!DATA.currencies[cur]) return;
-      state.currency = cur;
       saveState();
       refreshActiveViewsAfterLocale();
     });
@@ -862,27 +1026,74 @@
   }
 
   /* ========================================================================
-     RIGHT-SIDE FILTER DRAWER (Product Categories & Sizes ONLY)
+     RIGHT-SIDE FILTER DRAWER (Mobile Sort + Category + Price + Sizes)
      ======================================================================== */
   function renderFilterDrawer() {
+    var sortWrap = document.getElementById('filter-sort-list');
     var catWrap = document.getElementById('filter-categories-list');
+    var priceWrap = document.getElementById('filter-price-list');
     var sizeWrap = document.getElementById('filter-sizes-list');
     var applyBtn = document.getElementById('filter-apply-btn');
     if (!catWrap || !sizeWrap) return;
 
+    var checkSvg = '<svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1"/></svg>';
+
+    if (sortWrap) {
+      var sortDefs = [
+        { key: 'featured', label: t('sort.featured') },
+        { key: 'price-asc', label: t('sort.asc') },
+        { key: 'price-desc', label: t('sort.desc') }
+      ];
+      sortWrap.innerHTML = sortDefs.map(function (s) {
+        var act = state.sort === s.key ? ' is-active' : '';
+        return (
+          '<button type="button" class="filter-cat-btn' + act + '" data-filter-sort="' + esc(s.key) + '">' +
+            '<span>' + esc(s.label) + '</span>' +
+            (act ? checkSvg : '') +
+          '</button>'
+        );
+      }).join('');
+      sortWrap.querySelectorAll('[data-filter-sort]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sort = btn.getAttribute('data-filter-sort') || 'featured';
+          saveState();
+          renderFilterDrawer();
+          renderCollection();
+        });
+      });
+    }
+
     catWrap.innerHTML = CATEGORY_DEFS.map(function (c) {
-      var cnt = getFilteredSkus(c.key, state.filters.sizes).length;
+      var cnt = getFilteredSkus(c.key, state.filters.sizes, state.filters.priceRange).length;
       var active = state.filters.category === c.key ? ' is-active' : '';
-      var check = active
-        ? '<svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1"/></svg>'
-        : '';
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
           '<span>' + esc(t(c.labelKey)) + '</span>' +
-          '<span style="display:inline-flex;align-items:center;gap:8px;"><span>(' + cnt + ')</span>' + check + '</span>' +
+          '<span style="display:inline-flex;align-items:center;gap:8px;"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
         '</button>'
       );
     }).join('');
+
+    if (priceWrap) {
+      priceWrap.innerHTML = PRICE_RANGES.map(function (pr) {
+        var cnt = getFilteredSkus(state.filters.category, state.filters.sizes, pr).length;
+        var active = (state.filters.priceRange || 'all') === pr ? ' is-active' : '';
+        return (
+          '<button type="button" class="filter-cat-btn' + active + '" data-filter-price="' + esc(pr) + '">' +
+            '<span>' + esc(getPriceRangeLabel(pr)) + '</span>' +
+            '<span style="display:inline-flex;align-items:center;gap:8px;"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
+          '</button>'
+        );
+      }).join('');
+      priceWrap.querySelectorAll('[data-filter-price]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filters.priceRange = btn.getAttribute('data-filter-price') || 'all';
+          saveState();
+          renderFilterDrawer();
+          renderCollection();
+        });
+      });
+    }
 
     sizeWrap.innerHTML = SIZE_LIST.map(function (sz) {
       var active = state.filters.sizes.indexOf(sz) !== -1 ? ' is-active' : '';
@@ -933,6 +1144,7 @@
     filterClearBtn.addEventListener('click', function () {
       state.filters.category = 'all';
       state.filters.sizes = [];
+      state.filters.priceRange = 'all';
       saveState();
       renderFilterDrawer();
       renderCollection();
@@ -940,7 +1152,82 @@
   }
 
   /* ========================================================================
-     VIEW 2: SHOP / COLLECTION RENDERER (With 3 | 4 Col Desktop Switch)
+     WISHLIST STATE & INTERACTIONS (01. Terracotta Heart, 180ms, Guest + Account)
+     ======================================================================== */
+  function isWishlisted(skuId) {
+    return state.wishlist.indexOf(skuId) !== -1;
+  }
+
+  function buildHeartBtnHtml(skuId, skuName) {
+    var active = isWishlisted(skuId);
+    return (
+      '<button type="button" class="wishlist-btn' + (active ? ' is-active' : '') + '" data-wishlist-toggle="' + esc(skuId) + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + esc((active ? 'Remove from Wishlist: ' : 'Save to Wishlist: ') + (skuName || '')) + '">' +
+        '<svg class="wishlist-btn__svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+          '<path class="wishlist-btn__path" d="M8 13.7C8 13.7 2.2 10.1 2.2 5.7C2.2 3.8 3.6 2.5 5.3 2.5C6.4 2.5 7.4 3.1 8 4.1C8.6 3.1 9.6 2.5 10.7 2.5C12.4 2.5 13.8 3.8 13.8 5.7C13.8 10.1 8 13.7 8 13.7Z"/>' +
+        '</svg>' +
+      '</button>'
+    );
+  }
+
+  function syncWishlistUi() {
+    var count = state.wishlist.length;
+    document.querySelectorAll('[data-wishlist-badge]').forEach(function (el) {
+      el.hidden = count === 0;
+      el.textContent = String(count);
+    });
+    document.querySelectorAll('[data-wishlist-text-count]').forEach(function (el) {
+      el.textContent = count > 0 ? String(count) : '';
+    });
+    document.querySelectorAll('[data-wishlist-toggle]').forEach(function (btn) {
+      var id = btn.getAttribute('data-wishlist-toggle');
+      var act = isWishlisted(id);
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-pressed', String(act));
+    });
+  }
+
+  function toggleWishlist(skuId, triggerBtn) {
+    if (!skuId) return;
+    var idx = state.wishlist.indexOf(skuId);
+    var added = idx === -1;
+    if (added) state.wishlist.push(skuId);
+    else state.wishlist.splice(idx, 1);
+
+    if (state.account && state.account.signedIn) {
+      state.account.savedWishlist = state.wishlist.slice();
+    }
+    saveState();
+    syncWishlistUi();
+
+    document.querySelectorAll('[data-wishlist-toggle="' + skuId + '"]').forEach(function (btn) {
+      btn.classList.remove('is-animating');
+      void btn.offsetWidth;
+      btn.classList.add('is-animating');
+      window.setTimeout(function () {
+        btn.classList.remove('is-animating');
+      }, 200);
+    });
+    if (triggerBtn) triggerBtn.focus();
+
+    if (isViewActive('view-wishlist')) renderWishlistPage();
+    var copy = (DATA.cardUiCopy && (DATA.cardUiCopy[state.lang] || DATA.cardUiCopy.en)) || {};
+    showToast(added ? (copy.wishlistAdded || 'Saved to Wishlist') : (copy.wishlistRemoved || 'Removed from Wishlist'));
+  }
+
+  function wireWishlistButtons(scope) {
+    (scope || document).querySelectorAll('[data-wishlist-toggle]').forEach(function (btn) {
+      if (btn._wishBound) return;
+      btn._wishBound = true;
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleWishlist(btn.getAttribute('data-wishlist-toggle'), btn);
+      });
+    });
+  }
+
+  /* ========================================================================
+     VIEW 2: SHOP / COLLECTION RENDERER (Desktop 3|4 + Mobile 1x|2x)
      ======================================================================== */
   function buildProductCardHtml(sku) {
     var activeColor = cardColors[sku.id] || sku.colorway;
@@ -961,6 +1248,7 @@
       '<article class="product-card" data-sku-card="' + esc(sku.id) + '">' +
         '<div class="product-card__media" data-open-pdp="' + esc(sku.id) + '">' +
           '<img class="product-card__img" src="' + esc(currentSlide.src) + '" alt="' + esc(sku.name) + '" loading="lazy" />' +
+          buildHeartBtnHtml(sku.id, sku.name) +
           (gallery.length > 1
             ? '<button type="button" class="product-card__arrow product-card__arrow--prev" data-slide-step="-1" data-sku="' + esc(sku.id) + '" aria-label="Previous photo">' +
                 '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 3L5.5 8L10.5 13" stroke="currentColor" stroke-width="1"/></svg>' +
@@ -1007,6 +1295,8 @@
       }
     }
 
+    wireWishlistButtons(gridEl);
+
     gridEl.querySelectorAll('[data-open-pdp]').forEach(function (media) {
       var startX = 0;
       var startY = 0;
@@ -1027,7 +1317,7 @@
         }
       }, { passive: true });
       media.addEventListener('click', function (e) {
-        if (swiped || e.target.closest('[data-slide-step]') || e.target.closest('[data-quick-add]')) {
+        if (swiped || e.target.closest('[data-slide-step]') || e.target.closest('[data-quick-add]') || e.target.closest('[data-wishlist-toggle]')) {
           swiped = false;
           return;
         }
@@ -1084,22 +1374,19 @@
     var grid = document.getElementById('collection-grid');
     var titleEl = document.getElementById('collection-title');
     var crumbEl = document.getElementById('collection-breadcrumb');
-    var countEl = document.getElementById('collection-count');
     var chipsEl = document.getElementById('active-filter-chips');
     var badgeEl = document.getElementById('filter-count-badge');
     if (!grid) return;
 
     var cat = state.filters.category || 'all';
+    var priceRange = state.filters.priceRange || 'all';
     var catLabel = cat === 'all' ? 'Between Places SS27' : getDisplayCategoryLabel(cat);
     if (titleEl) titleEl.textContent = catLabel;
     if (crumbEl) crumbEl.textContent = cat === 'all' ? 'Between Places SS27' : 'Between Places SS27 / ' + catLabel;
 
     var items = getFilteredSkus();
-    if (countEl) {
-      countEl.textContent = items.length + ' ' + (items.length === 1 ? t('col.piece') : t('col.pieces'));
-    }
 
-    var activeCount = (cat !== 'all' ? 1 : 0) + state.filters.sizes.length;
+    var activeCount = (cat !== 'all' ? 1 : 0) + (priceRange !== 'all' ? 1 : 0) + state.filters.sizes.length;
     if (badgeEl) {
       badgeEl.hidden = activeCount === 0;
       badgeEl.textContent = '(' + activeCount + ')';
@@ -1116,6 +1403,9 @@
         if (cat !== 'all') {
           chips += '<button type="button" class="filter-chip" data-clear-cat><span>' + esc(t('filter.category')) + ': ' + esc(catLabel) + '</span>' + closeSvg + '</button>';
         }
+        if (priceRange !== 'all') {
+          chips += '<button type="button" class="filter-chip" data-clear-price><span>' + esc(t('filter.price')) + ': ' + esc(getPriceRangeLabel(priceRange)) + '</span>' + closeSvg + '</button>';
+        }
         state.filters.sizes.forEach(function (sz) {
           chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '"><span>' + esc(t('filter.size')) + ': ' + esc(sz) + '</span>' + closeSvg + '</button>';
         });
@@ -1126,6 +1416,14 @@
         if (clearCat) {
           clearCat.addEventListener('click', function () {
             state.filters.category = 'all';
+            saveState();
+            renderCollection();
+          });
+        }
+        var clearPrice = chipsEl.querySelector('[data-clear-price]');
+        if (clearPrice) {
+          clearPrice.addEventListener('click', function () {
+            state.filters.priceRange = 'all';
             saveState();
             renderCollection();
           });
@@ -1143,6 +1441,7 @@
           resetAll.addEventListener('click', function () {
             state.filters.category = 'all';
             state.filters.sizes = [];
+            state.filters.priceRange = 'all';
             saveState();
             renderCollection();
           });
@@ -1157,9 +1456,18 @@
     });
 
     grid.classList.toggle('catalog-grid--4', state.gridCols === 4);
+    grid.classList.toggle('catalog-grid--mob-1', state.mobileCols === 1);
+
     document.querySelectorAll('[data-grid-cols]').forEach(function (b) {
       var cols = Number(b.getAttribute('data-grid-cols'));
       var act = cols === state.gridCols;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-pressed', String(act));
+    });
+
+    document.querySelectorAll('[data-mobile-cols]').forEach(function (b) {
+      var cols = Number(b.getAttribute('data-mobile-cols'));
+      var act = cols === state.mobileCols;
       b.classList.toggle('is-active', act);
       b.setAttribute('aria-pressed', String(act));
     });
@@ -1177,6 +1485,7 @@
         emptyBtn.addEventListener('click', function () {
           state.filters.category = 'all';
           state.filters.sizes = [];
+          state.filters.priceRange = 'all';
           saveState();
           renderCollection();
         });
@@ -1248,6 +1557,31 @@
     });
   });
 
+  document.querySelectorAll('[data-mobile-cols]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextCols = Number(btn.getAttribute('data-mobile-cols')) === 1 ? 1 : 2;
+      if (state.mobileCols === nextCols) return;
+      state.mobileCols = nextCols;
+      saveState();
+
+      document.querySelectorAll('[data-mobile-cols]').forEach(function (b) {
+        var act = Number(b.getAttribute('data-mobile-cols')) === state.mobileCols;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
+
+      var grid = document.getElementById('collection-grid');
+      if (grid && grid.querySelector('.product-card') && window.TULULUM_MOTION) {
+        window.TULULUM_MOTION.animateGridFlip(grid, function () {
+          grid.classList.toggle('catalog-grid--mob-1', state.mobileCols === 1);
+        });
+      } else {
+        renderCollection();
+      }
+    });
+  });
+
   var sortWrap = document.getElementById('sort-dropdown');
   var sortTrigger = document.getElementById('sort-dropdown-trigger');
   var sortSelect = document.getElementById('collection-sort');
@@ -1289,8 +1623,61 @@
   }
 
   /* ========================================================================
-     VIEW 3: PRODUCT DETAIL PAGE (Direct on Suede + Refined UI Components)
+     VIEW 3: PRODUCT DETAIL PAGE (Wishlist + Tactile Loupe + Fullscreen Zoom)
      ======================================================================== */
+  function wirePdpLoupe(frameEl, imgEl, slide) {
+    var loupe = document.getElementById('pdp-loupe');
+    if (!frameEl || !imgEl || !loupe || !slide) return;
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    var src = slide.hiresSrc || slide.src;
+    loupe.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
+
+    frameEl.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') {
+        loupe.classList.remove('is-active');
+        return;
+      }
+      if (e.target.closest('button')) {
+        loupe.classList.remove('is-active');
+        return;
+      }
+      var rect = frameEl.getBoundingClientRect();
+      var cw = rect.width;
+      var ch = rect.height;
+      if (!cw || !ch) return;
+
+      var nw = imgEl.naturalWidth || 1200;
+      var nh = imgEl.naturalHeight || 1600;
+      var ratio = Math.max(cw / nw, ch / nh);
+      var dw = nw * ratio;
+      var dh = nh * ratio;
+      var ox = (cw - dw) * 0.5;
+      var oy = (ch - dh) * 0.14;
+
+      var mx = e.clientX - rect.left;
+      var my = e.clientY - rect.top;
+      var lw = 190;
+      var pad = 6;
+      var left = Math.max(pad, Math.min(cw - lw - pad, mx - lw / 2));
+      var top = Math.max(pad, Math.min(ch - lw - pad, my - lw / 2));
+
+      var zoom = 2;
+      var bgX = (lw / 2) - (mx - ox) * zoom;
+      var bgY = (lw / 2) - (my - oy) * zoom;
+
+      loupe.style.left = left.toFixed(1) + 'px';
+      loupe.style.top = top.toFixed(1) + 'px';
+      loupe.style.backgroundSize = (dw * zoom).toFixed(1) + 'px ' + (dh * zoom).toFixed(1) + 'px';
+      loupe.style.backgroundPosition = bgX.toFixed(1) + 'px ' + bgY.toFixed(1) + 'px';
+      loupe.classList.add('is-active');
+    });
+
+    frameEl.addEventListener('pointerleave', function () {
+      loupe.classList.remove('is-active');
+    });
+  }
+
   function renderProductPage(skuId) {
     var wrap = document.getElementById('pdp-container');
     if (!wrap) return;
@@ -1347,7 +1734,7 @@
     if (selectedSizeObj) {
       if (selectedSizeObj.status === 'low-stock') stockHint = selectedSizeObj.note + ' in ' + pdpState.size + ' · Small-batch Istanbul atelier piece';
       else if (selectedSizeObj.status === 'out-of-stock') stockHint = pdpState.size + ' is currently sold out — enter your email for restock notification.';
-      else stockHint = t('pdp.size') + ' ' + pdpState.size + ' · In stock · Tracked EU / UK / US dispatch';
+      else stockHint = t('pdp.size') + ' ' + pdpState.size + ' · In stock · Tracked international dispatch';
     } else {
       stockHint = 'Select a size to add to bag.';
     }
@@ -1389,6 +1776,8 @@
         '<div class="pdp-gallery">' +
           '<div class="pdp-main-frame" id="pdp-main-frame">' +
             '<img id="pdp-main-img" class="pdp-main-img" src="' + esc(mainSlide.src) + '" alt="' + esc(sku.name) + '" />' +
+            buildHeartBtnHtml(sku.id, sku.name) +
+            '<div id="pdp-loupe" class="pdp-loupe" aria-hidden="true"></div>' +
             pdpNavArrows +
             '<button type="button" id="pdp-zoom-btn" class="pdp-zoom-trigger">' +
               '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1"/><path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1"/></svg>' +
@@ -1469,7 +1858,8 @@
     });
 
     wrap.querySelectorAll('[data-pdp-step]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
         var step = Number(btn.getAttribute('data-pdp-step'));
         pdpState.slideIdx = (pdpState.slideIdx + step + gallery.length) % gallery.length;
         renderProductPage(sku.id);
@@ -1477,24 +1867,38 @@
     });
 
     var mainFrameEl = document.getElementById('pdp-main-frame');
-    if (mainFrameEl && gallery.length > 1) {
-      var pTouchX = 0;
-      var pTouchY = 0;
-      mainFrameEl.addEventListener('touchstart', function (e) {
-        if (!e.touches || !e.touches[0]) return;
-        pTouchX = e.touches[0].clientX;
-        pTouchY = e.touches[0].clientY;
-      }, { passive: true });
-      mainFrameEl.addEventListener('touchend', function (e) {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        var dx = e.changedTouches[0].clientX - pTouchX;
-        var dy = e.changedTouches[0].clientY - pTouchY;
-        if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
-          var step = dx < 0 ? 1 : -1;
-          pdpState.slideIdx = (pdpState.slideIdx + step + gallery.length) % gallery.length;
-          renderProductPage(sku.id);
+    var mainImgEl = document.getElementById('pdp-main-img');
+    var pdpSwiped = false;
+    if (mainFrameEl) {
+      wirePdpLoupe(mainFrameEl, mainImgEl, mainSlide);
+      if (gallery.length > 1) {
+        var pTouchX = 0;
+        var pTouchY = 0;
+        mainFrameEl.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          pTouchX = e.touches[0].clientX;
+          pTouchY = e.touches[0].clientY;
+          pdpSwiped = false;
+        }, { passive: true });
+        mainFrameEl.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          var dx = e.changedTouches[0].clientX - pTouchX;
+          var dy = e.changedTouches[0].clientY - pTouchY;
+          if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+            pdpSwiped = true;
+            var step = dx < 0 ? 1 : -1;
+            pdpState.slideIdx = (pdpState.slideIdx + step + gallery.length) % gallery.length;
+            renderProductPage(sku.id);
+          }
+        }, { passive: true });
+      }
+      mainFrameEl.addEventListener('click', function (e) {
+        if (pdpSwiped || e.target.closest('button')) {
+          pdpSwiped = false;
+          return;
         }
-      }, { passive: true });
+        openZoomLightbox(sku, pdpState.slideIdx);
+      });
     }
 
     wrap.querySelectorAll('[data-pdp-thumb], [data-pdp-shot]').forEach(function (btn) {
@@ -1549,15 +1953,51 @@
 
     var zoomBtn = document.getElementById('pdp-zoom-btn');
     if (zoomBtn) {
-      zoomBtn.addEventListener('click', function () {
-        openZoomModal(sku.name + ' — ' + sku.subtitle, sku.macroImage || mainSlide.src, sku.fabricComposition);
+      zoomBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var fabIdx = gallery.findIndex(function (g) { return g.type === 'fabric'; });
+        openZoomLightbox(sku, fabIdx !== -1 ? fabIdx : pdpState.slideIdx);
       });
     }
 
-    wireSizeGuideButtons(wrap);
+    wireWishlistButtons(wrap);
+    wireSizeGuideButtons(wrap, sku);
     wireAccordions(wrap);
     var pairGrid = document.getElementById('pdp-pair-grid');
     if (pairGrid) wireCardGridEvents(pairGrid);
+  }
+
+  /* ========================================================================
+     VIEW 3B: WISHLIST PAGE (#wishlist — Save without registration, syncs on Sign-In)
+     ======================================================================== */
+  function renderWishlistPage() {
+    var wrap = document.getElementById('wishlist-container');
+    if (!wrap) return;
+    var savedSkus = state.wishlist.map(getSkuById).filter(Boolean);
+
+    wrap.innerHTML =
+      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><span>' + esc(t('wishlist.title')) + '</span></nav>' +
+      '<div class="collection-head">' +
+        '<h1 class="display-heading">' + esc(t('wishlist.title')) + '</h1>' +
+        (state.account.signedIn
+          ? '<span style="font-size:13.5px; color:var(--ink-muted);">Synced with ' + esc(state.account.email) + '</span>'
+          : '<button type="button" id="wishlist-sync-signin" class="link-underlined">Sign in to sync across devices</button>') +
+      '</div>' +
+      (!savedSkus.length
+        ? '<div class="empty-catalog">' +
+            '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:15px;">' + esc(t('wishlist.empty')) + '</p>' +
+            '<a href="#collection" class="btn-square btn-buy-primary" data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
+          '</div>'
+        : '<div class="catalog-grid' + (state.gridCols === 4 ? ' catalog-grid--4' : '') + (state.mobileCols === 1 ? ' catalog-grid--mob-1' : '') + '" id="wishlist-grid">' +
+            savedSkus.map(buildProductCardHtml).join('') +
+          '</div>');
+
+    var signBtn = document.getElementById('wishlist-sync-signin');
+    if (signBtn) signBtn.addEventListener('click', openAccount);
+
+    var wishGrid = document.getElementById('wishlist-grid');
+    if (wishGrid) wireCardGridEvents(wishGrid);
+    wireBagItemEvents(wrap);
   }
 
   /* ========================================================================
@@ -1743,8 +2183,11 @@
         return;
       }
       var shipEur = getShippingEur();
-      state.lastOrder = {
-        ref: 'TUL-2027-0148',
+      var newRef = 'TUL-2027-' + String(Math.floor(1000 + Math.random() * 8999));
+      var newOrder = {
+        ref: newRef,
+        date: '2027-05-18',
+        status: 'Processing',
         email: email,
         name: name,
         address: address + ', ' + city + ', ' + country,
@@ -1754,6 +2197,8 @@
         totalEur: subtotalEur + shipEur,
         currency: state.currency
       };
+      state.lastOrder = newOrder;
+      state.orders.unshift(newOrder);
       state.bag = [];
       saveState();
       syncBagCountUi();
@@ -1769,15 +2214,7 @@
   function renderOrderConfirmed() {
     var wrap = document.getElementById('order-confirmed-container');
     if (!wrap) return;
-    var order = state.lastOrder || {
-      ref: 'TUL-2027-0148',
-      email: state.account.email,
-      name: state.account.name,
-      address: 'Calle de Claudio Coello 48, Madrid, Spain',
-      items: [],
-      totalEur: 0,
-      currency: state.currency
-    };
+    var order = state.lastOrder || state.orders[0] || DEFAULT_SAMPLE_ORDER;
 
     var lines = (order.items || []).map(function (it) {
       var sku = getSkuById(it.skuId);
@@ -1807,7 +2244,395 @@
   }
 
   /* ========================================================================
-     SHARED MODALS (Search, Account, Size Guide, Zoom, Accordions)
+     ACCOUNT (Profile, My Orders -> Order Details -> Start a Return, Wishlist)
+     ======================================================================== */
+  var accountModalTab = 'profile';
+  var accountSelectedOrderRef = '';
+
+  function findOrderByRef(ref) {
+    var norm = String(ref || '').trim().replace(/^#/, '').toUpperCase();
+    if (!norm) return null;
+    for (var i = 0; i < state.orders.length; i++) {
+      if (String(state.orders[i].ref || '').toUpperCase() === norm) return state.orders[i];
+    }
+    return null;
+  }
+
+  function mergeWishlistIntoAccount() {
+    var combined = state.wishlist.slice();
+    (state.account.savedWishlist || []).forEach(function (id) {
+      if (combined.indexOf(id) === -1 && getSkuById(id)) combined.push(id);
+    });
+    state.wishlist = combined;
+    state.account.savedWishlist = combined.slice();
+    syncWishlistUi();
+  }
+
+  function renderAccountModal(tabOverride, orderRefOverride) {
+    var body = document.getElementById('account-modal-body');
+    if (!body) return;
+    if (tabOverride) accountModalTab = tabOverride;
+    if (orderRefOverride !== undefined) accountSelectedOrderRef = orderRefOverride;
+
+    if (!state.account.signedIn) {
+      body.innerHTML =
+        '<form id="account-signin-form" novalidate>' +
+          '<div class="field"><label for="acc-email">Email</label><input id="acc-email" type="email" required value="' + esc(state.account.email) + '" /></div>' +
+          '<div class="field"><label for="acc-name">Full Name</label><input id="acc-name" type="text" required value="' + esc(state.account.name) + '" /></div>' +
+          '<div class="field"><label for="acc-pass">Password</label><input id="acc-pass" type="password" required value="••••••••" /></div>' +
+          '<button type="submit" class="btn-square btn-buy-primary btn-square--full">Sign In</button>' +
+        '</form>';
+
+      document.getElementById('account-signin-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.account.email = (document.getElementById('acc-email').value || '').trim() || state.account.email;
+        state.account.name = (document.getElementById('acc-name').value || '').trim() || state.account.name;
+        state.account.signedIn = true;
+        mergeWishlistIntoAccount();
+        saveState();
+        renderAccountModal('orders', '');
+        if (isViewActive('view-wishlist')) renderWishlistPage();
+        showToast('Signed in as ' + state.account.name);
+      });
+      return;
+    }
+
+    var tabsHtml =
+      '<div class="account-tabs" role="tablist" aria-label="Account Sections">' +
+        '<button type="button" class="account-tab' + (accountModalTab === 'profile' ? ' is-active' : '') + '" data-acc-tab="profile">Profile</button>' +
+        '<button type="button" class="account-tab' + (accountModalTab === 'orders' ? ' is-active' : '') + '" data-acc-tab="orders">My Orders (' + state.orders.length + ')</button>' +
+        '<button type="button" class="account-tab' + (accountModalTab === 'wishlist' ? ' is-active' : '') + '" data-acc-tab="wishlist">' + esc(t('wishlist.title')) + ' (' + state.wishlist.length + ')</button>' +
+      '</div>';
+
+    var contentHtml = '';
+    if (accountModalTab === 'orders') {
+      var detailOrder = accountSelectedOrderRef ? findOrderByRef(accountSelectedOrderRef) : null;
+      if (detailOrder) {
+        var detailItemsHtml = (detailOrder.items || []).map(function (it) {
+          var sku = getSkuById(it.skuId);
+          if (!sku) return '';
+          return (
+            '<div class="summary-row" style="font-size:14px; align-items:center;">' +
+              '<span>' + esc(sku.name) + ' &middot; ' + esc(it.colorName) + ' &middot; ' + esc(t('pdp.size')) + ' ' + esc(it.size) + ' &times;' + it.qty + '</span>' +
+              '<strong>' + esc(DATA.formatAmount(sku.priceEur * it.qty, detailOrder.currency)) + '</strong>' +
+            '</div>'
+          );
+        }).join('');
+        var matchingReturns = state.returns.filter(function (r) { return r.orderRef === detailOrder.ref; });
+        contentHtml =
+          '<button type="button" id="acc-orders-back" class="link-underlined" style="margin-bottom:14px; display:inline-block;">&larr; Back to My Orders</button>' +
+          '<div class="order-list-card">' +
+            '<div class="order-list-card__top">' +
+              '<strong>Order #' + esc(detailOrder.ref) + '</strong>' +
+              '<span class="order-status-pill">' + esc(detailOrder.status || 'Delivered') + '</span>' +
+            '</div>' +
+            '<div style="font-size:13.5px; color:var(--ink-muted); margin-bottom:12px;">' + esc(detailOrder.date) + ' &middot; ' + esc(detailOrder.address) + '</div>' +
+            detailItemsHtml +
+            '<div class="summary-row summary-row--total" style="margin-top:8px;"><span>Total</span><span>' + esc(DATA.formatAmount(detailOrder.totalEur, detailOrder.currency)) + '</span></div>' +
+            (matchingReturns.length
+              ? '<div style="margin-top:12px; font-size:13px; color:var(--ink-secondary);">Return requested: <strong>' + esc(matchingReturns.map(function (r) { return r.returnRef; }).join(', ')) + '</strong></div>'
+              : '') +
+          '</div>' +
+          '<button type="button" id="acc-start-return-btn" class="btn-square btn-buy-primary btn-square--full" data-acc-return-ref="' + esc(detailOrder.ref) + '">' + esc(t('care.startReturn')) + '</button>';
+      } else {
+        contentHtml = state.orders.map(function (ord) {
+          var itemQty = (ord.items || []).reduce(function (s, it) { return s + (it.qty || 1); }, 0);
+          return (
+            '<div class="order-list-card">' +
+              '<div class="order-list-card__top">' +
+                '<strong>Order #' + esc(ord.ref) + '</strong>' +
+                '<span class="order-status-pill">' + esc(ord.status || 'Delivered') + '</span>' +
+              '</div>' +
+              '<div style="font-size:13.5px; color:var(--ink-muted); margin-bottom:12px;">' + esc(ord.date) + ' &middot; ' + itemQty + ' ' + (itemQty === 1 ? 'item' : 'items') + ' &middot; ' + esc(DATA.formatAmount(ord.totalEur, ord.currency)) + '</div>' +
+              '<button type="button" class="link-underlined" data-view-order-ref="' + esc(ord.ref) + '">Order Details</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+    } else if (accountModalTab === 'wishlist') {
+      var wishSkus = state.wishlist.map(getSkuById).filter(Boolean);
+      contentHtml = !wishSkus.length
+        ? '<p style="color:var(--ink-muted); font-size:14.5px; margin:0 0 18px;">' + esc(t('wishlist.empty')) + '</p>'
+        : wishSkus.map(function (sku) {
+            return (
+              '<div class="order-list-card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">' +
+                '<div><strong>' + esc(sku.name) + '</strong><div style="font-size:13.5px; color:var(--ink-muted);">' + esc(DATA.formatPrice(sku, state.currency)) + '</div></div>' +
+                '<a href="#product/' + esc(sku.id) + '" class="link-underlined" data-acc-close-nav>View</a>' +
+              '</div>'
+            );
+          }).join('') +
+          '<a href="#wishlist" class="btn-square btn-buy-primary btn-square--full" data-acc-close-nav>Open Full Wishlist</a>';
+    } else {
+      contentHtml =
+        '<p class="section-eyebrow">Atelier Member</p>' +
+        '<p style="margin:0 0 6px;font-size:17px;font-weight:500;">' + esc(state.account.name) + '</p>' +
+        '<p style="margin:0 0 18px;color:var(--ink-muted);font-size:14.5px;">' + esc(state.account.email) + '</p>' +
+        '<div class="info-panel" style="margin-bottom:18px;font-size:14.5px;">Saved Region: <strong>' + esc(state.country) + ' / ' + esc(state.currency) + '</strong> &middot; Orders: <strong>' + state.orders.length + '</strong></div>' +
+        '<div style="display:grid; gap:10px;">' +
+          '<button type="button" id="account-goto-orders-btn" class="btn-square btn-buy-primary btn-square--full">My Orders</button>' +
+          '<button type="button" id="account-signout-btn" class="btn-square btn-square--outline btn-square--full">Sign Out</button>' +
+        '</div>';
+    }
+
+    body.innerHTML = tabsHtml + contentHtml;
+
+    body.querySelectorAll('[data-acc-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        accountSelectedOrderRef = '';
+        renderAccountModal(btn.getAttribute('data-acc-tab'), '');
+      });
+    });
+
+    body.querySelectorAll('[data-view-order-ref]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderAccountModal('orders', btn.getAttribute('data-view-order-ref'));
+      });
+    });
+
+    var backBtn = document.getElementById('acc-orders-back');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        renderAccountModal('orders', '');
+      });
+    }
+
+    var accReturnBtn = document.getElementById('acc-start-return-btn');
+    if (accReturnBtn) {
+      accReturnBtn.addEventListener('click', function () {
+        var ref = accReturnBtn.getAttribute('data-acc-return-ref') || '';
+        closeAllOverlays();
+        window.location.hash = '#start-return/' + encodeURIComponent(ref);
+      });
+    }
+
+    body.querySelectorAll('[data-acc-close-nav]').forEach(function (el) {
+      el.addEventListener('click', closeAllOverlays);
+    });
+
+    var goOrders = document.getElementById('account-goto-orders-btn');
+    if (goOrders) {
+      goOrders.addEventListener('click', function () {
+        renderAccountModal('orders', '');
+      });
+    }
+
+    var signOutBtn = document.getElementById('account-signout-btn');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', function () {
+        state.account.signedIn = false;
+        saveState();
+        renderAccountModal('profile', '');
+        if (isViewActive('view-wishlist')) renderWishlistPage();
+      });
+    }
+  }
+
+  function openAccount(tab) {
+    renderAccountModal(tab || 'profile', '');
+    openModal('account-modal');
+  }
+
+  document.getElementById('header-account-btn')?.addEventListener('click', function () { openAccount('profile'); });
+  document.getElementById('mob-account-btn')?.addEventListener('click', function () { openAccount('profile'); });
+
+  document.getElementById('header-wishlist-btn')?.addEventListener('click', function () {
+    closeAllOverlays();
+    window.location.hash = '#wishlist';
+  });
+  document.getElementById('mob-wishlist-btn')?.addEventListener('click', function () {
+    closeAllOverlays();
+    window.location.hash = '#wishlist';
+  });
+
+  document.getElementById('header-bag-btn')?.addEventListener('click', function () {
+    renderBagDrawer();
+    openDrawer(bagDrawer);
+  });
+
+  /* ========================================================================
+     UNIFIED START A RETURN PORTAL (#start-return + Returns Guest Lookup)
+     ======================================================================== */
+  var activeReturnOrderRef = '';
+  var activeReturnConfirmation = null;
+
+  function renderStartReturnPage(preselectedOrderRef) {
+    var wrap = document.getElementById('start-return-container');
+    if (!wrap) return;
+    if (preselectedOrderRef !== undefined && preselectedOrderRef !== null) {
+      activeReturnOrderRef = preselectedOrderRef;
+    }
+
+    var matchedOrder = activeReturnOrderRef ? findOrderByRef(activeReturnOrderRef) : null;
+
+    if (activeReturnConfirmation && activeReturnConfirmation.orderRef === activeReturnOrderRef) {
+      var conf = activeReturnConfirmation;
+      wrap.innerHTML =
+        '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><a href="#returns">' + esc(t('care.returns')) + '</a><span>/</span><span>' + esc(t('care.startReturn')) + '</span></nav>' +
+        '<div class="order-status-card">' +
+          '<p class="section-eyebrow">Return Registered &middot; Zero Cost</p>' +
+          '<h1 class="display-heading">Prepaid Return Label Prepared</h1>' +
+          '<div class="order-ref-pill">Return #' + esc(conf.returnRef) + '</div>' +
+          '<p style="margin:0 auto 22px;max-width:520px;color:var(--ink-muted);font-size:15.5px;line-height:1.68;">' +
+            'Your courier return label and pickup instructions for order <strong>#' + esc(conf.orderRef) + '</strong> have been prepared for <strong>' + esc(conf.email) + '</strong>.' +
+          '</p>' +
+          '<div class="info-panel" style="text-align:left;margin-bottom:24px;">' +
+            conf.items.map(function (it) {
+              return '<div class="summary-row" style="font-size:14.5px;"><span>' + esc(it.name) + ' (' + esc(it.size) + ')</span><span>' + esc(it.resolution + ' · ' + it.reason) + '</span></div>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">' +
+            '<a href="#collection" class="btn-square btn-buy-primary" data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
+            '<a href="#returns" class="btn-square btn-square--outline">' + esc(t('care.returns')) + '</a>' +
+          '</div>' +
+        '</div>';
+      wireBagItemEvents(wrap);
+      return;
+    }
+
+    if (!matchedOrder) {
+      var quickOrdersHtml = state.orders.map(function (o) {
+        return '<button type="button" class="filter-cat-btn" data-pick-return-order="' + esc(o.ref) + '"><span>Order <strong>#' + esc(o.ref) + '</strong> &middot; ' + esc(o.date) + '</span><span>' + esc(DATA.formatAmount(o.totalEur, o.currency)) + '</span></button>';
+      }).join('');
+
+      wrap.innerHTML =
+        '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><a href="#returns">' + esc(t('care.returns')) + '</a><span>/</span><span>' + esc(t('care.startReturn')) + '</span></nav>' +
+        '<div class="collection-head"><h1 class="display-heading">' + esc(t('return.title')) + '</h1></div>' +
+        '<div class="care-sheet" style="max-width:760px;">' +
+          '<p class="section-eyebrow">Step 1 &middot; Find Your Order</p>' +
+          '<h2 class="care-heading">Enter Order Details</h2>' +
+          '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:14.5px;">Return courier pickup within 30 days is covered completely by TULULUM. Works with or without an account.</p>' +
+          '<form id="portal-lookup-form" class="return-lookup-form" novalidate>' +
+            '<div class="field" style="margin-bottom:0;"><label for="portal-ref">Order Number</label><input id="portal-ref" type="text" required placeholder="TUL-2027-0418" /><span class="field__error" aria-live="polite"></span></div>' +
+            '<div class="field" style="margin-bottom:0;"><label for="portal-email">Email Address</label><input id="portal-email" type="email" required placeholder="elena@tululum-client.eu" /><span class="field__error" aria-live="polite"></span></div>' +
+            '<button type="submit" class="btn-square btn-buy-primary" style="min-height:44px;">Continue</button>' +
+          '</form>' +
+          '<div class="return-lookup-hint">Sample guest order: <strong>TUL-2027-0418</strong> &middot; <strong>elena@tululum-client.eu</strong></div>' +
+          '<div id="portal-lookup-feedback" class="footer-feedback" aria-live="polite"></div>' +
+          (quickOrdersHtml
+            ? '<div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--tll-divider);">' +
+                '<div class="filter-group__label" style="margin-bottom:8px;">Recent Orders</div>' +
+                '<div class="filter-cat-list">' + quickOrdersHtml + '</div>' +
+              '</div>'
+            : '') +
+        '</div>';
+
+      wrap.querySelectorAll('[data-pick-return-order]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeReturnConfirmation = null;
+          window.location.hash = '#start-return/' + encodeURIComponent(btn.getAttribute('data-pick-return-order'));
+        });
+      });
+
+      var portalForm = document.getElementById('portal-lookup-form');
+      if (portalForm) {
+        portalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var refEl = document.getElementById('portal-ref');
+          var emailEl = document.getElementById('portal-email');
+          var fb = document.getElementById('portal-lookup-feedback');
+          var ord = findOrderByRef(refEl.value);
+          var emailVal = (emailEl.value || '').trim().toLowerCase();
+          if (!ord || (emailVal && String(ord.email || '').toLowerCase() !== emailVal)) {
+            setFieldError(refEl, 'Order and email did not match our records.');
+            if (fb) fb.textContent = 'Check your order number (e.g. TUL-2027-0418) and email.';
+            return;
+          }
+          setFieldError(refEl, '');
+          if (fb) fb.textContent = '';
+          activeReturnConfirmation = null;
+          window.location.hash = '#start-return/' + encodeURIComponent(ord.ref);
+        });
+      }
+      return;
+    }
+
+    var itemRowsHtml = (matchedOrder.items || []).map(function (it, idx) {
+      var sku = getSkuById(it.skuId);
+      if (!sku) return '';
+      return (
+        '<div class="return-item-row" data-ret-row="' + idx + '">' +
+          '<input type="checkbox" class="tll-checkbox" data-ret-check="' + idx + '" checked aria-label="Select ' + esc(sku.name) + ' for return" />' +
+          '<img src="' + esc(sku.image) + '" alt="' + esc(sku.name) + '" />' +
+          '<div>' +
+            '<div style="display:flex; justify-content:space-between; gap:10px;">' +
+              '<strong>' + esc(sku.name) + '</strong>' +
+              '<span>' + esc(DATA.formatAmount(sku.priceEur * (it.qty || 1), matchedOrder.currency)) + '</span>' +
+            '</div>' +
+            '<div style="font-size:13.5px; color:var(--ink-muted); margin-top:2px;">' + esc(it.colorName + ' · Size ' + it.size) + '</div>' +
+            '<div class="return-item-controls">' +
+              '<div class="field" style="margin-bottom:0;"><label for="ret-reason-' + idx + '">Reason</label><select id="ret-reason-' + idx + '" data-ret-reason="' + idx + '"><option value="Size runs small">Size runs small</option><option value="Size runs large">Size runs large</option><option value="Silhouettes / Fit">Fit not as expected</option><option value="Changed mind">Changed mind</option></select></div>' +
+              '<div class="field" style="margin-bottom:0;"><label for="ret-res-' + idx + '">Resolution</label><select id="ret-res-' + idx + '" data-ret-res="' + idx + '"><option value="Refund">Refund to original method</option><option value="Exchange for XS">Exchange for XS</option><option value="Exchange for S">Exchange for S</option><option value="Exchange for M">Exchange for M</option><option value="Exchange for L">Exchange for L</option></select></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    wrap.innerHTML =
+      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><a href="#returns">' + esc(t('care.returns')) + '</a><span>/</span><span>Order #' + esc(matchedOrder.ref) + '</span></nav>' +
+      '<div class="collection-head"><h1 class="display-heading">' + esc(t('return.title')) + '</h1><a href="#start-return" id="ret-change-order" class="link-underlined">Look up another order</a></div>' +
+      '<form id="start-return-form" class="care-sheet" style="max-width:860px;">' +
+        '<p class="section-eyebrow">Step 2 &middot; Select Items &middot; Order #' + esc(matchedOrder.ref) + '</p>' +
+        '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:14.5px;">Customer: ' + esc(matchedOrder.name) + ' (' + esc(matchedOrder.email) + ') &middot; ' + esc(matchedOrder.address) + '</p>' +
+        itemRowsHtml +
+        '<div class="field" style="margin-top:16px;"><label for="ret-notes">Optional atelier note</label><textarea id="ret-notes" placeholder="Share any fit or packaging note for courier pickup..."></textarea></div>' +
+        '<div id="ret-form-feedback" class="footer-feedback" aria-live="polite"></div>' +
+        '<button type="submit" class="btn-square btn-buy-primary" style="margin-top:12px;">Submit Return Request</button>' +
+      '</form>';
+
+    var chgBtn = document.getElementById('ret-change-order');
+    if (chgBtn) {
+      chgBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        activeReturnOrderRef = '';
+        activeReturnConfirmation = null;
+        window.location.hash = '#start-return';
+      });
+    }
+
+    var retForm = document.getElementById('start-return-form');
+    if (retForm) {
+      retForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var picked = [];
+        (matchedOrder.items || []).forEach(function (it, idx) {
+          var cb = retForm.querySelector('[data-ret-check="' + idx + '"]');
+          if (!cb || !cb.checked) return;
+          var sku = getSkuById(it.skuId);
+          var reason = retForm.querySelector('[data-ret-reason="' + idx + '"]')?.value || 'Changed mind';
+          var resolution = retForm.querySelector('[data-ret-res="' + idx + '"]')?.value || 'Refund';
+          picked.push({
+            skuId: it.skuId,
+            name: sku ? sku.name : it.skuId,
+            size: it.size,
+            reason: reason,
+            resolution: resolution
+          });
+        });
+        if (!picked.length) {
+          var fb = document.getElementById('ret-form-feedback');
+          if (fb) fb.textContent = 'Select at least one garment to return or exchange.';
+          return;
+        }
+        var returnRec = {
+          returnRef: 'RET-2027-' + String(Math.floor(1000 + Math.random() * 8999)),
+          orderRef: matchedOrder.ref,
+          email: matchedOrder.email,
+          date: '2027-05-18',
+          items: picked
+        };
+        matchedOrder.status = 'Return Requested';
+        state.returns.unshift(returnRec);
+        activeReturnConfirmation = returnRec;
+        saveState();
+        renderStartReturnPage(matchedOrder.ref);
+        showToast('Return label ready: #' + returnRec.returnRef);
+      });
+    }
+  }
+
+  /* ========================================================================
+     SEARCH, SIZE GUIDE (May we help?) & FULLSCREEN ZOOM LIGHTBOX (Variant 2)
      ======================================================================== */
   function renderSearchResults(query) {
     var box = document.getElementById('search-results');
@@ -1856,91 +2681,337 @@
   document.getElementById('header-search-btn')?.addEventListener('click', openSearch);
   document.getElementById('mob-search-btn')?.addEventListener('click', openSearch);
 
-  function renderAccountModal() {
-    var body = document.getElementById('account-modal-body');
-    if (!body) return;
-    if (state.account.signedIn) {
-      body.innerHTML =
-        '<p class="section-eyebrow">Atelier Member</p>' +
-        '<p style="margin:0 0 6px;font-size:17px;font-weight:500;">' + esc(state.account.name) + '</p>' +
-        '<p style="margin:0 0 20px;color:var(--ink-muted);font-size:14.5px;">' + esc(state.account.email) + '</p>' +
-        (state.lastOrder
-          ? '<div class="info-panel" style="margin-bottom:18px;font-size:14.5px;">Recent Order: <strong>#' + esc(state.lastOrder.ref) + '</strong> &middot; ' + esc(DATA.formatAmount(state.lastOrder.totalEur, state.lastOrder.currency)) + '</div>'
-          : '<div class="info-panel" style="margin-bottom:18px;font-size:14.5px;">Saved Region: ' + esc(state.country) + ' (' + esc(state.currency) + ')</div>') +
-        '<button type="button" id="account-signout-btn" class="btn-square btn-square--outline btn-square--full">Sign Out</button>';
-      document.getElementById('account-signout-btn').addEventListener('click', function () {
-        state.account.signedIn = false;
-        saveState();
-        renderAccountModal();
-      });
-      return;
+  function openSizeGuideModal(activeSku) {
+    closeSizeHelpMenu();
+    var mailLink = document.getElementById('size-help-email');
+    if (mailLink) {
+      var prodTitle = activeSku ? (activeSku.name + ' (' + activeSku.sku + ')') : 'Between Places SS27 Sizing';
+      var prodUrl = window.location.href;
+      var subj = activeSku ? ('Size Assistance — ' + prodTitle) : 'TULULUM Size Assistance';
+      var bodyText = activeSku
+        ? ('Hello TULULUM Client Care,\n\nI would like sizing assistance for:\n' + prodTitle + '\nProduct link: ' + prodUrl + '\n')
+        : ('Hello TULULUM Client Care,\n\nI would like sizing assistance for Between Places SS27.\nPage: ' + prodUrl + '\n');
+      mailLink.href = 'mailto:customercare@tululum.eu?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(bodyText);
     }
-
-    body.innerHTML =
-      '<form id="account-signin-form" novalidate>' +
-        '<div class="field"><label for="acc-email">Email</label><input id="acc-email" type="email" required value="' + esc(state.account.email) + '" /></div>' +
-        '<div class="field"><label for="acc-name">Full Name</label><input id="acc-name" type="text" required value="' + esc(state.account.name) + '" /></div>' +
-        '<div class="field"><label for="acc-pass">Password</label><input id="acc-pass" type="password" required value="••••••••" /></div>' +
-        '<button type="submit" class="btn-square btn-buy-primary btn-square--full">Sign In</button>' +
-      '</form>';
-
-    document.getElementById('account-signin-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      state.account.email = (document.getElementById('acc-email').value || '').trim() || state.account.email;
-      state.account.name = (document.getElementById('acc-name').value || '').trim() || state.account.name;
-      state.account.signedIn = true;
-      saveState();
-      renderAccountModal();
-      showToast('Signed in as ' + state.account.name);
-    });
+    openModal('size-guide-modal');
   }
 
-  function openAccount() {
-    renderAccountModal();
-    openModal('account-modal');
-  }
-
-  document.getElementById('header-account-btn')?.addEventListener('click', openAccount);
-  document.getElementById('mob-account-btn')?.addEventListener('click', openAccount);
-
-  document.getElementById('header-bag-btn')?.addEventListener('click', function () {
-    renderBagDrawer();
-    openDrawer(bagDrawer);
-  });
-
-  function wireSizeGuideButtons(scope) {
+  function wireSizeGuideButtons(scope, activeSku) {
     (scope || document).querySelectorAll('[data-open-size-guide]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        openModal('size-guide-modal');
+        openSizeGuideModal(activeSku || null);
       });
     });
   }
 
-  function openZoomModal(title, imgSrc, composition) {
-    var imgEl = document.getElementById('zoom-modal-img');
-    var titleEl = document.getElementById('zoom-modal-title');
-    var metaEl = document.getElementById('zoom-modal-meta');
-    if (titleEl) titleEl.textContent = title;
-    if (imgEl) {
-      imgEl.src = imgSrc;
-      imgEl.style.transform = 'scale(1)';
+  var sizeHelpTrigger = document.getElementById('size-help-trigger');
+  var sizeHelpWrap = document.getElementById('size-guide-help');
+  if (sizeHelpTrigger && sizeHelpWrap) {
+    sizeHelpTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = sizeHelpWrap.classList.toggle('is-open');
+      sizeHelpTrigger.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (sizeHelpWrap.classList.contains('is-open') && !e.target.closest('#size-guide-help')) {
+        closeSizeHelpMenu();
+      }
+    });
+  }
+
+  /* Fullscreen Product Image Zoom Lightbox */
+  var zoomState = {
+    open: false,
+    sku: null,
+    slides: [],
+    idx: 0,
+    scale: 1,
+    panX: 0,
+    panY: 0,
+    scrollY: 0
+  };
+
+  var zoomModalEl = document.getElementById('zoom-modal');
+  var zoomViewportEl = document.getElementById('zoom-viewport');
+  var zoomCanvasEl = document.getElementById('zoom-canvas');
+  var zoomImgEl = document.getElementById('zoom-modal-img');
+  var zoomTitleEl = document.getElementById('zoom-modal-title');
+  var zoomMetaEl = document.getElementById('zoom-modal-meta');
+  var zoomLevelBtn = document.getElementById('zoom-level-btn');
+  var zoomInBtn = document.getElementById('zoom-in-btn');
+  var zoomOutBtn = document.getElementById('zoom-out-btn');
+  var zoomPrevBtn = document.getElementById('zoom-prev-btn');
+  var zoomNextBtn = document.getElementById('zoom-next-btn');
+  var zoomCloseBtn = document.getElementById('zoom-close-btn');
+  var zoomThumbsEl = document.getElementById('zoom-thumbs');
+  var zoomLoadingEl = document.getElementById('zoom-loading');
+
+  function clampZoomPan() {
+    if (!zoomViewportEl || zoomState.scale <= 1) {
+      zoomState.panX = 0;
+      zoomState.panY = 0;
+      return;
     }
-    if (metaEl) metaEl.textContent = composition || '';
-    document.querySelectorAll('[data-zoom-scale]').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-zoom-scale') === '1');
-    });
-    openModal('zoom-modal');
+    var r = zoomViewportEl.getBoundingClientRect();
+    var maxX = ((r.width || 600) * (zoomState.scale - 1)) / 2;
+    var maxY = ((r.height || 700) * (zoomState.scale - 1)) / 2;
+    zoomState.panX = Math.max(-maxX, Math.min(maxX, zoomState.panX));
+    zoomState.panY = Math.max(-maxY, Math.min(maxY, zoomState.panY));
   }
 
-  document.querySelectorAll('[data-zoom-scale]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var scale = btn.getAttribute('data-zoom-scale') || '1';
-      var imgEl = document.getElementById('zoom-modal-img');
-      if (imgEl) imgEl.style.transform = 'scale(' + scale + ')';
-      document.querySelectorAll('[data-zoom-scale]').forEach(function (b) {
-        b.classList.toggle('is-active', b === btn);
+  function applyZoomTransform(smooth) {
+    clampZoomPan();
+    if (zoomCanvasEl) {
+      zoomCanvasEl.style.transition = smooth ? 'transform 180ms cubic-bezier(0.32, 0.08, 0.24, 1)' : 'none';
+      zoomCanvasEl.style.transform = 'translate3d(' + zoomState.panX.toFixed(1) + 'px, ' + zoomState.panY.toFixed(1) + 'px, 0) scale(' + zoomState.scale.toFixed(3) + ')';
+    }
+    if (zoomModalEl) {
+      zoomModalEl.setAttribute('data-zoomed', zoomState.scale > 1.01 ? 'true' : 'false');
+    }
+    if (zoomLevelBtn) {
+      zoomLevelBtn.textContent = Math.round(zoomState.scale * 100) + '%';
+    }
+    if (zoomOutBtn) zoomOutBtn.disabled = zoomState.scale <= 1.01;
+    if (zoomInBtn) zoomInBtn.disabled = zoomState.scale >= 2.99;
+  }
+
+  function setZoomScale(nextScale, originX, originY, smooth) {
+    var clamped = Math.max(1, Math.min(3, Math.round(nextScale * 100) / 100));
+    if (clamped <= 1.01) {
+      zoomState.scale = 1;
+      zoomState.panX = 0;
+      zoomState.panY = 0;
+    } else if (zoomViewportEl && originX != null && originY != null && zoomState.scale !== clamped) {
+      var rect = zoomViewportEl.getBoundingClientRect();
+      var cx = originX - (rect.left + rect.width / 2);
+      var cy = originY - (rect.top + rect.height / 2);
+      var ratio = clamped / zoomState.scale;
+      zoomState.panX = cx - (cx - zoomState.panX) * ratio;
+      zoomState.panY = cy - (cy - zoomState.panY) * ratio;
+      zoomState.scale = clamped;
+    } else {
+      zoomState.scale = clamped;
+    }
+    applyZoomTransform(Boolean(smooth));
+  }
+
+  function setZoomSlide(idx) {
+    if (!zoomState.slides.length) return;
+    zoomState.idx = (idx + zoomState.slides.length) % zoomState.slides.length;
+    var slide = zoomState.slides[zoomState.idx];
+    zoomState.scale = 1;
+    zoomState.panX = 0;
+    zoomState.panY = 0;
+    applyZoomTransform(false);
+
+    if (zoomTitleEl && zoomState.sku) {
+      zoomTitleEl.textContent = zoomState.sku.name + (slide.label ? ' — ' + slide.label : '');
+    }
+    if (zoomMetaEl && zoomState.sku) {
+      zoomMetaEl.textContent = zoomState.sku.fabricComposition || zoomState.sku.subtitle || '';
+    }
+    if (zoomImgEl) {
+      zoomImgEl.src = slide.src;
+      zoomImgEl.alt = (zoomState.sku ? zoomState.sku.name + ' ' : '') + (slide.label || 'detail');
+      var hi = slide.hiresSrc || slide.src;
+      if (hi && hi !== slide.src) {
+        if (zoomLoadingEl) zoomLoadingEl.hidden = false;
+        var loader = new Image();
+        var targetIdx = zoomState.idx;
+        loader.onload = function () {
+          if (zoomState.open && zoomState.idx === targetIdx) {
+            zoomImgEl.src = hi;
+          }
+          if (zoomLoadingEl) zoomLoadingEl.hidden = true;
+        };
+        loader.onerror = function () {
+          if (zoomLoadingEl) zoomLoadingEl.hidden = true;
+        };
+        loader.src = hi;
+      } else if (zoomLoadingEl) {
+        zoomLoadingEl.hidden = true;
+      }
+    }
+    if (zoomThumbsEl) {
+      zoomThumbsEl.querySelectorAll('.zoom-thumb').forEach(function (tb, i) {
+        tb.classList.toggle('is-active', i === zoomState.idx);
       });
+    }
+  }
+
+  function openZoomLightbox(sku, initialIdx) {
+    if (!zoomModalEl || !sku) return;
+    var color = pdpState.skuId === sku.id ? pdpState.colorName : (cardColors[sku.id] || sku.colorway);
+    var gallery = DATA.getCardGalleryForColor(sku, color);
+    zoomState.scrollY = window.scrollY || window.pageYOffset || 0;
+    zoomState.sku = sku;
+    zoomState.slides = gallery;
+    zoomState.open = true;
+
+    if (zoomThumbsEl) {
+      zoomThumbsEl.innerHTML = gallery.map(function (g, i) {
+        return (
+          '<button type="button" class="zoom-thumb' + (i === initialIdx ? ' is-active' : '') + '" data-zoom-thumb="' + i + '" aria-label="' + esc(g.label || ('Photo ' + (i + 1))) + '">' +
+            '<img src="' + esc(g.src) + '" alt="" />' +
+            (g.type === 'fabric' ? '<span class="zoom-thumb__tag">Texture</span>' : '') +
+          '</button>'
+        );
+      }).join('');
+      zoomThumbsEl.querySelectorAll('[data-zoom-thumb]').forEach(function (tb) {
+        tb.addEventListener('click', function () {
+          setZoomSlide(Number(tb.getAttribute('data-zoom-thumb')));
+        });
+      });
+    }
+
+    if (zoomPrevBtn) zoomPrevBtn.hidden = gallery.length < 2;
+    if (zoomNextBtn) zoomNextBtn.hidden = gallery.length < 2;
+
+    closeAllOverlays();
+    zoomModalEl.classList.add('is-open');
+    setZoomSlide(initialIdx || 0);
+    syncBackdropLock();
+    if (zoomCloseBtn) zoomCloseBtn.focus();
+  }
+
+  function closeZoomLightbox(skipBackdropSync) {
+    if (!zoomModalEl) return;
+    var restoreY = zoomState.scrollY || 0;
+    zoomState.open = false;
+    zoomState.scale = 1;
+    zoomState.panX = 0;
+    zoomState.panY = 0;
+    zoomModalEl.classList.remove('is-open', 'is-dragging');
+    if (zoomLoadingEl) zoomLoadingEl.hidden = true;
+    if (!skipBackdropSync) syncBackdropLock();
+    window.scrollTo({ top: restoreY, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  if (zoomCloseBtn) zoomCloseBtn.addEventListener('click', function () { closeZoomLightbox(); });
+  if (zoomInBtn) zoomInBtn.addEventListener('click', function () { setZoomScale(zoomState.scale + 0.5, null, null, true); });
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { setZoomScale(zoomState.scale - 0.5, null, null, true); });
+  if (zoomLevelBtn) zoomLevelBtn.addEventListener('click', function () { setZoomScale(1, null, null, true); });
+  if (zoomPrevBtn) zoomPrevBtn.addEventListener('click', function () { setZoomSlide(zoomState.idx - 1); });
+  if (zoomNextBtn) zoomNextBtn.addEventListener('click', function () { setZoomSlide(zoomState.idx + 1); });
+
+  if (zoomViewportEl) {
+    var mouseDragging = false;
+    var mouseMoved = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var startPanX = 0;
+    var startPanY = 0;
+
+    zoomViewportEl.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
+      if (zoomState.scale > 1.01) {
+        mouseDragging = true;
+        mouseMoved = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startPanX = zoomState.panX;
+        startPanY = zoomState.panY;
+        if (zoomModalEl) zoomModalEl.classList.add('is-dragging');
+      }
     });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!mouseDragging || !zoomState.open) return;
+      var dx = e.clientX - dragStartX;
+      var dy = e.clientY - dragStartY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mouseMoved = true;
+      zoomState.panX = startPanX + dx;
+      zoomState.panY = startPanY + dy;
+      applyZoomTransform(false);
+    });
+
+    window.addEventListener('pointerup', function () {
+      if (!mouseDragging) return;
+      mouseDragging = false;
+      if (zoomModalEl) zoomModalEl.classList.remove('is-dragging');
+    });
+
+    zoomViewportEl.addEventListener('dblclick', function (e) {
+      if (e.target.closest('button')) return;
+      var next = zoomState.scale < 1.9 ? 2 : (zoomState.scale < 2.9 ? 3 : 1);
+      setZoomScale(next, e.clientX, e.clientY, true);
+    });
+
+    // Touch pinch-to-zoom (two fingers) + single-finger pan / gallery swipe
+    var touchMode = 'none';
+    var pinchStartDist = 0;
+    var pinchStartScale = 1;
+    var touchStartX = 0;
+    var touchStartY = 0;
+    var touchStartPanX = 0;
+    var touchStartPanY = 0;
+    var lastTapTime = 0;
+
+    function getTouchDist(t1, t2) {
+      var dx = t1.clientX - t2.clientX;
+      var dy = t1.clientY - t2.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    zoomViewportEl.addEventListener('touchstart', function (e) {
+      if (!zoomState.open || e.target.closest('button')) return;
+      if (e.touches.length === 2) {
+        touchMode = 'pinch';
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = zoomState.scale;
+      } else if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartPanX = zoomState.panX;
+        touchStartPanY = zoomState.panY;
+        touchMode = zoomState.scale > 1.01 ? 'pan' : 'swipe';
+      }
+    }, { passive: true });
+
+    zoomViewportEl.addEventListener('touchmove', function (e) {
+      if (!zoomState.open) return;
+      if (e.touches.length === 2 && touchMode === 'pinch' && pinchStartDist > 0) {
+        e.preventDefault();
+        var dist = getTouchDist(e.touches[0], e.touches[1]);
+        var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        setZoomScale(pinchStartScale * (dist / pinchStartDist), cx, cy, false);
+      } else if (e.touches.length === 1 && touchMode === 'pan' && zoomState.scale > 1.01) {
+        e.preventDefault();
+        zoomState.panX = touchStartPanX + (e.touches[0].clientX - touchStartX);
+        zoomState.panY = touchStartPanY + (e.touches[0].clientY - touchStartY);
+        applyZoomTransform(false);
+      }
+    }, { passive: false });
+
+    zoomViewportEl.addEventListener('touchend', function (e) {
+      if (!zoomState.open) return;
+      if (touchMode === 'swipe' && e.changedTouches && e.changedTouches[0]) {
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) {
+          setZoomSlide(zoomState.idx + (dx < 0 ? 1 : -1));
+        } else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+          var now = Date.now();
+          if (now - lastTapTime < 280) {
+            setZoomScale(zoomState.scale > 1.01 ? 1 : 2, e.changedTouches[0].clientX, e.changedTouches[0].clientY, true);
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        }
+      }
+      if (!e.touches.length) touchMode = 'none';
+    }, { passive: true });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!zoomState.open) return;
+    if (e.key === 'ArrowLeft') setZoomSlide(zoomState.idx - 1);
+    else if (e.key === 'ArrowRight') setZoomSlide(zoomState.idx + 1);
+    else if (e.key === '+' || e.key === '=') setZoomScale(zoomState.scale + 0.5, null, null, true);
+    else if (e.key === '-' || e.key === '_') setZoomScale(zoomState.scale - 0.5, null, null, true);
+    else if (e.key === '0') setZoomScale(1, null, null, true);
   });
 
   function wireAccordions(scope) {
@@ -1968,6 +3039,27 @@
       }
       stayFeedback.textContent = 'Welcome to TULULUM — you are on the Between Places SS27 list.';
       stayEmail.value = '';
+    });
+  }
+
+  var returnsLookupForm = document.getElementById('returns-guest-lookup-form');
+  var returnsLookupFeedback = document.getElementById('returns-lookup-feedback');
+  if (returnsLookupForm) {
+    returnsLookupForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var refEl = document.getElementById('returns-lookup-ref');
+      var emailEl = document.getElementById('returns-lookup-email');
+      var ord = findOrderByRef(refEl.value);
+      var emailVal = (emailEl.value || '').trim().toLowerCase();
+      if (!ord || (emailVal && String(ord.email || '').toLowerCase() !== emailVal)) {
+        setFieldError(refEl, 'Order not found for that email.');
+        if (returnsLookupFeedback) returnsLookupFeedback.textContent = 'Sample guest order: TUL-2027-0418 / elena@tululum-client.eu';
+        return;
+      }
+      setFieldError(refEl, '');
+      if (returnsLookupFeedback) returnsLookupFeedback.textContent = '';
+      activeReturnConfirmation = null;
+      window.location.hash = '#start-return/' + encodeURIComponent(ord.ref);
     });
   }
 
@@ -2013,7 +3105,7 @@
   });
 
   /* ========================================================================
-     HASH ROUTER (All 11 Screens of Approved Sitemap)
+     HASH ROUTER (All Approved Screens + Wishlist + Start a Return)
      ======================================================================== */
   function isViewActive(viewId) {
     var el = document.getElementById(viewId);
@@ -2066,7 +3158,6 @@
     var prevBase = lastRouteBase;
     var prevSku = lastRouteSkuId;
 
-    // Also capture reverse Continuous Image return if user hits browser Back on PDP -> Collection
     if (prevBase === 'product' && base === 'collection' && prevSku && window.TULULUM_MOTION && isViewActive('view-product')) {
       window.TULULUM_MOTION.capturePdpReturn(prevSku);
     }
@@ -2094,6 +3185,16 @@
       showView('view-product');
       window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
       if (window.TULULUM_MOTION) window.TULULUM_MOTION.runForwardFlight(pdpState.skuId || targetSkuId);
+    } else if (base === 'wishlist') {
+      renderWishlistPage();
+      showView('view-wishlist');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    } else if (base === 'start-return') {
+      var reqRef = parts[1] ? decodeURIComponent(parts[1]) : '';
+      activeReturnConfirmation = null;
+      renderStartReturnPage(reqRef);
+      showView('view-start-return');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'bag' || base === 'cart') {
       renderBagPage();
       showView('view-bag');
@@ -2137,6 +3238,7 @@
 
   // Initial Boot
   syncLocaleUi();
+  syncWishlistUi();
   syncBagCountUi();
   renderBagDrawer();
   wireSizeGuideButtons(document);

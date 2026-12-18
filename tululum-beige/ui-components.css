@@ -108,6 +108,7 @@
   --tll-cta-hover: #5D3024;
   --tll-cta-text: #FFF9ED;
   --tll-error: #9C4132;
+  --tll-terracotta: #A14C3C;
   --tll-suede-img: url('../assets/photos/suede/suede-beige.jpg');
   --tll-suede-fallback: #DFC7A9;
   --tll-surface-panel: #FAF6EE;
@@ -140,9 +141,11 @@
 
   /* Geometry & Motion */
   --tll-radius: 0px;
-  --tll-duration-fast: 200ms;
-  --tll-duration-base: 240ms;
-  --tll-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tll-duration-fast: 220ms;
+  --tll-duration-base: 320ms;
+  --tll-ease-silk: cubic-bezier(0.32, 0.08, 0.24, 1);
+  --tll-ease-pure: cubic-bezier(0.45, 0, 0.15, 1);
+  --tll-ease: var(--tll-ease-silk);
 
   /* Backwards-Compatible Token Aliases for Page Shell */
   --font-brand: var(--tll-font-brand);

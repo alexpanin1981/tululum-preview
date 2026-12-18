@@ -18,6 +18,7 @@
   function loadSettings() {
     var base = {
       master: !reducedMotion,
+      rhythm: 'linen',
       flight: true,
       inertia: true,
       grid: true,
@@ -31,7 +32,11 @@
       if (raw) {
         var parsed = JSON.parse(raw);
         Object.keys(base).forEach(function (k) {
-          if (typeof parsed[k] === 'boolean') base[k] = parsed[k];
+          if (k === 'rhythm') {
+            if (parsed.rhythm === 'silk' || parsed.rhythm === 'linen') base.rhythm = parsed.rhythm;
+          } else if (typeof parsed[k] === 'boolean') {
+            base[k] = parsed[k];
+          }
         });
       }
     } catch (e) { /* ignore storage restrictions */ }
@@ -58,6 +63,7 @@
   function applyDomAttributes() {
     var html = document.documentElement;
     html.setAttribute('data-motion', cfg.master ? 'on' : 'off');
+    html.setAttribute('data-motion-rhythm', cfg.rhythm === 'silk' ? 'silk' : 'linen');
     html.setAttribute('data-motion-flight', cfg.flight ? 'on' : 'off');
     html.setAttribute('data-motion-inertia', cfg.inertia ? 'on' : 'off');
     html.setAttribute('data-motion-grid', cfg.grid ? 'on' : 'off');
@@ -68,6 +74,14 @@
     } else {
       html.removeAttribute('data-motion-override');
     }
+  }
+
+  function isSilk() {
+    return cfg.rhythm === 'silk';
+  }
+
+  function getEasing() {
+    return isSilk() ? 'cubic-bezier(0.45, 0, 0.15, 1)' : 'cubic-bezier(0.32, 0.08, 0.24, 1)';
   }
 
   function isEnabled(key) {
@@ -184,14 +198,18 @@
     pdpImg.classList.add('is-flight-hidden');
 
     var toRect = pdpImg.getBoundingClientRect();
-    if (!isRectVisibleInViewport(toRect) || typeof Element.prototype.animate !== 'function') {
+    if (!isRectVisibleInViewport(toRect) || !toRect.width || !toRect.height || typeof Element.prototype.animate !== 'function') {
       pdpImg.classList.remove('is-flight-hidden');
       pdpWrap.classList.add('is-pdp-entered');
       return;
     }
 
-    var overlay = createOverlayFromRect(flight.src, flight.fromRect);
+    var overlay = createOverlayFromRect(flight.src, toRect);
     activeFlightOverlay = overlay;
+    var dx = flight.fromRect.left - toRect.left;
+    var dy = flight.fromRect.top - toRect.top;
+    var sx = flight.fromRect.width / toRect.width;
+    var sy = flight.fromRect.height / toRect.height;
 
     var done = false;
     function finish() {
@@ -199,37 +217,33 @@
       done = true;
       pdpImg.classList.remove('is-flight-hidden');
       pdpWrap.classList.add('is-pdp-entered');
-      clearActiveFlight();
+      if (activeFlightOverlay) {
+        activeFlightOverlay.classList.add('is-settling');
+        activeFlightTimer = window.setTimeout(clearActiveFlight, 160);
+      } else {
+        clearActiveFlight();
+      }
     }
 
     window.requestAnimationFrame(function () {
       pdpWrap.classList.add('is-pdp-entered');
     });
 
+    var dur = isSilk() ? 800 : 640;
     activeFlightAnim = overlay.animate(
       [
-        {
-          left: flight.fromRect.left + 'px',
-          top: flight.fromRect.top + 'px',
-          width: flight.fromRect.width + 'px',
-          height: flight.fromRect.height + 'px'
-        },
-        {
-          left: toRect.left + 'px',
-          top: toRect.top + 'px',
-          width: toRect.width + 'px',
-          height: toRect.height + 'px'
-        }
+        { transform: 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')' },
+        { transform: 'translate3d(0, 0, 0) scale(1, 1)' }
       ],
       {
-        duration: 500,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        duration: dur,
+        easing: getEasing(),
         fill: 'forwards'
       }
     );
     activeFlightAnim.onfinish = finish;
     activeFlightAnim.oncancel = finish;
-    activeFlightTimer = window.setTimeout(finish, 720);
+    activeFlightTimer = window.setTimeout(finish, dur + 220);
   }
 
   function runReverseFlight(skuId, gridEl) {
@@ -242,14 +256,18 @@
     if (!cardImg) return;
 
     var toRect = cardImg.getBoundingClientRect();
-    if (!isRectVisibleInViewport(toRect) || typeof Element.prototype.animate !== 'function') {
+    if (!isRectVisibleInViewport(toRect) || !toRect.width || !toRect.height || typeof Element.prototype.animate !== 'function') {
       return;
     }
 
     clearActiveFlight();
     cardImg.style.opacity = '0';
-    var overlay = createOverlayFromRect(flight.src, flight.fromRect);
+    var overlay = createOverlayFromRect(flight.src, toRect);
     activeFlightOverlay = overlay;
+    var dx = flight.fromRect.left - toRect.left;
+    var dy = flight.fromRect.top - toRect.top;
+    var sx = flight.fromRect.width / toRect.width;
+    var sy = flight.fromRect.height / toRect.height;
 
     var done = false;
     function finish() {
@@ -259,34 +277,25 @@
       clearActiveFlight();
     }
 
+    var dur = isSilk() ? 700 : 560;
     activeFlightAnim = overlay.animate(
       [
-        {
-          left: flight.fromRect.left + 'px',
-          top: flight.fromRect.top + 'px',
-          width: flight.fromRect.width + 'px',
-          height: flight.fromRect.height + 'px'
-        },
-        {
-          left: toRect.left + 'px',
-          top: toRect.top + 'px',
-          width: toRect.width + 'px',
-          height: toRect.height + 'px'
-        }
+        { transform: 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')' },
+        { transform: 'translate3d(0, 0, 0) scale(1, 1)' }
       ],
       {
-        duration: 450,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        duration: dur,
+        easing: getEasing(),
         fill: 'forwards'
       }
     );
     activeFlightAnim.onfinish = finish;
     activeFlightAnim.oncancel = finish;
-    activeFlightTimer = window.setTimeout(finish, 650);
+    activeFlightTimer = window.setTimeout(finish, dur + 200);
   }
 
   /* ------------------------------------------------------------------------
-     07. BREATHING GRID (FLIP 3 <-> 4 columns)
+     07. BREATHING GRID (FLIP Desktop 3 <-> 4 & Mobile 1x <-> 2x)
      ------------------------------------------------------------------------ */
   function animateGridFlip(gridEl, mutateFn) {
     if (!gridEl || typeof mutateFn !== 'function') return;
@@ -303,6 +312,10 @@
     var firstRects = cards.map(function (c) { return c.getBoundingClientRect(); });
     mutateFn();
     var lastRects = cards.map(function (c) { return c.getBoundingClientRect(); });
+
+    var dur = isSilk() ? 760 : 600;
+    var step = isSilk() ? 28 : 22;
+    var ease = getEasing();
 
     cards.forEach(function (card, idx) {
       var f = firstRects[idx];
@@ -322,9 +335,9 @@
           { transform: 'translate3d(0, 0, 0) scale(1, 1)' }
         ],
         {
-          duration: 480,
-          delay: Math.min(idx * 14, 112),
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+          duration: dur,
+          delay: Math.min(idx * step, 180),
+          easing: ease
         }
       );
       anim.onfinish = function () { card.style.transformOrigin = ''; };
@@ -349,6 +362,9 @@
 
     updaterFn();
 
+    var veilWait = isSilk() ? 980 : 820;
+    var step = isSilk() ? 32 : 24;
+
     snapshots.forEach(function (snap, idx) {
       var media = snap.media;
       media.querySelectorAll('.product-card__veil').forEach(function (v) { v.remove(); });
@@ -366,11 +382,11 @@
       window.requestAnimationFrame(function () {
         window.setTimeout(function () {
           veil.classList.add('is-fading');
-        }, Math.min(idx * 20, 160));
+        }, Math.min(idx * step, 220));
       });
       window.setTimeout(function () {
         if (veil.parentNode) veil.parentNode.removeChild(veil);
-      }, 620);
+      }, veilWait);
     });
   }
 
@@ -477,12 +493,12 @@
     logoWrap.classList.add('is-glinting');
     glintTimer = window.setTimeout(function () {
       logoWrap.classList.remove('is-glinting');
-    }, 1450);
+    }, isSilk() ? 2450 : 2000);
     return true;
   }
 
   /* ------------------------------------------------------------------------
-     CLIENT PRESENTATION DOCK UI (Motion: ON / OFF Showcase Bar)
+     CLIENT PRESENTATION DOCK UI (Motion: ON / OFF + Linen / Silk Rhythm)
      ------------------------------------------------------------------------ */
   var dockEl, masterBtn, masterLbl, expandBtn, popoverEl, restoreBtn;
 
@@ -509,7 +525,7 @@
             '<span>04 · Fabric Inertia (Корзина / Фильтры)</span><span class="motion-dock__pill">ON</span>' +
           '</button>' +
           '<button type="button" class="motion-dock__toggle" data-motion-feat="grid" aria-pressed="true">' +
-            '<span>07 · Breathing Grid (3 ↔ 4 колонки)</span><span class="motion-dock__pill">ON</span>' +
+            '<span>07 · Breathing Grid (Сетка)</span><span class="motion-dock__pill">ON</span>' +
           '</button>' +
           '<button type="button" class="motion-dock__toggle" data-motion-feat="logo" aria-pressed="true">' +
             '<span>08 · Embroidery Signature (Логотип)</span><span class="motion-dock__pill">ON</span>' +
@@ -517,6 +533,13 @@
           '<button type="button" class="motion-dock__toggle" data-motion-feat="thread" aria-pressed="true">' +
             '<span>05 · Thread Line + Мягкий ракурс</span><span class="motion-dock__pill">ON</span>' +
           '</button>' +
+        '</div>' +
+        '<div class="motion-dock__rhythm" role="group" aria-label="Ритм анимации">' +
+          '<span>Ритм ткани</span>' +
+          '<span class="motion-dock__rhythm-group">' +
+            '<button type="button" class="motion-dock__rhythm-btn is-active" data-motion-rhythm-pick="linen" aria-pressed="true">Лён</button>' +
+            '<button type="button" class="motion-dock__rhythm-btn" data-motion-rhythm-pick="silk" aria-pressed="false">Шёлк</button>' +
+          '</span>' +
         '</div>' +
         '<div class="motion-dock__foot">' +
           '<button type="button" id="motion-replay-glint" class="motion-dock__action">Повторить блик лого</button>' +
@@ -568,6 +591,19 @@
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-motion-feat');
         cfg[key] = !cfg[key];
+        cfg.userOverride = true;
+        applyDomAttributes();
+        saveSettings();
+        syncDockUi();
+        syncThreadLines();
+      });
+    });
+
+    wrap.querySelectorAll('[data-motion-rhythm-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var r = btn.getAttribute('data-motion-rhythm-pick') === 'silk' ? 'silk' : 'linen';
+        cfg.rhythm = r;
+        if (!cfg.master) cfg.master = true;
         cfg.userOverride = true;
         applyDomAttributes();
         saveSettings();
@@ -636,6 +672,12 @@
       btn.setAttribute('aria-pressed', String(on));
       var pill = btn.querySelector('.motion-dock__pill');
       if (pill) pill.textContent = on ? 'ON' : 'OFF';
+    });
+
+    dockEl.querySelectorAll('[data-motion-rhythm-pick]').forEach(function (btn) {
+      var active = cfg.master && cfg.rhythm === btn.getAttribute('data-motion-rhythm-pick');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
   }
 

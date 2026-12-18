@@ -1,12 +1,63 @@
 /* ==========================================================================
    TULULUM — Motion Language ("The Movement of Fabric") & Client Toggle Dock
-   - Curated quiet-luxury motion system for tululum-beige
+   - Smoother Calm Linen default + optional Pure Silk rhythm in client dock
    - Scoped to html[data-motion="on"] attributes; zero pure black, 0px radius
    - Respects prefers-reduced-motion unless explicitly enabled for client preview
    ========================================================================== */
 
+:root {
+  --tll-motion-ease: var(--tll-ease-silk, cubic-bezier(0.32, 0.08, 0.24, 1));
+  --tll-motion-drawer: 520ms;
+  --tll-motion-drawer-step: 60ms;
+  --tll-motion-thread: 420ms;
+  --tll-motion-veil: 560ms;
+  --tll-motion-pdp-info: 540ms;
+  --tll-motion-glint: 1900ms;
+  --tll-motion-acc: 380ms;
+  --tll-motion-leave: 280ms;
+}
+
+html[data-motion="on"][data-motion-rhythm="silk"] {
+  --tll-motion-ease: var(--tll-ease-pure, cubic-bezier(0.45, 0, 0.15, 1));
+  --tll-motion-drawer: 660ms;
+  --tll-motion-drawer-step: 80ms;
+  --tll-motion-thread: 540ms;
+  --tll-motion-veil: 700ms;
+  --tll-motion-pdp-info: 680ms;
+  --tll-motion-glint: 2350ms;
+  --tll-motion-acc: 500ms;
+  --tll-motion-leave: 340ms;
+}
+
+@keyframes tllSilkSectionIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-motion="on"][data-motion-rhythm="silk"] .view-section.is-active {
+  animation: tllSilkSectionIn 440ms var(--tll-motion-ease);
+}
+
+/* Smooth Accordions & Subtle Card Photo Breath */
+html[data-motion="on"] .acc-panel {
+  transition: grid-template-rows var(--tll-motion-acc) var(--tll-motion-ease),
+              opacity calc(var(--tll-motion-acc) * 0.85) var(--tll-motion-ease);
+}
+
+html[data-motion="on"] .acc-panel__inner {
+  transition: padding var(--tll-motion-acc) var(--tll-motion-ease);
+}
+
+html[data-motion="on"] .product-card__img {
+  transition: transform 850ms var(--tll-motion-ease), opacity 320ms var(--tll-motion-ease);
+}
+
 /* --------------------------------------------------------------------------
-   03. CONTINUOUS IMAGE (Catalog <-> PDP FLIP Overlay + Info Entrance)
+   03. CONTINUOUS IMAGE (GPU Transform FLIP + Staged PDP Info Reveal)
    -------------------------------------------------------------------------- */
 .tll-flight-layer {
   position: fixed;
@@ -14,7 +65,13 @@
   pointer-events: none;
   overflow: hidden;
   background: var(--tll-photo-mat);
-  will-change: left, top, width, height, opacity;
+  transform-origin: top left;
+  will-change: transform, opacity;
+}
+
+.tll-flight-layer.is-settling {
+  opacity: 0;
+  transition: opacity 150ms var(--tll-motion-ease);
 }
 
 .tll-flight-layer img {
@@ -26,8 +83,8 @@
 }
 
 html[data-motion="on"][data-motion-flight="on"] .catalog-grid.is-motion-leaving .product-card {
-  opacity: 0.24;
-  transition: opacity 220ms var(--tll-ease);
+  opacity: 0.22;
+  transition: opacity var(--tll-motion-leave) var(--tll-motion-ease);
 }
 
 html[data-motion="on"][data-motion-flight="on"] #pdp-container.is-pdp-entering .pdp-info,
@@ -42,8 +99,8 @@ html[data-motion="on"][data-motion-flight="on"] #pdp-container.is-pdp-entered .p
 html[data-motion="on"][data-motion-flight="on"] #pdp-container.is-pdp-entered .pdp-thumbs {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 420ms var(--tll-ease) 100ms,
-              transform 420ms var(--tll-ease) 100ms;
+  transition: opacity var(--tll-motion-pdp-info) var(--tll-motion-ease) 120ms,
+              transform var(--tll-motion-pdp-info) var(--tll-motion-ease) 120ms;
 }
 
 #pdp-main-img.is-flight-hidden {
@@ -51,10 +108,14 @@ html[data-motion="on"][data-motion-flight="on"] #pdp-container.is-pdp-entered .p
 }
 
 /* --------------------------------------------------------------------------
-   04. FABRIC INERTIA (Weighted Bag & Filter Drawer Stagger: 40-55ms)
+   04. FABRIC INERTIA (Weighted Bag & Filter Drawer Stagger: 60-80ms)
    -------------------------------------------------------------------------- */
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer {
-  transition: transform 380ms var(--tll-ease);
+  transition: transform var(--tll-motion-drawer) var(--tll-motion-ease);
+}
+
+html[data-motion="on"][data-motion-inertia="on"] .drawer-backdrop {
+  transition: opacity calc(var(--tll-motion-drawer) * 0.85) var(--tll-motion-ease);
 }
 
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .bag-item__img,
@@ -63,29 +124,37 @@ html[data-motion="on"][data-motion-inertia="on"] .side-drawer .bag-item__right,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .drawer__foot,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .filter-group {
   opacity: 0;
-  transform: translate3d(12px, 0, 0);
-  transition: opacity 280ms var(--tll-ease), transform 320ms var(--tll-ease);
+  transform: translate3d(14px, 0, 0);
+  transition: opacity calc(var(--tll-motion-drawer) * 0.72) var(--tll-motion-ease),
+              transform calc(var(--tll-motion-drawer) * 0.82) var(--tll-motion-ease);
 }
 
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .bag-item__img,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .filter-group:nth-of-type(1) {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition-delay: 45ms;
+  transition-delay: var(--tll-motion-drawer-step);
 }
 
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .bag-item > div:nth-child(2),
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .filter-group:nth-of-type(2) {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition-delay: 95ms;
+  transition-delay: calc(var(--tll-motion-drawer-step) * 2);
+}
+
+html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .filter-group:nth-of-type(3) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(var(--tll-motion-drawer-step) * 2.5);
 }
 
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .bag-item__right,
+html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .filter-group:nth-of-type(4),
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .drawer__foot {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition-delay: 140ms;
+  transition-delay: calc(var(--tll-motion-drawer-step) * 3);
 }
 
 /* --------------------------------------------------------------------------
@@ -117,7 +186,7 @@ html[data-motion="on"][data-motion-thread="on"] .cols-switch.has-thread .cols-sw
   background: var(--tll-ink);
   pointer-events: none;
   transform-origin: left center;
-  transition: transform 280ms var(--tll-ease), opacity 180ms ease;
+  transition: transform var(--tll-motion-thread) var(--tll-motion-ease), opacity 220ms ease;
   z-index: 2;
 }
 
@@ -138,17 +207,18 @@ html[data-motion="on"][data-motion-thread="on"] .has-thread > .tll-thread-line {
   pointer-events: none;
   z-index: 2;
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition: opacity 360ms var(--tll-ease), transform 360ms var(--tll-ease);
+  transform: scale(1);
+  transition: opacity var(--tll-motion-veil) var(--tll-motion-ease),
+              transform var(--tll-motion-veil) var(--tll-motion-ease);
 }
 
 .product-card__veil.is-fading {
   opacity: 0;
-  transform: translate3d(0, -6px, 0);
+  transform: scale(1.018);
 }
 
 /* --------------------------------------------------------------------------
-   08. EMBROIDERY SIGNATURE (Single-pass Glint Masked to Bird & Wordmark)
+   08. EMBROIDERY SIGNATURE (Warm Soft Glint Masked to Bird & Wordmark)
    -------------------------------------------------------------------------- */
 .suede-logo {
   position: relative;
@@ -161,12 +231,12 @@ html[data-motion="on"][data-motion-thread="on"] .has-thread > .tll-thread-line {
   opacity: 0;
   background: linear-gradient(
     112deg,
-    rgba(255, 249, 237, 0) 28%,
-    rgba(255, 249, 237, 0.48) 49%,
-    rgba(255, 249, 237, 0.14) 56%,
-    rgba(255, 249, 237, 0) 70%
+    rgba(255, 249, 237, 0) 24%,
+    rgba(255, 249, 237, 0.52) 49%,
+    rgba(255, 249, 237, 0.16) 58%,
+    rgba(255, 249, 237, 0) 74%
   );
-  background-size: 240% 240%;
+  background-size: 250% 250%;
   background-position: 130% 100%;
   -webkit-mask-image: url('../assets/photos/brand/logo-embroidered-dark.png');
   mask-image: url('../assets/photos/brand/logo-embroidered-dark.png');
@@ -181,7 +251,7 @@ html[data-motion="on"][data-motion-thread="on"] .has-thread > .tll-thread-line {
 
 html[data-motion="on"][data-motion-logo="on"] .suede-logo.is-glinting .suede-logo__glint {
   opacity: 1;
-  animation: tllLogoGlint 1350ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  animation: tllLogoGlint var(--tll-motion-glint) var(--tll-motion-ease) forwards;
 }
 
 @keyframes tllLogoGlint {
@@ -190,10 +260,10 @@ html[data-motion="on"][data-motion-logo="on"] .suede-logo.is-glinting .suede-log
     opacity: 0;
   }
   18% {
-    opacity: 0.95;
+    opacity: 0.96;
   }
   82% {
-    opacity: 0.85;
+    opacity: 0.88;
   }
   100% {
     background-position: -35% -25%;
@@ -339,6 +409,38 @@ html[data-motion="on"][data-motion-logo="on"] .suede-logo.is-glinting .suede-log
 }
 
 .motion-dock__toggle[aria-pressed="true"] .motion-dock__pill {
+  border-color: var(--tll-ink);
+  color: var(--tll-ink);
+  background: rgba(49, 23, 17, 0.06);
+}
+
+.motion-dock__rhythm {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tll-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--tll-ink-secondary);
+}
+
+.motion-dock__rhythm-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.motion-dock__rhythm-btn {
+  font-size: 12px;
+  padding: 3px 8px;
+  border: 1px solid var(--tll-border-subtle);
+  color: var(--tll-ink-secondary);
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.motion-dock__rhythm-btn.is-active {
   border-color: var(--tll-ink);
   color: var(--tll-ink);
   background: rgba(49, 23, 17, 0.06);

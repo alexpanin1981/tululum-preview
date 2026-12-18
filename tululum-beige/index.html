@@ -6,9 +6,9 @@
   <title>TULULUM — Between Places SS27 | Beige Suede Storefront</title>
   <meta name="description" content="TULULUM Between Places SS27 — Modern bohemian luxury crafted in washed European linen, silk, and artisanal Istanbul embroidery on tactile beige suede." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261217-9" />
-  <link rel="stylesheet" href="./styles.css?v=20261217-9" />
-  <link rel="stylesheet" href="./motion.css?v=20261217-9" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261218-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261218-1" />
+  <link rel="stylesheet" href="./motion.css?v=20261218-1" />
 </head>
 <body class="theme-beige">
 
@@ -51,7 +51,13 @@
             <ellipse cx="6" cy="6" rx="2.2" ry="4.8" stroke="currentColor" stroke-width="1" />
             <path d="M1.4 6H10.6" stroke="currentColor" stroke-width="1" />
           </svg>
-          <span data-locale-label>EU &euro; &middot; EN</span>
+          <span data-locale-label>UY $U &middot; EN</span>
+        </button>
+        <button type="button" id="header-wishlist-btn" class="suede-util-btn suede-util-desktop tll-icon-btn" aria-label="Wishlist">
+          <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13.7C8 13.7 2.2 10.1 2.2 5.7C2.2 3.8 3.6 2.5 5.3 2.5C6.4 2.5 7.4 3.1 8 4.1C8.6 3.1 9.6 2.5 10.7 2.5C12.4 2.5 13.8 3.8 13.8 5.7C13.8 10.1 8 13.7 8 13.7Z" stroke="currentColor" stroke-width="1" />
+          </svg>
+          <span class="wishlist-badge" data-wishlist-badge hidden>0</span>
         </button>
         <button type="button" id="header-account-btn" class="suede-util-btn tll-icon-btn" aria-label="Customer Account">
           <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -135,7 +141,7 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 2: SHOP / COLLECTION (Futura PT Heading, 3|4 Cols, Right Filters)
+         VIEW 2: SHOP / COLLECTION (Futura PT Heading, 3|4 & 1x|2x, Right Filters)
          ====================================================================== -->
     <section id="view-collection" class="view-section suede-page" aria-label="Between Places SS27 Collection">
       <div class="suede-page__frame">
@@ -152,7 +158,6 @@
 
           <div class="collection-toolbar">
             <div class="collection-toolbar__left">
-              <span id="collection-count" class="collection-count">10 pieces</span>
               <div class="mode-switch" role="group" aria-label="Image Display Mode">
                 <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true" data-i18n="col.onModel">On model</button>
                 <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false" data-i18n="col.garmentOnly">Garment only</button>
@@ -160,9 +165,14 @@
             </div>
 
             <div class="collection-toolbar__right">
-              <div class="cols-switch" role="group" aria-label="Desktop Grid Columns">
+              <div class="cols-switch cols-switch--desktop" role="group" aria-label="Desktop Grid Columns">
                 <button type="button" class="cols-switch__btn is-active" data-grid-cols="3" aria-pressed="true" aria-label="3 Columns">3</button>
                 <button type="button" class="cols-switch__btn" data-grid-cols="4" aria-pressed="false" aria-label="4 Columns">4</button>
+              </div>
+
+              <div class="cols-switch cols-switch--mobile" role="group" aria-label="Mobile Grid Columns">
+                <button type="button" class="cols-switch__btn" data-mobile-cols="1" aria-pressed="false" aria-label="1 item per row">1&times;</button>
+                <button type="button" class="cols-switch__btn is-active" data-mobile-cols="2" aria-pressed="true" aria-label="2 items per row">2&times;</button>
               </div>
 
               <div id="sort-dropdown" class="tll-sort">
@@ -215,6 +225,24 @@
     <section id="view-product" class="view-section suede-page" aria-label="Product Detail">
       <div class="suede-page__frame">
         <div class="suede-page__inner" id="pdp-container"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3B: WISHLIST
+         ====================================================================== -->
+    <section id="view-wishlist" class="view-section suede-page" aria-label="Wishlist">
+      <div class="suede-page__frame">
+        <div class="suede-page__inner" id="wishlist-container"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3C: UNIFIED START A RETURN PORTAL
+         ====================================================================== -->
+    <section id="view-start-return" class="view-section suede-page" aria-label="Start a Return">
+      <div class="suede-page__frame">
+        <div class="suede-page__inner" id="start-return-container"></div>
       </div>
     </section>
 
@@ -371,9 +399,9 @@
           </div>
 
           <div class="tab-strip" role="tablist" aria-label="Client Care Sections">
-            <a href="#contact" class="tab-pill" data-care-tab="contact" data-i18n="care.contact">Contact</a>
-            <a href="#shipping" class="tab-pill" data-care-tab="shipping" data-i18n="care.shipping">Shipping</a>
-            <a href="#returns" class="tab-pill" data-care-tab="returns" data-i18n="care.returns">Returns</a>
+            <a href="#contact" class="tab-pill" data-care-tab="contact" data-i18n="care.contact">Contact Us</a>
+            <a href="#shipping" class="tab-pill" data-care-tab="shipping" data-i18n="care.shipping">Shipping &amp; Delivery</a>
+            <a href="#returns" class="tab-pill" data-care-tab="returns" data-i18n="care.returns">Returns &amp; Exchanges</a>
             <a href="#faq" class="tab-pill" data-care-tab="faq" data-i18n="care.faq">FAQ</a>
           </div>
 
@@ -384,11 +412,12 @@
                 <p class="section-eyebrow">Atelier Concierge</p>
                 <h2 class="care-heading">Direct Assistance</h2>
                 <p style="margin: 0 0 18px; color: var(--ink-muted);">
-                  Questions on sizing in centimeters, natural fabrics, or delivery to the EU, UK, or US? Write directly to our brand team.
+                  Questions on sizing in centimeters, natural fabrics, or delivery to the EU, UK, US, or Latin America? Write directly to our brand team.
                 </p>
                 <div style="display:flex; flex-direction:column; gap:12px; font-size:15px;">
                   <div><strong>Client Care:</strong> <a href="mailto:customercare@tululum.eu" style="text-decoration:underline;">customercare@tululum.eu</a></div>
                   <div><strong>General &amp; Press:</strong> <a href="mailto:info@tululum.eu" style="text-decoration:underline;">info@tululum.eu</a></div>
+                  <div><strong>Phone:</strong> <a href="tel:+35924928410" style="text-decoration:underline;">+359 2 492 8410</a></div>
                   <div><strong>Hours:</strong> Mon&ndash;Fri, 09:00&ndash;18:00 CET</div>
                 </div>
               </div>
@@ -429,8 +458,8 @@
           <!-- Shipping Panel (Honest Brief-Aligned Status — Item 17) -->
           <div id="care-panel-shipping" data-care-panel="shipping" hidden>
             <div class="care-sheet" style="max-width: 920px;">
-              <p class="section-eyebrow">International Coverage &middot; EU, UK &amp; US</p>
-              <h2 class="care-heading">Shipping &amp; Dispatch</h2>
+              <p class="section-eyebrow">International Coverage &middot; EU, UK, US &amp; Markets</p>
+              <h2 class="care-heading">Shipping &amp; Delivery</h2>
               <div class="table-scroll">
                 <table class="data-table">
                   <thead>
@@ -452,9 +481,9 @@
                       <td>Shown automatically in GBP (&pound;) at checkout</td>
                     </tr>
                     <tr>
-                      <td><strong>United States</strong></td>
+                      <td><strong>United States &amp; Americas</strong></td>
                       <td>Tracked international courier</td>
-                      <td>Shown automatically in USD ($) at checkout</td>
+                      <td>Calculated in selected Shopify Markets currency (USD / UYU / CAD / BRL / ARS)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -465,8 +494,36 @@
             </div>
           </div>
 
-          <!-- Returns Panel -->
+          <!-- Returns & Exchanges Panel -->
           <div id="care-panel-returns" data-care-panel="returns" hidden>
+            <div class="care-sheet return-lookup-card" style="max-width: 920px; margin-bottom: 24px;">
+              <div class="return-lookup-head">
+                <div>
+                  <p class="section-eyebrow">Returns &amp; Exchanges Portal</p>
+                  <h2 class="care-heading" style="margin-bottom: 6px;">Start a Return</h2>
+                  <p style="margin: 0; color: var(--ink-muted); font-size: 14.5px; line-height: 1.6;">
+                    Ordered as a guest or want to jump directly to a prepaid label? Look up your order below or open the return flow.
+                  </p>
+                </div>
+                <a href="#start-return" id="returns-start-cta" class="btn-square btn-buy-primary" data-i18n="care.startReturn">Start a Return</a>
+              </div>
+              <form id="returns-guest-lookup-form" class="return-lookup-form" novalidate>
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="returns-lookup-ref">Order Number</label>
+                  <input id="returns-lookup-ref" type="text" required placeholder="TUL-2027-0418" />
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="returns-lookup-email">Email Address</label>
+                  <input id="returns-lookup-email" type="email" required placeholder="elena@tululum-client.eu" />
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <button type="submit" class="btn-square btn-square--outline" style="min-height: 44px; align-self: end;">Find Order</button>
+              </form>
+              <div class="return-lookup-hint">Sample guest order: <strong>TUL-2027-0418</strong> &middot; <strong>elena@tululum-client.eu</strong></div>
+              <div id="returns-lookup-feedback" class="footer-feedback" aria-live="polite"></div>
+            </div>
+
             <div class="care-sheet" style="max-width: 920px;">
               <p class="section-eyebrow">Client Guarantee</p>
               <h2 class="care-heading">Complimentary Returns Covered by TULULUM</h2>
@@ -594,12 +651,13 @@
           <div class="footer-accordions-mobile">
             <div class="footer-acc" data-footer-acc>
               <button type="button" class="footer-acc__trigger" aria-expanded="false">
-                <span>Client Care</span><span class="footer-acc__sym">+</span>
+                <span data-i18n="care.customerCare">Customer Care</span><span class="footer-acc__sym">+</span>
               </button>
               <div class="footer-acc__panel">
-                <a href="#contact" data-i18n="care.contact">Contact</a>
-                <a href="#shipping" data-i18n="care.shipping">Shipping</a>
-                <a href="#returns" data-i18n="care.returns">Returns</a>
+                <a href="#contact" data-i18n="care.contact">Contact Us</a>
+                <a href="#shipping" data-i18n="care.shipping">Shipping &amp; Delivery</a>
+                <a href="#returns" data-i18n="care.returns">Returns &amp; Exchanges</a>
+                <a href="#start-return" data-i18n="care.startReturn">Start a Return</a>
                 <button type="button" data-open-size-guide data-i18n="pdp.sizeGuideShort">Size Guide</button>
                 <a href="#faq" data-i18n="care.faq">FAQ</a>
               </div>
@@ -652,11 +710,12 @@
 
         <div class="footer-links-desktop">
           <div>
-            <h3 class="footer-col__title">Client Care</h3>
+            <h3 class="footer-col__title" data-i18n="care.customerCare">Customer Care</h3>
             <ul class="footer-col__list">
-              <li><a href="#contact" data-i18n="care.contact">Contact</a></li>
-              <li><a href="#shipping" data-i18n="care.shipping">Shipping</a></li>
-              <li><a href="#returns" data-i18n="care.returns">Returns</a></li>
+              <li><a href="#contact" data-i18n="care.contact">Contact Us</a></li>
+              <li><a href="#shipping" data-i18n="care.shipping">Shipping &amp; Delivery</a></li>
+              <li><a href="#returns" data-i18n="care.returns">Returns &amp; Exchanges</a></li>
+              <li><a href="#start-return" data-i18n="care.startReturn">Start a Return</a></li>
               <li><button type="button" data-open-size-guide data-i18n="pdp.sizeGuideShort">Size Guide</button></li>
               <li><a href="#faq" data-i18n="care.faq">FAQ</a></li>
             </ul>
@@ -671,7 +730,7 @@
           <a href="#legal/terms" data-i18n="legal.terms">Terms of Use</a>
         </div>
         <div class="footer-bottom__region">
-          <button type="button" id="footer-locale-btn" aria-label="Change Country, Language and Currency" data-locale-label>EU &euro; &middot; EN</button>
+          <button type="button" id="footer-locale-btn" aria-label="Change Country, Language and Currency" data-locale-label>UY $U &middot; EN</button>
         </div>
       </div>
     </div>
@@ -682,7 +741,7 @@
        ======================================================================== -->
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
 
-  <!-- Left Mobile Drawer (Direct View All link + Separate Accordion Toggle) -->
+  <!-- Left Mobile Drawer (Direct View All + Service Footer: Country/Currency, Account, Wishlist) -->
   <aside id="mobile-drawer" class="side-drawer side-drawer--left" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer__head">
       <img class="mobile-drawer__logo" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
@@ -693,6 +752,13 @@
       </button>
     </div>
     <div class="mobile-drawer__body">
+      <button type="button" id="mob-search-btn" class="mob-nav-search">
+        <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1" />
+          <path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <span data-i18n="nav.search">Search</span>
+      </button>
       <div class="mob-nav-section-label" data-i18n="nav.shop">Shop</div>
       <div class="mob-acc is-open" data-mob-acc>
         <div class="mob-acc__head">
@@ -719,14 +785,23 @@
       </div>
       <a href="#about" class="mob-nav-single" data-mob-close-link data-i18n="nav.about">About Us</a>
     </div>
-    <div class="mobile-drawer__foot">
-      <button type="button" id="mob-account-btn" data-i18n="nav.account">Account</button>
-      <button type="button" id="mob-locale-btn" data-locale-label>EU &euro; &middot; EN</button>
-      <button type="button" id="mob-search-btn" data-i18n="nav.search">Search</button>
-    </div>
+    <nav class="mobile-drawer__foot" aria-label="Service Navigation">
+      <button type="button" id="mob-locale-btn" class="mob-service-item">
+        <span data-mob-locale-label>Uruguay / UYU</span>
+        <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.2 2.5L7.8 6L4.2 9.5" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <button type="button" id="mob-account-btn" class="mob-service-item">
+        <span data-i18n="nav.account">Account</span>
+        <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.2 2.5L7.8 6L4.2 9.5" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <button type="button" id="mob-wishlist-btn" class="mob-service-item">
+        <span data-i18n="nav.wishlist">Wishlist</span>
+        <span class="mob-service-count" data-wishlist-text-count></span>
+      </button>
+    </nav>
   </aside>
 
-  <!-- Right-Side Filter Drawer (Strictly Categories & Sizes) -->
+  <!-- Right-Side Filter Drawer (Sort on Mobile + Price + Categories & Sizes) -->
   <aside id="filter-drawer" class="side-drawer side-drawer--right" role="dialog" aria-modal="true" aria-label="Filter Collection">
     <div class="drawer__head">
       <h2 class="drawer__title" data-i18n="col.filters">Filters</h2>
@@ -737,9 +812,19 @@
       </button>
     </div>
     <div class="drawer__body">
+      <div class="filter-group filter-group--mobile-sort">
+        <h3 class="filter-group__label" data-i18n="filter.sortBy">Sort by</h3>
+        <div id="filter-sort-list" class="filter-cat-list"></div>
+      </div>
+
       <div class="filter-group">
         <h3 class="filter-group__label" data-i18n="filter.category">Category</h3>
         <div id="filter-categories-list" class="filter-cat-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3 class="filter-group__label" data-i18n="filter.price">Price</h3>
+        <div id="filter-price-list" class="filter-cat-list"></div>
       </div>
 
       <div class="filter-group">
@@ -816,18 +901,17 @@
 
       <div>
         <div class="filter-group__label" style="margin-bottom: 10px;" data-i18n="locale.currLabel">Currency</div>
-        <div class="locale-pill-row">
-          <button type="button" class="locale-pill-btn" data-set-currency="EUR">EUR &euro;</button>
-          <button type="button" class="locale-pill-btn" data-set-currency="GBP">GBP &pound;</button>
-          <button type="button" class="locale-pill-btn" data-set-currency="USD">USD $</button>
-        </div>
+        <div id="locale-currency-list" class="locale-pill-row"></div>
+        <p style="margin: 14px 0 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5;">
+          Selected currency updates Catalog, Wishlist, Bag, and Checkout with no forced redirects.
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- Customer Account Modal -->
+  <!-- Customer Account Modal (Profile, My Orders -> Order Details -> Start a Return, Wishlist) -->
   <div id="account-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Customer Account">
-    <div class="suede-modal__card" style="width: min(480px, 100%);">
+    <div class="suede-modal__card" style="width: min(560px, 100%);">
       <div class="suede-modal__head">
         <h2 class="drawer__title" data-i18n="account.title">Customer Account</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close">
@@ -840,7 +924,7 @@
     </div>
   </div>
 
-  <!-- Size Guide Modal -->
+  <!-- Size Guide Modal + May we help? Personal Assistance -->
   <div id="size-guide-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Size Guide in Centimeters">
     <div class="suede-modal__card">
       <div class="suede-modal__head">
@@ -872,34 +956,56 @@
           </tbody>
         </table>
       </div>
-      <p style="margin: 16px 0 0; font-size: 14px; color: var(--ink-muted);">
-        Need exact garment-level flat measurements? Open any piece or contact <a href="#contact" style="text-decoration:underline;" data-close-modal>Client Care</a>.
-      </p>
+      <div class="size-guide-foot">
+        <div class="size-help" id="size-guide-help">
+          <button type="button" id="size-help-trigger" class="size-help__trigger" aria-expanded="false" aria-controls="size-help-menu">May we help?</button>
+          <div id="size-help-menu" class="size-help__menu" role="menu" aria-label="Personal Assistance">
+            <a id="size-help-email" class="size-help__item" href="mailto:customercare@tululum.eu" role="menuitem">Email us</a>
+            <a id="size-help-call" class="size-help__item" href="tel:+35924928410" role="menuitem">Call us</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Macro Fabric Zoom Modal -->
-  <div id="zoom-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Fabric Macro Zoom">
-    <div class="suede-modal__card suede-modal__card--wide">
-      <div class="suede-modal__head">
-        <h2 id="zoom-modal-title" class="drawer__title">Fabric Inspection</h2>
-        <button type="button" class="drawer__close" data-close-modal aria-label="Close Zoom">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
-          </svg>
+  <!-- Fullscreen Product Image Zoom Lightbox (Variant 2: Desktop Loupe + 100-300% Lightbox) -->
+  <div id="zoom-modal" class="zoom-lightbox" role="dialog" aria-modal="true" aria-label="Product Image Zoom">
+    <div class="zoom-lightbox__head">
+      <div class="zoom-lightbox__info">
+        <h2 id="zoom-modal-title" class="zoom-lightbox__title">Fabric Inspection</h2>
+        <span id="zoom-modal-meta" class="zoom-lightbox__meta"></span>
+      </div>
+      <button type="button" id="zoom-close-btn" class="drawer__close zoom-lightbox__close" aria-label="Close zoom">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="zoom-viewport" class="zoom-lightbox__viewport">
+      <button type="button" id="zoom-prev-btn" class="zoom-lightbox__nav zoom-lightbox__nav--prev" aria-label="Previous photo">
+        <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 3L5.5 8L10.5 13" stroke="currentColor" stroke-width="1" /></svg>
+      </button>
+      <div id="zoom-canvas" class="zoom-lightbox__canvas">
+        <img id="zoom-modal-img" class="zoom-lightbox__img" alt="Product zoom preview" draggable="false" />
+      </div>
+      <button type="button" id="zoom-next-btn" class="zoom-lightbox__nav zoom-lightbox__nav--next" aria-label="Next photo">
+        <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3L10.5 8L5.5 13" stroke="currentColor" stroke-width="1" /></svg>
+      </button>
+      <div id="zoom-loading" class="zoom-lightbox__loading" hidden>Loading high-resolution weave...</div>
+    </div>
+
+    <div class="zoom-lightbox__foot">
+      <div class="zoom-lightbox__controls" role="group" aria-label="Magnification controls">
+        <button type="button" id="zoom-out-btn" class="zoom-ctrl-btn" aria-label="Zoom out">
+          <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13" stroke="currentColor" stroke-width="1" /></svg>
+        </button>
+        <button type="button" id="zoom-level-btn" class="zoom-level-btn" aria-label="Reset magnification to 100%">100%</button>
+        <button type="button" id="zoom-in-btn" class="zoom-ctrl-btn" aria-label="Zoom in">
+          <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1" /></svg>
         </button>
       </div>
-      <div class="zoom-stage">
-        <img id="zoom-modal-img" src="" alt="Fabric weave close-up" style="transform: scale(1);" />
-      </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-        <div class="mode-switch" role="group" aria-label="Magnification">
-          <button type="button" class="mode-switch__btn is-active" data-zoom-scale="1">1&times;</button>
-          <button type="button" class="mode-switch__btn" data-zoom-scale="1.8">2&times;</button>
-          <button type="button" class="mode-switch__btn" data-zoom-scale="2.6">3&times;</button>
-        </div>
-        <span id="zoom-modal-meta" style="font-size: 14px; color: var(--ink-muted);"></span>
-      </div>
+      <div id="zoom-thumbs" class="zoom-lightbox__thumbs" aria-label="Product gallery thumbnails"></div>
     </div>
   </div>
 
@@ -908,8 +1014,8 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261217-9"></script>
-  <script src="./motion.js?v=20261217-9"></script>
-  <script src="./app.js?v=20261217-9"></script>
+  <script src="../shared/catalog-data.js?v=20261218-1"></script>
+  <script src="./motion.js?v=20261218-1"></script>
+  <script src="./app.js?v=20261218-1"></script>
 </body>
 </html>
