@@ -117,6 +117,18 @@
   --tll-surface-dropdown: rgba(248, 241, 230, 0.98);
   --tll-photo-mat: #F3ECE0;
 
+  /* Two-Tier Overlay Surface System (Role 1: Tactile Veil vs Role 2: Clean Parchment) */
+  --tll-overlay-suede-bg: #EFE5D6;
+  --tll-overlay-suede-veil: linear-gradient(180deg, rgba(250, 246, 238, 0.62) 0%, rgba(248, 242, 232, 0.58) 100%);
+  --tll-overlay-suede-cap: rgba(250, 246, 238, 0.24);
+  --tll-overlay-suede-foot: rgba(250, 246, 238, 0.42);
+  --tll-overlay-suede-field: rgba(255, 253, 249, 0.78);
+  --tll-overlay-paper-bg: #F8F4EC;
+  --tll-overlay-paper-elevated: rgba(255, 253, 249, 0.76);
+  --tll-overlay-paper-field: rgba(255, 253, 249, 0.90);
+  --tll-overlay-border: rgba(49, 23, 17, 0.16);
+  --tll-overlay-divider: rgba(49, 23, 17, 0.14);
+
   /* Dividers & Hairlines (1px, 15-20% divider opacity) */
   --tll-border-w: 1px;
   --tll-divider: rgba(49, 23, 17, 0.17);
@@ -464,8 +476,8 @@ select:focus-visible,
   right: 0;
   min-width: 224px;
   max-width: calc(100vw - 32px);
-  background: var(--tll-surface-dropdown);
-  border: var(--tll-border-w) solid var(--tll-divider);
+  background: var(--tll-overlay-paper-bg);
+  border: var(--tll-border-w) solid var(--tll-overlay-border);
   border-radius: var(--tll-radius);
   box-shadow: 0 12px 28px rgba(49, 23, 17, 0.10);
   padding: 6px 0;
