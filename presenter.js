@@ -8,12 +8,18 @@
 
   var CACHE_V = '?v=20261211-6';
   var BEIGE_V = '?v=20261218-5';
+  var TERRA_V = '?v=20261218-6';
 
   var ROUTES = {
     beige: {
       name: 'Beige Suede · Flagship',
       site: './tululum-beige/index.html' + BEIGE_V,
       ds: './tululum-beige/components.html' + BEIGE_V
+    },
+    terracotta: {
+      name: 'Terracotta Suede · Edge-to-Edge Editorial',
+      site: './tululum-terracotta/index.html' + TERRA_V,
+      ds: './tululum-terracotta/components.html' + TERRA_V
     },
     a: {
       name: 'Concept A · Editorial Atelier',
@@ -86,7 +92,7 @@
     var raw = (window.location.hash || '').replace('#', '');
     if (!raw) return;
     var parts = raw.split('/');
-    if (parts[0] === 'beige' || parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
+    if (parts[0] === 'beige' || parts[0] === 'terracotta' || parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
     if (parts[1] === 'site' || parts[1] === 'ds' || parts[1] === 'compare') state.mode = parts[1];
     if (parts[2] === 'wide' || parts[2] === 'desktop' || parts[2] === 'mobile' || parts[2] === 'dual') state.viewport = parts[2];
     if (parts[3]) {
@@ -215,7 +221,7 @@
       }
       try {
         var path = fr.contentWindow && fr.contentWindow.location && fr.contentWindow.location.pathname;
-        if (path && (path.indexOf('/concept-') !== -1 || path.indexOf('/tululum-beige') !== -1)) {
+        if (path && (path.indexOf('/concept-') !== -1 || path.indexOf('/tululum-beige') !== -1 || path.indexOf('/tululum-terracotta') !== -1)) {
           fr.contentWindow.location.hash = state.pageHash;
           return;
         }
