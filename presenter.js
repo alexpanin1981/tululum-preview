@@ -7,7 +7,7 @@
   'use strict';
 
   var CACHE_V = '?v=20261211-6';
-  var BEIGE_V = '?v=20261218-3';
+  var BEIGE_V = '?v=20261218-4';
 
   var ROUTES = {
     beige: {

@@ -1131,7 +1131,7 @@
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
           '<span>' + esc(t(c.labelKey)) + '</span>' +
-          '<span class="filter-item-meta"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
+          '<span class="filter-item-meta">' + (active ? checkSvg : '') + '<span class="filter-item-count">' + cnt + '</span></span>' +
         '</button>'
       );
     }).join('');
@@ -1141,13 +1141,13 @@
         var cnt = getFilteredSkus(state.filters.category, state.filters.sizes, [col.key]).length;
         var active = state.filters.colors.indexOf(col.key) !== -1;
         var emptyCls = cnt === 0 && !active ? ' is-empty' : '';
+        var lbl = getDisplayColorLabel(col.key);
         return (
-          '<button type="button" class="filter-color-btn' + (active ? ' is-active' : '') + emptyCls + '" data-filter-color="' + esc(col.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+          '<button type="button" class="filter-color-btn' + (active ? ' is-active' : '') + emptyCls + '" data-filter-color="' + esc(col.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + esc(lbl + ' (' + cnt + ')') + '">' +
             '<span class="filter-color-main">' +
               '<span class="filter-color-swatch" style="--swatch-hex:' + esc(col.hex) + ';"></span>' +
-              '<span class="filter-color-name">' + esc(getDisplayColorLabel(col.key)) + '</span>' +
+              '<span class="filter-color-name">' + esc(lbl) + '</span>' +
             '</span>' +
-            '<span class="filter-color-count">(' + cnt + ')</span>' +
           '</button>'
         );
       }).join('');
@@ -1166,7 +1166,7 @@
 
     sizeWrap.innerHTML = SIZE_LIST.map(function (sz) {
       var active = state.filters.sizes.indexOf(sz) !== -1 ? ' is-active' : '';
-      return '<button type="button" class="filter-size-btn' + active + '" data-filter-size="' + esc(sz) + '">' + esc(sz) + '</button>';
+      return '<button type="button" class="filter-size-btn' + active + '" data-filter-size="' + esc(sz) + '"><span class="filter-size-label">' + esc(sz) + '</span></button>';
     }).join('');
 
     var matching = getFilteredSkus().length;
@@ -1204,6 +1204,8 @@
   if (openFilterBtn) {
     openFilterBtn.addEventListener('click', function () {
       renderFilterDrawer();
+      var body = filterDrawer ? filterDrawer.querySelector('.drawer__body') : null;
+      if (body) body.scrollTop = 0;
       openDrawer(filterDrawer);
     });
   }
