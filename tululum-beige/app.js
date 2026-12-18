@@ -130,7 +130,7 @@
       'nav.wishlist': 'Favoritos',
       'nav.shopByCat': 'Por categoría',
       'nav.collections': 'Colecciones',
-      'nav.viewAll': 'View All',
+      'nav.viewAll': 'Ver todo',
       'nav.comingSoon': 'Próximamente',
       'nav.account': 'Cuenta',
       'nav.search': 'Buscar',
@@ -138,19 +138,19 @@
       'cat.Pants': 'Pantalones',
       'cat.Tops': 'Tops y camisas',
       'cat.Skirts': 'Faldas',
-      'hero.cta': 'Shop the Collection',
+      'hero.cta': 'Ver la colección',
       'col.onModel': 'En modelo',
       'col.garmentOnly': 'Solo prenda',
       'col.filters': 'Filtros',
       'sort.featured': 'Destacados',
       'sort.asc': 'Precio: menor a mayor',
       'sort.desc': 'Precio: mayor a menor',
-      'filter.sortBy': 'Ordenar',
+      'filter.sortBy': 'Ordenar por',
       'filter.category': 'Categoría',
       'filter.price': 'Precio',
       'filter.size': 'Talla',
       'filter.clear': 'Limpiar todo',
-      'filter.show': 'Mostrar',
+      'filter.show': 'Ver',
       'pdp.color': 'Color',
       'pdp.size': 'Talla',
       'pdp.sizeGuide': 'Guía de tallas (cm)',
@@ -511,10 +511,34 @@
   }
 
   function getPriceRangeLabel(rangeKey) {
-    if (rangeKey === 'under-120') return 'Under ' + DATA.formatAmount(120, state.currency);
-    if (rangeKey === '120-180') return DATA.formatAmount(120, state.currency) + ' – ' + DATA.formatAmount(180, state.currency);
-    if (rangeKey === '180-plus') return DATA.formatAmount(180, state.currency) + '+';
+    var lo = DATA.formatAmount(120, state.currency);
+    var hi = DATA.formatAmount(180, state.currency);
+    if (rangeKey === 'under-120') {
+      return state.lang === 'ru' ? 'До ' + lo : (state.lang === 'es' ? 'Menos de ' + lo : 'Under ' + lo);
+    }
+    if (rangeKey === '120-180') {
+      return lo + ' – ' + hi;
+    }
+    if (rangeKey === '180-plus') {
+      return state.lang === 'ru' ? 'От ' + hi : (state.lang === 'es' ? 'Más de ' + hi : hi + '+');
+    }
     return state.lang === 'ru' ? 'Все цены' : (state.lang === 'es' ? 'Todos los precios' : 'All prices');
+  }
+
+  function formatFilterApplyLabel(count) {
+    var n = Number(count) || 0;
+    if (state.lang === 'es') {
+      return n === 1 ? 'Ver 1 artículo' : 'Ver ' + n + ' artículos';
+    }
+    if (state.lang === 'ru') {
+      var mod10 = n % 10;
+      var mod100 = n % 100;
+      var word = 'изделий';
+      if (mod10 === 1 && mod100 !== 11) word = 'изделие';
+      else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) word = 'изделия';
+      return 'Показать ' + n + ' ' + word;
+    }
+    return n === 1 ? 'View 1 item' : 'View ' + n + ' items';
   }
 
   function getFilteredSkus(catOverride, sizesOverride, priceOverride) {
@@ -613,7 +637,9 @@
       (bagDrawer && bagDrawer.classList.contains('is-open')) ||
       document.querySelector('.suede-modal.is-open');
     if (backdrop) backdrop.classList.toggle('is-open', Boolean(anyOpen));
-    document.body.style.overflow = (anyOpen || zoomOpen) ? 'hidden' : '';
+    var locked = Boolean(anyOpen || zoomOpen);
+    document.documentElement.classList.toggle('is-overlay-open', locked);
+    document.body.classList.toggle('is-overlay-open', locked);
   }
 
   function closeAllOverlays() {
@@ -794,6 +820,8 @@
       countrySel.value = state.country;
     }
     applyI18nToDom();
+    var applyBtnEl = document.getElementById('filter-apply-btn');
+    if (applyBtnEl) applyBtnEl.textContent = formatFilterApplyLabel(getFilteredSkus().length);
     if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
     if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
   }
@@ -1036,7 +1064,7 @@
     var applyBtn = document.getElementById('filter-apply-btn');
     if (!catWrap || !sizeWrap) return;
 
-    var checkSvg = '<svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1"/></svg>';
+    var checkSvg = '<span class="filter-item-check"><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1"/></svg></span>';
 
     if (sortWrap) {
       var sortDefs = [
@@ -1049,7 +1077,7 @@
         return (
           '<button type="button" class="filter-cat-btn' + act + '" data-filter-sort="' + esc(s.key) + '">' +
             '<span>' + esc(s.label) + '</span>' +
-            (act ? checkSvg : '') +
+            '<span class="filter-item-meta">' + (act ? checkSvg : '') + '</span>' +
           '</button>'
         );
       }).join('');
@@ -1057,6 +1085,7 @@
         btn.addEventListener('click', function () {
           state.sort = btn.getAttribute('data-filter-sort') || 'featured';
           saveState();
+          if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
           renderFilterDrawer();
           renderCollection();
         });
@@ -1069,7 +1098,7 @@
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
           '<span>' + esc(t(c.labelKey)) + '</span>' +
-          '<span style="display:inline-flex;align-items:center;gap:8px;"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
+          '<span class="filter-item-meta"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
         '</button>'
       );
     }).join('');
@@ -1081,7 +1110,7 @@
         return (
           '<button type="button" class="filter-cat-btn' + active + '" data-filter-price="' + esc(pr) + '">' +
             '<span>' + esc(getPriceRangeLabel(pr)) + '</span>' +
-            '<span style="display:inline-flex;align-items:center;gap:8px;"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
+            '<span class="filter-item-meta"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
           '</button>'
         );
       }).join('');
@@ -1102,7 +1131,7 @@
 
     var matching = getFilteredSkus().length;
     if (applyBtn) {
-      applyBtn.textContent = t('filter.show') + ' (' + matching + ')';
+      applyBtn.textContent = formatFilterApplyLabel(matching);
     }
 
     catWrap.querySelectorAll('[data-filter-cat]').forEach(function (btn) {
@@ -1145,7 +1174,9 @@
       state.filters.category = 'all';
       state.filters.sizes = [];
       state.filters.priceRange = 'all';
+      state.sort = 'featured';
       saveState();
+      if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
       renderFilterDrawer();
       renderCollection();
     });
@@ -1779,10 +1810,6 @@
             buildHeartBtnHtml(sku.id, sku.name) +
             '<div id="pdp-loupe" class="pdp-loupe" aria-hidden="true"></div>' +
             pdpNavArrows +
-            '<button type="button" id="pdp-zoom-btn" class="pdp-zoom-trigger">' +
-              '<svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1"/><path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1"/></svg>' +
-              '<span>' + esc(t('pdp.inspect')) + '</span>' +
-            '</button>' +
           '</div>' +
           '<div class="pdp-thumbs">' + thumbsHtml + '</div>' +
           (gallery.length > 1 ? '<div class="pdp-editorial-grid">' + editorialShotsHtml + '</div>' : '') +
@@ -1948,15 +1975,6 @@
         e.preventDefault();
         showToast('Restock alert saved for ' + sku.name + ' (' + pdpState.size + ')');
         notifyForm.reset();
-      });
-    }
-
-    var zoomBtn = document.getElementById('pdp-zoom-btn');
-    if (zoomBtn) {
-      zoomBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var fabIdx = gallery.findIndex(function (g) { return g.type === 'fabric'; });
-        openZoomLightbox(sku, fabIdx !== -1 ? fabIdx : pdpState.slideIdx);
       });
     }
 
