@@ -6,9 +6,9 @@
   <title>TULULUM — Between Places SS27 | Beige Suede Storefront</title>
   <meta name="description" content="TULULUM Between Places SS27 — Modern bohemian luxury crafted in washed European linen, silk, and artisanal Istanbul embroidery on tactile beige suede." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261218-2" />
-  <link rel="stylesheet" href="./styles.css?v=20261218-2" />
-  <link rel="stylesheet" href="./motion.css?v=20261218-2" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261218-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261218-3" />
+  <link rel="stylesheet" href="./motion.css?v=20261218-3" />
 </head>
 <body class="theme-beige">
 
@@ -45,13 +45,13 @@
             <path d="M10.6 10.6L14.2 14.2" stroke="currentColor" stroke-width="1" />
           </svg>
         </button>
-        <button type="button" id="header-locale-btn" class="suede-util-btn suede-util-desktop" aria-label="Country, Language and Currency">
+        <button type="button" id="header-locale-btn" class="suede-util-btn suede-util-desktop" aria-label="Country and Language">
           <svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1" />
             <ellipse cx="6" cy="6" rx="2.2" ry="4.8" stroke="currentColor" stroke-width="1" />
             <path d="M1.4 6H10.6" stroke="currentColor" stroke-width="1" />
           </svg>
-          <span data-locale-label>UY $U &middot; EN</span>
+          <span data-locale-label>UY / UYU</span>
         </button>
         <button type="button" id="header-wishlist-btn" class="suede-util-btn suede-util-desktop tll-icon-btn" aria-label="Wishlist">
           <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -730,7 +730,7 @@
           <a href="#legal/terms" data-i18n="legal.terms">Terms of Use</a>
         </div>
         <div class="footer-bottom__region">
-          <button type="button" id="footer-locale-btn" aria-label="Change Country, Language and Currency" data-locale-label>UY $U &middot; EN</button>
+          <button type="button" id="footer-locale-btn" aria-label="Change Country and Language" data-locale-label>UY / UYU</button>
         </div>
       </div>
     </div>
@@ -823,8 +823,8 @@
       </div>
 
       <div class="filter-group">
-        <h3 class="filter-group__label" data-i18n="filter.price">Price</h3>
-        <div id="filter-price-list" class="filter-cat-list"></div>
+        <h3 class="filter-group__label" data-i18n="filter.color">Color</h3>
+        <div id="filter-colors-list" class="filter-color-grid"></div>
       </div>
 
       <div class="filter-group">
@@ -873,11 +873,11 @@
     </div>
   </div>
 
-  <!-- Country, Language & Currency Modal (Item 3) -->
-  <div id="locale-modal" class="suede-modal" role="dialog" aria-modal="true" aria-label="Country, Language and Currency">
-    <div class="suede-modal__card" style="width: min(500px, 100%);">
+  <!-- Country & Language Modal (Compact 2-Dropdown Desktop / Mobile Bottom Sheet) -->
+  <div id="locale-modal" class="suede-modal suede-modal--sheet" role="dialog" aria-modal="true" aria-label="Country and Language">
+    <div class="suede-modal__card suede-modal__card--locale">
       <div class="suede-modal__head">
-        <h2 class="drawer__title" data-i18n="locale.title">Country, Language &amp; Currency</h2>
+        <h2 class="drawer__title" data-i18n="locale.title">Country &amp; Language</h2>
         <button type="button" class="drawer__close" data-close-modal aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
@@ -885,27 +885,30 @@
         </button>
       </div>
 
-      <div class="field">
-        <label for="locale-country-select" data-i18n="locale.countryLabel">Shipping Country / Region</label>
-        <select id="locale-country-select"></select>
-      </div>
-
-      <div style="margin-bottom: 20px;">
-        <div class="filter-group__label" style="margin-bottom: 10px;" data-i18n="locale.langLabel">Language</div>
-        <div class="locale-pill-row">
-          <button type="button" class="locale-pill-btn" data-set-lang="en">English (EN)</button>
-          <button type="button" class="locale-pill-btn" data-set-lang="es">Espa&ntilde;ol (ES)</button>
-          <button type="button" class="locale-pill-btn" data-set-lang="ru">&Rcy;&ucy;&scy;&scy;&kcy;&icy;&jcy; (RU)</button>
+      <form id="locale-form" class="locale-form" novalidate>
+        <div class="field">
+          <label for="locale-country-select" data-i18n="locale.countryLabel">Shipping destination</label>
+          <select id="locale-country-select"></select>
         </div>
-      </div>
 
-      <div>
-        <div class="filter-group__label" style="margin-bottom: 10px;" data-i18n="locale.currLabel">Currency</div>
-        <div id="locale-currency-list" class="locale-pill-row"></div>
-        <p style="margin: 14px 0 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5;">
-          Selected currency updates Catalog, Wishlist, Bag, and Checkout with no forced redirects.
-        </p>
-      </div>
+        <div class="field" id="locale-currency-field" hidden>
+          <label for="locale-currency-select" data-i18n="locale.currLabel">Currency</label>
+          <select id="locale-currency-select"></select>
+        </div>
+
+        <div class="field">
+          <label for="locale-lang-select" data-i18n="locale.langLabel">Language</label>
+          <select id="locale-lang-select">
+            <option value="en">English</option>
+            <option value="es">Espa&ntilde;ol</option>
+            <option value="ru">&Rcy;&ucy;&scy;&scy;&kcy;&icy;&jcy;</option>
+          </select>
+        </div>
+
+        <div class="locale-form__actions">
+          <button type="submit" id="locale-save-btn" class="btn-square btn-buy-primary btn-square--full" data-i18n="locale.save">Save preferences</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1014,8 +1017,8 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261218-2"></script>
-  <script src="./motion.js?v=20261218-2"></script>
-  <script src="./app.js?v=20261218-2"></script>
+  <script src="../shared/catalog-data.js?v=20261218-3"></script>
+  <script src="./motion.js?v=20261218-3"></script>
+  <script src="./app.js?v=20261218-3"></script>
 </body>
 </html>

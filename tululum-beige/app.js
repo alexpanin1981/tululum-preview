@@ -25,13 +25,23 @@
 
   var SIZE_LIST = ['XS', 'S', 'M', 'L', 'XL'];
 
-  var PRICE_RANGES = ['all', 'under-120', '120-180', '180-plus'];
+  var COLOR_DEFS = [
+    { key: 'Warm Cream', hex: '#F1E8D9', labels: { en: 'Warm Cream', es: 'Crema cálido', ru: 'Тёплый крем' } },
+    { key: 'Warm Sand', hex: '#DCC1A1', labels: { en: 'Warm Sand', es: 'Arena cálida', ru: 'Тёплый песок' } },
+    { key: 'Caramel Clay', hex: '#C49B73', labels: { en: 'Caramel Clay', es: 'Arcilla caramelo', ru: 'Карамельная глина' } },
+    { key: 'Antique Ochre', hex: '#A78246', labels: { en: 'Antique Ochre', es: 'Ocre antiguo', ru: 'Античная охра' } },
+    { key: 'Terracotta', hex: '#A14C3C', labels: { en: 'Terracotta', es: 'Terracota', ru: 'Терракота' } },
+    { key: 'Deep Clay', hex: '#783E37', labels: { en: 'Deep Clay', es: 'Arcilla oscura', ru: 'Глубокая глина' } },
+    { key: 'Dusty Olive', hex: '#6E6D55', labels: { en: 'Dusty Olive', es: 'Oliva suave', ru: 'Пыльная олива' } },
+    { key: 'Dusty Slate', hex: '#A1AABC', labels: { en: 'Dusty Slate', es: 'Pizarra suave', ru: 'Пыльный сланец' } }
+  ];
 
   var COUNTRY_DEFS = Array.isArray(DATA.countries) ? DATA.countries : [
-    { name: 'Uruguay', currency: 'UYU' },
-    { name: 'Spain', currency: 'EUR' },
-    { name: 'United Kingdom', currency: 'GBP' },
-    { name: 'United States', currency: 'USD' }
+    { name: 'Uruguay', code: 'UY', currency: 'UYU', currencies: ['UYU'] },
+    { name: 'Argentina', code: 'AR', currency: 'ARS', currencies: ['ARS'] },
+    { name: 'Spain', code: 'ES', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'United Kingdom', code: 'UK', currency: 'GBP', currencies: ['GBP'] },
+    { name: 'United States', code: 'US', currency: 'USD', currencies: ['USD'] }
   ];
 
   var UI_I18N = {
@@ -60,10 +70,10 @@
       'sort.desc': 'Price: high to low',
       'filter.sortBy': 'Sort by',
       'filter.category': 'Category',
-      'filter.price': 'Price',
+      'filter.color': 'Color',
       'filter.size': 'Size',
       'filter.clear': 'Clear all',
-      'filter.show': 'Show pieces',
+      'filter.show': 'View',
       'pdp.color': 'Color',
       'pdp.size': 'Size',
       'pdp.sizeGuide': 'Size guide (cm)',
@@ -116,10 +126,11 @@
       'legal.cookies': 'Cookie policy',
       'search.title': 'Search Between Places SS27',
       'search.label': 'Search dresses, trousers, tops, skirts, or fabrics',
-      'locale.title': 'Country, Language & Currency',
-      'locale.countryLabel': 'Shipping country / region',
+      'locale.title': 'Country & Language',
+      'locale.countryLabel': 'Shipping destination',
       'locale.langLabel': 'Language',
       'locale.currLabel': 'Currency',
+      'locale.save': 'Save preferences',
       'account.title': 'Customer Account'
     },
     es: {
@@ -147,7 +158,7 @@
       'sort.desc': 'Precio: mayor a menor',
       'filter.sortBy': 'Ordenar por',
       'filter.category': 'Categoría',
-      'filter.price': 'Precio',
+      'filter.color': 'Color',
       'filter.size': 'Talla',
       'filter.clear': 'Limpiar todo',
       'filter.show': 'Ver',
@@ -203,10 +214,11 @@
       'legal.cookies': 'Política de cookies',
       'search.title': 'Buscar en Between Places SS27',
       'search.label': 'Buscar vestidos, pantalones, tops, faldas o tejidos',
-      'locale.title': 'País, Idioma y Moneda',
-      'locale.countryLabel': 'País / región de envío',
+      'locale.title': 'País e Idioma',
+      'locale.countryLabel': 'Destino de envío',
       'locale.langLabel': 'Idioma',
       'locale.currLabel': 'Moneda',
+      'locale.save': 'Guardar preferencias',
       'account.title': 'Cuenta de cliente'
     },
     ru: {
@@ -234,7 +246,7 @@
       'sort.desc': 'Цена: по убыванию',
       'filter.sortBy': 'Сортировка',
       'filter.category': 'Категория',
-      'filter.price': 'Цена',
+      'filter.color': 'Цвет',
       'filter.size': 'Размер',
       'filter.clear': 'Сбросить',
       'filter.show': 'Показать',
@@ -290,10 +302,11 @@
       'legal.cookies': 'Политика Cookie',
       'search.title': 'Поиск по Between Places SS27',
       'search.label': 'Поиск платьев, брюк, топов, юбок и тканей',
-      'locale.title': 'Страна, язык и валюта',
-      'locale.countryLabel': 'Страна / регион доставки',
-      'locale.langLabel': 'Язык сайта',
+      'locale.title': 'Страна и язык',
+      'locale.countryLabel': 'Страна доставки',
+      'locale.langLabel': 'Язык',
       'locale.currLabel': 'Валюта',
+      'locale.save': 'Сохранить настройки',
       'account.title': 'Личный кабинет'
     }
   };
@@ -379,7 +392,7 @@
     },
     orders: [DEFAULT_SAMPLE_ORDER],
     returns: [],
-    filters: { category: 'all', sizes: [], priceRange: 'all' },
+    filters: { category: 'all', sizes: [], colors: [] },
     sort: 'featured',
     cardMode: 'model',
     lastOrder: null
@@ -404,6 +417,10 @@
       var acc = parsed.account || {};
       var orders = Array.isArray(parsed.orders) && parsed.orders.length ? parsed.orders : base.orders;
       var fil = parsed.filters || {};
+      var validColorKeys = COLOR_DEFS.map(function (c) { return c.key; });
+      var savedColors = Array.isArray(fil.colors)
+        ? fil.colors.filter(function (c) { return validColorKeys.indexOf(c) !== -1; })
+        : [];
       return {
         country: savedCountry,
         lang: UI_I18N[parsed.lang] ? parsed.lang : 'en',
@@ -424,7 +441,7 @@
         filters: {
           category: fil.category || 'all',
           sizes: Array.isArray(fil.sizes) ? fil.sizes : [],
-          priceRange: PRICE_RANGES.indexOf(fil.priceRange) !== -1 ? fil.priceRange : 'all'
+          colors: savedColors
         },
         sort: parsed.sort || 'featured',
         cardMode: parsed.cardMode === 'product' ? 'product' : 'model',
@@ -501,28 +518,25 @@
     return false;
   }
 
-  function matchesPriceRange(sku, rangeKey) {
-    if (!rangeKey || rangeKey === 'all') return true;
-    var p = sku.priceEur || 0;
-    if (rangeKey === 'under-120') return p < 120;
-    if (rangeKey === '120-180') return p >= 120 && p <= 180;
-    if (rangeKey === '180-plus') return p > 180;
-    return true;
+  function getDisplayColorLabel(colorKey) {
+    for (var i = 0; i < COLOR_DEFS.length; i++) {
+      if (COLOR_DEFS[i].key === colorKey) {
+        return COLOR_DEFS[i].labels[state.lang] || COLOR_DEFS[i].labels.en;
+      }
+    }
+    return colorKey;
   }
 
-  function getPriceRangeLabel(rangeKey) {
-    var lo = DATA.formatAmount(120, state.currency);
-    var hi = DATA.formatAmount(180, state.currency);
-    if (rangeKey === 'under-120') {
-      return state.lang === 'ru' ? 'До ' + lo : (state.lang === 'es' ? 'Menos de ' + lo : 'Under ' + lo);
+  function matchesColorList(sku, selectedColors) {
+    if (!selectedColors || !selectedColors.length) return true;
+    if (!sku) return false;
+    var skuColors = Array.isArray(sku.colors) ? sku.colors.map(function (c) { return c.name; }) : [];
+    for (var i = 0; i < selectedColors.length; i++) {
+      if (skuColors.indexOf(selectedColors[i]) !== -1 || sku.colorway === selectedColors[i]) {
+        return true;
+      }
     }
-    if (rangeKey === '120-180') {
-      return lo + ' – ' + hi;
-    }
-    if (rangeKey === '180-plus') {
-      return state.lang === 'ru' ? 'От ' + hi : (state.lang === 'es' ? 'Más de ' + hi : hi + '+');
-    }
-    return state.lang === 'ru' ? 'Все цены' : (state.lang === 'es' ? 'Todos los precios' : 'All prices');
+    return false;
   }
 
   function formatFilterApplyLabel(count) {
@@ -541,12 +555,12 @@
     return n === 1 ? 'View 1 item' : 'View ' + n + ' items';
   }
 
-  function getFilteredSkus(catOverride, sizesOverride, priceOverride) {
+  function getFilteredSkus(catOverride, sizesOverride, colorsOverride) {
     var cat = catOverride !== undefined ? catOverride : state.filters.category;
     var sizes = sizesOverride !== undefined ? sizesOverride : state.filters.sizes;
-    var priceRange = priceOverride !== undefined ? priceOverride : state.filters.priceRange;
+    var colors = colorsOverride !== undefined ? colorsOverride : state.filters.colors;
     var list = DATA.skus.filter(function (sku) {
-      return matchesCategory(sku, cat) && matchesSizeList(sku, sizes) && matchesPriceRange(sku, priceRange);
+      return matchesCategory(sku, cat) && matchesSizeList(sku, sizes) && matchesColorList(sku, colors);
     });
     if (state.sort === 'price-asc') {
       list.sort(function (a, b) { return a.priceEur - b.priceEur; });
@@ -720,7 +734,7 @@
       state.filters.category = cat;
       if (cat === 'all') {
         state.filters.sizes = [];
-        state.filters.priceRange = 'all';
+        state.filters.colors = [];
       }
       saveState();
       closeAllOverlays();
@@ -761,7 +775,7 @@
   });
 
   /* ========================================================================
-     COUNTRY, LANGUAGE & CURRENCY LOCALIZATION (Shopify Markets Zero-Redirect)
+     COUNTRY & LANGUAGE LOCALIZATION (Compact 2-Dropdown Modal + AR / ARS)
      ======================================================================== */
   function applyI18nToDom() {
     document.documentElement.lang = state.lang;
@@ -771,54 +785,66 @@
     });
   }
 
-  function renderCurrencyPills() {
-    var curListEl = document.getElementById('locale-currency-list');
-    if (!curListEl) return;
-    if (!curListEl.children.length) {
-      curListEl.innerHTML = Object.keys(DATA.currencies).map(function (code) {
-        var c = DATA.currencies[code];
-        return '<button type="button" class="locale-pill-btn" data-set-currency="' + esc(c.code) + '">' + esc(c.code + ' ' + c.symbol.trim()) + '</button>';
-      }).join('');
-      curListEl.querySelectorAll('[data-set-currency]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cur = btn.getAttribute('data-set-currency');
-          if (!DATA.currencies[cur]) return;
-          state.currency = cur;
-          state.localeChosen = true;
-          saveState();
-          refreshActiveViewsAfterLocale();
-          showToast(state.country + ' · ' + state.currency);
-        });
-      });
+  function getCountryDef(countryName) {
+    for (var i = 0; i < COUNTRY_DEFS.length; i++) {
+      if (COUNTRY_DEFS[i].name === countryName) return COUNTRY_DEFS[i];
     }
-    curListEl.querySelectorAll('[data-set-currency]').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-set-currency') === state.currency);
-    });
+    return COUNTRY_DEFS[0] || { name: 'Spain', code: 'ES', currency: 'EUR', currencies: ['EUR'] };
+  }
+
+  function formatCountryOption(cDef) {
+    var curDef = DATA.currencies[cDef.currency] || DATA.currencies.EUR;
+    var sym = curDef.shortSymbol !== undefined ? curDef.shortSymbol : curDef.symbol.trim();
+    return cDef.name + ' · ' + curDef.code + (sym ? ' (' + sym + ')' : '');
+  }
+
+  function syncLocaleCurrencyField(countryName, preferredCurrency) {
+    var cDef = getCountryDef(countryName);
+    var avail = Array.isArray(cDef.currencies) && cDef.currencies.length ? cDef.currencies : [cDef.currency];
+    var fieldEl = document.getElementById('locale-currency-field');
+    var curSelect = document.getElementById('locale-currency-select');
+    if (!fieldEl || !curSelect) return;
+
+    curSelect.innerHTML = avail.map(function (code) {
+      var curDef = DATA.currencies[code];
+      var lbl = curDef ? curDef.label : code;
+      return '<option value="' + esc(code) + '">' + esc(lbl) + '</option>';
+    }).join('');
+
+    var chosenCur = avail.indexOf(preferredCurrency) !== -1 ? preferredCurrency : avail[0];
+    curSelect.value = chosenCur;
+    fieldEl.hidden = avail.length <= 1;
   }
 
   function syncLocaleUi() {
+    var cDef = getCountryDef(state.country);
     var cur = DATA.currencies[state.currency] || DATA.currencies.EUR;
-    var label = cur.regionLabel + ' ' + cur.symbol.trim() + ' · ' + state.lang.toUpperCase();
+    var countryCode = cDef.code || cur.regionLabel || 'EU';
+    var headerLabel = countryCode + ' / ' + cur.code;
+
     document.querySelectorAll('[data-locale-label]').forEach(function (el) {
-      el.textContent = label;
+      el.textContent = headerLabel;
     });
     document.querySelectorAll('[data-mob-locale-label]').forEach(function (el) {
-      el.textContent = state.country + ' / ' + state.currency;
+      el.textContent = state.country + ' / ' + cur.code;
     });
-    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === state.lang);
-    });
-    renderCurrencyPills();
+
     var countrySel = document.getElementById('locale-country-select');
     if (countrySel) {
       if (!countrySel.options.length) {
         countrySel.innerHTML = COUNTRY_DEFS.map(function (c) {
-          var curDef = DATA.currencies[c.currency] || DATA.currencies.EUR;
-          return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + esc(curDef.code + ' ' + curDef.symbol.trim()) + ')</option>';
+          return '<option value="' + esc(c.name) + '">' + esc(formatCountryOption(c)) + '</option>';
         }).join('');
       }
-      countrySel.value = state.country;
+      countrySel.value = cDef.name;
     }
+
+    var langSel = document.getElementById('locale-lang-select');
+    if (langSel) {
+      langSel.value = state.lang;
+    }
+
+    syncLocaleCurrencyField(cDef.name, cur.code);
     applyI18nToDom();
     var applyBtnEl = document.getElementById('filter-apply-btn');
     if (applyBtnEl) applyBtnEl.textContent = formatFilterApplyLabel(getFilteredSkus().length);
@@ -842,28 +868,35 @@
   var countrySelect = document.getElementById('locale-country-select');
   if (countrySelect) {
     countrySelect.addEventListener('change', function () {
-      var chosen = countrySelect.value;
-      state.country = chosen;
-      state.localeChosen = true;
-      var def = COUNTRY_DEFS.filter(function (c) { return c.name === chosen; })[0];
-      if (def && DATA.currencies[def.currency]) {
-        state.currency = def.currency;
-      }
-      saveState();
-      refreshActiveViewsAfterLocale();
-      showToast(chosen + ' / ' + state.currency);
+      var cDef = getCountryDef(countrySelect.value);
+      syncLocaleCurrencyField(cDef.name, cDef.currency);
     });
   }
 
-  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var lang = btn.getAttribute('data-set-lang');
-      if (!UI_I18N[lang]) return;
-      state.lang = lang;
+  var localeForm = document.getElementById('locale-form');
+  if (localeForm) {
+    localeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var chosenCountry = countrySelect ? countrySelect.value : state.country;
+      var cDef = getCountryDef(chosenCountry);
+      var avail = Array.isArray(cDef.currencies) && cDef.currencies.length ? cDef.currencies : [cDef.currency];
+      var curSelect = document.getElementById('locale-currency-select');
+      var chosenCur = (avail.length > 1 && curSelect && avail.indexOf(curSelect.value) !== -1)
+        ? curSelect.value
+        : avail[0];
+      var langSelect = document.getElementById('locale-lang-select');
+      var chosenLang = langSelect && UI_I18N[langSelect.value] ? langSelect.value : state.lang;
+
+      state.country = cDef.name;
+      state.currency = DATA.currencies[chosenCur] ? chosenCur : cDef.currency;
+      state.lang = chosenLang;
+      state.localeChosen = true;
       saveState();
       refreshActiveViewsAfterLocale();
+      closeAllOverlays();
+      showToast((cDef.code || state.country) + ' / ' + state.currency);
     });
-  });
+  }
 
   document.getElementById('header-locale-btn')?.addEventListener('click', function () {
     syncLocaleUi();
@@ -1054,12 +1087,12 @@
   }
 
   /* ========================================================================
-     RIGHT-SIDE FILTER DRAWER (Mobile Sort + Category + Price + Sizes)
+     RIGHT-SIDE FILTER DRAWER (Category + Size + Color + Sort by)
      ======================================================================== */
   function renderFilterDrawer() {
     var sortWrap = document.getElementById('filter-sort-list');
     var catWrap = document.getElementById('filter-categories-list');
-    var priceWrap = document.getElementById('filter-price-list');
+    var colorWrap = document.getElementById('filter-colors-list');
     var sizeWrap = document.getElementById('filter-sizes-list');
     var applyBtn = document.getElementById('filter-apply-btn');
     if (!catWrap || !sizeWrap) return;
@@ -1093,7 +1126,7 @@
     }
 
     catWrap.innerHTML = CATEGORY_DEFS.map(function (c) {
-      var cnt = getFilteredSkus(c.key, state.filters.sizes, state.filters.priceRange).length;
+      var cnt = getFilteredSkus(c.key, state.filters.sizes, state.filters.colors).length;
       var active = state.filters.category === c.key ? ' is-active' : '';
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
@@ -1103,20 +1136,27 @@
       );
     }).join('');
 
-    if (priceWrap) {
-      priceWrap.innerHTML = PRICE_RANGES.map(function (pr) {
-        var cnt = getFilteredSkus(state.filters.category, state.filters.sizes, pr).length;
-        var active = (state.filters.priceRange || 'all') === pr ? ' is-active' : '';
+    if (colorWrap) {
+      colorWrap.innerHTML = COLOR_DEFS.map(function (col) {
+        var cnt = getFilteredSkus(state.filters.category, state.filters.sizes, [col.key]).length;
+        var active = state.filters.colors.indexOf(col.key) !== -1;
+        var emptyCls = cnt === 0 && !active ? ' is-empty' : '';
         return (
-          '<button type="button" class="filter-cat-btn' + active + '" data-filter-price="' + esc(pr) + '">' +
-            '<span>' + esc(getPriceRangeLabel(pr)) + '</span>' +
-            '<span class="filter-item-meta"><span>(' + cnt + ')</span>' + (active ? checkSvg : '') + '</span>' +
+          '<button type="button" class="filter-color-btn' + (active ? ' is-active' : '') + emptyCls + '" data-filter-color="' + esc(col.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+            '<span class="filter-color-main">' +
+              '<span class="filter-color-swatch" style="--swatch-hex:' + esc(col.hex) + ';"></span>' +
+              '<span class="filter-color-name">' + esc(getDisplayColorLabel(col.key)) + '</span>' +
+            '</span>' +
+            '<span class="filter-color-count">(' + cnt + ')</span>' +
           '</button>'
         );
       }).join('');
-      priceWrap.querySelectorAll('[data-filter-price]').forEach(function (btn) {
+      colorWrap.querySelectorAll('[data-filter-color]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          state.filters.priceRange = btn.getAttribute('data-filter-price') || 'all';
+          var colKey = btn.getAttribute('data-filter-color');
+          var idx = state.filters.colors.indexOf(colKey);
+          if (idx === -1) state.filters.colors.push(colKey);
+          else state.filters.colors.splice(idx, 1);
           saveState();
           renderFilterDrawer();
           renderCollection();
@@ -1173,7 +1213,7 @@
     filterClearBtn.addEventListener('click', function () {
       state.filters.category = 'all';
       state.filters.sizes = [];
-      state.filters.priceRange = 'all';
+      state.filters.colors = [];
       state.sort = 'featured';
       saveState();
       if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
@@ -1410,14 +1450,14 @@
     if (!grid) return;
 
     var cat = state.filters.category || 'all';
-    var priceRange = state.filters.priceRange || 'all';
+    var selColors = Array.isArray(state.filters.colors) ? state.filters.colors : [];
     var catLabel = cat === 'all' ? 'Between Places SS27' : getDisplayCategoryLabel(cat);
     if (titleEl) titleEl.textContent = catLabel;
     if (crumbEl) crumbEl.textContent = cat === 'all' ? 'Between Places SS27' : 'Between Places SS27 / ' + catLabel;
 
     var items = getFilteredSkus();
 
-    var activeCount = (cat !== 'all' ? 1 : 0) + (priceRange !== 'all' ? 1 : 0) + state.filters.sizes.length;
+    var activeCount = (cat !== 'all' ? 1 : 0) + state.filters.sizes.length + selColors.length;
     if (badgeEl) {
       badgeEl.hidden = activeCount === 0;
       badgeEl.textContent = '(' + activeCount + ')';
@@ -1434,11 +1474,11 @@
         if (cat !== 'all') {
           chips += '<button type="button" class="filter-chip" data-clear-cat><span>' + esc(t('filter.category')) + ': ' + esc(catLabel) + '</span>' + closeSvg + '</button>';
         }
-        if (priceRange !== 'all') {
-          chips += '<button type="button" class="filter-chip" data-clear-price><span>' + esc(t('filter.price')) + ': ' + esc(getPriceRangeLabel(priceRange)) + '</span>' + closeSvg + '</button>';
-        }
         state.filters.sizes.forEach(function (sz) {
           chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '"><span>' + esc(t('filter.size')) + ': ' + esc(sz) + '</span>' + closeSvg + '</button>';
+        });
+        selColors.forEach(function (colKey) {
+          chips += '<button type="button" class="filter-chip" data-clear-color="' + esc(colKey) + '"><span>' + esc(t('filter.color')) + ': ' + esc(getDisplayColorLabel(colKey)) + '</span>' + closeSvg + '</button>';
         });
         chips += '<button type="button" class="link-underlined" id="chips-reset-all">' + esc(t('filter.clear')) + '</button>';
         chipsEl.innerHTML = chips;
@@ -1451,18 +1491,18 @@
             renderCollection();
           });
         }
-        var clearPrice = chipsEl.querySelector('[data-clear-price]');
-        if (clearPrice) {
-          clearPrice.addEventListener('click', function () {
-            state.filters.priceRange = 'all';
-            saveState();
-            renderCollection();
-          });
-        }
         chipsEl.querySelectorAll('[data-clear-size]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var s = btn.getAttribute('data-clear-size');
             state.filters.sizes = state.filters.sizes.filter(function (x) { return x !== s; });
+            saveState();
+            renderCollection();
+          });
+        });
+        chipsEl.querySelectorAll('[data-clear-color]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var ck = btn.getAttribute('data-clear-color');
+            state.filters.colors = state.filters.colors.filter(function (x) { return x !== ck; });
             saveState();
             renderCollection();
           });
@@ -1472,7 +1512,7 @@
           resetAll.addEventListener('click', function () {
             state.filters.category = 'all';
             state.filters.sizes = [];
-            state.filters.priceRange = 'all';
+            state.filters.colors = [];
             saveState();
             renderCollection();
           });
@@ -1516,7 +1556,7 @@
         emptyBtn.addEventListener('click', function () {
           state.filters.category = 'all';
           state.filters.sizes = [];
-          state.filters.priceRange = 'all';
+          state.filters.colors = [];
           saveState();
           renderCollection();
         });

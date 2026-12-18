@@ -117,33 +117,33 @@
   };
 
   var CURRENCIES = {
-    EUR: { code: 'EUR', symbol: '€', rate: 1.0, regionLabel: 'EU', decimals: 2, label: 'European Union (EUR €)', countries: ['Spain', 'Italy', 'France', 'Germany', 'Bulgaria', 'Netherlands', 'Portugal'] },
-    GBP: { code: 'GBP', symbol: '£', rate: 0.86, regionLabel: 'UK', decimals: 2, label: 'United Kingdom (GBP £)', countries: ['United Kingdom'] },
-    USD: { code: 'USD', symbol: '$', rate: 1.09, regionLabel: 'US', decimals: 2, label: 'United States (USD $)', countries: ['United States'] },
-    UYU: { code: 'UYU', symbol: '$U ', rate: 45.5, regionLabel: 'UY', decimals: 0, label: 'Uruguay (UYU $U)', countries: ['Uruguay'] },
-    CHF: { code: 'CHF', symbol: 'CHF ', rate: 0.95, regionLabel: 'CH', decimals: 2, label: 'Switzerland (CHF)', countries: ['Switzerland'] },
-    CAD: { code: 'CAD', symbol: 'CA$', rate: 1.50, regionLabel: 'CA', decimals: 2, label: 'Canada (CAD CA$)', countries: ['Canada'] },
-    BRL: { code: 'BRL', symbol: 'R$', rate: 6.15, regionLabel: 'BR', decimals: 2, label: 'Brazil (BRL R$)', countries: ['Brazil'] },
-    ARS: { code: 'ARS', symbol: 'AR$', rate: 1120, regionLabel: 'AR', decimals: 0, label: 'Argentina (ARS AR$)', countries: ['Argentina'] },
-    AED: { code: 'AED', symbol: 'AED ', rate: 4.00, regionLabel: 'AE', decimals: 2, label: 'United Arab Emirates (AED)', countries: ['United Arab Emirates'] }
+    EUR: { code: 'EUR', symbol: '€', shortSymbol: '€', rate: 1.0, regionLabel: 'EU', decimals: 2, label: 'Euro (EUR €)', countries: ['Spain', 'Italy', 'France', 'Germany', 'Bulgaria', 'Netherlands', 'Portugal'] },
+    GBP: { code: 'GBP', symbol: '£', shortSymbol: '£', rate: 0.86, regionLabel: 'UK', decimals: 2, label: 'British Pound (GBP £)', countries: ['United Kingdom'] },
+    USD: { code: 'USD', symbol: '$', shortSymbol: '$', rate: 1.09, regionLabel: 'US', decimals: 2, label: 'US Dollar (USD $)', countries: ['United States'] },
+    UYU: { code: 'UYU', symbol: '$U ', shortSymbol: '$U', rate: 45.5, regionLabel: 'UY', decimals: 0, label: 'Uruguayan Peso (UYU $U)', countries: ['Uruguay'] },
+    CHF: { code: 'CHF', symbol: 'CHF ', shortSymbol: '', rate: 0.95, regionLabel: 'CH', decimals: 2, label: 'Swiss Franc (CHF)', countries: ['Switzerland'] },
+    CAD: { code: 'CAD', symbol: 'CA$', shortSymbol: 'CA$', rate: 1.50, regionLabel: 'CA', decimals: 2, label: 'Canadian Dollar (CAD CA$)', countries: ['Canada'] },
+    BRL: { code: 'BRL', symbol: 'R$', shortSymbol: 'R$', rate: 6.15, regionLabel: 'BR', decimals: 2, label: 'Brazilian Real (BRL R$)', countries: ['Brazil'] },
+    ARS: { code: 'ARS', symbol: 'AR$', shortSymbol: '$', rate: 1120, regionLabel: 'AR', decimals: 0, label: 'Argentine Peso (ARS $)', countries: ['Argentina'] },
+    AED: { code: 'AED', symbol: 'AED ', shortSymbol: '', rate: 4.00, regionLabel: 'AE', decimals: 2, label: 'UAE Dirham (AED)', countries: ['United Arab Emirates'] }
   };
 
   var COUNTRIES = [
-    { name: 'Uruguay', currency: 'UYU' },
-    { name: 'Argentina', currency: 'ARS' },
-    { name: 'Brazil', currency: 'BRL' },
-    { name: 'Spain', currency: 'EUR' },
-    { name: 'Italy', currency: 'EUR' },
-    { name: 'France', currency: 'EUR' },
-    { name: 'Germany', currency: 'EUR' },
-    { name: 'Bulgaria', currency: 'EUR' },
-    { name: 'Netherlands', currency: 'EUR' },
-    { name: 'Portugal', currency: 'EUR' },
-    { name: 'Switzerland', currency: 'CHF' },
-    { name: 'United Kingdom', currency: 'GBP' },
-    { name: 'United States', currency: 'USD' },
-    { name: 'Canada', currency: 'CAD' },
-    { name: 'United Arab Emirates', currency: 'AED' }
+    { name: 'Uruguay', code: 'UY', currency: 'UYU', currencies: ['UYU'] },
+    { name: 'Argentina', code: 'AR', currency: 'ARS', currencies: ['ARS'] },
+    { name: 'Brazil', code: 'BR', currency: 'BRL', currencies: ['BRL'] },
+    { name: 'Spain', code: 'ES', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'Italy', code: 'IT', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'France', code: 'FR', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'Germany', code: 'DE', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'Bulgaria', code: 'BG', currency: 'EUR', currencies: ['EUR', 'USD'] },
+    { name: 'Netherlands', code: 'NL', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'Portugal', code: 'PT', currency: 'EUR', currencies: ['EUR'] },
+    { name: 'Switzerland', code: 'CH', currency: 'CHF', currencies: ['CHF', 'EUR'] },
+    { name: 'United Kingdom', code: 'UK', currency: 'GBP', currencies: ['GBP'] },
+    { name: 'United States', code: 'US', currency: 'USD', currencies: ['USD'] },
+    { name: 'Canada', code: 'CA', currency: 'CAD', currencies: ['CAD', 'USD'] },
+    { name: 'United Arab Emirates', code: 'AE', currency: 'AED', currencies: ['AED', 'USD'] }
   ];
 
   var SKUS = [
