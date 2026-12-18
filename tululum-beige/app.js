@@ -537,6 +537,8 @@
     });
   }
   if (mobCloseBtn) mobCloseBtn.addEventListener('click', closeAllOverlays);
+  var closeBagBtn = document.getElementById('close-bag-drawer');
+  if (closeBagBtn) closeBagBtn.addEventListener('click', closeAllOverlays);
 
   document.querySelectorAll('[data-mob-close-link]').forEach(function (a) {
     a.addEventListener('click', closeAllOverlays);
@@ -623,6 +625,7 @@
     }
     applyI18nToDom();
     if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
+    if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
   }
 
   function refreshActiveViewsAfterLocale() {
@@ -989,8 +992,20 @@
     if (img) img.src = gal[cardSlideIdx[skuId]].src;
   }
 
+  var savedCollectionScrollY = 0;
+
   function wireCardGridEvents(gridEl) {
     if (!gridEl) return;
+
+    function launchPdpWithFlight(skuId, cardEl) {
+      if (isViewActive('view-collection')) {
+        savedCollectionScrollY = window.scrollY || window.pageYOffset || 0;
+      }
+      var imgEl = cardEl ? cardEl.querySelector('.product-card__img') : null;
+      if (window.TULULUM_MOTION && imgEl) {
+        window.TULULUM_MOTION.captureCardFlight(skuId, imgEl);
+      }
+    }
 
     gridEl.querySelectorAll('[data-open-pdp]').forEach(function (media) {
       var startX = 0;
@@ -1016,7 +1031,17 @@
           swiped = false;
           return;
         }
-        window.location.hash = '#product/' + media.getAttribute('data-open-pdp');
+        var skuId = media.getAttribute('data-open-pdp');
+        launchPdpWithFlight(skuId, media.closest('.product-card'));
+        window.location.hash = '#product/' + skuId;
+      });
+    });
+
+    gridEl.querySelectorAll('.product-card__title').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var card = link.closest('.product-card');
+        var skuId = card ? card.getAttribute('data-sku-card') : '';
+        if (skuId) launchPdpWithFlight(skuId, card);
       });
     });
 
@@ -1161,22 +1186,65 @@
 
     grid.innerHTML = items.map(buildProductCardHtml).join('');
     wireCardGridEvents(grid);
+    if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
   }
 
   document.querySelectorAll('[data-card-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      state.cardMode = btn.getAttribute('data-card-mode') === 'product' ? 'product' : 'model';
+      var nextMode = btn.getAttribute('data-card-mode') === 'product' ? 'product' : 'model';
+      if (state.cardMode === nextMode) return;
+      state.cardMode = nextMode;
       cardSlideIdx = {};
       saveState();
-      renderCollection();
+
+      document.querySelectorAll('[data-card-mode]').forEach(function (b) {
+        var act = b.getAttribute('data-card-mode') === state.cardMode;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
+
+      var grid = document.getElementById('collection-grid');
+      if (grid && grid.querySelector('.product-card') && window.TULULUM_MOTION && window.TULULUM_MOTION.isEnabled('thread')) {
+        window.TULULUM_MOTION.animateModeReveal(grid, function () {
+          grid.querySelectorAll('.product-card').forEach(function (card) {
+            var sku = getSkuById(card.getAttribute('data-sku-card'));
+            if (!sku) return;
+            var gal = DATA.getCardGalleryForColor(sku, cardColors[sku.id] || sku.colorway);
+            var idx = DATA.getDefaultSlideIdx(sku, state.cardMode, gal);
+            cardSlideIdx[sku.id] = idx;
+            var img = card.querySelector('.product-card__img');
+            if (img && gal[idx]) img.src = gal[idx].src;
+          });
+        });
+      } else {
+        renderCollection();
+      }
     });
   });
 
   document.querySelectorAll('[data-grid-cols]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      state.gridCols = Number(btn.getAttribute('data-grid-cols')) === 4 ? 4 : 3;
+      var nextCols = Number(btn.getAttribute('data-grid-cols')) === 4 ? 4 : 3;
+      if (state.gridCols === nextCols) return;
+      state.gridCols = nextCols;
       saveState();
-      renderCollection();
+
+      document.querySelectorAll('[data-grid-cols]').forEach(function (b) {
+        var act = Number(b.getAttribute('data-grid-cols')) === state.gridCols;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
+
+      var grid = document.getElementById('collection-grid');
+      if (grid && grid.querySelector('.product-card') && window.TULULUM_MOTION) {
+        window.TULULUM_MOTION.animateGridFlip(grid, function () {
+          grid.classList.toggle('catalog-grid--4', state.gridCols === 4);
+        });
+      } else {
+        renderCollection();
+      }
     });
   });
 
@@ -1390,13 +1458,15 @@
       '</div>' +
       pairHtml;
 
-    var catCrumb = wrap.querySelector('[data-pdp-cat-crumb]');
-    if (catCrumb) {
-      catCrumb.addEventListener('click', function () {
-        state.filters.category = catCrumb.getAttribute('data-pdp-cat-crumb');
-        saveState();
+    wrap.querySelectorAll('.breadcrumbs a[href^="#collection"]').forEach(function (crumbLink) {
+      crumbLink.addEventListener('click', function () {
+        if (crumbLink.hasAttribute('data-pdp-cat-crumb')) {
+          state.filters.category = crumbLink.getAttribute('data-pdp-cat-crumb');
+          saveState();
+        }
+        if (window.TULULUM_MOTION) window.TULULUM_MOTION.capturePdpReturn(sku.id);
       });
-    }
+    });
 
     wrap.querySelectorAll('[data-pdp-step]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1950,6 +2020,9 @@
     return el && el.classList.contains('is-active');
   }
 
+  var lastRouteBase = '';
+  var lastRouteSkuId = '';
+
   function showView(viewId) {
     document.querySelectorAll('.view-section').forEach(function (sec) {
       sec.classList.toggle('is-active', sec.id === viewId);
@@ -1957,6 +2030,7 @@
     document.querySelectorAll('.suede-nav-left [data-route]').forEach(function (a) {
       a.classList.toggle('is-active', viewId === 'view-' + a.getAttribute('data-route'));
     });
+    if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines();
   }
 
   function setCareTab(tabKey) {
@@ -1968,6 +2042,7 @@
     document.querySelectorAll('[data-care-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-care-panel') !== tabKey;
     });
+    if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines(document.getElementById('view-client-care'));
   }
 
   function setLegalTab(tabKey) {
@@ -1979,6 +2054,7 @@
     document.querySelectorAll('[data-legal-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-legal-panel') !== tabKey;
     });
+    if (window.TULULUM_MOTION) window.TULULUM_MOTION.syncThreadLines(document.getElementById('view-legal'));
   }
 
   function handleRoute() {
@@ -1987,9 +2063,17 @@
     var parts = raw.split('/');
     var base = (parts[0] || 'home').toLowerCase();
     var sub = (parts[1] || '').toLowerCase();
+    var prevBase = lastRouteBase;
+    var prevSku = lastRouteSkuId;
+
+    // Also capture reverse Continuous Image return if user hits browser Back on PDP -> Collection
+    if (prevBase === 'product' && base === 'collection' && prevSku && window.TULULUM_MOTION && isViewActive('view-product')) {
+      window.TULULUM_MOTION.capturePdpReturn(prevSku);
+    }
 
     if (base === 'home' || base === '') {
       showView('view-home');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'collection') {
       if (sub) {
         var matched = CATEGORY_DEFS.filter(function (c) { return c.slug === sub; })[0];
@@ -1998,36 +2082,55 @@
       }
       renderCollection();
       showView('view-collection');
+      if (prevBase === 'product') {
+        window.scrollTo({ top: savedCollectionScrollY || 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        if (window.TULULUM_MOTION) window.TULULUM_MOTION.runReverseFlight(prevSku, document.getElementById('collection-grid'));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      }
     } else if (base === 'product') {
-      renderProductPage(parts[1] || DATA.skus[0].id);
+      var targetSkuId = parts[1] || DATA.skus[0].id;
+      renderProductPage(targetSkuId);
       showView('view-product');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      if (window.TULULUM_MOTION) window.TULULUM_MOTION.runForwardFlight(pdpState.skuId || targetSkuId);
     } else if (base === 'bag' || base === 'cart') {
       renderBagPage();
       showView('view-bag');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'checkout') {
       renderCheckout();
       showView('view-checkout');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'order-confirmed') {
       renderOrderConfirmed();
       showView('view-order-confirmed');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'payment-failed') {
       showView('view-payment-failed');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'about') {
       showView('view-about');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'shipping-returns') {
       setCareTab('shipping');
       showView('view-client-care');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'contact' || base === 'shipping' || base === 'returns' || base === 'faq') {
       setCareTab(base);
       showView('view-client-care');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else if (base === 'legal') {
       setLegalTab(sub === 'terms' || sub === 'cookies' ? sub : 'privacy');
       showView('view-legal');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     } else {
       showView('view-home');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     }
 
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    lastRouteBase = base;
+    lastRouteSkuId = base === 'product' ? (pdpState.skuId || parts[1] || DATA.skus[0].id) : '';
   }
 
   window.addEventListener('hashchange', handleRoute);
