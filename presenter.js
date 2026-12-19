@@ -7,7 +7,7 @@
   'use strict';
 
   var CACHE_V = '?v=20261211-6';
-  var BEIGE_V = '?v=20261218-5';
+  var BEIGE_V = '?v=20261219-1';
   var CAMEL_V = '?v=20261218-7';
   var TERRA_V = '?v=20261218-6';
 
