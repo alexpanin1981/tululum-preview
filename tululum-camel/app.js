@@ -14,6 +14,68 @@
   }
 
   var STORAGE_KEY = 'tululum_camel_v2';
+  var SUEDE_STORAGE_KEY = 'tululum_suede_variant_v1';
+  var SUEDE_VARIANTS = {
+    beige: { logo: 'brand/logo-embroidered-dark.png', img: 'suede/suede-beige-v3.jpg', label: 'Beige' },
+    cappuccino: { logo: 'brand/logo-embroidered-light.png', img: 'suede/suede-cappuccino-v1.jpg', label: 'Cappuccino' },
+    caramel: { logo: 'brand/logo-embroidered-light.png', img: 'suede/suede-caramel-v1.jpg', label: 'Caramel' }
+  };
+
+  function resolveAssetBase() {
+    return window.TULULUM_ASSET_BASE || '../assets/photos/';
+  }
+
+  function resolveInitialSuede() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var q = (params.get('suede') || '').toLowerCase();
+      if (SUEDE_VARIANTS[q]) return q;
+    } catch (e) { /* ignore URLSearchParams issues */ }
+    try {
+      var saved = (window.localStorage.getItem(SUEDE_STORAGE_KEY) || '').toLowerCase();
+      if (SUEDE_VARIANTS[saved]) return saved;
+    } catch (e) { /* ignore storage restrictions */ }
+    return 'beige';
+  }
+
+  function applySuedeVariant(key, persist) {
+    var nextKey = SUEDE_VARIANTS[key] ? key : 'beige';
+    var def = SUEDE_VARIANTS[nextKey];
+    var base = resolveAssetBase();
+    document.documentElement.setAttribute('data-suede', nextKey);
+    document.querySelectorAll('img[data-brand-logo]').forEach(function (img) {
+      img.src = base + def.logo;
+    });
+    document.querySelectorAll('[data-suede-pick]').forEach(function (btn) {
+      var act = btn.getAttribute('data-suede-pick') === nextKey;
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-pressed', String(act));
+    });
+    if (persist) {
+      try { window.localStorage.setItem(SUEDE_STORAGE_KEY, nextKey); } catch (e) { /* ignore */ }
+    }
+    if (window.TULULUM_MOTION && typeof window.TULULUM_MOTION.syncThreadLines === 'function') {
+      window.TULULUM_MOTION.syncThreadLines();
+    }
+  }
+
+  // Apply immediately to avoid flash of wrong suede/logo
+  applySuedeVariant(resolveInitialSuede(), false);
+
+  // Preload all 3 suede textures + both logo PNGs for instant zero-flash switching
+  (function preloadSuedeAssets() {
+    var base = resolveAssetBase();
+    ['suede/suede-beige-v3.jpg', 'suede/suede-cappuccino-v1.jpg', 'suede/suede-caramel-v1.jpg', 'brand/logo-embroidered-dark.png', 'brand/logo-embroidered-light.png'].forEach(function (rel) {
+      var im = new Image();
+      im.src = base + rel;
+    });
+  })();
+
+  document.querySelectorAll('[data-suede-pick]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applySuedeVariant(btn.getAttribute('data-suede-pick'), true);
+    });
+  });
 
   var CATEGORY_DEFS = [
     { key: 'all', labelKey: 'nav.viewAll', slug: '' },

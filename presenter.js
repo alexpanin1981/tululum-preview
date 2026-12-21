@@ -8,7 +8,7 @@
 
   var CACHE_V = '?v=20261211-6';
   var BEIGE_V = '?v=20261221-1';
-  var CAMEL_V = '?v=20261221-1';
+  var CAMEL_V = '?v=20261221-2';
   var TERRA_V = '?v=20261218-6';
 
   var ROUTES = {
@@ -18,7 +18,7 @@
       ds: './tululum-beige/components.html' + BEIGE_V
     },
     camel: {
-      name: 'Camel Suede · Light Editorial',
+      name: 'Suede Flagship · Beige / Cappuccino / Caramel',
       site: './tululum-camel/index.html' + CAMEL_V,
       ds: './tululum-camel/components.html' + CAMEL_V
     },

@@ -66,7 +66,7 @@
   --tll-text-base: 15px;
   --tll-tracking-ui: 0.02em;
 
-  /* Default Context: On-Camel-Suede (suede-camel.jpg #B1743D, Light #FFFDF9 ink) */
+  /* Default Context: On-Dark-Suede (Cappuccino / Caramel, Light #FFFDF9 ink) */
   --tll-ink: #FFFDF9;
   --tll-ink-soft: #FFF9ED;
   --tll-ink-secondary: rgba(255, 253, 249, 0.88);
@@ -78,19 +78,19 @@
   --tll-accent: #FFF3DC;
   --tll-error: #FFE4D8;
   --tll-terracotta: #A14C3C;
-  --tll-suede-img: url('../assets/photos/suede/suede-camel.jpg');
-  --tll-suede-fallback: #B1743D;
+  --tll-suede-img: url('../assets/photos/suede/suede-cappuccino-v1.jpg');
+  --tll-suede-fallback: #9D704A;
   --tll-surface-panel: #F8F4EC;
   --tll-surface-bag: #F8F4EC;
   --tll-surface-legal: #FAF8F5;
-  --tll-surface-dropdown: #B1743D;
+  --tll-surface-dropdown: #9D704A;
   --tll-photo-mat: #F3ECE0;
 
   /* Option 1 Clean Alabaster Pop-ups (#F8F4EC) — zero suede texture inside pop-ups */
-  --tll-overlay-suede-bg: #B1743D;
+  --tll-overlay-suede-bg: #9D704A;
   --tll-overlay-suede-veil: none;
-  --tll-overlay-suede-cap: #B1743D;
-  --tll-overlay-suede-foot: #B1743D;
+  --tll-overlay-suede-cap: #9D704A;
+  --tll-overlay-suede-foot: #9D704A;
   --tll-overlay-suede-field: #FFFDF9;
   --tll-overlay-paper-bg: #F8F4EC;
   --tll-overlay-paper-elevated: #FFFDF9;
@@ -98,7 +98,7 @@
   --tll-overlay-border: rgba(49, 23, 17, 0.16);
   --tll-overlay-divider: rgba(49, 23, 17, 0.14);
 
-  /* Light 1px dividers on camel suede */
+  /* Light 1px dividers on dark suede */
   --tll-border-w: 1px;
   --tll-divider: rgba(255, 253, 249, 0.28);
   --tll-border-subtle: rgba(255, 253, 249, 0.36);
@@ -108,12 +108,13 @@
 
   /* On-suede light select chevron & subtle warm text legibility */
   --tll-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.2L6 8.2L10 4.2' stroke='%23FFFDF9' stroke-width='1'/%3E%3C/svg%3E");
-  --tll-field-bg: rgba(58, 28, 12, 0.24);
-  --tll-field-bg-focus: rgba(49, 23, 17, 0.40);
+  --tll-field-bg: rgba(52, 26, 12, 0.24);
+  --tll-field-bg-focus: rgba(42, 20, 10, 0.42);
   --tll-hover-wash: rgba(255, 253, 249, 0.11);
-  --tll-option-bg: #6A3E1F;
+  --tll-option-bg: #5E3A20;
   --tll-option-ink: #FFFDF9;
-  --tll-suede-text-shadow: 0 1px 2px rgba(49, 23, 17, 0.24);
+  --tll-suede-text-shadow: 0 1px 2px rgba(42, 20, 10, 0.28);
+  --tll-manifesto-bg: rgba(48, 28, 16, 0.28);
 
   /* Component Sizing & Iconography */
   --tll-icon-md: 16px;
@@ -163,14 +164,84 @@
   --cta-hover: var(--tll-cta-hover);
   --danger-clay: var(--tll-error);
   --logo-shadow: drop-shadow(0 3px 5px rgba(48, 22, 10, 0.42)) drop-shadow(0 1px 1px rgba(255, 248, 236, 0.18));
-  --deboss-groove: rgba(74, 38, 16, 0.38);
-  --deboss-shadow: rgba(44, 20, 8, 0.52);
-  --deboss-highlight: rgba(248, 222, 186, 0.42);
+  --deboss-groove: rgba(66, 40, 20, 0.42);
+  --deboss-shadow: rgba(38, 22, 10, 0.56);
+  --deboss-highlight: rgba(232, 200, 168, 0.38);
+}
+
+/* ==========================================================================
+   3 LIVE SUEDE VARIANTS (Beige dark ink / Cappuccino & Caramel light ink)
+   ========================================================================== */
+html[data-suede="beige"] {
+  --tll-suede-img: url('../assets/photos/suede/suede-beige-v3.jpg');
+  --tll-suede-fallback: #D6AC85;
+  --tll-surface-dropdown: #D6AC85;
+  --tll-ink: #311711;
+  --tll-ink-soft: #44231B;
+  --tll-ink-secondary: rgba(49, 23, 17, 0.78);
+  --tll-ink-muted: rgba(49, 23, 17, 0.66);
+  --tll-ink-disabled: rgba(49, 23, 17, 0.38);
+  --ink: #44231B;
+  --ink-strong: #311711;
+  --ink-muted: rgba(49, 23, 17, 0.78);
+  --ink-faint: rgba(49, 23, 17, 0.66);
+  --tll-cta-bg: #311711;
+  --tll-cta-hover: #5D3024;
+  --tll-cta-text: #FFF9ED;
+  --cta-bg: #311711;
+  --cta-hover: #5D3024;
+  --cta-text: #FFF9ED;
+  --tll-accent: #A14C3C;
+  --tll-error: #9C4132;
+  --danger-clay: #9C4132;
+  --tll-divider: rgba(49, 23, 17, 0.18);
+  --tll-border-subtle: rgba(49, 23, 17, 0.24);
+  --tll-border-hover: rgba(49, 23, 17, 0.52);
+  --tll-border-strong: rgba(49, 23, 17, 0.74);
+  --tll-stitch: rgba(49, 23, 17, 0.24);
+  --hairline: rgba(49, 23, 17, 0.18);
+  --hairline-strong: rgba(49, 23, 17, 0.52);
+  --stitch: rgba(49, 23, 17, 0.24);
+  --tll-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.2L6 8.2L10 4.2' stroke='%23311711' stroke-width='1'/%3E%3C/svg%3E");
+  --tll-field-bg: rgba(255, 253, 249, 0.62);
+  --tll-field-bg-focus: #FFFDF9;
+  --tll-hover-wash: rgba(49, 23, 17, 0.05);
+  --tll-option-bg: #FFFDF9;
+  --tll-option-ink: #311711;
+  --tll-suede-text-shadow: none;
+  --tll-manifesto-bg: rgba(248, 244, 236, 0.48);
+  --logo-shadow: drop-shadow(0 3px 4px rgba(42, 20, 12, 0.34)) drop-shadow(0 1px 0 rgba(255, 246, 232, 0.42));
+  --deboss-groove: rgba(96, 62, 38, 0.36);
+  --deboss-shadow: rgba(62, 34, 18, 0.44);
+  --deboss-highlight: rgba(255, 244, 228, 0.52);
+}
+
+html[data-suede="cappuccino"] {
+  --tll-suede-img: url('../assets/photos/suede/suede-cappuccino-v1.jpg');
+  --tll-suede-fallback: #9D704A;
+  --tll-surface-dropdown: #9D704A;
+  --tll-suede-text-shadow: 0 1px 2px rgba(42, 20, 10, 0.28);
+  --tll-manifesto-bg: rgba(48, 28, 16, 0.28);
+  --deboss-groove: rgba(66, 40, 20, 0.42);
+  --deboss-shadow: rgba(38, 22, 10, 0.56);
+  --deboss-highlight: rgba(232, 200, 168, 0.38);
+}
+
+html[data-suede="caramel"] {
+  --tll-suede-img: url('../assets/photos/suede/suede-caramel-v1.jpg');
+  --tll-suede-fallback: #9F6139;
+  --tll-surface-dropdown: #9F6139;
+  --tll-suede-text-shadow: 0 1px 2px rgba(42, 18, 8, 0.28);
+  --tll-manifesto-bg: rgba(54, 24, 10, 0.28);
+  --deboss-groove: rgba(68, 30, 12, 0.42);
+  --deboss-shadow: rgba(42, 16, 6, 0.56);
+  --deboss-highlight: rgba(244, 202, 162, 0.36);
 }
 
 /* ==========================================================================
    ON-PARCHMENT LOCAL TOKEN CONTEXT (Option 1 Clean #F8F4EC Pop-ups & Sheets)
    ========================================================================== */
+.suede-switcher,
 .filter-tray,
 .side-drawer--bag,
 .side-drawer--wishlist,

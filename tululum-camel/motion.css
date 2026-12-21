@@ -253,6 +253,19 @@ html[data-motion="on"][data-motion-thread="on"] .has-thread > .tll-thread-line {
   mix-blend-mode: soft-light;
 }
 
+html[data-suede="beige"] .suede-logo__glint {
+  -webkit-mask-image: url('../assets/photos/brand/logo-embroidered-dark.png');
+  mask-image: url('../assets/photos/brand/logo-embroidered-dark.png');
+  background: linear-gradient(
+    112deg,
+    rgba(255, 249, 237, 0) 24%,
+    rgba(255, 249, 237, 0.72) 49%,
+    rgba(255, 249, 237, 0.24) 58%,
+    rgba(255, 249, 237, 0) 74%
+  );
+  mix-blend-mode: screen;
+}
+
 html[data-motion="on"][data-motion-logo="on"] .suede-logo.is-glinting .suede-logo__glint {
   opacity: 1;
   animation: tllLogoGlint var(--tll-motion-glint) var(--tll-motion-ease) forwards;
@@ -511,6 +524,16 @@ html[data-motion="on"][data-motion-logo="on"] .suede-logo.is-glinting .suede-log
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .motion-dock {
+    bottom: 62px;
+  }
+
+  .motion-dock__restore {
+    bottom: 62px;
   }
 }
 

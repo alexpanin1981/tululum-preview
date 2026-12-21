@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-suede="beige">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TULULUM — Between Places SS27 | Camel Suede Light Editorial</title>
-  <meta name="description" content="TULULUM Between Places SS27 — Light Editorial edition on camel suede with TULULUM Display + Futura PT, clean #F8F4EC pop-ups, frameless 4/3 grid, Category &amp; Size filters, and vertical wishlist drawer." />
+  <title>TULULUM — Between Places SS27 | Beige · Cappuccino · Caramel Suede</title>
+  <meta name="description" content="TULULUM Between Places SS27 — Light Editorial edition with live 3-suede switcher (Beige, Cappuccino, Caramel), TULULUM Display + Futura PT, clean #F8F4EC pop-ups, frameless 4/3 grid, Category &amp; Size filters, and vertical wishlist drawer." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261221-1" />
-  <link rel="stylesheet" href="./styles.css?v=20261221-1" />
-  <link rel="stylesheet" href="./motion.css?v=20261221-1" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261221-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261221-2" />
+  <link rel="stylesheet" href="./motion.css?v=20261221-2" />
 </head>
 <body class="theme-camel">
 
   <!-- ========================================================================
-       HEADER — Camel Suede, Embroidered Light Logo & Suede Menus
+       HEADER — Live Suede Switcher (Beige / Cappuccino / Caramel) & Suede Menus
        ======================================================================== -->
   <header class="suede-header">
     <div class="suede-header__frame">
@@ -34,7 +34,7 @@
       </button>
 
       <a href="#home" class="suede-logo" aria-label="TULULUM Home" data-route="home">
-        <img class="suede-logo__img" src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM embroidered logo" />
+        <img class="suede-logo__img" data-brand-logo src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM embroidered logo" />
         <span class="suede-logo__glint" aria-hidden="true"></span>
       </a>
 
@@ -319,7 +319,7 @@
           </div>
 
           <div class="about-manifesto">
-            <img class="about-manifesto__crest" src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM Embroidered Crest" />
+            <img class="about-manifesto__crest" data-brand-logo src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM Embroidered Crest" />
             <p class="about-manifesto__quote" data-i18n="about.quote">&ldquo;Between places, form becomes memory &mdash; thread, natural fiber, and light held in quiet balance.&rdquo;</p>
             <p class="section-eyebrow" style="margin: 0;">Sofia &middot; Istanbul Atelier &middot; Between Places SS27</p>
           </div>
@@ -742,7 +742,7 @@
   <!-- Left Mobile Drawer (Direct View All + Service Footer: Country/Currency, Account, Wishlist) -->
   <aside id="mobile-drawer" class="side-drawer side-drawer--left side-drawer--nav" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer__head">
-      <img class="mobile-drawer__logo" src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM" />
+      <img class="mobile-drawer__logo" data-brand-logo src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
       <button type="button" id="mobile-menu-close" class="drawer__close" aria-label="Close menu">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
@@ -985,13 +985,31 @@
     </div>
   </div>
 
+  <div id="suede-switcher" class="suede-switcher" role="group" aria-label="Suede Color Switcher">
+    <span class="suede-switcher__label">Suede</span>
+    <div class="suede-switcher__options">
+      <button type="button" class="suede-switcher__btn is-active" data-suede-pick="beige" aria-pressed="true" title="Beige Suede (#D6AB85)">
+        <span class="suede-switcher__swatch" style="background-image: url('../assets/photos/suede/suede-beige-v3.jpg'); background-color: #D6AB85;" aria-hidden="true"></span>
+        <span class="suede-switcher__name">Beige</span>
+      </button>
+      <button type="button" class="suede-switcher__btn" data-suede-pick="cappuccino" aria-pressed="false" title="Cappuccino Suede (#9C6F4A)">
+        <span class="suede-switcher__swatch" style="background-image: url('../assets/photos/suede/suede-cappuccino-v1.jpg'); background-color: #9C6F4A;" aria-hidden="true"></span>
+        <span class="suede-switcher__name">Cappuccino</span>
+      </button>
+      <button type="button" class="suede-switcher__btn" data-suede-pick="caramel" aria-pressed="false" title="Caramel Suede (#9F6038)">
+        <span class="suede-switcher__swatch" style="background-image: url('../assets/photos/suede/suede-caramel-v1.jpg'); background-color: #9F6038;" aria-hidden="true"></span>
+        <span class="suede-switcher__name">Caramel</span>
+      </button>
+    </div>
+  </div>
+
   <div id="suede-toast" class="suede-toast" role="status" aria-live="polite"></div>
 
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261221-1"></script>
-  <script src="./motion.js?v=20261221-1"></script>
-  <script src="./app.js?v=20261221-1"></script>
+  <script src="../shared/catalog-data.js?v=20261221-2"></script>
+  <script src="./motion.js?v=20261221-2"></script>
+  <script src="./app.js?v=20261221-2"></script>
 </body>
 </html>
