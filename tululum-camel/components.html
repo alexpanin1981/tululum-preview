@@ -6,7 +6,7 @@
   <title>TULULUM · UI Components Library &amp; Design Tokens (Camel Suede — Architectural Lookbook)</title>
   <meta name="description" content="TULULUM Camel Suede — Architectural Lookbook Design System #3: design tokens, live component playground across all states, specifications, and 3-system comparison." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261218-7" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261221-1" />
   <style>
     html,
     body {
@@ -425,10 +425,10 @@
       <!-- Top Bar -->
       <header class="ds-topbar">
         <div class="ds-brand">
-          <img src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
+          <img src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM" />
           <div>
             <p class="ds-kicker">TULULUM &middot; Design System #3 &middot; Camel Suede</p>
-            <h1 class="ds-h1">Architectural Lookbook &amp; UI Library</h1>
+            <h1 class="ds-h1">Light Editorial &amp; UI Library</h1>
           </div>
         </div>
         <div class="ds-top-links">
@@ -459,39 +459,39 @@
         <p class="ds-kicker">Раздел 0 &middot; Единые параметры</p>
         <h2 class="ds-h2">Токены интерфейса (ui-components.css)</h2>
         <p class="ds-lead">
-          Самостоятельная дизайн-система #3 («Architectural Lookbook») на непрерывной светло-коричневой замше <code>suede-camel.jpg</code>: шрифт <code>Cygre Regular (400)</code> 14–15 px в Sentence case с трекингом <code>0.02em</code>, исключительно сплошные линии <code>1px solid</code> (ноль пунктира), иконки <code>16×16</code> / <code>12×12</code>, радиус <code>0px</code> и полный отказ от чёрного цвета.
+          Обновлённая дизайн-система #3 («Light Editorial») на светло-коричневой замше <code>suede-camel.jpg</code>: светлый текст <code>#FFFDF9</code> и светлый вышитый логотип на замше, заголовки <code>TULULUM Display</code>, весь остальной UI <code>Futura PT</code> (без <code>Cygre</code>), чистые поп-апы <code>#F8F4EC</code>, бесшовная сетка <code>4 | 3</code> без рамок и зазоров между карточками, 2-колоночный трей фильтров (Category + Size) без цвета и сортировки по цене, и вишлист в столбик.
         </p>
 
         <div class="ds-tokens-grid">
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: #2B140E;"></div>
-            <div><strong>Основной тон текста / CTA</strong></div>
-            <div class="ds-code">--tll-ink: #2B140E</div>
+            <div class="ds-swatch-box" style="background: #FFFDF9; border-color: rgba(49, 23, 17, 0.22);"></div>
+            <div><strong>Светлый текст на замше Camel</strong></div>
+            <div class="ds-code">--tll-ink: #FFFDF9</div>
           </div>
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: #3B1D14;"></div>
-            <div><strong>Мягкий эспрессо-какао</strong></div>
-            <div class="ds-code">--tll-ink-soft: #3B1D14</div>
+            <div class="ds-swatch-box" style="background: #311711;"></div>
+            <div><strong>Текст / CTA внутри #F8F4EC поп-апов</strong></div>
+            <div class="ds-code">on-parchment --tll-ink: #311711</div>
           </div>
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: rgba(43, 20, 14, 0.24);"></div>
-            <div><strong>Архитектурная сетка 1px solid</strong></div>
-            <div class="ds-code">--tll-divider: rgba(43,20,14,0.24)</div>
+            <div class="ds-swatch-box" style="background: rgba(255, 253, 249, 0.28); border-color: rgba(49, 23, 17, 0.22);"></div>
+            <div><strong>Светлые разделители 1px solid</strong></div>
+            <div class="ds-code">--tll-divider: rgba(255,253,249,0.28)</div>
           </div>
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: #8F3526;"></div>
+            <div class="ds-swatch-box" style="background: #A14C3C;"></div>
             <div><strong>Терракотовый акцент / Wishlist / Ошибка</strong></div>
-            <div class="ds-code">--tll-error: #8F3526</div>
+            <div class="ds-code">--tll-terracotta: #A14C3C</div>
           </div>
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: #FAF6EE; border-color: rgba(43, 20, 14, 0.20);"></div>
-            <div><strong>Единые оверлеи и паспорт PDP</strong></div>
-            <div class="ds-code">--tll-overlay-paper-bg: #FAF6EE</div>
+            <div class="ds-swatch-box" style="background: #F8F4EC; border-color: rgba(49, 23, 17, 0.16);"></div>
+            <div><strong>Чистые поп-апы (Вариант 1)</strong></div>
+            <div class="ds-code">--tll-overlay-paper-bg: #F8F4EC</div>
           </div>
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: #FFFDF9; border-color: rgba(43, 20, 14, 0.20);"></div>
-            <div><strong>Приподнятые поверхности / Футер трея</strong></div>
-            <div class="ds-code">--tll-overlay-paper-elevated: #FFFDF9</div>
+            <div class="ds-swatch-box" style="background: #FFFDF9; border-color: rgba(49, 23, 17, 0.16);"></div>
+            <div><strong>Поля ввода и приподнятые карточки</strong></div>
+            <div class="ds-code">--tll-overlay-paper-field: #FFFDF9</div>
           </div>
           <div class="ds-token-card">
             <div class="ds-swatch-box" style="background: #F3ECE0;"></div>
@@ -499,9 +499,9 @@
             <div class="ds-code">--tll-photo-mat: #F3ECE0</div>
           </div>
           <div class="ds-token-card">
-            <div class="ds-swatch-box" style="background: var(--tll-suede-img) center / 180% auto, #B9834D;"></div>
-            <div><strong>Непрерывная светло-коричневая замша</strong></div>
-            <div class="ds-code">--tll-suede-img / #B9834D</div>
+            <div class="ds-swatch-box" style="background: var(--tll-suede-img) center / 180% auto, #B1743D;"></div>
+            <div><strong>Светло-коричневая замша + меню</strong></div>
+            <div class="ds-code">--tll-suede-img / #B1743D</div>
           </div>
         </div>
 
@@ -553,9 +553,9 @@
       <!-- 2. 3-System Comparison Matrix -->
       <section id="before-after" class="ds-section">
         <p class="ds-kicker">Раздел 1 &middot; Сравнение архитектур</p>
-        <h2 class="ds-h2">Beige Suede vs Camel Architectural Lookbook vs Terracotta Suede</h2>
+        <h2 class="ds-h2">Beige Suede vs Camel Light Editorial vs Terracotta Suede</h2>
         <p class="ds-lead">
-          Три самостоятельные дизайн-системы на единой товарной базе <code>Between Places SS27</code> (12 экранов, 10 SKU, без цен на кнопках, радиус <code>0px</code>). База <code>beige-baseline-v1</code> (<code>?v=20261218-5</code>) и <code>tululum-terracotta</code> (<code>?v=20261218-6</code>) не изменяются.
+          Три самостоятельные дизайн-системы на единой товарной базе <code>Between Places SS27</code> (12 экранов, 10 SKU, без цен на кнопках, радиус <code>0px</code>). База <code>beige-baseline-v1</code> и <code>tululum-terracotta</code> (<code>?v=20261218-6</code>) сохранены без изменений.
         </p>
 
         <div class="table-scroll">
@@ -563,58 +563,58 @@
             <thead>
               <tr>
                 <th>Параметр</th>
-                <th>1. Beige Suede (Baseline v1)</th>
-                <th class="is-camel-col">3. Camel Suede (Architectural Lookbook)</th>
+                <th>1. Beige Suede (v2 ворс)</th>
+                <th class="is-camel-col">3. Camel Suede (Light Editorial)</th>
                 <th>2. Terracotta Suede</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th>Фон всех 12 страниц</th>
-                <td><code>suede-beige.jpg</code> (<code>#DFC7A9</code>)</td>
-                <td class="is-camel-col"><code>suede-camel.jpg</code> (<code>#B9834D</code>) непрерывно на всех экранах</td>
+                <td><code>suede-beige-v2.jpg</code> (<code>#D6AC85</code>, ворс 3.31)</td>
+                <td class="is-camel-col"><code>suede-camel.jpg</code> (<code>#B1743D</code>) + меню на замше</td>
                 <td><code>suede-terracotta.jpg</code> (edge-to-edge)</td>
               </tr>
               <tr>
                 <th>Палитра текста и акцента</th>
                 <td><code>#311711</code> / <code>#A14C3C</code></td>
-                <td class="is-camel-col"><code>#2B140E</code> (эспрессо-какао) / <code>#8F3526</code></td>
+                <td class="is-camel-col"><code>#FFFDF9</code> на замше / <code>#311711</code> в <code>#F8F4EC</code> поп-апах</td>
                 <td>Светлый крем / терракотовая замша</td>
+              </tr>
+              <tr>
+                <th>Типографика</th>
+                <td><code>TULULUM Display</code> + <code>Futura PT</code> + <code>Cygre</code></td>
+                <td class="is-camel-col"><strong><code>TULULUM Display</code></strong> (заголовки) + <strong><code>Futura PT</code></strong> (всё остальное)</td>
+                <td><code>TULULUM Display</code> + <code>Futura PT</code> + <code>Cygre</code></td>
               </tr>
               <tr>
                 <th>Логотип</th>
                 <td>Вышитый тёмный</td>
-                <td class="is-camel-col">Вышитый тёмный (<code>logo-embroidered-dark.png</code>)</td>
+                <td class="is-camel-col">Вышитый светлый (<code>logo-embroidered-light.png</code>)</td>
                 <td>Вышитый светлый</td>
-              </tr>
-              <tr>
-                <th>Линии и разделители</th>
-                <td><code>1px dashed</code> (строчка) + <code>1px solid</code></td>
-                <td class="is-camel-col"><strong>Только <code>1px solid</code></strong> (ноль пунктира в CSS)</td>
-                <td>Editorial разделители</td>
               </tr>
               <tr>
                 <th>Сетка каталога</th>
                 <td><code>3 | 4</code> desktop с зазорами</td>
-                <td class="is-camel-col"><strong>Hairline <code>2 | 4</code></strong> (<code>gap: 0</code>, общие <code>1px</code> границы ячеек) + <code>1× | 2×</code> mobile</td>
+                <td class="is-camel-col"><strong>Бесшовная <code>4 | 3</code></strong> (<code>column-gap: 0</code>, без рамок, подписи на замше)</td>
                 <td>Edge-to-edge <code>4</code> по умолчанию (<code>3 | 4</code>), шов <code>2px</code></td>
               </tr>
               <tr>
-                <th>Фильтры коллекции</th>
-                <td>Выдвижной правый дроуэр (Tactile Veil)</td>
-                <td class="is-camel-col"><strong>Горизонтальный 4-кол. трей</strong> (<code>#filter-tray</code>, без backdrop) + Bottom Sheet на mobile</td>
+                <th>Фильтры и сортировка</th>
+                <td>Выдвижной правый дроуэр</td>
+                <td class="is-camel-col"><strong>2-кол. трей <code>#F8F4EC</code></strong> (Category + Size; без цвета и без сортировки по цене)</td>
                 <td>Широкий правый дроуэр (<code>Deep Clay Veil</code>)</td>
               </tr>
               <tr>
-                <th>Композиция PDP</th>
-                <td>2×2 сетка фото + колонка прямо на замше</td>
-                <td class="is-camel-col"><strong>Вертикальный lookbook-стрим</strong> + липкий паспорт <code>#FAF6EE</code> с 3 вкладками (<code>Details / Fabric / Fit &amp; Care</code>)</td>
-                <td>Полноширинный фотопоток + правая панель <code>#pdp-info-drawer</code> (4 вкладки)</td>
+                <th>Вишлист</th>
+                <td>Страница сеткой</td>
+                <td class="is-camel-col"><strong>Правый дроуэр <code>#F8F4EC</code> в столбик</strong> (и <code>#wishlist</code> в столбик)</td>
+                <td>Страница сеткой</td>
               </tr>
               <tr>
                 <th>Логика оверлеев</th>
                 <td>2-уровневая (Tactile Veil + Clean Parchment)</td>
-                <td class="is-camel-col"><strong>Единый Clean Cotton Paper <code>#FAF6EE</code></strong> на всех меню, дроуэрах и модалках</td>
+                <td class="is-camel-col"><strong>Чистый <code>#F8F4EC</code></strong> на всех поп-апах; <code>Shop</code> и мобильное меню — на замше Camel</td>
                 <td>2-уровневая (<code>Deep Clay Veil</code> + <code>Clean Parchment</code>)</td>
               </tr>
             </tbody>
@@ -649,7 +649,7 @@
             <table class="ds-spec-table">
               <tr><th>Назначение</th><td>Раскрытие деталей ткани, размерных таблиц и FAQ без перегрузки экрана.</td></tr>
               <tr><th>Анатомия</th><td><code>.acc-group</code> + <code>.acc-item</code> + кнопка <code>.acc-trigger</code> (текст + <code>.tll-acc-icon</code>) + панель <code>.acc-panel &gt; .acc-panel__inner</code>.</td></tr>
-              <tr><th>Размеры</th><td>Высота строки ≥ 52 px, шрифт 15 px Cygre 400 (Sentence case, 0.02em), иконка 12×12 px (штрих 1 px), разделитель 1 px 17%.</td></tr>
+              <tr><th>Размеры</th><td>Высота строки ≥ 52 px, шрифт 15 px Futura PT 400 (Sentence case, 0.02em), иконка 12×12 px (штрих 1 px), разделитель 1 px 17%.</td></tr>
               <tr><th>Варианты</th><td>PDP Spec Accordion (текст + таблица <code>.table-scroll</code>) и FAQ Accordion.</td></tr>
               <tr><th>Состояния</th><td>Default, Hover (72% непрозрачности), Focus (контур 1px), Expanded (<code>.is-open</code>, трансформация <code>+</code> → <code>−</code>), Disabled (36%).</td></tr>
               <tr><th>Правила</th><td>Без верхней линии у первого пункта, без верхнего регистра текста и без ручных символов <code>+/-</code>.</td></tr>
@@ -687,7 +687,7 @@
             <table class="ds-spec-table">
               <tr><th>Назначение</th><td>Переключение числа колонок hairline-каталога (2 или 4 на desktop, 1× / 2× на mobile) и ракурса карточек (On model / Garment only).</td></tr>
               <tr><th>Анатомия</th><td>Безрамочная группа <code>.cols-switch</code> / <code>.mode-switch</code> и кнопки с подчёркиванием <code>::after</code> (1px).</td></tr>
-              <tr><th>Размеры</th><td>Высота кнопки 44 px, шаг 18 px, текст 14 px Cygre 400 (Sentence case).</td></tr>
+              <tr><th>Размеры</th><td>Высота кнопки 44 px, шаг 18 px, текст 14 px Futura PT 400 (Sentence case).</td></tr>
               <tr><th>Варианты</th><td>Числовой переключатель <code>2 / 4</code> (desktop) / <code>1× / 2×</code> (mobile) и текстовый <code>On model / Garment only</code>.</td></tr>
               <tr><th>Состояния</th><td>Default (72%), Hover (100%), Focus (1px), Active / Selected (линия <code>1px</code> снизу), Disabled (36%).</td></tr>
               <tr><th>Правила</th><td>Без прямоугольных рамок и заливочных боксов. Общие границы ячеек <code>gap: 0</code>.</td></tr>
@@ -721,7 +721,7 @@
             <table class="ds-spec-table">
               <tr><th>Назначение</th><td>Выбор сортировки коллекции без нативных браузерных рамок.</td></tr>
               <tr><th>Анатомия</th><td>Триггер <code>.tll-sort__trigger</code> (лейбл + шеврон 12×12px) + выпадающее меню <code>.tll-sort__menu</code> с опциями и галочкой 12px.</td></tr>
-              <tr><th>Размеры</th><td>Высота триггера и опций 44 px, ширина меню от 224 px, текст 14 px Cygre 400 (Sentence case).</td></tr>
+              <tr><th>Размеры</th><td>Высота триггера и опций 44 px, ширина меню от 224 px, текст 14 px Futura PT 400 (Sentence case).</td></tr>
               <tr><th>Варианты</th><td>Единый список сортировки тулбара.</td></tr>
               <tr><th>Состояния</th><td>Default, Hover, Focus, Expanded (<code>.is-open</code> + поворот шеврона 180°), Selected (галочка 1px), Disabled.</td></tr>
               <tr><th>Правила</th><td>Закрывать по клику вне меню и по клавише Escape; всегда синхронизировать со скрытым <code>&lt;select class="sr-only"&gt;</code>.</td></tr>
@@ -774,7 +774,7 @@
             <table class="ds-spec-table">
               <tr><th>Назначение</th><td>Вызов панели фильтрации справа и деликатная индикация применённых фильтров.</td></tr>
               <tr><th>Анатомия</th><td>Иконка 16×16 (1px) + текст <code>Filters</code> + точка 5px + счётчик <code>(N)</code>; теги <code>.filter-chip</code> с крестиком 12×12px.</td></tr>
-              <tr><th>Размеры</th><td>Высота триггера 44 px; чипсы 36 px (desktop) / 44 px (mobile); текст 14 px Cygre 400.</td></tr>
+              <tr><th>Размеры</th><td>Высота триггера 44 px; чипсы 36 px (desktop) / 44 px (mobile); текст 14 px Futura PT 400.</td></tr>
               <tr><th>Варианты</th><td>Триггер без фильтров, триггер с индикатором <code>.filter-badge</code>, чипсы сброса.</td></tr>
               <tr><th>Состояния</th><td>Default, Hover (72%), Focus, Active (точка <code>--tll-error</code> + счётчик), Disabled.</td></tr>
               <tr><th>Правила</th><td>Без рамок и заливки триггера. При переходе по <code>View All</code> фильтры всегда сбрасываются.</td></tr>
@@ -885,7 +885,7 @@
             <table class="ds-spec-table">
               <tr><th>Назначение</th><td>Переключение подразделов (Client Care, Legal) и категорий фильтрации.</td></tr>
               <tr><th>Анатомия</th><td>Контейнер <code>.tab-strip</code> (общая линия 1px) + элементы <code>.tab-pill</code> / строки <code>.filter-cat-btn</code>.</td></tr>
-              <tr><th>Размеры</th><td>Высота ≥ 44 px, текст 15 px Cygre 400 (Sentence case), шаг 28 px (desktop) / 20 px (mobile).</td></tr>
+              <tr><th>Размеры</th><td>Высота ≥ 44 px, текст 15 px Futura PT 400 (Sentence case), шаг 28 px (desktop) / 20 px (mobile).</td></tr>
               <tr><th>Варианты</th><td>Горизонтальные вкладки, строчный список категорий, лёгкие размеры <code>.filter-size-btn</code>.</td></tr>
               <tr><th>Состояния</th><td>Default (72%), Hover (100%), Focus (1px), Selected (нижнее <code>1px</code> подчёркивание), Disabled (36%).</td></tr>
               <tr><th>Правила</th><td><code>View All</code> ведёт прямо ко всем 10 изделиям со сбросом фильтров. Тяжёлые заливочные «таблетки» запрещены.</td></tr>

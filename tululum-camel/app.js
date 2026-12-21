@@ -1,7 +1,7 @@
 /* ==========================================================================
-   TULULUM — Flagship Camel Suede Architectural Lookbook Application
-   Futura PT Text Headings + TULULUM Display Hero/Footer + Cygre 14-16px UI
-   2/4 Hairline Grid + Inline 4-Col Filter Tray + Sticky Paper PDP Passport
+   TULULUM — Flagship Camel Suede Light Editorial Application
+   TULULUM Display Headings + Futura PT Body/UI (No Cygre)
+   Edge-to-Edge 4/3 Frameless Grid + 2-Col Filter Tray + Vertical Wishlist
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,7 +13,7 @@
     document.body.classList.add('is-mobile-embed');
   }
 
-  var STORAGE_KEY = 'tululum_camel_lookbook_v1';
+  var STORAGE_KEY = 'tululum_camel_v2';
 
   var CATEGORY_DEFS = [
     { key: 'all', labelKey: 'nav.viewAll', slug: '' },
@@ -24,17 +24,6 @@
   ];
 
   var SIZE_LIST = ['XS', 'S', 'M', 'L', 'XL'];
-
-  var COLOR_DEFS = [
-    { key: 'Warm Cream', hex: '#F1E8D9', labels: { en: 'Warm Cream', es: 'Crema cálido', ru: 'Тёплый крем' } },
-    { key: 'Warm Sand', hex: '#DCC1A1', labels: { en: 'Warm Sand', es: 'Arena cálida', ru: 'Тёплый песок' } },
-    { key: 'Caramel Clay', hex: '#C49B73', labels: { en: 'Caramel Clay', es: 'Arcilla caramelo', ru: 'Карамельная глина' } },
-    { key: 'Antique Ochre', hex: '#A78246', labels: { en: 'Antique Ochre', es: 'Ocre antiguo', ru: 'Античная охра' } },
-    { key: 'Terracotta', hex: '#A14C3C', labels: { en: 'Terracotta', es: 'Terracota', ru: 'Терракота' } },
-    { key: 'Deep Clay', hex: '#783E37', labels: { en: 'Deep Clay', es: 'Arcilla oscura', ru: 'Глубокая глина' } },
-    { key: 'Dusty Olive', hex: '#6E6D55', labels: { en: 'Dusty Olive', es: 'Oliva suave', ru: 'Пыльная олива' } },
-    { key: 'Dusty Slate', hex: '#A1AABC', labels: { en: 'Dusty Slate', es: 'Pizarra suave', ru: 'Пыльный сланец' } }
-  ];
 
   var COUNTRY_DEFS = Array.isArray(DATA.countries) ? DATA.countries : [
     { name: 'Uruguay', code: 'UY', currency: 'UYU', currencies: ['UYU'] },
@@ -380,7 +369,7 @@
     lang: 'en',
     currency: 'EUR',
     localeChosen: false,
-    gridCols: 2,
+    gridCols: 4,
     mobileCols: 2,
     wishlist: [],
     bag: [],
@@ -392,8 +381,7 @@
     },
     orders: [DEFAULT_SAMPLE_ORDER],
     returns: [],
-    filters: { category: 'all', sizes: [], colors: [] },
-    sort: 'featured',
+    filters: { category: 'all', sizes: [] },
     cardMode: 'model',
     lastOrder: null
   };
@@ -417,16 +405,12 @@
       var acc = parsed.account || {};
       var orders = Array.isArray(parsed.orders) && parsed.orders.length ? parsed.orders : base.orders;
       var fil = parsed.filters || {};
-      var validColorKeys = COLOR_DEFS.map(function (c) { return c.key; });
-      var savedColors = Array.isArray(fil.colors)
-        ? fil.colors.filter(function (c) { return validColorKeys.indexOf(c) !== -1; })
-        : [];
       return {
         country: savedCountry,
         lang: UI_I18N[parsed.lang] ? parsed.lang : 'en',
         currency: savedCurrency,
         localeChosen: localeChosen,
-        gridCols: parsed.gridCols === 4 ? 4 : 2,
+        gridCols: parsed.gridCols === 3 ? 3 : 4,
         mobileCols: parsed.mobileCols === 1 ? 1 : 2,
         wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
         bag: Array.isArray(parsed.bag) ? parsed.bag : [],
@@ -440,10 +424,8 @@
         returns: Array.isArray(parsed.returns) ? parsed.returns : [],
         filters: {
           category: fil.category || 'all',
-          sizes: Array.isArray(fil.sizes) ? fil.sizes : [],
-          colors: savedColors
+          sizes: Array.isArray(fil.sizes) ? fil.sizes : []
         },
-        sort: parsed.sort || 'featured',
         cardMode: parsed.cardMode === 'product' ? 'product' : 'model',
         lastOrder: parsed.lastOrder || null
       };
@@ -518,27 +500,6 @@
     return false;
   }
 
-  function getDisplayColorLabel(colorKey) {
-    for (var i = 0; i < COLOR_DEFS.length; i++) {
-      if (COLOR_DEFS[i].key === colorKey) {
-        return COLOR_DEFS[i].labels[state.lang] || COLOR_DEFS[i].labels.en;
-      }
-    }
-    return colorKey;
-  }
-
-  function matchesColorList(sku, selectedColors) {
-    if (!selectedColors || !selectedColors.length) return true;
-    if (!sku) return false;
-    var skuColors = Array.isArray(sku.colors) ? sku.colors.map(function (c) { return c.name; }) : [];
-    for (var i = 0; i < selectedColors.length; i++) {
-      if (skuColors.indexOf(selectedColors[i]) !== -1 || sku.colorway === selectedColors[i]) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   function formatFilterApplyLabel(count) {
     var n = Number(count) || 0;
     if (state.lang === 'es') {
@@ -555,19 +516,12 @@
     return n === 1 ? 'View 1 item' : 'View ' + n + ' items';
   }
 
-  function getFilteredSkus(catOverride, sizesOverride, colorsOverride) {
+  function getFilteredSkus(catOverride, sizesOverride) {
     var cat = catOverride !== undefined ? catOverride : state.filters.category;
     var sizes = sizesOverride !== undefined ? sizesOverride : state.filters.sizes;
-    var colors = colorsOverride !== undefined ? colorsOverride : state.filters.colors;
-    var list = DATA.skus.filter(function (sku) {
-      return matchesCategory(sku, cat) && matchesSizeList(sku, sizes) && matchesColorList(sku, colors);
+    return DATA.skus.filter(function (sku) {
+      return matchesCategory(sku, cat) && matchesSizeList(sku, sizes);
     });
-    if (state.sort === 'price-asc') {
-      list.sort(function (a, b) { return a.priceEur - b.priceEur; });
-    } else if (state.sort === 'price-desc') {
-      list.sort(function (a, b) { return b.priceEur - a.priceEur; });
-    }
-    return list;
   }
 
   function showToast(msg) {
@@ -635,6 +589,7 @@
   var mobDrawer = document.getElementById('mobile-drawer');
   var filterTray = document.getElementById('filter-tray');
   var bagDrawer = document.getElementById('bag-drawer');
+  var wishlistDrawer = document.getElementById('wishlist-drawer');
 
   function isMobileFilterMode() {
     return window.innerWidth <= 900;
@@ -654,6 +609,7 @@
       (mobDrawer && mobDrawer.classList.contains('is-open')) ||
       mobileFilterOpen ||
       (bagDrawer && bagDrawer.classList.contains('is-open')) ||
+      (wishlistDrawer && wishlistDrawer.classList.contains('is-open')) ||
       document.querySelector('.suede-modal.is-open');
     if (backdrop) backdrop.classList.toggle('is-open', Boolean(anyOpen));
     var locked = Boolean(anyOpen || zoomOpen);
@@ -675,6 +631,7 @@
     if (mobDrawer) mobDrawer.classList.remove('is-open');
     closeFilterTray();
     if (bagDrawer) bagDrawer.classList.remove('is-open');
+    if (wishlistDrawer) wishlistDrawer.classList.remove('is-open');
     document.querySelectorAll('.suede-modal.is-open').forEach(function (m) {
       m.classList.remove('is-open');
     });
@@ -737,19 +694,20 @@
   if (mobCloseBtn) mobCloseBtn.addEventListener('click', closeAllOverlays);
   var closeBagBtn = document.getElementById('close-bag-drawer');
   if (closeBagBtn) closeBagBtn.addEventListener('click', closeAllOverlays);
+  var closeWishBtn = document.getElementById('close-wishlist-drawer');
+  if (closeWishBtn) closeWishBtn.addEventListener('click', closeAllOverlays);
 
   document.querySelectorAll('[data-mob-close-link]').forEach(function (a) {
     a.addEventListener('click', closeAllOverlays);
   });
 
-  // Direct category & View All navigation (Item 1)
+  // Direct category & View All navigation
   document.querySelectorAll('[data-cat-link]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var cat = link.getAttribute('data-cat-link') || 'all';
       state.filters.category = cat;
       if (cat === 'all') {
         state.filters.sizes = [];
-        state.filters.colors = [];
       }
       saveState();
       closeAllOverlays();
@@ -1102,46 +1060,18 @@
   }
 
   /* ========================================================================
-     RIGHT-SIDE FILTER DRAWER (Category + Size + Color + Sort by)
+     2-COLUMN FILTER TRAY (Category + Size ONLY — Color & Price Sort removed)
      ======================================================================== */
   function renderFilterDrawer() {
-    var sortWrap = document.getElementById('filter-sort-list');
     var catWrap = document.getElementById('filter-categories-list');
-    var colorWrap = document.getElementById('filter-colors-list');
     var sizeWrap = document.getElementById('filter-sizes-list');
     var applyBtn = document.getElementById('filter-apply-btn');
     if (!catWrap || !sizeWrap) return;
 
     var checkSvg = '<span class="filter-item-check"><svg class="tll-icon tll-icon--sm" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1"/></svg></span>';
 
-    if (sortWrap) {
-      var sortDefs = [
-        { key: 'featured', label: t('sort.featured') },
-        { key: 'price-asc', label: t('sort.asc') },
-        { key: 'price-desc', label: t('sort.desc') }
-      ];
-      sortWrap.innerHTML = sortDefs.map(function (s) {
-        var act = state.sort === s.key ? ' is-active' : '';
-        return (
-          '<button type="button" class="filter-cat-btn' + act + '" data-filter-sort="' + esc(s.key) + '">' +
-            '<span>' + esc(s.label) + '</span>' +
-            '<span class="filter-item-meta">' + (act ? checkSvg : '') + '</span>' +
-          '</button>'
-        );
-      }).join('');
-      sortWrap.querySelectorAll('[data-filter-sort]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.sort = btn.getAttribute('data-filter-sort') || 'featured';
-          saveState();
-          if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
-          renderFilterDrawer();
-          renderCollection();
-        });
-      });
-    }
-
     catWrap.innerHTML = CATEGORY_DEFS.map(function (c) {
-      var cnt = getFilteredSkus(c.key, state.filters.sizes, state.filters.colors).length;
+      var cnt = getFilteredSkus(c.key, state.filters.sizes).length;
       var active = state.filters.category === c.key ? ' is-active' : '';
       return (
         '<button type="button" class="filter-cat-btn' + active + '" data-filter-cat="' + esc(c.key) + '">' +
@@ -1150,34 +1080,6 @@
         '</button>'
       );
     }).join('');
-
-    if (colorWrap) {
-      colorWrap.innerHTML = COLOR_DEFS.map(function (col) {
-        var cnt = getFilteredSkus(state.filters.category, state.filters.sizes, [col.key]).length;
-        var active = state.filters.colors.indexOf(col.key) !== -1;
-        var emptyCls = cnt === 0 && !active ? ' is-empty' : '';
-        var lbl = getDisplayColorLabel(col.key);
-        return (
-          '<button type="button" class="filter-color-btn' + (active ? ' is-active' : '') + emptyCls + '" data-filter-color="' + esc(col.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + esc(lbl + ' (' + cnt + ')') + '">' +
-            '<span class="filter-color-main">' +
-              '<span class="filter-color-swatch" style="--swatch-hex:' + esc(col.hex) + ';"></span>' +
-              '<span class="filter-color-name">' + esc(lbl) + '</span>' +
-            '</span>' +
-          '</button>'
-        );
-      }).join('');
-      colorWrap.querySelectorAll('[data-filter-color]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var colKey = btn.getAttribute('data-filter-color');
-          var idx = state.filters.colors.indexOf(colKey);
-          if (idx === -1) state.filters.colors.push(colKey);
-          else state.filters.colors.splice(idx, 1);
-          saveState();
-          renderFilterDrawer();
-          renderCollection();
-        });
-      });
-    }
 
     sizeWrap.innerHTML = SIZE_LIST.map(function (sz) {
       var active = state.filters.sizes.indexOf(sz) !== -1 ? ' is-active' : '';
@@ -1258,17 +1160,14 @@
     filterClearBtn.addEventListener('click', function () {
       state.filters.category = 'all';
       state.filters.sizes = [];
-      state.filters.colors = [];
-      state.sort = 'featured';
       saveState();
-      if (typeof syncSortDropdownUi === 'function') syncSortDropdownUi();
       renderFilterDrawer();
       renderCollection();
     });
   }
 
   /* ========================================================================
-     WISHLIST STATE & INTERACTIONS (01. Terracotta Heart, 180ms, Guest + Account)
+     WISHLIST STATE & INTERACTIONS (Terracotta Heart, 180ms, Vertical Drawer)
      ======================================================================== */
   function isWishlisted(skuId) {
     return state.wishlist.indexOf(skuId) !== -1;
@@ -1287,6 +1186,9 @@
 
   function syncWishlistUi() {
     var count = state.wishlist.length;
+    document.querySelectorAll('[data-wishlist-count]').forEach(function (el) {
+      el.textContent = String(count);
+    });
     document.querySelectorAll('[data-wishlist-badge]').forEach(function (el) {
       el.hidden = count === 0;
       el.textContent = String(count);
@@ -1323,8 +1225,11 @@
         btn.classList.remove('is-animating');
       }, 200);
     });
-    if (triggerBtn) triggerBtn.focus();
+    if (triggerBtn && document.contains(triggerBtn)) triggerBtn.focus();
 
+    if (wishlistDrawer && wishlistDrawer.classList.contains('is-open') && typeof renderWishlistDrawer === 'function') {
+      renderWishlistDrawer();
+    }
     if (isViewActive('view-wishlist')) renderWishlistPage();
     var copy = (DATA.cardUiCopy && (DATA.cardUiCopy[state.lang] || DATA.cardUiCopy.en)) || {};
     showToast(added ? (copy.wishlistAdded || 'Saved to Wishlist') : (copy.wishlistRemoved || 'Removed from Wishlist'));
@@ -1466,26 +1371,6 @@
     });
   }
 
-  function syncSortDropdownUi() {
-    var wrap = document.getElementById('sort-dropdown');
-    var labelEl = document.getElementById('sort-dropdown-label');
-    var hiddenSel = document.getElementById('collection-sort');
-    var keyMap = { featured: 'sort.featured', 'price-asc': 'sort.asc', 'price-desc': 'sort.desc' };
-    var activeKey = keyMap[state.sort] || 'sort.featured';
-    if (labelEl) {
-      labelEl.setAttribute('data-i18n', activeKey);
-      labelEl.textContent = t(activeKey);
-    }
-    if (hiddenSel) hiddenSel.value = state.sort;
-    if (wrap) {
-      wrap.querySelectorAll('[data-sort-value]').forEach(function (opt) {
-        var sel = opt.getAttribute('data-sort-value') === state.sort;
-        opt.classList.toggle('is-selected', sel);
-        opt.setAttribute('aria-selected', String(sel));
-      });
-    }
-  }
-
   function renderCollection() {
     var grid = document.getElementById('collection-grid');
     var titleEl = document.getElementById('collection-title');
@@ -1495,14 +1380,13 @@
     if (!grid) return;
 
     var cat = state.filters.category || 'all';
-    var selColors = Array.isArray(state.filters.colors) ? state.filters.colors : [];
     var catLabel = cat === 'all' ? 'Between Places SS27' : getDisplayCategoryLabel(cat);
     if (titleEl) titleEl.textContent = catLabel;
     if (crumbEl) crumbEl.textContent = cat === 'all' ? 'Between Places SS27' : 'Between Places SS27 / ' + catLabel;
 
     var items = getFilteredSkus();
 
-    var activeCount = (cat !== 'all' ? 1 : 0) + state.filters.sizes.length + selColors.length;
+    var activeCount = (cat !== 'all' ? 1 : 0) + state.filters.sizes.length;
     if (badgeEl) {
       badgeEl.hidden = activeCount === 0;
       badgeEl.textContent = '(' + activeCount + ')';
@@ -1521,9 +1405,6 @@
         }
         state.filters.sizes.forEach(function (sz) {
           chips += '<button type="button" class="filter-chip" data-clear-size="' + esc(sz) + '"><span>' + esc(t('filter.size')) + ': ' + esc(sz) + '</span>' + closeSvg + '</button>';
-        });
-        selColors.forEach(function (colKey) {
-          chips += '<button type="button" class="filter-chip" data-clear-color="' + esc(colKey) + '"><span>' + esc(t('filter.color')) + ': ' + esc(getDisplayColorLabel(colKey)) + '</span>' + closeSvg + '</button>';
         });
         chips += '<button type="button" class="link-underlined" id="chips-reset-all">' + esc(t('filter.clear')) + '</button>';
         chipsEl.innerHTML = chips;
@@ -1544,20 +1425,11 @@
             renderCollection();
           });
         });
-        chipsEl.querySelectorAll('[data-clear-color]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var ck = btn.getAttribute('data-clear-color');
-            state.filters.colors = state.filters.colors.filter(function (x) { return x !== ck; });
-            saveState();
-            renderCollection();
-          });
-        });
         var resetAll = document.getElementById('chips-reset-all');
         if (resetAll) {
           resetAll.addEventListener('click', function () {
             state.filters.category = 'all';
             state.filters.sizes = [];
-            state.filters.colors = [];
             saveState();
             renderCollection();
           });
@@ -1588,8 +1460,6 @@
       b.setAttribute('aria-pressed', String(act));
     });
 
-    syncSortDropdownUi();
-
     if (!items.length) {
       grid.innerHTML =
         '<div class="empty-catalog">' +
@@ -1601,7 +1471,6 @@
         emptyBtn.addEventListener('click', function () {
           state.filters.category = 'all';
           state.filters.sizes = [];
-          state.filters.colors = [];
           saveState();
           renderCollection();
         });
@@ -1650,7 +1519,7 @@
 
   document.querySelectorAll('[data-grid-cols]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var nextCols = Number(btn.getAttribute('data-grid-cols')) === 4 ? 4 : 2;
+      var nextCols = Number(btn.getAttribute('data-grid-cols')) === 3 ? 3 : 4;
       if (state.gridCols === nextCols) return;
       state.gridCols = nextCols;
       saveState();
@@ -1697,46 +1566,6 @@
       }
     });
   });
-
-  var sortWrap = document.getElementById('sort-dropdown');
-  var sortTrigger = document.getElementById('sort-dropdown-trigger');
-  var sortSelect = document.getElementById('collection-sort');
-  function closeSortDropdown() {
-    if (!sortWrap || !sortTrigger) return;
-    sortWrap.classList.remove('is-open');
-    sortTrigger.setAttribute('aria-expanded', 'false');
-  }
-  if (sortWrap && sortTrigger) {
-    sortTrigger.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = sortWrap.classList.toggle('is-open');
-      sortTrigger.setAttribute('aria-expanded', String(open));
-    });
-    sortWrap.querySelectorAll('[data-sort-value]').forEach(function (opt) {
-      opt.addEventListener('click', function () {
-        state.sort = opt.getAttribute('data-sort-value') || 'featured';
-        saveState();
-        closeSortDropdown();
-        renderCollection();
-      });
-    });
-    sortWrap.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeSortDropdown();
-        sortTrigger.focus();
-      }
-    });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('#sort-dropdown')) closeSortDropdown();
-    });
-  }
-  if (sortSelect) {
-    sortSelect.addEventListener('change', function () {
-      state.sort = sortSelect.value;
-      saveState();
-      renderCollection();
-    });
-  }
 
   /* ========================================================================
      VIEW 3: PRODUCT DETAIL PAGE (Wishlist + Tactile Loupe + Fullscreen Zoom)
@@ -2104,12 +1933,113 @@
   }
 
   /* ========================================================================
-     VIEW 3B: WISHLIST PAGE (#wishlist — Save without registration, syncs on Sign-In)
+     WISHLIST VERTICAL COLUMN (Right-Side Drawer #wishlist-drawer + Page #wishlist)
      ======================================================================== */
+  function buildWishlistColumnMarkup(inDrawer) {
+    var savedSkus = state.wishlist.map(getSkuById).filter(Boolean);
+    if (!savedSkus.length) {
+      return (
+        '<div class="clean-panel wishlist-empty-state" style="text-align:center; padding: 44px 16px; border:none;">' +
+          '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:15px;">' + esc(t('wishlist.empty')) + '</p>' +
+          '<a href="#collection" class="btn-square btn-buy-primary" ' + (inDrawer ? 'data-close-wish-nav ' : '') + 'data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
+        '</div>'
+      );
+    }
+
+    var html = '<div class="wishlist-col-list">';
+    savedSkus.forEach(function (sku) {
+      var activeColor = cardColors[sku.id] || sku.colorway;
+      var gal = DATA.getCardGalleryForColor(sku, activeColor);
+      var thumb = gal && gal.length ? gal[0].src : sku.image;
+      var availSizes = (sku.sizes || []).filter(function (s) { return s.status !== 'out-of-stock'; });
+      var sizeOpts = availSizes.map(function (s) {
+        return '<option value="' + esc(s.size) + '">' + esc(s.size) + '</option>';
+      }).join('');
+      var hasAvail = availSizes.length > 0;
+
+      html +=
+        '<div class="wishlist-row" data-wish-row="' + esc(sku.id) + '">' +
+          '<a href="#product/' + esc(sku.id) + '" class="wishlist-row__thumb" ' + (inDrawer ? 'data-close-wish-nav' : '') + '>' +
+            '<img src="' + esc(thumb) + '" alt="' + esc(sku.name) + '" />' +
+          '</a>' +
+          '<div class="wishlist-row__body">' +
+            '<div class="wishlist-row__head">' +
+              '<a href="#product/' + esc(sku.id) + '" class="wishlist-row__title" ' + (inDrawer ? 'data-close-wish-nav' : '') + '>' + esc(sku.name) + '</a>' +
+              '<span class="wishlist-row__price">' + esc(DATA.formatPrice(sku, state.currency)) + '</span>' +
+            '</div>' +
+            '<div class="wishlist-row__meta">' + esc(activeColor) + '</div>' +
+            '<div class="wishlist-row__actions">' +
+              (hasAvail
+                ? '<select class="tll-select wishlist-row__size" data-wish-size="' + esc(sku.id) + '" aria-label="Select size for ' + esc(sku.name) + '">' + sizeOpts + '</select>' +
+                  '<button type="button" class="btn-square btn-buy-primary wishlist-row__add" data-wish-add="' + esc(sku.id) + '">' + esc(t('pdp.addToBag')) + '</button>'
+                : '<span class="wishlist-row__oos">Out of stock</span>') +
+            '</div>' +
+            '<button type="button" class="bag-remove wishlist-row__remove" data-wish-remove="' + esc(sku.id) + '">' + esc(t('bag.remove')) + '</button>' +
+          '</div>' +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function wireWishlistColumnEvents(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('[data-wish-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var skuId = btn.getAttribute('data-wish-add');
+        var sku = getSkuById(skuId);
+        if (!sku) return;
+        var sel = rootEl.querySelector('[data-wish-size="' + skuId + '"]');
+        var chosenSize = sel ? sel.value : null;
+        addToBag(sku.id, chosenSize, cardColors[sku.id] || sku.colorway, true);
+      });
+    });
+    rootEl.querySelectorAll('[data-wish-remove]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        toggleWishlist(btn.getAttribute('data-wish-remove'));
+      });
+    });
+    rootEl.querySelectorAll('[data-close-wish-nav]').forEach(function (el) {
+      el.addEventListener('click', closeAllOverlays);
+    });
+    rootEl.querySelectorAll('[data-cat-link="all"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        state.filters.category = 'all';
+        state.filters.sizes = [];
+        saveState();
+      });
+    });
+  }
+
+  function renderWishlistDrawer() {
+    var body = document.getElementById('wishlist-drawer-body');
+    var foot = document.getElementById('wishlist-drawer-foot');
+    if (!body || !foot) return;
+
+    body.innerHTML = buildWishlistColumnMarkup(true);
+    wireWishlistColumnEvents(body);
+
+    if (!state.wishlist.length) {
+      foot.innerHTML = '';
+      return;
+    }
+
+    foot.innerHTML =
+      '<div class="wishlist-drawer-foot-inner">' +
+        (state.account.signedIn
+          ? '<span style="font-size:13.5px; color:var(--ink-muted);">Synced with ' + esc(state.account.email) + '</span>'
+          : '<button type="button" id="wish-drawer-signin" class="link-underlined">Sign in to sync across devices</button>') +
+        '<a href="#collection" class="btn-square btn-square--outline btn-square--full" data-close-wish-nav data-cat-link="all">' + esc(t('bag.continue')) + '</a>' +
+      '</div>';
+
+    var signBtn = document.getElementById('wish-drawer-signin');
+    if (signBtn) signBtn.addEventListener('click', function () { openAccount('wishlist'); });
+    wireWishlistColumnEvents(foot);
+  }
+
   function renderWishlistPage() {
     var wrap = document.getElementById('wishlist-container');
     if (!wrap) return;
-    var savedSkus = state.wishlist.map(getSkuById).filter(Boolean);
 
     wrap.innerHTML =
       '<nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="#home">' + esc(t('nav.home')) + '</a><span>/</span><span>' + esc(t('wishlist.title')) + '</span></nav>' +
@@ -2119,21 +2049,13 @@
           ? '<span style="font-size:13.5px; color:var(--ink-muted);">Synced with ' + esc(state.account.email) + '</span>'
           : '<button type="button" id="wishlist-sync-signin" class="link-underlined">Sign in to sync across devices</button>') +
       '</div>' +
-      (!savedSkus.length
-        ? '<div class="empty-catalog">' +
-            '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:15px;">' + esc(t('wishlist.empty')) + '</p>' +
-            '<a href="#collection" class="btn-square btn-buy-primary" data-cat-link="all">' + esc(t('bag.explore')) + '</a>' +
-          '</div>'
-        : '<div class="catalog-grid' + (state.gridCols === 4 ? ' catalog-grid--4' : '') + (state.mobileCols === 1 ? ' catalog-grid--mob-1' : '') + '" id="wishlist-grid">' +
-            savedSkus.map(buildProductCardHtml).join('') +
-          '</div>');
+      '<div class="clean-panel wishlist-page-col">' +
+        buildWishlistColumnMarkup(false) +
+      '</div>';
 
     var signBtn = document.getElementById('wishlist-sync-signin');
-    if (signBtn) signBtn.addEventListener('click', openAccount);
-
-    var wishGrid = document.getElementById('wishlist-grid');
-    if (wishGrid) wireCardGridEvents(wishGrid);
-    wireBagItemEvents(wrap);
+    if (signBtn) signBtn.addEventListener('click', function () { openAccount('wishlist'); });
+    wireWishlistColumnEvents(wrap);
   }
 
   /* ========================================================================
@@ -2572,12 +2494,12 @@
   document.getElementById('mob-account-btn')?.addEventListener('click', function () { openAccount('profile'); });
 
   document.getElementById('header-wishlist-btn')?.addEventListener('click', function () {
-    closeAllOverlays();
-    window.location.hash = '#wishlist';
+    renderWishlistDrawer();
+    openDrawer(wishlistDrawer);
   });
   document.getElementById('mob-wishlist-btn')?.addEventListener('click', function () {
-    closeAllOverlays();
-    window.location.hash = '#wishlist';
+    renderWishlistDrawer();
+    openDrawer(wishlistDrawer);
   });
 
   document.getElementById('header-bag-btn')?.addEventListener('click', function () {
@@ -3377,6 +3299,7 @@
   syncWishlistUi();
   syncBagCountUi();
   renderBagDrawer();
+  renderWishlistDrawer();
   wireSizeGuideButtons(document);
   wireAccordions(document);
   handleRoute();

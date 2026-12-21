@@ -123,6 +123,7 @@ html[data-motion="on"][data-motion-inertia="on"] .drawer-backdrop {
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .bag-item__img,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .bag-item > div:nth-child(2),
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .bag-item__right,
+html[data-motion="on"][data-motion-inertia="on"] .side-drawer .wishlist-row,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .drawer__foot,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer .filter-group {
   opacity: 0;
@@ -132,6 +133,7 @@ html[data-motion="on"][data-motion-inertia="on"] .side-drawer .filter-group {
 }
 
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .bag-item__img,
+html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .wishlist-row,
 html[data-motion="on"][data-motion-inertia="on"] .side-drawer.is-open .filter-group:nth-of-type(1) {
   opacity: 1;
   transform: translate3d(0, 0, 0);
@@ -240,8 +242,8 @@ html[data-motion="on"][data-motion-thread="on"] .has-thread > .tll-thread-line {
   );
   background-size: 250% 250%;
   background-position: 130% 100%;
-  -webkit-mask-image: url('../assets/photos/brand/logo-embroidered-dark.png');
-  mask-image: url('../assets/photos/brand/logo-embroidered-dark.png');
+  -webkit-mask-image: url('../assets/photos/brand/logo-embroidered-light.png');
+  mask-image: url('../assets/photos/brand/logo-embroidered-light.png');
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;

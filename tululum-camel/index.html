@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TULULUM — Between Places SS27 | Camel Suede Architectural Lookbook</title>
-  <meta name="description" content="TULULUM Between Places SS27 — Architectural Lookbook edition on continuous camel suede with hairline 2/4 grid, inline 4-column filters, sticky cotton-paper product passport, and unified #FAF6EE overlays." />
+  <title>TULULUM — Between Places SS27 | Camel Suede Light Editorial</title>
+  <meta name="description" content="TULULUM Between Places SS27 — Light Editorial edition on camel suede with TULULUM Display + Futura PT, clean #F8F4EC pop-ups, frameless 4/3 grid, Category &amp; Size filters, and vertical wishlist drawer." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261218-7" />
-  <link rel="stylesheet" href="./styles.css?v=20261218-7" />
-  <link rel="stylesheet" href="./motion.css?v=20261218-7" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261221-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261221-1" />
+  <link rel="stylesheet" href="./motion.css?v=20261221-1" />
 </head>
 <body class="theme-camel">
 
   <!-- ========================================================================
-       LOCKED HEADER — Beige Suede, Embroidered Dark Logo & Approved Menu Scheme
+       HEADER — Camel Suede, Embroidered Light Logo & Suede Menus
        ======================================================================== -->
   <header class="suede-header">
     <div class="suede-header__frame">
@@ -34,7 +34,7 @@
       </button>
 
       <a href="#home" class="suede-logo" aria-label="TULULUM Home" data-route="home">
-        <img class="suede-logo__img" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM embroidered logo" />
+        <img class="suede-logo__img" src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM embroidered logo" />
         <span class="suede-logo__glint" aria-hidden="true"></span>
       </a>
 
@@ -76,7 +76,7 @@
       </div>
     </div>
 
-    <!-- Desktop 2-Column Shop Dropdown -->
+    <!-- Desktop 2-Column Shop Dropdown (Full-Tone Camel Suede) -->
     <div id="shop-dropdown" class="shop-dropdown" role="region" aria-label="Shop Navigation">
       <div class="shop-dropdown__inner">
         <div class="shop-dropdown__col shop-dropdown__col--left">
@@ -105,7 +105,7 @@
 
   <main id="app-main">
     <!-- ======================================================================
-         VIEW 1: HOME (Locked First Screen + Beige Suede Collage)
+         VIEW 1: HOME (Hero + Camel Suede Collage)
          ====================================================================== -->
     <section id="view-home" class="view-section is-active" aria-label="Home">
       <div class="suede-hero" aria-label="Between Places SS27 Campaign">
@@ -141,75 +141,48 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 2: SHOP / COLLECTION (Futura PT Heading, 3|4 & 1x|2x, Right Filters)
+         VIEW 2: SHOP / COLLECTION (Edge-to-Edge Frameless 4|3 Grid, No Gap, Captions on Suede)
          ====================================================================== -->
-    <section id="view-collection" class="view-section suede-page" aria-label="Between Places SS27 Collection">
+    <section id="view-collection" class="view-section suede-page suede-page--bleed" aria-label="Between Places SS27 Collection">
       <div class="suede-page__frame">
         <div class="suede-page__inner">
-          <nav class="breadcrumbs" aria-label="Breadcrumbs">
-            <a href="#home" data-i18n="nav.home">Home</a>
-            <span>/</span>
-            <span id="collection-breadcrumb">Between Places SS27</span>
-          </nav>
-
-          <div class="collection-head">
-            <h1 id="collection-title" class="display-heading">Between Places SS27</h1>
-          </div>
-
-          <div class="collection-toolbar">
-            <div class="collection-toolbar__left">
-              <div class="mode-switch" role="group" aria-label="Image Display Mode">
-                <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true" data-i18n="col.onModel">On model</button>
-                <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false" data-i18n="col.garmentOnly">Garment only</button>
-              </div>
+          <div class="collection-bar">
+            <div class="collection-bar__left">
+              <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                <a href="#home" data-i18n="nav.home">Home</a>
+                <span>/</span>
+                <span id="collection-breadcrumb">Between Places SS27</span>
+              </nav>
+              <h1 id="collection-title" class="display-heading">Between Places SS27</h1>
             </div>
 
-            <div class="collection-toolbar__right">
-              <div class="cols-switch cols-switch--desktop" role="group" aria-label="Desktop Grid Columns">
-                <button type="button" class="cols-switch__btn is-active" data-grid-cols="2" aria-pressed="true" aria-label="2 Columns Lookbook">2</button>
-                <button type="button" class="cols-switch__btn" data-grid-cols="4" aria-pressed="false" aria-label="4 Columns Overview">4</button>
-              </div>
-
-              <div class="cols-switch cols-switch--mobile" role="group" aria-label="Mobile Grid Columns">
-                <button type="button" class="cols-switch__btn" data-mobile-cols="1" aria-pressed="false" aria-label="1 item per row">1&times;</button>
-                <button type="button" class="cols-switch__btn is-active" data-mobile-cols="2" aria-pressed="true" aria-label="2 items per row">2&times;</button>
-              </div>
-
-              <div id="sort-dropdown" class="tll-sort">
-                <button type="button" id="sort-dropdown-trigger" class="tll-sort__trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-dropdown-menu">
-                  <span id="sort-dropdown-label" data-i18n="sort.featured">Featured</span>
-                  <svg class="tll-icon tll-icon--sm tll-sort__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1" />
-                  </svg>
-                </button>
-                <div id="sort-dropdown-menu" class="tll-sort__menu" role="listbox" aria-label="Sort collection">
-                  <button type="button" class="tll-sort__option is-selected" role="option" aria-selected="true" data-sort-value="featured">
-                    <span data-i18n="sort.featured">Featured</span>
-                    <svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1" /></svg>
-                  </button>
-                  <button type="button" class="tll-sort__option" role="option" aria-selected="false" data-sort-value="price-asc">
-                    <span data-i18n="sort.asc">Price: low to high</span>
-                    <svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1" /></svg>
-                  </button>
-                  <button type="button" class="tll-sort__option" role="option" aria-selected="false" data-sort-value="price-desc">
-                    <span data-i18n="sort.desc">Price: high to low</span>
-                    <svg class="tll-icon tll-icon--sm tll-sort__check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1" /></svg>
-                  </button>
+            <div class="collection-toolbar">
+              <div class="collection-toolbar__left">
+                <div class="mode-switch" role="group" aria-label="Image Display Mode">
+                  <button type="button" class="mode-switch__btn is-active" data-card-mode="model" aria-pressed="true" data-i18n="col.onModel">On model</button>
+                  <button type="button" class="mode-switch__btn" data-card-mode="product" aria-pressed="false" data-i18n="col.garmentOnly">Garment only</button>
                 </div>
-                <select id="collection-sort" class="sr-only" tabindex="-1" aria-hidden="true">
-                  <option value="featured">Featured</option>
-                  <option value="price-asc">Price: low to high</option>
-                  <option value="price-desc">Price: high to low</option>
-                </select>
               </div>
 
-              <button type="button" id="open-filter-drawer" class="filter-open-btn" aria-haspopup="region" aria-expanded="false" aria-controls="filter-tray">
-                <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M2 4H14M4.5 8H11.5M6.5 12H9.5" stroke="currentColor" stroke-width="1" />
-                </svg>
-                <span data-i18n="col.filters">Filters</span>
-                <span id="filter-count-badge" class="filter-badge" hidden>0</span>
-              </button>
+              <div class="collection-toolbar__right">
+                <div class="cols-switch cols-switch--desktop" role="group" aria-label="Desktop Grid Columns">
+                  <button type="button" class="cols-switch__btn" data-grid-cols="3" aria-pressed="false" aria-label="3 Columns">3</button>
+                  <button type="button" class="cols-switch__btn is-active" data-grid-cols="4" aria-pressed="true" aria-label="4 Columns">4</button>
+                </div>
+
+                <div class="cols-switch cols-switch--mobile" role="group" aria-label="Mobile Grid Columns">
+                  <button type="button" class="cols-switch__btn" data-mobile-cols="1" aria-pressed="false" aria-label="1 item per row">1&times;</button>
+                  <button type="button" class="cols-switch__btn is-active" data-mobile-cols="2" aria-pressed="true" aria-label="2 items per row">2&times;</button>
+                </div>
+
+                <button type="button" id="open-filter-drawer" class="filter-open-btn" aria-haspopup="region" aria-expanded="false" aria-controls="filter-tray">
+                  <svg class="tll-icon tll-icon--md" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 4H14M4.5 8H11.5M6.5 12H9.5" stroke="currentColor" stroke-width="1" />
+                  </svg>
+                  <span data-i18n="col.filters">Filters</span>
+                  <span id="filter-count-badge" class="filter-badge" hidden>0</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -231,14 +204,6 @@
                 <h3 class="filter-group__label" data-i18n="filter.size">Size</h3>
                 <div id="filter-sizes-list" class="filter-size-grid"></div>
               </div>
-              <div class="filter-group">
-                <h3 class="filter-group__label" data-i18n="filter.color">Color</h3>
-                <div id="filter-colors-list" class="filter-color-grid"></div>
-              </div>
-              <div class="filter-group">
-                <h3 class="filter-group__label" data-i18n="filter.sortBy">Sort by</h3>
-                <div id="filter-sort-list" class="filter-cat-list"></div>
-              </div>
             </div>
             <div class="filter-tray__foot">
               <button type="button" id="filter-clear-btn" class="btn-square btn-square--outline" data-i18n="filter.clear">Clear all</button>
@@ -247,7 +212,7 @@
           </div>
 
           <div id="active-filter-chips" class="active-chips" hidden></div>
-          <div id="collection-grid" class="catalog-grid"></div>
+          <div id="collection-grid" class="catalog-grid catalog-grid--4"></div>
         </div>
       </div>
     </section>
@@ -354,7 +319,7 @@
           </div>
 
           <div class="about-manifesto">
-            <img class="about-manifesto__crest" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM Embroidered Crest" />
+            <img class="about-manifesto__crest" src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM Embroidered Crest" />
             <p class="about-manifesto__quote" data-i18n="about.quote">&ldquo;Between places, form becomes memory &mdash; thread, natural fiber, and light held in quiet balance.&rdquo;</p>
             <p class="section-eyebrow" style="margin: 0;">Sofia &middot; Istanbul Atelier &middot; Between Places SS27</p>
           </div>
@@ -777,7 +742,7 @@
   <!-- Left Mobile Drawer (Direct View All + Service Footer: Country/Currency, Account, Wishlist) -->
   <aside id="mobile-drawer" class="side-drawer side-drawer--left side-drawer--nav" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer__head">
-      <img class="mobile-drawer__logo" src="../assets/photos/brand/logo-embroidered-dark.png" alt="TULULUM" />
+      <img class="mobile-drawer__logo" src="../assets/photos/brand/logo-embroidered-light.png" alt="TULULUM" />
       <button type="button" id="mobile-menu-close" class="drawer__close" aria-label="Close menu">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
@@ -834,7 +799,7 @@
     </nav>
   </aside>
 
-  <!-- Right-Side Bag Drawer (Unified Clean Cotton Paper #FAF6EE) -->
+  <!-- Right-Side Bag Drawer (Option 1 Clean Alabaster #F8F4EC) -->
   <aside id="bag-drawer" class="side-drawer side-drawer--right side-drawer--bag" role="dialog" aria-modal="true" aria-label="Shopping Bag">
     <div class="drawer__head">
       <h2 class="drawer__title"><span data-i18n="bag.title">Shopping Bag</span> (<span data-bag-count>0</span>)</h2>
@@ -846,6 +811,20 @@
     </div>
     <div id="bag-drawer-body" class="drawer__body"></div>
     <div id="bag-drawer-foot" class="drawer__foot"></div>
+  </aside>
+
+  <!-- Right-Side Wishlist Drawer (Vertical Single Column, Clean #F8F4EC) -->
+  <aside id="wishlist-drawer" class="side-drawer side-drawer--right side-drawer--wishlist" role="dialog" aria-modal="true" aria-label="Wishlist">
+    <div class="drawer__head">
+      <h2 class="drawer__title"><span data-i18n="wishlist.title">Wishlist</span> (<span data-wishlist-count>0</span>)</h2>
+      <button type="button" id="close-wishlist-drawer" class="drawer__close" aria-label="Close Wishlist">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </button>
+    </div>
+    <div id="wishlist-drawer-body" class="drawer__body"></div>
+    <div id="wishlist-drawer-foot" class="drawer__foot"></div>
   </aside>
 
   <!-- Search Modal (Unified Clean Cotton Paper #FAF6EE) -->
@@ -1011,8 +990,8 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261218-7"></script>
-  <script src="./motion.js?v=20261218-7"></script>
-  <script src="./app.js?v=20261218-7"></script>
+  <script src="../shared/catalog-data.js?v=20261221-1"></script>
+  <script src="./motion.js?v=20261221-1"></script>
+  <script src="./app.js?v=20261221-1"></script>
 </body>
 </html>

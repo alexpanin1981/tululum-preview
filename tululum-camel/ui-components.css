@@ -1,8 +1,8 @@
 /* ==========================================================================
-   TULULUM — Reusable UI Components & Unified Design Tokens (Beige Suede)
-   - Brand Display Font: TULULUM Display (Hero Title & Footer Titles ONLY)
-   - In-Page Headings Font: Futura PT (300/400/500/600)
-   - Functional UI Font: Cygre Regular (400), 14–15px, 0.02em, Sentence case
+   TULULUM — Reusable UI Components & Unified Design Tokens (Camel Suede)
+   - Headings & Brand Font: TULULUM Display (300/400) -> fallback Futura PT
+   - Body & Functional UI Font: Futura PT (300/400/500/600) — NO Cygre
+   - Dual-Context: Light #FFFDF9 on Camel Suede / Dark #311711 on #F8F4EC Pop-ups
    - Zero pure black (#000 / #000000), zero corner rounding (0px), 1px hairlines
    ========================================================================== */
 
@@ -55,87 +55,65 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Cygre';
-  src: url('./fonts/Cygre-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cygre';
-  src: url('./fonts/Cygre-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cygre';
-  src: url('./fonts/Cygre-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cygre';
-  src: url('./fonts/Cygre-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* Typography Tokens */
-  --tll-font-ui: 'Cygre', -apple-system, BlinkMacSystemFont, sans-serif;
-  --tll-font-heading: 'Futura PT', 'Cygre', -apple-system, sans-serif;
-  --tll-font-brand: 'TULULUM Display', Georgia, sans-serif;
+  /* Typography Tokens — TULULUM Display for ALL headings, Futura PT for everything else */
+  --tll-font-ui: 'Futura PT', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tll-font-heading: 'TULULUM Display', 'Futura PT', sans-serif;
+  --tll-font-brand: 'TULULUM Display', 'Futura PT', sans-serif;
   --tll-weight-ui: 400;
   --tll-weight-medium: 500;
   --tll-text-sm: 14px;
   --tll-text-base: 15px;
   --tll-tracking-ui: 0.02em;
 
-  /* Color Tokens — Camel Suede Architectural Lookbook (Zero Pure Black) */
-  --tll-ink: #2B140E;
-  --tll-ink-soft: #3B1D14;
-  --tll-ink-secondary: rgba(43, 20, 14, 0.80);
-  --tll-ink-muted: rgba(43, 20, 14, 0.72);
-  --tll-ink-disabled: rgba(43, 20, 14, 0.38);
-  --tll-cta-bg: #2B140E;
-  --tll-cta-hover: #52271C;
-  --tll-cta-text: #FFF9ED;
-  --tll-error: #8F3526;
-  --tll-terracotta: #8F3526;
+  /* Default Context: On-Camel-Suede (suede-camel.jpg #B1743D, Light #FFFDF9 ink) */
+  --tll-ink: #FFFDF9;
+  --tll-ink-soft: #FFF9ED;
+  --tll-ink-secondary: rgba(255, 253, 249, 0.88);
+  --tll-ink-muted: rgba(255, 253, 249, 0.76);
+  --tll-ink-disabled: rgba(255, 253, 249, 0.44);
+  --tll-cta-bg: #F8F4EC;
+  --tll-cta-hover: #EDE4D4;
+  --tll-cta-text: #311711;
+  --tll-accent: #FFF3DC;
+  --tll-error: #FFE4D8;
+  --tll-terracotta: #A14C3C;
   --tll-suede-img: url('../assets/photos/suede/suede-camel.jpg');
-  --tll-suede-fallback: #B9834D;
-  --tll-surface-panel: #FAF6EE;
-  --tll-surface-bag: #FAF6EE;
+  --tll-suede-fallback: #B1743D;
+  --tll-surface-panel: #F8F4EC;
+  --tll-surface-bag: #F8F4EC;
   --tll-surface-legal: #FAF8F5;
-  --tll-surface-dropdown: #FAF6EE;
+  --tll-surface-dropdown: #B1743D;
   --tll-photo-mat: #F3ECE0;
 
-  /* Unified Clean Cotton Paper Overlays (Variant 3 — All Overlays #FAF6EE) */
-  --tll-overlay-suede-bg: #FAF6EE;
+  /* Option 1 Clean Alabaster Pop-ups (#F8F4EC) — zero suede texture inside pop-ups */
+  --tll-overlay-suede-bg: #B1743D;
   --tll-overlay-suede-veil: none;
-  --tll-overlay-suede-cap: #FAF6EE;
-  --tll-overlay-suede-foot: #FFFDF9;
+  --tll-overlay-suede-cap: #B1743D;
+  --tll-overlay-suede-foot: #B1743D;
   --tll-overlay-suede-field: #FFFDF9;
-  --tll-overlay-paper-bg: #FAF6EE;
+  --tll-overlay-paper-bg: #F8F4EC;
   --tll-overlay-paper-elevated: #FFFDF9;
   --tll-overlay-paper-field: #FFFDF9;
-  --tll-overlay-border: rgba(43, 20, 14, 0.20);
-  --tll-overlay-divider: rgba(43, 20, 14, 0.14);
+  --tll-overlay-border: rgba(49, 23, 17, 0.16);
+  --tll-overlay-divider: rgba(49, 23, 17, 0.14);
 
-  /* Architectural Hairline Dividers (1px solid, zero dashed stitches) */
+  /* Light 1px dividers on camel suede */
   --tll-border-w: 1px;
-  --tll-divider: rgba(43, 20, 14, 0.24);
-  --tll-border-subtle: rgba(43, 20, 14, 0.26);
-  --tll-border-hover: rgba(43, 20, 14, 0.56);
-  --tll-border-strong: rgba(43, 20, 14, 0.72);
-  --tll-stitch: rgba(43, 20, 14, 0.28);
+  --tll-divider: rgba(255, 253, 249, 0.28);
+  --tll-border-subtle: rgba(255, 253, 249, 0.36);
+  --tll-border-hover: rgba(255, 253, 249, 0.68);
+  --tll-border-strong: rgba(255, 253, 249, 0.88);
+  --tll-stitch: rgba(255, 249, 237, 0.36);
+
+  /* On-suede light select chevron & subtle warm text legibility */
+  --tll-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.2L6 8.2L10 4.2' stroke='%23FFFDF9' stroke-width='1'/%3E%3C/svg%3E");
+  --tll-field-bg: rgba(58, 28, 12, 0.24);
+  --tll-field-bg-focus: rgba(49, 23, 17, 0.40);
+  --tll-hover-wash: rgba(255, 253, 249, 0.11);
+  --tll-option-bg: #6A3E1F;
+  --tll-option-ink: #FFFDF9;
+  --tll-suede-text-shadow: 0 1px 2px rgba(49, 23, 17, 0.24);
 
   /* Component Sizing & Iconography */
   --tll-icon-md: 16px;
@@ -173,21 +151,83 @@
   --stitch: var(--tll-stitch);
   --hairline: var(--tll-divider);
   --hairline-strong: var(--tll-border-hover);
-  --surface-veil: rgba(250, 246, 238, 0.52);
-  --surface-veil-strong: rgba(250, 246, 238, 0.90);
+  --surface-veil: rgba(58, 28, 12, 0.24);
+  --surface-veil-strong: rgba(58, 28, 12, 0.86);
   --surface-clean: var(--tll-surface-panel);
   --surface-bag: var(--tll-surface-bag);
   --surface-legal: var(--tll-surface-legal);
   --photo-mat: var(--tll-photo-mat);
   --cta-bg: var(--tll-cta-bg);
-  --cta-mid: #402016;
+  --cta-mid: #F0E6D6;
   --cta-text: var(--tll-cta-text);
   --cta-hover: var(--tll-cta-hover);
   --danger-clay: var(--tll-error);
-  --logo-shadow: drop-shadow(0 3px 4px rgba(34, 16, 10, 0.38)) drop-shadow(0 1px 0 rgba(246, 214, 174, 0.30));
-  --deboss-groove: rgba(58, 30, 14, 0.40);
-  --deboss-shadow: rgba(34, 16, 6, 0.52);
-  --deboss-highlight: rgba(245, 211, 168, 0.38);
+  --logo-shadow: drop-shadow(0 3px 5px rgba(48, 22, 10, 0.42)) drop-shadow(0 1px 1px rgba(255, 248, 236, 0.18));
+  --deboss-groove: rgba(74, 38, 16, 0.38);
+  --deboss-shadow: rgba(44, 20, 8, 0.52);
+  --deboss-highlight: rgba(248, 222, 186, 0.42);
+}
+
+/* ==========================================================================
+   ON-PARCHMENT LOCAL TOKEN CONTEXT (Option 1 Clean #F8F4EC Pop-ups & Sheets)
+   ========================================================================== */
+.filter-tray,
+.side-drawer--bag,
+.side-drawer--wishlist,
+.suede-modal__card,
+.suede-modal__card--paper,
+.zoom-lightbox,
+.pdp-passport,
+.tll-sort__menu,
+.motion-dock,
+.motion-dock__restore,
+.clean-panel,
+.clean-bag-sheet,
+.summary-box,
+.checkout-step,
+.order-status-card,
+.care-sheet,
+.legal-sheet,
+.material-card,
+.info-panel,
+.return-item-row,
+.empty-catalog,
+.product-card__quickbar {
+  --tll-ink: #311711;
+  --tll-ink-soft: #44231B;
+  --tll-ink-secondary: rgba(49, 23, 17, 0.74);
+  --tll-ink-muted: rgba(49, 23, 17, 0.62);
+  --tll-ink-disabled: rgba(49, 23, 17, 0.36);
+  --ink: #44231B;
+  --ink-strong: #311711;
+  --ink-muted: rgba(49, 23, 17, 0.74);
+  --ink-faint: rgba(49, 23, 17, 0.62);
+  --tll-cta-bg: #311711;
+  --tll-cta-hover: #5D3024;
+  --tll-cta-text: #FFF9ED;
+  --cta-bg: #311711;
+  --cta-hover: #5D3024;
+  --cta-text: #FFF9ED;
+  --tll-accent: #A14C3C;
+  --tll-error: #9C4132;
+  --danger-clay: #9C4132;
+  --tll-divider: rgba(49, 23, 17, 0.16);
+  --tll-border-subtle: rgba(49, 23, 17, 0.22);
+  --tll-border-hover: rgba(49, 23, 17, 0.48);
+  --tll-border-strong: rgba(49, 23, 17, 0.72);
+  --tll-stitch: rgba(49, 23, 17, 0.24);
+  --hairline: rgba(49, 23, 17, 0.16);
+  --hairline-strong: rgba(49, 23, 17, 0.48);
+  --stitch: rgba(49, 23, 17, 0.24);
+  --tll-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.2L6 8.2L10 4.2' stroke='%23311711' stroke-width='1'/%3E%3C/svg%3E");
+  --tll-field-bg: #FFFDF9;
+  --tll-field-bg-focus: #FFFDF9;
+  --tll-hover-wash: rgba(49, 23, 17, 0.05);
+  --tll-option-bg: #FFFDF9;
+  --tll-option-ink: #311711;
+  --tll-suede-text-shadow: none;
+  color: var(--tll-ink);
+  text-shadow: none;
 }
 
 *,
@@ -517,7 +557,7 @@ select:focus-visible,
 }
 
 .tll-sort__option:hover:not(:disabled) {
-  background: rgba(43, 20, 14, 0.04);
+  background: var(--tll-hover-wash);
   color: var(--tll-ink);
 }
 
@@ -610,7 +650,7 @@ select:focus-visible,
 
 /* ==========================================================================
    5. GALLERY CONTROLS (.tll-gallery-arrow, .product-card__arrow, .pdp-gallery-arrow)
-   - Transparent arrows, 16x16 1px chevrons, desktop hover/focus, mobile always accessible
+   - Dark #311711 strokes over bright studio garment photos
    ========================================================================== */
 .tll-gallery-arrow,
 .product-card__arrow,
@@ -625,8 +665,8 @@ select:focus-visible,
   justify-content: center;
   background: transparent;
   border: none;
-  color: var(--tll-ink);
-  filter: drop-shadow(0 0 3px rgba(255, 249, 237, 0.90));
+  color: #311711;
+  filter: drop-shadow(0 0 3px rgba(255, 249, 237, 0.92));
   z-index: 4;
   transition: opacity 220ms var(--tll-ease), transform 220ms var(--tll-ease);
 }
@@ -674,11 +714,11 @@ select:focus-visible,
   left: 14px;
   bottom: 14px;
   padding: 4px 10px;
-  background: rgba(250, 246, 238, 0.86);
+  background: rgba(248, 244, 236, 0.92);
   font-size: 13px;
   font-weight: var(--tll-weight-ui);
   letter-spacing: var(--tll-tracking-ui);
-  color: var(--tll-ink);
+  color: #311711;
   z-index: 4;
   pointer-events: none;
 }
@@ -824,7 +864,7 @@ select:focus-visible,
 .filter-size-btn.is-active,
 .locale-pill-btn.is-active {
   border-color: var(--tll-ink);
-  background: rgba(43, 20, 14, 0.06);
+  background: var(--tll-hover-wash);
   color: var(--tll-ink);
 }
 
@@ -856,7 +896,7 @@ select:focus-visible,
   width: 100%;
   min-height: var(--tll-control-h);
   padding: 10px 12px;
-  background: rgba(255, 249, 237, 0.56);
+  background: var(--tll-field-bg);
   border: var(--tll-border-w) solid var(--tll-border-subtle);
   border-radius: var(--tll-radius);
   font-family: var(--tll-font-ui);
@@ -889,7 +929,7 @@ select:focus-visible,
 .tll-select:focus {
   outline: none;
   border-color: var(--tll-ink);
-  background: rgba(255, 249, 237, 0.88);
+  background: var(--tll-field-bg-focus);
 }
 
 .field select,
@@ -898,10 +938,16 @@ select:focus-visible,
   -webkit-appearance: none;
   padding-right: 36px;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4.2L6 8.2L10 4.2' stroke='%23311711' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: var(--tll-select-chevron);
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px 12px;
+}
+
+.field select option,
+.tll-select option {
+  background-color: var(--tll-option-bg);
+  color: var(--tll-option-ink);
 }
 
 .field textarea {
@@ -1056,7 +1102,7 @@ select:focus-visible,
 }
 
 .bag-qty button:hover:not(:disabled) {
-  background: rgba(43, 20, 14, 0.05);
+  background: var(--tll-hover-wash);
 }
 
 .bag-qty span {
@@ -1139,7 +1185,7 @@ select:focus-visible,
 .btn-square--outline:hover:not(:disabled),
 .tll-btn--secondary:hover:not(:disabled) {
   border-color: var(--tll-ink);
-  background: rgba(43, 20, 14, 0.05);
+  background: var(--tll-hover-wash);
 }
 
 .btn-square--outline:disabled,
