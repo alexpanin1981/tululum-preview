@@ -16,9 +16,9 @@
   var STORAGE_KEY = 'tululum_camel_v2';
   var SUEDE_STORAGE_KEY = 'tululum_suede_variant_v1';
   var SUEDE_VARIANTS = {
-    beige: { logo: 'brand/logo-embroidered-dark.png', img: 'suede/suede-beige-v3.jpg', label: 'Beige' },
-    cappuccino: { logo: 'brand/logo-embroidered-light.png', img: 'suede/suede-cappuccino-v1.jpg', label: 'Cappuccino' },
-    caramel: { logo: 'brand/logo-embroidered-light.png', img: 'suede/suede-caramel-v1.jpg', label: 'Caramel' }
+    beige: { logo: 'brand/logo-embroidered-dark.png', img: 'suede/suede-beige-v4.jpg', label: 'Beige' },
+    cappuccino: { logo: 'brand/logo-embroidered-light.png', img: 'suede/suede-cappuccino-v2.jpg', label: 'Cappuccino' },
+    caramel: { logo: 'brand/logo-embroidered-light.png', img: 'suede/suede-caramel-v2.jpg', label: 'Caramel' }
   };
 
   function resolveAssetBase() {
@@ -65,7 +65,7 @@
   // Preload all 3 suede textures + both logo PNGs for instant zero-flash switching
   (function preloadSuedeAssets() {
     var base = resolveAssetBase();
-    ['suede/suede-beige-v3.jpg', 'suede/suede-cappuccino-v1.jpg', 'suede/suede-caramel-v1.jpg', 'brand/logo-embroidered-dark.png', 'brand/logo-embroidered-light.png'].forEach(function (rel) {
+    ['suede/suede-beige-v4.jpg', 'suede/suede-cappuccino-v2.jpg', 'suede/suede-caramel-v2.jpg', 'brand/logo-embroidered-dark.png', 'brand/logo-embroidered-light.png'].forEach(function (rel) {
       var im = new Image();
       im.src = base + rel;
     });

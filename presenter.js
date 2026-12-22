@@ -8,7 +8,7 @@
 
   var CACHE_V = '?v=20261211-6';
   var BEIGE_V = '?v=20261221-1';
-  var CAMEL_V = '?v=20261221-2';
+  var CAMEL_V = '?v=20261222-1';
   var TERRA_V = '?v=20261218-6';
 
   var ROUTES = {

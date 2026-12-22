@@ -78,7 +78,7 @@
   --tll-accent: #FFF3DC;
   --tll-error: #FFE4D8;
   --tll-terracotta: #A14C3C;
-  --tll-suede-img: url('../assets/photos/suede/suede-cappuccino-v1.jpg');
+  --tll-suede-img: url('../assets/photos/suede/suede-cappuccino-v2.jpg');
   --tll-suede-fallback: #9D704A;
   --tll-surface-panel: #F8F4EC;
   --tll-surface-bag: #F8F4EC;
@@ -173,7 +173,7 @@
    3 LIVE SUEDE VARIANTS (Beige dark ink / Cappuccino & Caramel light ink)
    ========================================================================== */
 html[data-suede="beige"] {
-  --tll-suede-img: url('../assets/photos/suede/suede-beige-v3.jpg');
+  --tll-suede-img: url('../assets/photos/suede/suede-beige-v4.jpg');
   --tll-suede-fallback: #D6AC85;
   --tll-surface-dropdown: #D6AC85;
   --tll-ink: #311711;
@@ -217,7 +217,7 @@ html[data-suede="beige"] {
 }
 
 html[data-suede="cappuccino"] {
-  --tll-suede-img: url('../assets/photos/suede/suede-cappuccino-v1.jpg');
+  --tll-suede-img: url('../assets/photos/suede/suede-cappuccino-v2.jpg');
   --tll-suede-fallback: #9D704A;
   --tll-surface-dropdown: #9D704A;
   --tll-suede-text-shadow: 0 1px 2px rgba(42, 20, 10, 0.28);
@@ -228,7 +228,7 @@ html[data-suede="cappuccino"] {
 }
 
 html[data-suede="caramel"] {
-  --tll-suede-img: url('../assets/photos/suede/suede-caramel-v1.jpg');
+  --tll-suede-img: url('../assets/photos/suede/suede-caramel-v2.jpg');
   --tll-suede-fallback: #9F6139;
   --tll-surface-dropdown: #9F6139;
   --tll-suede-text-shadow: 0 1px 2px rgba(42, 18, 8, 0.28);
