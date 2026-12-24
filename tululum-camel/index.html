@@ -6,9 +6,9 @@
   <title>TULULUM — Between Places SS27 | Beige · Cappuccino · Caramel Suede</title>
   <meta name="description" content="TULULUM Between Places SS27 — Light Editorial edition with live 3-suede switcher (Beige, Cappuccino, Caramel), TULULUM Display + Futura PT, clean #F8F4EC pop-ups, frameless 4/3 grid, Category &amp; Size filters, and vertical wishlist drawer." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261222-1" />
-  <link rel="stylesheet" href="./styles.css?v=20261222-1" />
-  <link rel="stylesheet" href="./motion.css?v=20261222-1" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261224-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261224-1" />
+  <link rel="stylesheet" href="./motion.css?v=20261224-1" />
 </head>
 <body class="theme-camel">
 
@@ -148,12 +148,13 @@
         <div class="suede-page__inner">
           <div class="collection-bar">
             <div class="collection-bar__left">
-              <nav class="breadcrumbs" aria-label="Breadcrumbs">
+              <nav class="breadcrumbs breadcrumbs--inline-title" aria-label="Breadcrumbs">
                 <a href="#home" data-i18n="nav.home">Home</a>
-                <span>/</span>
-                <span id="collection-breadcrumb">Between Places SS27</span>
+                <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+                <a href="#collection" id="collection-parent-crumb" class="breadcrumbs__parent" data-cat-link="all" hidden>Between Places SS27</a>
+                <span id="collection-parent-sep" class="breadcrumbs__sep" aria-hidden="true" hidden>/</span>
+                <h1 id="collection-title" class="display-heading" aria-current="page">Between Places SS27</h1>
               </nav>
-              <h1 id="collection-title" class="display-heading">Between Places SS27</h1>
             </div>
 
             <div class="collection-toolbar">
@@ -1008,8 +1009,8 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261222-1"></script>
-  <script src="./motion.js?v=20261222-1"></script>
-  <script src="./app.js?v=20261222-1"></script>
+  <script src="../shared/catalog-data.js?v=20261224-1"></script>
+  <script src="./motion.js?v=20261224-1"></script>
+  <script src="./app.js?v=20261224-1"></script>
 </body>
 </html>

@@ -1436,7 +1436,8 @@
   function renderCollection() {
     var grid = document.getElementById('collection-grid');
     var titleEl = document.getElementById('collection-title');
-    var crumbEl = document.getElementById('collection-breadcrumb');
+    var parentCrumbEl = document.getElementById('collection-parent-crumb');
+    var parentSepEl = document.getElementById('collection-parent-sep');
     var chipsEl = document.getElementById('active-filter-chips');
     var badgeEl = document.getElementById('filter-count-badge');
     if (!grid) return;
@@ -1444,7 +1445,8 @@
     var cat = state.filters.category || 'all';
     var catLabel = cat === 'all' ? 'Between Places SS27' : getDisplayCategoryLabel(cat);
     if (titleEl) titleEl.textContent = catLabel;
-    if (crumbEl) crumbEl.textContent = cat === 'all' ? 'Between Places SS27' : 'Between Places SS27 / ' + catLabel;
+    if (parentCrumbEl) parentCrumbEl.hidden = (cat === 'all');
+    if (parentSepEl) parentSepEl.hidden = (cat === 'all');
 
     var items = getFilteredSkus();
 
