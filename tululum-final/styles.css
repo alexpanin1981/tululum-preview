@@ -1551,6 +1551,129 @@ img {
   color: var(--tll-ink);
 }
 
+.care-lead {
+  font-size: 16.5px;
+  color: var(--tll-ink);
+  margin: 0 0 16px;
+}
+
+.care-copy p {
+  margin: 0 0 14px;
+  color: var(--tll-ink-soft);
+}
+
+.care-contact-block {
+  margin: 20px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--tll-divider);
+}
+
+.care-contact-block p {
+  margin: 0;
+  color: var(--tll-ink-soft);
+}
+
+.care-email-line {
+  margin: 6px 0 0 !important;
+  font-size: 15px;
+  color: var(--tll-ink) !important;
+}
+
+.care-email-line a {
+  color: var(--tll-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.care-signoff {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tll-divider);
+  color: var(--tll-ink);
+}
+
+.care-signoff p {
+  margin: 0;
+  color: var(--tll-ink);
+}
+
+.care-signoff p + p {
+  margin-top: 6px;
+}
+
+.faq-intro {
+  margin: 0 0 28px;
+  max-width: 68ch;
+  color: var(--tll-ink-soft);
+}
+
+.faq-section + .faq-section {
+  margin-top: 32px;
+}
+
+.faq-cat-title {
+  font-family: var(--tll-font-ui);
+  font-size: 12px;
+  font-weight: var(--tll-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tll-ink);
+  margin: 0 0 8px;
+}
+
+.acc-panel__inner p {
+  margin: 0;
+}
+
+.acc-panel__inner p + p,
+.acc-panel__inner ul + p,
+.acc-panel__inner p + ul {
+  margin-top: 10px;
+}
+
+.care-inline-link {
+  color: var(--tll-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  display: inline;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.care-inline-link:hover {
+  opacity: 0.72;
+}
+
+.copy-placeholder {
+  color: #7D2F23;
+  font-weight: var(--tll-weight-medium);
+  border-bottom: 1px dashed #7D2F23;
+}
+
+.faq-closing {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--tll-divider);
+  color: var(--tll-ink-soft);
+}
+
+.faq-closing p {
+  margin: 0;
+}
+
+.faq-closing p + p {
+  margin-top: 4px;
+}
+
+.faq-closing__title {
+  font-weight: var(--tll-weight-medium);
+  color: var(--tll-ink);
+  margin: 0 0 6px !important;
+}
+
 .info-panel {
   padding: 22px;
   background: var(--tll-surface-panel);

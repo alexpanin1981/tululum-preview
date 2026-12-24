@@ -70,7 +70,7 @@
       'pdp.addToBag': 'Add to bag',
       'pdp.notifyMe': 'Notify me',
       'pdp.inspect': 'Zoom 100%–300%',
-      'pdp.deliveryNote': 'Tracked international dispatch · Complimentary 30-day returns covered by TULULUM',
+      'pdp.deliveryNote': 'Tracked international dispatch · 14-day return period in accordance with our Return Policy',
       'pdp.shippingLink': 'Shipping & returns',
       'pdp.fabricCraft': 'Fabric & craftsmanship',
       'pdp.fitMeas': 'Fit & measurements (cm)',
@@ -81,7 +81,7 @@
       'bag.empty': 'Your shopping bag is currently empty.',
       'bag.explore': 'Explore Between Places SS27',
       'bag.subtotal': 'Subtotal',
-      'bag.shippingNote': 'Shipping confirmed at checkout · Complimentary 30-day returns',
+      'bag.shippingNote': 'Shipping confirmed at checkout · 14-day returns',
       'bag.checkout': 'Proceed to checkout',
       'bag.viewFull': 'View full bag',
       'bag.continue': 'Continue exploring',
@@ -98,7 +98,7 @@
       'about.lead': 'Designed in Europe and crafted in small batches in Istanbul: washed European flax, silk chiffon, and tonal needlework built for calm everyday movement.',
       'about.cta': 'Shop Between Places SS27',
       'about.quote': '“Between places, form becomes memory — thread, natural fiber, and light held in quiet balance.”',
-      'care.title': 'Client Care',
+      'care.title': 'Customer Care',
       'care.customerCare': 'Customer Care',
       'care.contact': 'Contact Us',
       'care.shipping': 'Shipping & Delivery',
@@ -158,7 +158,7 @@
       'pdp.addToBag': 'Añadir a la bolsa',
       'pdp.notifyMe': 'Avisarme',
       'pdp.inspect': 'Zoom 100%–300%',
-      'pdp.deliveryNote': 'Envío con seguimiento internacional · Devoluciones gratuitas 30 días',
+      'pdp.deliveryNote': 'Envío con seguimiento internacional · Devoluciones en 14 días según nuestra política',
       'pdp.shippingLink': 'Envíos y devoluciones',
       'pdp.fabricCraft': 'Tejido y confección',
       'pdp.fitMeas': 'Medidas y corte (cm)',
@@ -246,7 +246,7 @@
       'pdp.addToBag': 'Добавить в корзину',
       'pdp.notifyMe': 'Уведомить',
       'pdp.inspect': 'Увеличить 100–300%',
-      'pdp.deliveryNote': 'Международная доставка с отслеживанием · Бесплатный возврат 30 дней',
+      'pdp.deliveryNote': 'Международная доставка с отслеживанием · Возврат 14 дней по политике возврата',
       'pdp.shippingLink': 'Доставка и возврат',
       'pdp.fabricCraft': 'Ткань и отделка',
       'pdp.fitMeas': 'Посадка и замеры (см)',
@@ -2140,7 +2140,7 @@
           '<div class="summary-row summary-row--total"><span>Total</span><span id="co-total-label">' + esc(DATA.formatAmount(subtotalEur + 12, state.currency)) + '</span></div>' +
           '<button type="submit" class="btn-square btn-buy-primary btn-square--full" style="margin-top:20px;">' + esc(t('checkout.complete')) + '</button>' +
           '<div style="text-align:center;"><button type="button" id="co-sim-fail" class="checkout-sim-link">' + esc(t('checkout.simFail')) + '</button></div>' +
-          '<p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-muted);">Complimentary 30-day returns covered by TULULUM.</p>' +
+          '<p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-muted);">14-day return period in accordance with our Return Policy.</p>' +
         '</aside>' +
       '</form>';
 
@@ -2529,7 +2529,7 @@
         '<div class="care-sheet" style="max-width:760px;">' +
           '<p class="section-eyebrow">Step 1 &middot; Find Your Order</p>' +
           '<h2 class="care-heading">Enter Order Details</h2>' +
-          '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:14.5px;">Return courier pickup within 30 days is covered completely by TULULUM. Works with or without an account.</p>' +
+          '<p style="margin:0 0 18px; color:var(--ink-muted); font-size:14.5px;">Return requests may be submitted within 14 days in accordance with our Return Policy. Works with or without an account.</p>' +
           '<form id="portal-lookup-form" class="return-lookup-form" novalidate>' +
             '<div class="field" style="margin-bottom:0;"><label for="portal-ref">Order Number</label><input id="portal-ref" type="text" required placeholder="TUL-2027-0418" /><span class="field__error" aria-live="polite"></span></div>' +
             '<div class="field" style="margin-bottom:0;"><label for="portal-email">Email Address</label><input id="portal-email" type="email" required placeholder="elena@tululum-client.eu" /><span class="field__error" aria-live="polite"></span></div>' +
@@ -2718,9 +2718,9 @@
       var prodUrl = window.location.href;
       var subj = activeSku ? ('Size Assistance — ' + prodTitle) : 'TULULUM Size Assistance';
       var bodyText = activeSku
-        ? ('Hello TULULUM Client Care,\n\nI would like sizing assistance for:\n' + prodTitle + '\nProduct link: ' + prodUrl + '\n')
-        : ('Hello TULULUM Client Care,\n\nI would like sizing assistance for Between Places SS27.\nPage: ' + prodUrl + '\n');
-      mailLink.href = 'mailto:customercare@tululum.eu?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(bodyText);
+        ? ('Hello TULULUM Customer Care,\n\nI would like sizing assistance for:\n' + prodTitle + '\nProduct link: ' + prodUrl + '\n')
+        : ('Hello TULULUM Customer Care,\n\nI would like sizing assistance for Between Places SS27.\nPage: ' + prodUrl + '\n');
+      mailLink.href = 'mailto:clientsupport@tululum.eu?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(bodyText);
     }
     openModal('size-guide-modal');
   }
