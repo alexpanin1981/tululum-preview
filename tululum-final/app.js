@@ -587,13 +587,9 @@
 
   var backdrop = document.getElementById('drawer-backdrop');
   var mobDrawer = document.getElementById('mobile-drawer');
-  var filterTray = document.getElementById('filter-tray');
+  var filterDrawer = document.getElementById('filter-drawer');
   var bagDrawer = document.getElementById('bag-drawer');
   var wishlistDrawer = document.getElementById('wishlist-drawer');
-
-  function isMobileFilterMode() {
-    return window.innerWidth <= 900;
-  }
 
   function closeSizeHelpMenu() {
     var helpWrap = document.getElementById('size-guide-help');
@@ -604,10 +600,9 @@
 
   function syncBackdropLock() {
     var zoomOpen = document.getElementById('zoom-modal')?.classList.contains('is-open');
-    var mobileFilterOpen = Boolean(filterTray && filterTray.classList.contains('is-open') && isMobileFilterMode());
     var anyOpen =
       (mobDrawer && mobDrawer.classList.contains('is-open')) ||
-      mobileFilterOpen ||
+      (filterDrawer && filterDrawer.classList.contains('is-open')) ||
       (bagDrawer && bagDrawer.classList.contains('is-open')) ||
       (wishlistDrawer && wishlistDrawer.classList.contains('is-open')) ||
       document.querySelector('.suede-modal.is-open');
@@ -617,19 +612,11 @@
     document.body.classList.toggle('is-overlay-open', locked);
   }
 
-  function closeFilterTray() {
-    if (!filterTray) return;
-    filterTray.classList.remove('is-open');
-    filterTray.setAttribute('aria-hidden', 'true');
-    var fBtn = document.getElementById('open-filter-drawer');
-    if (fBtn) fBtn.setAttribute('aria-expanded', 'false');
-  }
-
   function closeAllOverlays() {
     closeShopDropdown();
     closeSizeHelpMenu();
     if (mobDrawer) mobDrawer.classList.remove('is-open');
-    closeFilterTray();
+    if (filterDrawer) filterDrawer.classList.remove('is-open');
     if (bagDrawer) bagDrawer.classList.remove('is-open');
     if (wishlistDrawer) wishlistDrawer.classList.remove('is-open');
     document.querySelectorAll('.suede-modal.is-open').forEach(function (m) {
@@ -638,6 +625,8 @@
     if (typeof closeZoomLightbox === 'function' && document.getElementById('zoom-modal')?.classList.contains('is-open')) {
       closeZoomLightbox(true);
     }
+    var fOpenBtn = document.getElementById('open-filter-drawer');
+    if (fOpenBtn) fOpenBtn.setAttribute('aria-expanded', 'false');
     var mobOpenBtn = document.getElementById('mobile-menu-open');
     if (mobOpenBtn) mobOpenBtn.setAttribute('aria-expanded', 'false');
     syncBackdropLock();
@@ -828,7 +817,7 @@
   function refreshActiveViewsAfterLocale() {
     syncLocaleUi();
     renderBagDrawer();
-    if (filterTray && filterTray.classList.contains('is-open')) renderFilterDrawer();
+    if (filterDrawer && filterDrawer.classList.contains('is-open')) renderFilterDrawer();
     if (isViewActive('view-collection')) renderCollection();
     if (isViewActive('view-product')) renderProductPage(pdpState.skuId);
     if (isViewActive('view-wishlist')) renderWishlistPage();
@@ -1060,7 +1049,7 @@
   }
 
   /* ========================================================================
-     2-COLUMN FILTER TRAY (Category + Size ONLY — Color & Price Sort removed)
+     RIGHT-SIDE FILTER DRAWER (Category + Size ONLY — Color & Price Sort removed)
      ======================================================================== */
   function renderFilterDrawer() {
     var catWrap = document.getElementById('filter-categories-list');
@@ -1120,40 +1109,20 @@
 
   if (openFilterBtn) {
     openFilterBtn.addEventListener('click', function () {
-      if (!filterTray) return;
-      var willOpen = !filterTray.classList.contains('is-open');
-      if (isMobileFilterMode()) {
-        if (willOpen) {
-          closeAllOverlays();
-          renderFilterDrawer();
-          var mGrid = filterTray.querySelector('.filter-tray__grid');
-          if (mGrid) mGrid.scrollTop = 0;
-          filterTray.classList.add('is-open');
-          filterTray.setAttribute('aria-hidden', 'false');
-          openFilterBtn.setAttribute('aria-expanded', 'true');
-          syncBackdropLock();
-        } else {
-          closeFilterTray();
-          syncBackdropLock();
-        }
-      } else {
-        if (willOpen) renderFilterDrawer();
-        filterTray.classList.toggle('is-open', willOpen);
-        filterTray.setAttribute('aria-hidden', String(!willOpen));
-        openFilterBtn.setAttribute('aria-expanded', String(willOpen));
-      }
+      if (!filterDrawer) return;
+      renderFilterDrawer();
+      openDrawer(filterDrawer);
+      openFilterBtn.setAttribute('aria-expanded', 'true');
     });
   }
   if (closeFilterBtn) {
     closeFilterBtn.addEventListener('click', function () {
-      closeFilterTray();
-      syncBackdropLock();
+      closeAllOverlays();
     });
   }
   if (filterApplyBtn) {
     filterApplyBtn.addEventListener('click', function () {
-      closeFilterTray();
-      syncBackdropLock();
+      closeAllOverlays();
     });
   }
   if (filterClearBtn) {
