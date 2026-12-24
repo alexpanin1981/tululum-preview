@@ -7,11 +7,17 @@
   'use strict';
 
   var CACHE_V = '?v=20261211-6';
+  var FINAL_V = '?v=20261224-2';
   var BEIGE_V = '?v=20261221-1';
   var CAMEL_V = '?v=20261224-1';
   var TERRA_V = '?v=20261218-6';
 
   var ROUTES = {
+    final: {
+      name: 'Final Beige · Production Winner',
+      site: './tululum-final/index.html' + FINAL_V,
+      ds: './tululum-final/components.html' + FINAL_V
+    },
     beige: {
       name: 'Beige Suede · Flagship',
       site: './tululum-beige/index.html' + BEIGE_V,
@@ -98,7 +104,7 @@
     var raw = (window.location.hash || '').replace('#', '');
     if (!raw) return;
     var parts = raw.split('/');
-    if (parts[0] === 'beige' || parts[0] === 'camel' || parts[0] === 'terracotta' || parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
+    if (parts[0] === 'final' || parts[0] === 'beige' || parts[0] === 'camel' || parts[0] === 'terracotta' || parts[0] === 'a' || parts[0] === 'b' || parts[0] === 'c') state.concept = parts[0];
     if (parts[1] === 'site' || parts[1] === 'ds' || parts[1] === 'compare') state.mode = parts[1];
     if (parts[2] === 'wide' || parts[2] === 'desktop' || parts[2] === 'mobile' || parts[2] === 'dual') state.viewport = parts[2];
     if (parts[3]) {
@@ -227,7 +233,7 @@
       }
       try {
         var path = fr.contentWindow && fr.contentWindow.location && fr.contentWindow.location.pathname;
-        if (path && (path.indexOf('/concept-') !== -1 || path.indexOf('/tululum-beige') !== -1 || path.indexOf('/tululum-camel') !== -1 || path.indexOf('/tululum-terracotta') !== -1)) {
+        if (path && (path.indexOf('/concept-') !== -1 || path.indexOf('/tululum-final') !== -1 || path.indexOf('/tululum-beige') !== -1 || path.indexOf('/tululum-camel') !== -1 || path.indexOf('/tululum-terracotta') !== -1)) {
           fr.contentWindow.location.hash = state.pageHash;
           return;
         }

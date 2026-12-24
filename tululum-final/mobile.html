@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TULULUM — Светло-коричневая замша · Мобильная версия 390px</title>
+  <style>
+    @font-face {
+      font-family: 'TULULUM Display';
+      src: url('./fonts/TULULUM-Display-V2-Light.woff2') format('woff2');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Futura PT';
+      src: url('./fonts/FuturaCyrillicBook.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Futura PT';
+      src: url('./fonts/FuturaCyrillicDemi.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #1C1512;
+      color: #F7EFE5;
+      font-family: 'Futura PT', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px clamp(16px, 3vw, 36px);
+      background: rgba(28, 21, 18, 0.94);
+      border-bottom: 1px solid rgba(247, 239, 229, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar__brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .topbar__title {
+      font-family: 'TULULUM Display', 'Futura PT', sans-serif;
+      font-weight: 300;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .topbar__sub {
+      font-size: 13px;
+      color: rgba(247, 239, 229, 0.72);
+    }
+
+    .topbar__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(247, 239, 229, 0.88);
+      background: rgba(247, 239, 229, 0.06);
+      border: 1px solid rgba(247, 239, 229, 0.22);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(247, 239, 229, 0.14);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.is-active {
+      background: #F7EFE5;
+      color: #2A1610;
+      border-color: #F7EFE5;
+      font-weight: 600;
+    }
+
+    .stage {
+      padding: 28px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-shell {
+      width: 410px;
+      padding: 10px;
+      background: #14100E;
+      border-radius: 36px;
+      border: 1px solid rgba(247, 239, 229, 0.18);
+      box-shadow: 0 28px 64px rgba(18, 10, 6, 0.56);
+    }
+
+    .phone-screen {
+      width: 390px;
+      height: 844px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #B1743D;
+    }
+
+    .phone-screen iframe {
+      width: 390px;
+      height: 844px;
+      border: 0;
+      display: block;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: rgba(247, 239, 229, 0.65);
+      text-align: center;
+      max-width: 520px;
+    }
+
+    @media (max-width: 440px) {
+      .phone-shell { width: 100%; padding: 0; border-radius: 0; border: none; }
+      .phone-screen, .phone-screen iframe { width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <h1 class="topbar__title">TULULUM</h1>
+      <span class="topbar__sub">Suede Switcher &middot; Beige / Cappuccino / Caramel &middot; 390&times;844</span>
+    </div>
+    <div class="topbar__controls">
+      <button type="button" class="tab-btn is-active" data-hash="#home">Главная</button>
+      <button type="button" class="tab-btn" data-hash="#collection">Каталог</button>
+      <button type="button" class="tab-btn" data-hash="#product/maris-draped-cupro-column-dress">Товар</button>
+      <button type="button" class="tab-btn" data-hash="#wishlist">Wishlist</button>
+      <button type="button" class="tab-btn" data-hash="#bag">Корзина</button>
+      <button type="button" class="tab-btn" data-hash="#checkout">Оформление</button>
+      <button type="button" class="tab-btn" data-hash="#about">About Us</button>
+      <button type="button" class="tab-btn" data-hash="#contact">Client Care</button>
+      <a class="tab-btn" href="./index.html">&larr; Десктоп 1440 / 1920</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="phone-shell">
+      <div class="phone-screen">
+        <iframe id="mob-frame" src="./index.html?v=20261224-2&embed=mobile#home" title="TULULUM Final Beige Mobile 390px"></iframe>
+      </div>
+    </div>
+    <p class="hint">
+      3 варианта замши в одном макете (Beige / Cappuccino / Caramel) с живым переключателем внизу экрана: TULULUM Display + Futura PT, чистые поп-апы #F8F4EC, бесшовная сетка 1&times;/2&times;, вишлист в столбик.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var frame = document.getElementById('mob-frame');
+      var btns = document.querySelectorAll('[data-hash]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var hash = btn.getAttribute('data-hash') || '#home';
+          btns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.location.hash = hash;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
