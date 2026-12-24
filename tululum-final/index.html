@@ -6,9 +6,9 @@
   <title>TULULUM — Between Places SS27 | Final Beige Suede (Production Edition)</title>
   <meta name="description" content="TULULUM Between Places SS27 — Final winning design system: silky seamless Beige suede (WebP/AVIF), #F8F4EC clean purchase surfaces, WCAG 2.2 AA calibrated ink, WOFF2 Futura PT + TULULUM Display, responsive Hero, and accessible mobile targets." />
   <link rel="icon" type="image/png" href="../assets/photos/brand/logo-bird-color.png" />
-  <link rel="stylesheet" href="./ui-components.css?v=20261224-2" />
-  <link rel="stylesheet" href="./styles.css?v=20261224-2" />
-  <link rel="stylesheet" href="./motion.css?v=20261224-2" />
+  <link rel="stylesheet" href="./ui-components.css?v=20261224-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261224-3" />
+  <link rel="stylesheet" href="./motion.css?v=20261224-3" />
 </head>
 <body class="theme-final">
   <a href="#app-main" class="skip-link">Skip to main content</a>
@@ -684,39 +684,51 @@
 
         <div class="footer-engraving-col" aria-hidden="true">
           <svg class="footer-engraving-svg" viewBox="0 0 80 164" xmlns="http://www.w3.org/2000/svg">
-            <g transform="translate(1.3, 1.5)" stroke="var(--deboss-highlight)">
-              <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <g id="tll-feather-mark" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M40 8 L40 28" />
                 <path d="M21 56 L40 35 L59 56" />
                 <path d="M21 74 L40 53 L59 74" />
                 <path d="M21 92 L40 71 L59 92" />
                 <path d="M40 96 L58 124 L40 154 L22 124 Z" />
                 <path d="M40 110 L49 124 L40 139 L31 124 Z" />
-                <circle cx="40" cy="119" r="2.2" />
+                <circle cx="40" cy="119" r="1.8" stroke-width="2.2" />
               </g>
-            </g>
-            <g transform="translate(-1.2, -1.3)" stroke="var(--deboss-shadow)">
-              <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M40 8 L40 28" />
-                <path d="M21 56 L40 35 L59 56" />
-                <path d="M21 74 L40 53 L59 74" />
-                <path d="M21 92 L40 71 L59 92" />
-                <path d="M40 96 L58 124 L40 154 L22 124 Z" />
-                <path d="M40 110 L49 124 L40 139 L31 124 Z" />
-                <circle cx="40" cy="119" r="2.2" />
-              </g>
-            </g>
-            <g stroke="var(--deboss-groove)">
-              <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M40 8 L40 28" />
-                <path d="M21 56 L40 35 L59 56" />
-                <path d="M21 74 L40 53 L59 74" />
-                <path d="M21 92 L40 71 L59 92" />
-                <path d="M40 96 L58 124 L40 154 L22 124 Z" />
-                <path d="M40 110 L49 124 L40 139 L31 124 Z" />
-                <circle cx="40" cy="119" r="2.2" />
-              </g>
-            </g>
+              <filter id="tll-blind-deboss" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+                <!-- Ultra-subtle pressed-nap AO so beige suede grain stays visible inside the groove -->
+                <feFlood flood-color="#5A3720" flood-opacity="0.06" result="aoColor" />
+                <feComposite in="aoColor" in2="SourceAlpha" operator="in" result="aoFill" />
+
+                <!-- Top-left concave inner shadow (soft matte suede crease) -->
+                <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="blurSh" />
+                <feOffset in="blurSh" dx="1.15" dy="1.35" result="offSh" />
+                <feComposite in="SourceAlpha" in2="offSh" operator="out" result="maskSh" />
+                <feFlood flood-color="#4A2813" flood-opacity="0.42" result="shColor" />
+                <feComposite in="shColor" in2="maskSh" operator="in" result="innerShadow" />
+
+                <!-- Bottom-right outer rim catch-light (warm matte grazing light) -->
+                <feGaussianBlur in="SourceAlpha" stdDeviation="0.55" result="blurHi" />
+                <feOffset in="blurHi" dx="1.1" dy="1.25" result="offHi" />
+                <feComposite in="offHi" in2="SourceAlpha" operator="out" result="maskHi" />
+                <feFlood flood-color="#FFF9EE" flood-opacity="0.56" result="hiColor" />
+                <feComposite in="hiColor" in2="maskHi" operator="in" result="outerHighlight" />
+
+                <!-- Subtle bottom-right inner slope catch-light -->
+                <feGaussianBlur in="SourceAlpha" stdDeviation="0.45" result="blurInHi" />
+                <feOffset in="blurInHi" dx="-0.9" dy="-1.0" result="offInHi" />
+                <feComposite in="SourceAlpha" in2="offInHi" operator="out" result="maskInHi" />
+                <feFlood flood-color="#FFF8EC" flood-opacity="0.16" result="inHiColor" />
+                <feComposite in="inHiColor" in2="maskInHi" operator="in" result="innerHighlight" />
+
+                <feMerge>
+                  <feMergeNode in="aoFill" />
+                  <feMergeNode in="outerHighlight" />
+                  <feMergeNode in="innerHighlight" />
+                  <feMergeNode in="innerShadow" />
+                </feMerge>
+              </filter>
+            </defs>
+            <use href="#tll-feather-mark" stroke="#000000" filter="url(#tll-blind-deboss)" />
           </svg>
         </div>
 
@@ -1007,8 +1019,8 @@
   <script>
     window.TULULUM_ASSET_BASE = '../assets/photos/';
   </script>
-  <script src="../shared/catalog-data.js?v=20261224-2"></script>
-  <script src="./motion.js?v=20261224-2"></script>
-  <script src="./app.js?v=20261224-2"></script>
+  <script src="../shared/catalog-data.js?v=20261224-3"></script>
+  <script src="./motion.js?v=20261224-3"></script>
+  <script src="./app.js?v=20261224-3"></script>
 </body>
 </html>

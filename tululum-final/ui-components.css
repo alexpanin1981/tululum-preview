@@ -164,9 +164,9 @@
   --cta-hover: var(--tll-cta-hover);
   --danger-clay: var(--tll-error);
   --logo-shadow: drop-shadow(0 3px 4px rgba(42, 20, 12, 0.34)) drop-shadow(0 1px 0 rgba(255, 246, 232, 0.42));
-  --deboss-groove: rgba(96, 62, 38, 0.36);
-  --deboss-shadow: rgba(62, 34, 18, 0.44);
-  --deboss-highlight: rgba(255, 244, 228, 0.52);
+  --deboss-groove: rgba(90, 55, 32, 0.06);
+  --deboss-shadow: rgba(74, 40, 19, 0.42);
+  --deboss-highlight: rgba(255, 249, 238, 0.56);
 }
 
 /* Modern AVIF / WebP 1x & Retina 2x Suede Delivery */

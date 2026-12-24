@@ -114,9 +114,11 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--tll-text-sm);
+  font-size: 12.5px;
   font-weight: var(--tll-weight-ui);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  white-space: nowrap;
   padding: 6px 0;
   border-bottom: 1px solid transparent;
   text-shadow: var(--tll-suede-text-shadow);
@@ -170,9 +172,10 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--tll-text-sm);
+  font-size: 12.5px;
   font-weight: var(--tll-weight-ui);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   padding: 4px 0;
   text-shadow: var(--tll-suede-text-shadow);
   transition: opacity var(--tll-duration-fast) var(--tll-ease);
@@ -288,9 +291,10 @@ img {
 
 .shop-dropdown__link {
   font-family: var(--tll-font-ui);
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: var(--tll-weight-ui);
-  letter-spacing: var(--tll-tracking-ui);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--tll-ink);
   display: inline-block;
   transition: opacity 200ms ease, transform 200ms ease;
@@ -317,12 +321,15 @@ img {
 }
 
 .shop-dropdown__future-title {
-  font-size: 16px;
+  font-size: 13.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .shop-dropdown__future-sub {
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
+  font-size: 11.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -1704,13 +1711,13 @@ img {
 }
 
 .footer-col__title {
-  font-family: var(--tll-font-brand);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin: 0 0 20px;
-  line-height: 1.1;
+  font-family: var(--tll-font-ui);
+  font-size: var(--tll-text-base);
+  font-weight: var(--tll-weight-medium);
+  letter-spacing: var(--tll-tracking-ui);
+  text-transform: none;
+  margin: 0 0 14px;
+  line-height: 1.4;
   color: var(--tll-ink);
 }
 
@@ -2274,8 +2281,10 @@ img {
 }
 
 .mob-nav-section-label {
-  font-size: 17px;
+  font-size: 14px;
   font-weight: var(--tll-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   padding: 4px 0 14px;
   border-bottom: 1px solid var(--tll-divider);
   margin-bottom: 4px;
@@ -2297,7 +2306,9 @@ img {
   min-height: 48px;
   display: inline-flex;
   align-items: center;
-  font-size: var(--tll-text-base);
+  font-size: 13.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--tll-ink);
 }
 
@@ -2323,7 +2334,9 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: var(--tll-text-base);
+  font-size: 13.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   text-align: left;
 }
 
@@ -2342,7 +2355,9 @@ img {
   min-height: var(--tll-touch-min);
   display: inline-flex;
   align-items: center;
-  font-size: var(--tll-text-base);
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--tll-ink);
 }
 
@@ -2350,7 +2365,9 @@ img {
   min-height: 40px;
   display: inline-flex;
   align-items: center;
-  font-size: var(--tll-text-sm);
+  font-size: 12.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--tll-ink-muted);
 }
 
@@ -2363,7 +2380,9 @@ img {
   padding: 0 0 10px;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--tll-divider);
-  font-size: var(--tll-text-base);
+  font-size: 13.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--tll-ink);
   text-align: left;
 }
@@ -2372,7 +2391,9 @@ img {
   min-height: 48px;
   display: flex;
   align-items: center;
-  font-size: var(--tll-text-base);
+  font-size: 13.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .mobile-drawer__foot {
@@ -2392,7 +2413,9 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 14.5px;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--tll-ink);
   text-align: left;
   border-bottom: 1px solid var(--tll-divider);
@@ -3419,10 +3442,12 @@ body.is-mobile-embed .suede-header__frame {
     align-items: center;
     justify-content: space-between;
     padding: 12px 0;
-    font-family: var(--tll-font-brand);
-    font-size: 21px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--tll-font-ui);
+    font-size: var(--tll-text-base);
+    font-weight: var(--tll-weight-medium);
+    letter-spacing: var(--tll-tracking-ui);
+    text-transform: none;
+    color: var(--tll-ink);
   }
 
   .footer-acc__panel {
